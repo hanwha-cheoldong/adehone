@@ -18,7 +18,9 @@ function validateWindowsPackageArchitecture(platform, architecture, env = proces
 }
 
 function getWindowsInstallerArtifactName(env = process.env) {
-  return isWindowsArm64Build(env) ? 'adehone-windows-setup-arm64.${ext}' : 'adehone-windows-setup.${ext}'
+  return isWindowsArm64Build(env)
+    ? 'adehone-windows-setup-arm64.${ext}'
+    : 'adehone-windows-setup.${ext}'
 }
 
 // Why: electron-updater reads latest.yml on every Windows arch; arm64 installs need their own manifest.
