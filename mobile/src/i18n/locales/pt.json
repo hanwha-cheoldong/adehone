@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "O dispositivo que iniciou este login parou de responder.",
         "superseded": "Uma alteração de conta neste host interrompeu o login. Inicie novamente.",
-        "noPrompt": "O comando de login do servidor não mostrou um link de login em um minuto. Atualize o Orca no servidor e tente novamente.",
+        "noPrompt": "O comando de login do servidor não mostrou um link de login em um minuto. Atualize o Adehone no servidor e tente novamente.",
         "failed": "Falha no login. Tente novamente."
       },
       "starting": "Iniciando login em {{host}}…",
@@ -192,7 +192,7 @@
       "cameraOff": "A câmera está desativada",
       "allowCameraOrPaste": "Permita o uso da câmera para escanear ou cole o código.",
       "allowCamera": "Permitir câmera",
-      "pointAtCode": "Aponte para o código no Orca do seu computador",
+      "pointAtCode": "Aponte para o código no Adehone do seu computador",
       "scanCode": "Escanear código",
       "downloadCodeScanned": "Esse é o código de download. Escaneie o código de pareamento em Configurações → Mobile no seu computador."
     },
@@ -1072,7 +1072,7 @@
           "guideHere": "Me guie aqui",
           "guideBrowser": "Me guie no meu navegador",
           "doItNote": "{{bot}} clica por você",
-          "guideHereNote": "Você clica, no Orca",
+          "guideHereNote": "Você clica, no Adehone",
           "guideBrowserNote": "Você clica, no seu navegador"
         },
         "notNow": "Agora não",
@@ -1099,7 +1099,7 @@
         "connect": {
           "titleAccount": "Entre para conectar {{email}}",
           "title": "Entre para conectar",
-          "onComputer": "Entre no Google pelo Orca no seu computador.",
+          "onComputer": "Entre no Google pelo Adehone no seu computador.",
           "signIn": "Entrar no Google"
         },
         "movedDown": "Continua mais abaixo.",
@@ -1109,7 +1109,7 @@
         },
         "copied": "Copiado. Envie para o administrador do Google.",
         "action": {
-          "onComputer": "Para “{{action}}”, use o Orca no seu computador.",
+          "onComputer": "Para “{{action}}”, use o Adehone no seu computador.",
           "makeNewKey": "Criar nova chave",
           "importKey": "Importar arquivo de chave",
           "allow": "Permitir {{services}}",
@@ -1159,7 +1159,7 @@
           },
           "branding": {
             "start": "Clique em <b>Get started</b>.",
-            "name": "Nome do app <b>Orca</b> e seu e-mail como e-mail de suporte.",
+            "name": "Nome do app <b>Adehone</b> e seu e-mail como e-mail de suporte.",
             "external": "Público: <b>External</b>.",
             "internal": "Público: <b>Internal</b>.",
             "either": "Público: <b>External</b> para uma conta do Gmail, <b>Internal</b> para uma conta de trabalho.",
@@ -1178,7 +1178,7 @@
           "client": {
             "type": "Tipo de aplicativo: <b>Desktop app</b>, depois <b>Create</b>.",
             "agent": "Se aparecer <b>Use this client for an AI-powered agent</b>, marque essa opção.",
-            "download": "Clique em <b>Download JSON</b>. O Orca salva a chave."
+            "download": "Clique em <b>Download JSON</b>. O Adehone salva a chave."
           }
         },
         "blocker": {
@@ -1186,7 +1186,7 @@
           "stopped": "Configuração interrompida.",
           "paused": "A configuração foi pausada em {{step}}. Tudo até aqui está salvo.",
           "yourTurn": "Sua vez: {{step}}.",
-          "noKey": "O Orca precisa da chave do app primeiro.",
+          "noKey": "O Adehone precisa da chave do app primeiro.",
           "keyGone": "A chave deste app não funciona mais: foi removida no Google Cloud.",
           "keyOtherProject": "A chave salva é para o projeto {{keyProject}}, não {{project}}.",
           "otherAccount": "Você entrou como {{signedIn}}; esta configuração era para {{wanted}}.",
@@ -1194,7 +1194,7 @@
           "needsPermission": "Quase lá: permita {{services}}. O Google mostra uma caixa para cada um; marque todas.",
           "apiOff": "{{services}} está desativado no Google Cloud.",
           "adminBlocked": "O administrador do Google da sua empresa bloqueou {{services}}.",
-          "checkFailed": "O Orca não conseguiu verificar {{services}}."
+          "checkFailed": "O Adehone não conseguiu verificar {{services}}."
         },
         "ownerStep": "Passo {{step}} de 3",
         "adminRequest": "Marque este app do Google como Confiável no Admin Console (Segurança › Controles de API › Gerenciar acesso de apps de terceiros): {{clientId}}"
@@ -1206,7 +1206,7 @@
         "stayed": "Permaneceu em {{app}}: {{things}}. Nada em {{app}} foi alterado.",
         "unchanged": "Nada em {{app}} foi alterado.",
         "paused": "As automações estão pausadas para que nada seja executado duas vezes. Ative-as depois que o bot antigo for desligado em {{app}}.",
-        "soulOnComputer": "Abra a alma e a memória no Orca do seu computador."
+        "soulOnComputer": "Abra a alma e a memória no Adehone do seu computador."
       },
       "importPlan": {
         "comes": "Será importado",
@@ -1234,8 +1234,8 @@
         "checkAgain": "Verificar novamente",
         "connectTitle": "Conectar {{app}}",
         "connecting": "Aguardando você concluir o login no navegador",
-        "connectKeyNote": "Abre o Composio para inserir sua chave de API do {{app}}. O Composio a guarda, não o Orca.",
-        "connectNote": "Abre o login do {{app}} pelo Composio no seu navegador. O Composio guarda este login, não o Orca.",
+        "connectKeyNote": "Abre o Composio para inserir sua chave de API do {{app}}. O Composio a guarda, não o Adehone.",
+        "connectNote": "Abre o login do {{app}} pelo Composio no seu navegador. O Composio guarda este login, não o Adehone.",
         "signInOnComposio": "Entre no {{app}} na página do Composio.",
         "openAgain": "Abrir novamente",
         "cancel": "Cancelar",
@@ -1245,10 +1245,10 @@
         "byHandPaste": "No Composio, abra as configurações do seu projeto, depois Webhooks, e cole o endereço.",
         "byHandOpen": "Abrir Composio",
         "byHandDone": "Concluído",
-        "byHandDoneNote": "O Orca então ativa o {{trigger}} e salva o segredo de assinatura do Composio.",
+        "byHandDoneNote": "O Adehone então ativa o {{trigger}} e salva o segredo de assinatura do Composio.",
         "eventsTitle": "Fazer o Composio chamar {{bot}} em {{trigger}}",
         "eventsReplaceNote": "Seu projeto no Composio já envia os eventos para outro endereço. Ao configurar isto, eles passam a ser enviados para cá, e aquele endereço deixa de recebê-los.",
-        "eventsOneAddressNote": "O Orca ativa o {{trigger}} para seu login. Os eventos do seu projeto no Composio chegam ao Orca em um endereço só, e cada um vai para o bot correspondente.",
+        "eventsOneAddressNote": "O Adehone ativa o {{trigger}} para seu login. Os eventos do seu projeto no Composio chegam ao Adehone em um endereço só, e cada um vai para o bot correspondente.",
         "eventsDone": "✓ Configurado",
         "eventsChosenByHand": "Fazendo no Composio",
         "eventsReplace": "Substituir e configurar",
@@ -1275,7 +1275,7 @@
         "goneDetail": "Configure novamente nas Ferramentas do bot.",
         "readyAs": "Como {{label}}. Seus logins nos apps ficam com o Composio.",
         "custody": "Seus logins nos apps ficam com o Composio.",
-        "browseOnComputer": "Veja mais apps nas Ferramentas do bot no Orca do seu computador.",
+        "browseOnComputer": "Veja mais apps nas Ferramentas do bot no Adehone do seu computador.",
         "browse": "Ver mais apps"
       },
       "webhookSetup": {
@@ -1390,7 +1390,7 @@
       "pasteHint": "Quando o navegador chegar a uma página que não carrega, copie o endereço e cole aqui.",
       "manage": "Gerenciar servidores MCP",
       "stillFailing": "Continua falhando após reconectar.",
-      "needsNewerOrca": "Atualize o Orca em {{host}} para gerenciar os servidores MCP aqui."
+      "needsNewerOrca": "Atualize o Adehone em {{host}} para gerenciar os servidores MCP aqui."
     }
   },
   "common": {
@@ -2110,7 +2110,7 @@
         "reconnecting": "Reconectando",
         "authFailed": "Precisa parear novamente"
       },
-      "sendReport": "Enviar relatório ao Orca",
+      "sendReport": "Enviar relatório ao Adehone",
       "sendHint": "Dados sensíveis ocultados: sem conteúdo do terminal nem credenciais.",
       "connectionLog": "Log de conexão",
       "pickComputer": "Log de conexão de {{name}}, escolher computador",
@@ -2142,7 +2142,7 @@
       "disableVpn": "Desative essa VPN ou ative o tunelamento dividido / \"Permitir LAN\".",
       "notificationsIssue": "As notificações não chegam",
       "wifiIssue": "Fora da mesma rede Wi-Fi",
-      "desktopIssue": "O Orca não está em execução no computador",
+      "desktopIssue": "O Adehone não está em execução no computador",
       "timeoutIssue": "A conexão excede o tempo limite",
       "tailscaleIssue": "O Tailscale não consegue acessar o computador",
       "vpnIssue": "Outra VPN está ativada",
@@ -2363,7 +2363,7 @@
       "share": "Compartilhar",
       "shareFailed": "Não foi possível compartilhar {{name}}",
       "shareTooLarge": "Arquivos maiores que 256 MB não podem ser compartilhados pelo celular",
-      "shareHostOutdated": "Atualize o Orca onde este workspace é executado para compartilhar arquivos",
+      "shareHostOutdated": "Atualize o Adehone onde este workspace é executado para compartilhar arquivos",
       "uploadHere": "Enviar para cá",
       "uploadFiles": "Enviar arquivos",
       "noFreeCopyName": "Nenhum nome livre para uma cópia de {{name}}"
@@ -2498,7 +2498,7 @@
     },
     "emptyState": {
       "connectComputer": "Conecte seu computador",
-      "openSettingsMobile": "Abra o Orca no seu computador e vá em Configurações → Mobile."
+      "openSettingsMobile": "Abra o Adehone no seu computador e vá em Configurações → Mobile."
     },
     "automationsTab": {
       "connectDesktop": "Conecte {{desktop}} para ver e executar automações.",
@@ -2560,10 +2560,10 @@
     "bots": {
       "noBotsTitle": "Ainda não há bots",
       "seeAll": "Ver todos os bots",
-      "offOneBody": "Para ativá-los, abra o Orca em {{host}} e vá em Configurações › Bots › Ativar bots.",
-      "offServerBody": "Para ativá-los, abra o Orca em {{desktop}} e vá em Configurações › Bots › Ativar bots em {{host}}.",
+      "offOneBody": "Para ativá-los, abra o Adehone em {{host}} e vá em Configurações › Bots › Ativar bots.",
+      "offServerBody": "Para ativá-los, abra o Adehone em {{desktop}} e vá em Configurações › Bots › Ativar bots em {{host}}.",
       "offManyTitle": "Os bots estão desativados nos seus computadores",
-      "offManyBody": "Para ativá-los, abra o Orca em cada computador e vá em Configurações › Bots › Ativar bots.",
+      "offManyBody": "Para ativá-los, abra o Adehone em cada computador e vá em Configurações › Bots › Ativar bots.",
       "waits": {
         "questions_many": "{{count}} perguntas",
         "questions_one": "pergunta",
@@ -2619,7 +2619,7 @@
       "name": "Nome",
       "editComputer": "Editar host",
       "removeComputer": "Remover host",
-      "updateStepsDesktop": "No computador, abra o Orca e verifique se há atualizações.",
+      "updateStepsDesktop": "No computador, abra o Adehone e verifique se há atualizações.",
       "computerRemoved": "Este host foi removido deste celular.",
       "couldNotLoad": "Falha ao carregar o host.",
       "couldNotSave": "Falha ao salvar o host.",
@@ -2644,17 +2644,17 @@
       "title": "Atualizações",
       "updateAll": "Atualizar todos",
       "doneNote": "Os itens atualizados saem da lista na próxima vez que você abrir esta tela.",
-      "orca": "Orca",
+      "orca": "Adehone",
       "updatingTo": "Atualizando para {{version}}…",
       "hide": "Ocultar",
       "version": "Versão",
-      "updateOrca": "Atualizar o Orca",
-      "restarting": "Reiniciando o Orca em {{host}}…",
+      "updateOrca": "Atualizar o Adehone",
+      "restarting": "Reiniciando o Adehone em {{host}}…",
       "notBack": "{{host}} ainda não voltou",
       "mayStillInstall": "A instalação ainda pode estar em andamento.",
       "checkAgain": "Verificar novamente",
       "couldntUpdate": "Não foi possível atualizar",
-      "restartOrca": "Reiniciar o Orca",
+      "restartOrca": "Reiniciar o Adehone",
       "downloading": "Baixando",
       "percent": "{{percent}}%",
       "download": "Baixar",
@@ -2664,7 +2664,7 @@
       "failedDownload": "O download foi interrompido.",
       "failedTimeout": "O computador parou de responder sobre a atualização.",
       "failedOffline": "A conexão com o computador foi perdida.",
-      "impactUnknown": "Não foi possível verificar o que está em execução lá. Os agentes e terminais que o próprio Orca executa serão interrompidos.",
+      "impactUnknown": "Não foi possível verificar o que está em execução lá. Os agentes e terminais que o próprio Adehone executa serão interrompidos.",
       "willRestart": "Serão reiniciados",
       "moreRestart": "Mais {{number}}",
       "sshTerminal": "Terminal SSH",
@@ -2675,10 +2675,10 @@
       "upToDate": "Atualizado"
     },
     "updateNotice": {
-      "toast": "Requer um Orca mais recente em {{host}}",
+      "toast": "Requer um Adehone mais recente em {{host}}",
       "update": "Atualizar",
       "howToUpdate": "Como atualizar",
-      "title": "Atualize o Orca em {{host}}"
+      "title": "Atualize o Adehone em {{host}}"
     }
   },
   "hostScreen": {
@@ -2840,7 +2840,7 @@
       "hostNotFound": "Host não encontrado"
     },
     "serverOwnPairing": {
-      "updateDesktop": "Atualize o Orca em {{desktop}} para manter {{server}} acessível.",
+      "updateDesktop": "Atualize o Adehone em {{desktop}} para manter {{server}} acessível.",
       "failed": "Não foi possível acessar {{server}}. Tente novamente enquanto {{desktop}} estiver ativo.",
       "thisServer": "este servidor",
       "keepReachable": "Manter {{server}} acessível",
@@ -2915,7 +2915,7 @@
       "sessionViewTitle": "Como as sessões devem ser abertas?",
       "skipNotifications": "Pular notificações por enquanto",
       "sessionViewLine": "Você pode mudar isso a qualquer momento em Configurações → Chat.",
-      "notificationsLine": "O serviço de notificações push do Orca avisa este celular quando um agente termina ou precisa de você enquanto seu computador está inativo.",
+      "notificationsLine": "O serviço de notificações push do Adehone avisa este celular quando um agente termina ou precisa de você enquanto seu computador está inativo.",
       "useChatUi": "Usar interface de chat"
     }
   },
@@ -4264,11 +4264,11 @@
       "failed": "Não foi possível continuar no chat. {{detail}}",
       "failedAfterClose": "Não foi possível continuar no chat. {{detail}} A conversa está no Histórico de Agentes.",
       "otherJob": "{{process}} está em execução neste terminal. Encerre-o e continue no chat.",
-      "terminalChanged": "Este terminal mudou enquanto o Orca o verificava. Tente novamente.",
+      "terminalChanged": "Este terminal mudou enquanto o Adehone o verificava. Tente novamente.",
       "tryAgain": "Tente novamente.",
       "unavailable": "Os chats do {{agent}} não estão disponíveis neste computador.",
-      "uncheckable": "O Orca não conseguiu verificar o que está em execução neste terminal. Tente novamente.",
-      "unconfirmed": "O Orca não conseguiu confirmar que o chat foi aberto. Verifique suas abas antes de tentar novamente."
+      "uncheckable": "O Adehone não conseguiu verificar o que está em execução neste terminal. Tente novamente.",
+      "unconfirmed": "O Adehone não conseguiu confirmar que o chat foi aberto. Verifique suas abas antes de tentar novamente."
     }
   },
   "settings": {
@@ -4485,12 +4485,12 @@
         "empty": "Nenhuma mudança ainda."
       },
       "githubStatus": {
-        "notInstalled": "Orca não instalado",
+        "notInstalled": "Adehone não instalado",
         "unlinked": "Não vinculado"
       },
       "linearStatus": {
         "unlinked": "Não vinculado",
-        "notInstalled": "Orca não instalado"
+        "notInstalled": "Adehone não instalado"
       }
     },
     "sharedLinks": {
@@ -4783,7 +4783,7 @@
       "createFailed": "Não foi possível criar uma worktree em {{repo}}.",
       "loadReposRetry": "Carregar repositórios",
       "setupChoiceTitle": "Tentar novamente sem configuração?",
-      "setupChoiceMessage": "O Orca não conseguiu confirmar a última criação em {{repo}}. Para tentar novamente, é preciso escolher a configuração: a worktree será criada sem executar a configuração do repositório.",
+      "setupChoiceMessage": "O Adehone não conseguiu confirmar a última criação em {{repo}}. Para tentar novamente, é preciso escolher a configuração: a worktree será criada sem executar a configuração do repositório.",
       "setupChoiceSkip": "Tentar novamente sem configuração",
       "checking": "Uma worktree de {{repo}} pode já ter sido criada. Verificando a pasta…"
     },
@@ -5359,7 +5359,7 @@
       "status": "Status",
       "type": "Tipo",
       "workspaceCreationRequirement": "Espaços de trabalho só podem ser criados a partir de issues e pull requests do GitHub.",
-      "notInOrca": "Não está no Orca",
+      "notInOrca": "Não está no Adehone",
       "cloneTo": "Clonar em {{host}}",
       "chooseItsFolder": "Escolher a pasta…"
     },
@@ -5631,7 +5631,7 @@
       "storageHint": "Seu token fica armazenado neste host, criptografado quando o sistema operacional permite.",
       "createToken": "Criar um token de API",
       "failed": "Falha na conexão",
-      "serverNeedsUpdate": "Este servidor precisa de uma atualização do Orca primeiro. Conecte o Jira pelo Orca para desktop."
+      "serverNeedsUpdate": "Este servidor precisa de uma atualização do Adehone primeiro. Conecte o Jira pelo Adehone para desktop."
     },
     "github": {
       "needsNewerOrca": "Editar itens do GitHub requer uma versão mais recente.",
@@ -5751,7 +5751,7 @@
       "empty": "Nenhum espaço de trabalho",
       "loadFailed": "Não foi possível carregar os espaços de trabalho deste host",
       "pairingRefused": "O pareamento foi recusado",
-      "pairAgain": "Pareie novamente pelo Orca no seu computador.",
+      "pairAgain": "Pareie novamente pelo Adehone no seu computador.",
       "clearFilters": "Limpar filtros",
       "noFilterMatches": "Nenhum espaço de trabalho corresponde aos filtros",
       "reopen": "Reabrir para atualizar",
@@ -5983,7 +5983,7 @@
       "wslDistroStopped": "A distribuição WSL {{distro}} está parada, então esta execução agendada não a iniciou. Inicie a distribuição ou use Executar agora; as próximas execuções acontecem enquanto ela estiver em execução.",
       "agentInterrupted": "O agente foi interrompido antes de terminar esta execução.",
       "botsOff": "Os bots estão desativados nas Configurações, então o Adehone pulou esta execução.",
-      "botsOffByTeam": "Os bots foram desativados pela sua equipe, então o Orca ignorou esta execução.",
+      "botsOffByTeam": "Os bots foram desativados pela sua equipe, então o Adehone ignorou esta execução.",
       "botMissing": "O bot com que esta automação é executada não existe mais.",
       "botFolderMissing": "A pasta do bot não está mais disponível.",
       "botPaused": "{{bot}} está pausado, então o Adehone pulou esta execução."
@@ -6316,7 +6316,7 @@
       "clear": "Limpar"
     },
     "activity": {
-      "needsWindow": "Não foi possível atualizar. Abra o Orca em {{desktop}}.",
+      "needsWindow": "Não foi possível atualizar. Abra o Adehone em {{desktop}}.",
       "failed": "Não foi possível atualizar a lista de agentes."
     },
     "filterSheet": {
@@ -6480,10 +6480,10 @@
     },
     "connectorOffer": {
       "connected": "Conectado",
-      "paused": "Pausado até {{host}} fazer login no Orca.",
-      "onComputer": "Conecte-o no Orca do seu computador, pelo cartão neste chat.",
-      "addGitHubAccess": "Adicione repositórios ou organizações no Orca do seu computador, pelo cartão neste chat.",
-      "addWorkspace": "Adicione outro workspace no Orca do seu computador, pelo cartão neste chat.",
+      "paused": "Pausado até {{host}} fazer login no Adehone.",
+      "onComputer": "Conecte-o no Adehone do seu computador, pelo cartão neste chat.",
+      "addGitHubAccess": "Adicione repositórios ou organizações no Adehone do seu computador, pelo cartão neste chat.",
+      "addWorkspace": "Adicione outro workspace no Adehone do seu computador, pelo cartão neste chat.",
       "slack": "Converse com o bot em canais e mensagens diretas do Slack.",
       "google": "Deixe o bot trabalhar no seu Gmail, Agenda e Drive e inicie automações em novos e-mails.",
       "linear": "Passe issues ao bot mencionando-o com @ ou atribuindo a ele, e inicie automações em eventos do Linear.",
@@ -6544,7 +6544,7 @@
       "remoteMayAnswer": "Ainda pode responder em {{computer}}.",
       "remoteShortened": "Resposta abreviada. A resposta completa está em {{computer}}.",
       "needsLocalBot": "Este grupo precisa de pelo menos um bot neste computador.",
-      "remoteOnComputer": "Adicione ou remova bots de outros computadores no Orca em {{host}}.",
+      "remoteOnComputer": "Adicione ou remova bots de outros computadores no Adehone em {{host}}.",
       "handoffsPaused": "Pausado após {{count}} repasses. Responda para continuar.",
       "deleteTitle": "Excluir {{name}}?",
       "deleteDescription": "Os bots dele não são excluídos.",
@@ -6588,7 +6588,7 @@
       "title": "Modelos de bots",
       "blank": "Bot em branco",
       "blankLine": "Diga no primeiro chat para que ele serve.",
-      "byOrca": "{{category}} · pelo Orca",
+      "byOrca": "{{category}} · pelo Adehone",
       "useTemplate": "Usar modelo…",
       "firstChat": "O que ele faz primeiro",
       "needsSetup": "Precisa de configuração",
@@ -6986,8 +6986,8 @@
     },
     "accessDecide": {
       "expired": "Esta solicitação já foi respondida ou expirou.",
-      "grantedNotAdded": "O acesso foi concedido, mas {{person}} ainda não está na lista. O Orca vai adicionar essa pessoa.",
-      "signedOut": "Entre no Orca no seu computador para responder às solicitações.",
+      "grantedNotAdded": "O acesso foi concedido, mas {{person}} ainda não está na lista. O Adehone vai adicionar essa pessoa.",
+      "signedOut": "Entre no Adehone no seu computador para responder às solicitações.",
       "whatTheyCanDoMany": "O que eles podem fazer"
     },
     "waits": {
@@ -7608,7 +7608,7 @@
       "groupRemoteUnreachableRetry": "Não foi possível alcançar {{host}}. {{detail}} Publique de novo para tentar outra vez.",
       "composioKeyCantCreateSessions": "Esta chave do Composio não consegue criar sessões. Ela precisa de {{permission}}.",
       "composioKeyNeedsPermission": "Esta chave do Composio não tem uma permissão. Ela precisa de {{permission}}.",
-      "composioKeyMissingPermission": "Esta chave do Composio não tem uma permissão de que o Orca precisa."
+      "composioKeyMissingPermission": "Esta chave do Composio não tem uma permissão de que o Adehone precisa."
     },
     "pairedServers": {
       "heading": "Servidores pareados",
@@ -7785,9 +7785,9 @@
       "safetyCheck": "Verificação de segurança",
       "done": "Concluído",
       "waitingSignIn": "Aguardando login no seu navegador",
-      "signInFor": "Conecta {{host}} ao Orca.",
+      "signInFor": "Conecta {{host}} ao Adehone.",
       "cancelSignIn": "Cancelar login",
-      "signIn": "Entre no Orca para compartilhar.",
+      "signIn": "Entre no Adehone para compartilhar.",
       "signInToPublish": "Entrar para publicar",
       "reload": "Recarregar",
       "updateLink": "Atualizar link",
@@ -7842,11 +7842,11 @@
         "prepareAgain": "Este bot foi compartilhado de outra janela enquanto isso. Abra Compartilhar bot de novo.",
         "stopped": "Este link foi desativado. Publique para criar um novo link.",
         "moved": "Este link foi atualizado em outro lugar. Abra Compartilhar bot de novo para vê-lo.",
-        "unavailable": "O Orca Cloud ainda não aceita compartilhamentos de bots.",
-        "avatarRefused": "O Orca Cloud recusou a imagem do bot. Escolha outra imagem e tente novamente.",
+        "unavailable": "O Adehone Cloud ainda não aceita compartilhamentos de bots.",
+        "avatarRefused": "O Adehone Cloud recusou a imagem do bot. Escolha outra imagem e tente novamente.",
         "tooLarge": "Este bot é grande demais para compartilhar. Deixe de fora parte da memória ou das skills e tente novamente."
       },
-      "reconnect": "Entre no Orca de novo para compartilhar.",
+      "reconnect": "Entre no Adehone de novo para compartilhar.",
       "flag": {
         "secret": "Segredo",
         "pipeToShell": "Executa um script baixado",
@@ -7922,7 +7922,7 @@
       "takesOverList": "Assume {{names}}. Os agentes deles continuam em execução.",
       "runsOn": "Executado em",
       "cantReach": "Não foi possível acessar {{host}}. Escolha outro computador.",
-      "otherAccount": "{{host}} usa a própria conta do Orca ({{email}}). Os bots dele publicam e se conectam com essa conta.",
+      "otherAccount": "{{host}} usa a própria conta do Adehone ({{email}}). Os bots dele publicam e se conectam com essa conta.",
       "agent": "Agente",
       "computer": "Computador",
       "computerMessage": "Onde o bot é executado.",
@@ -7930,7 +7930,7 @@
       "noAgent": "Nenhum",
       "noChatAgents": "Nenhum agente de chat disponível em {{host}}.",
       "botsOffOn": "Os bots estão desativados em {{host}}",
-      "updateDesktopFirst": "Primeiro, atualize o Orca em {{host}}",
+      "updateDesktopFirst": "Primeiro, atualize o Adehone em {{host}}",
       "checking": "Verificando…",
       "longerPurposeNeedsNewerOrca": "Para que serve passa de 200 caracteres. Encurte ou atualize para textos mais longos."
     },
@@ -7951,9 +7951,9 @@
     },
     "host": {
       "errors": {
-        "signedOut": "Faça login no Orca Cloud em {{host}} para conectar {{service}}.",
-        "accountChanged": "O login do Orca de {{host}} mudou. Comece de novo.",
-        "notRouted": "A página do {{service}} precisa abrir no navegador do Orca para {{host}}. Reconecte {{host}} e comece de novo."
+        "signedOut": "Faça login no Adehone Cloud em {{host}} para conectar {{service}}.",
+        "accountChanged": "O login do Adehone de {{host}} mudou. Comece de novo.",
+        "notRouted": "A página do {{service}} precisa abrir no navegador do Adehone para {{host}}. Reconecte {{host}} e comece de novo."
       }
     },
     "slack": {
@@ -7963,10 +7963,10 @@
         "rateLimited": "Muitas tentativas. Aguarde um minuto e tente novamente.",
         "slackUnavailable": "O Slack não respondeu. Tente novamente.",
         "slackRefused": "O Slack se recusou a configurar o app.",
-        "unknownBot": "O Orca Cloud ainda não viu este bot. Tente novamente em um minuto.",
+        "unknownBot": "O Adehone Cloud ainda não viu este bot. Tente novamente em um minuto.",
         "wrongWorkspace": "O app deste bot no Slack está em outro workspace. Remova-o do Slack primeiro.",
         "notInstalled": "Adicione este bot ao Slack primeiro.",
-        "unreachable": "Não é possível acessar o Orca Cloud. Verifique sua conexão e tente novamente."
+        "unreachable": "Não é possível acessar o Adehone Cloud. Verifique sua conexão e tente novamente."
       },
       "setup": {
         "checking": "Verificando o Slack…",
@@ -7983,7 +7983,7 @@
         "approve": "Aprovar no Slack",
         "waiting": "Aguardando o Slack…",
         "newLink": "Gerar link novo",
-        "uncertain": "O Slack pode ter criado um app chamado {{name}} que o Orca não consegue usar. Exclua-o nas configurações de apps do Slack se ele estiver lá e configure de novo.",
+        "uncertain": "O Slack pode ter criado um app chamado {{name}} que o Adehone não consegue usar. Exclua-o nas configurações de apps do Slack se ele estiver lá e configure de novo.",
         "uncertainChecked": "Verifiquei o Slack: não existe esse app, ou eu o excluí",
         "again": "Configurar de novo",
         "tryIt": "Experimente em qualquer canal ou DM",
@@ -8013,10 +8013,10 @@
       "postAs": {
         "title": "Publicar como",
         "changeOn": "Altere em {{host}}",
-        "orcaUser": "Usuário do Orca",
-        "viaOrca": "{{name}} (via Orca)",
+        "orcaUser": "Usuário do Adehone",
+        "viaOrca": "{{name}} (via Adehone)",
         "sample": "Pode publicar depois disso",
-        "linePlain": "Quando você responde a uma thread do Slack pelo Orca, a resposta é publicada como {{name}}.",
+        "linePlain": "Quando você responde a uma thread do Slack pelo Adehone, a resposta é publicada como {{name}}.",
         "approve": "Aprovar no Slack",
         "waitingOn": "Mudar para {{name}} exige que {{installer}} aprove no Slack.",
         "waiting": "Mudar para {{name}} exige aprovação no Slack."
@@ -8029,7 +8029,7 @@
         "label": "Refresh token de configuração",
         "paste": "Colar",
         "accessPasted": "Esse é o Access Token. Copie o Refresh Token, o que fica ao lado.",
-        "kept": "O Orca Cloud mantém este token criptografado, então seus próximos bots neste workspace precisam de um só clique.",
+        "kept": "O Adehone Cloud mantém este token criptografado, então seus próximos bots neste workspace precisam de um só clique.",
         "step2Title": "Escolher o workspace",
         "step3Title": "Colar o Refresh Token"
       },
@@ -8043,7 +8043,7 @@
         "workspace": "Workspace"
       },
       "reconnect": {
-        "whyNeeded": "O Orca não tem um token do Slack válido para este workspace.",
+        "whyNeeded": "O Adehone não tem um token do Slack válido para este workspace.",
         "continue": "Continuar",
         "stopped": "O Slack deixou de aceitar o token que {{host}} usa."
       }
@@ -8161,7 +8161,7 @@
       "search": "Buscar projetos",
       "noMatch": "Nenhum projeto corresponde à sua busca.",
       "remoteShort": "Em outro host",
-      "missingShort": "Não está mais no Orca",
+      "missingShort": "Não está mais no Adehone",
       "remove": "Remover",
       "removeProject": "Remover {{project}}"
     },
@@ -8173,14 +8173,14 @@
       "errors": {
         "off": "O Linear chega em breve.",
         "replaced": "O Linear não concluiu. Uma conexão mais recente com o Linear ou o GitHub pode ter substituído esta. Comece de novo.",
-        "wrongAccount": "Este login foi iniciado em outra conta do Orca. Conecte o Linear novamente a partir desta.",
-        "alreadyLinked": "Esta conta do Orca está vinculada a outro usuário do Linear nesse workspace. Desvincule-a pelo ⋯ na página do Linear primeiro.",
+        "wrongAccount": "Este login foi iniciado em outra conta do Adehone. Conecte o Linear novamente a partir desta.",
+        "alreadyLinked": "Esta conta do Adehone está vinculada a outro usuário do Linear nesse workspace. Desvincule-a pelo ⋯ na página do Linear primeiro.",
         "notAMember": "Apenas membros plenos do workspace do Linear podem escolher pessoas dele.",
         "rateLimited": "Muitas tentativas. Aguarde um minuto e tente novamente.",
         "unavailable": "O Linear não respondeu. Tente novamente."
       },
       "connection": {
-        "removeNote": "As pessoas em {{workspace}} não podem mais passar issues para ele, e a lista de pessoas do Linear dele é limpa. O Orca continua instalado lá.",
+        "removeNote": "As pessoas em {{workspace}} não podem mais passar issues para ele, e a lista de pessoas do Linear dele é limpa. O Adehone continua instalado lá.",
         "removeConfirm": "Remover",
         "finishSetup": "Concluir configuração"
       },
@@ -8189,7 +8189,7 @@
         "isOn": "{{name}} está no Linear",
         "checking": "Verificando o Linear…",
         "retry": "Tentar novamente",
-        "install": "O Orca ainda não está instalado em {{workspace}}. Um administrador do Linear o instala uma vez para todos.",
+        "install": "O Adehone ainda não está instalado em {{workspace}}. Um administrador do Linear o instala uma vez para todos.",
         "copyForAdmin": "Copiar link para o administrador",
         "installing": "Aguardando a instalação…",
         "copied": "Link copiado.",
@@ -8200,7 +8200,7 @@
       },
       "connect": {
         "another": "Usar outro workspace",
-        "stuck": "Travou em uma página do Linear que diz “Could not find OAuth client”? O app do Orca no Linear ainda não está liberado para este workspace. Um administrador do workspace dono do app precisa torná-lo público.",
+        "stuck": "Travou em uma página do Linear que diz “Could not find OAuth client”? O app do Adehone no Linear ainda não está liberado para este workspace. Um administrador do workspace dono do app precisa torná-lo público.",
         "pick": "Escolha um workspace do Linear.",
         "handoffPick": "Escolha o workspace e depois Authorize.",
         "signIn": "Entrar no Linear",
@@ -8224,8 +8224,8 @@
       "errors": {
         "off": "O GitHub chega em breve.",
         "replaced": "O GitHub não concluiu. Uma conexão mais recente com o Linear ou o GitHub pode ter substituído esta. Comece de novo.",
-        "wrongAccount": "Este login foi iniciado em outra conta do Orca. Entre com o GitHub novamente nesta conta.",
-        "alreadyLinked": "Esta conta do Orca está vinculada a outro usuário do GitHub. Desvincule-a pelo ⋯ na página do GitHub primeiro.",
+        "wrongAccount": "Este login foi iniciado em outra conta do Adehone. Entre com o GitHub novamente nesta conta.",
+        "alreadyLinked": "Esta conta do Adehone está vinculada a outro usuário do GitHub. Desvincule-a pelo ⋯ na página do GitHub primeiro.",
         "unavailable": "O GitHub não respondeu. Tente novamente."
       },
       "setup": {
@@ -8234,7 +8234,7 @@
         "checking": "Verificando o GitHub…",
         "retry": "Tentar novamente",
         "installing": "Aguardando a instalação ou a aprovação de um proprietário da organização…",
-        "install": "Instalar o app Orca",
+        "install": "Instalar o app Adehone",
         "finish": "Concluído",
         "connectTitle": "Conectar GitHub",
         "close": "Fechar",
@@ -8245,7 +8245,7 @@
         "pushesOnHost": "{{name}} faz push de código a partir de {{host}} com o login git de lá."
       },
       "connection": {
-        "removeNote": "As pessoas não podem mais pedir nada a ele no GitHub, e a lista de pessoas do GitHub dele é limpa. O app Orca continua instalado.",
+        "removeNote": "As pessoas não podem mais pedir nada a ele no GitHub, e a lista de pessoas do GitHub dele é limpa. O app Adehone continua instalado.",
         "removeConfirm": "Remover",
         "finishSetup": "Concluir configuração",
         "refresh": "Atualizar",
@@ -8260,9 +8260,9 @@
       "addMore": "Adicionar repositórios ou uma organização",
       "checkingInstalls": "Verificando alterações no GitHub…",
       "connect": {
-        "readsOnly": "O Orca lê apenas seu nome de usuário e ID do GitHub.",
-        "requested": "Foi solicitado a um proprietário da organização que aprove o app Orca.",
-        "notInstalled": "O app Orca ainda não está em nenhum dos seus repositórios.",
+        "readsOnly": "O Adehone lê apenas seu nome de usuário e ID do GitHub.",
+        "requested": "Foi solicitado a um proprietário da organização que aprove o app Adehone.",
+        "notInstalled": "O app Adehone ainda não está em nenhum dos seus repositórios.",
         "handoffPick": "Entre e escolha os repositórios.",
         "signIn": "Entrar no GitHub",
         "pickSubtitle": "Escolha os repositórios em que ele pode trabalhar"
@@ -8274,13 +8274,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "Termine de conectar o {{service}} no Orca em {{host}}.",
+      "finishOnHost": "Termine de conectar o {{service}} no Adehone em {{host}}.",
       "otherComputer": "Um bot em outro computador",
       "askEachTime": "Perguntar qual bot",
       "account": "Conta",
       "linkedAs": "Vinculada como",
       "defaultBot": "Bot padrão para meus pedidos",
-      "opensOnHost": "Abre no navegador do Orca em {{host}}.",
+      "opensOnHost": "Abre no navegador do Adehone em {{host}}.",
       "signedInAs": "Conectado como {{who}}",
       "continueOn": "Continuar em {{host}}",
       "openSignInPage": "Abrir página de login",
@@ -8308,7 +8308,7 @@
         "description": "Escolha como {{bot}} entra no seu Gmail, Agenda e Drive.",
         "self": "Auto-hospedado",
         "selfNote": "Seu próprio app do Google.",
-        "orca": "Hospedado pelo Orca",
+        "orca": "Hospedado pelo Adehone",
         "orcaNote": "Entre com o Google.",
         "soon": "Em breve"
       },
@@ -8357,7 +8357,7 @@
       },
       "disconnect": {
         "title": "Desconectar {{email}}?",
-        "revokeNote": "Os bots param de usar esta conta aqui, e o Google cancela o acesso do Orca em todo lugar onde foi permitido.",
+        "revokeNote": "Os bots param de usar esta conta aqui, e o Google cancela o acesso do Adehone em todo lugar onde foi permitido.",
         "removeOneNote": "Os bots param de usar esta conta aqui.",
         "removeNote": "Os bots param de usar esta conta aqui. As configurações do bot permanecem, então é só usar Conectar Google para reativar.",
         "promotes": "{{email}} passa a ser a padrão.",
@@ -8373,7 +8373,7 @@
       "addAccount": "Adicionar outra conta",
       "signIn": "Entrar no Google",
       "handoff": "Escolha sua conta e depois Permitir.",
-      "signInWarning": "O Google vai mostrar um aviso porque este app é seu e acabou de ser criado. Escolha Avançado, depois Acessar Orca, e marque todas as caixas na próxima tela.",
+      "signInWarning": "O Google vai mostrar um aviso porque este app é seu e acabou de ser criado. Escolha Avançado, depois Acessar Adehone, e marque todas as caixas na próxima tela.",
       "signInRun": {
         "failed": "O login do Google falhou. Tente novamente."
       }
@@ -8385,13 +8385,13 @@
       "tidyUp": "Arrumação"
     },
     "list": {
-      "updateOrcaOn": "Atualize o Orca em {{host}}",
+      "updateOrcaOn": "Atualize o Adehone em {{host}}",
       "cantReach": "Não foi possível acessar {{host}}. Os bots dele aparecem quando ele voltar.",
       "noBotsYet": "Nenhum bot ainda.",
       "offline": "Offline",
       "offEnd": "Os bots estão desativados em {{host}}.",
       "readFailed": "Não foi possível carregar os bots em {{host}}.",
-      "updateToSee": "Atualize o Orca em {{host}} para ver os bots dele."
+      "updateToSee": "Atualize o Adehone em {{host}} para ver os bots dele."
     },
     "search": {
       "pausedMatches_many": "{{count}} resultados pausados",

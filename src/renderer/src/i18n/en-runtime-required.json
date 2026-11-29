@@ -6,14 +6,16 @@
       "settingsLoadFailed": "Adehone couldn't load your Antigravity sign-in settings. Try again.",
       "settingsSaveFailed": "Adehone couldn't save your Antigravity sign-in settings. Try again.",
       "switchSessions": {
-        "bodyFreshCount_one": "{{count}} of them starts a new conversation, because Orca doesn't know which one it was in.",
-        "bodyFreshCount_other": "{{count}} of them start new conversations, because Orca doesn't know which ones they were in.",
+        "bodyFresh": "1 Antigravity session is still running on {{previous}}. Adehone doesn't know its conversation, so restarting starts a new one on {{next}}. A busy session stops its current work and restarts now.",
+        "bodyFreshCount_one": "{{count}} of them starts a new conversation, because Adehone doesn't know which one it was in.",
+        "bodyFreshCount_other": "{{count}} of them start new conversations, because Adehone doesn't know which ones they were in.",
         "body_one": "{{count}} Antigravity session is still running on {{previous}}. Restarting continues the conversation on {{next}}. Busy sessions stop their current work and restart now.",
         "body_other": "{{count}} Antigravity sessions are still running on {{previous}}. Restarting continues each conversation on {{next}}. Busy sessions stop their current work and restart now.",
-        "freshRestarts_one": "{{count}} starts a new conversation, because Orca doesn't know which one it was in.",
-        "freshRestarts_other": "{{count}} start new conversations, because Orca doesn't know which ones they were in.",
+        "freshRestarts_one": "{{count}} starts a new conversation, because Adehone doesn't know which one it was in.",
+        "freshRestarts_other": "{{count}} start new conversations, because Adehone doesn't know which ones they were in.",
         "reviewBody_one": "{{count}} Antigravity session wasn't moved to {{next}}.",
-        "reviewBody_other": "{{count}} Antigravity sessions weren't moved to {{next}}."
+        "reviewBody_other": "{{count}} Antigravity sessions weren't moved to {{next}}.",
+        "settingDescription": "Restarting continues each terminal conversation on the new account, or starts a new one when Adehone doesn't know it. Busy sessions stop their current work."
       }
     },
     "claude": {
@@ -29,7 +31,7 @@
     },
     "hostSignIn": {
       "errors": {
-        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Orca on the server, then try again.",
+        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Adehone on the server, then try again.",
         "ownerSilent": "The device that started this sign-in stopped answering.",
         "superseded": "An account change on this host stopped the sign-in. Start it again."
       }
@@ -942,6 +944,7 @@
             "selectedCount_other": "{{count}} selected"
           },
           "ChecksPanel": {
+            "5c1e8f0a7d": "Review the prompt before starting an agent. After the prompt is delivered, Adehone resolves the selected host threads.",
             "review": {
               "auto_retry": "Adehone will retry at {{time}}."
             }
@@ -1456,8 +1459,8 @@
           "capability": {
             "appearanceWrite": "Publish and select desktop application, editor and terminal colors",
             "automationRead": "Read your automations: their names, prompts, agents, projects, workspaces and schedules",
-            "automationWrite": "Create automations that start agents in your projects on a schedule, even when the plugin is not running, and change or delete them (Orca asks you first for ones the plugin did not create, and before it changes what one with extra agent settings runs)",
-            "historyRead": "Read the list of your past agent sessions on this computer, from the history files of the coding agents Orca supports, including running WSL distributions on Windows (not SSH or other machines, Antigravity IDE conversations or subagent transcripts): each session's title, which is often the start of its first message, agent, workspace, branch, times, and message and token counts; never the conversation itself",
+            "automationWrite": "Create automations that start agents in your projects on a schedule, even when the plugin is not running, and change or delete them (Adehone asks you first for ones the plugin did not create, and before it changes what one with extra agent settings runs)",
+            "historyRead": "Read the list of your past agent sessions on this computer, from the history files of the coding agents Adehone supports, including running WSL distributions on Windows (not SSH or other machines, Antigravity IDE conversations or subagent transcripts): each session's title, which is often the start of its first message, agent, workspace, branch, times, and message and token counts; never the conversation itself",
             "workspaceCreate": "Create workspaces (new Git branches and worktrees) in your projects, local and SSH; a project's setup script runs as its settings say"
           },
           "fullAccessWarning": "Full access: runs as a normal program and can read your files, use your saved logins and SSH keys, use the network, run other programs and control Adehone, including your terminals and agents.",
@@ -1576,8 +1579,12 @@
           "empty": "No paired Remote Adehone Servers."
         },
         "RemoteServerUpdateStatus": {
+          "headlessServeHelp": "Remote updates are off: this server runs orca serve without an update supervisor, so it cannot restart itself into a new version. Update Adehone on the server, then restart its service.",
           "legacyHelp": "Remote updates are unavailable for this server. Update Adehone on the server host.",
-          "managedOverSshHelp": "This desktop updates this server over SSH. Use Update on its row in Remote Adehone Servers."
+          "managedOverSshHelp": "This desktop updates this server over SSH. Use Update on its row in Remote Adehone Servers.",
+          "nodeServerHelp": "Remote updates are off: this server runs Adehone without its built-in updater, as Adehone’s Node server (orcad) does. Install the newer Adehone release on the server, then restart orca serve.",
+          "systemPackageHelp": "Remote updates are off: Adehone on this server was installed by a system package or another installer that has to update it. Update it the way it was installed, for example with apt or dnf for a .deb or .rpm.",
+          "updaterNotStartedHelp": "Remote updates are off: Adehone on this server has not started its updater. Restart Adehone there and check again, or update it on the server."
         },
         "RepositoryForkSyncSection": {
           "blockedFallback": "Adehone could not fast-forward this fork safely.",
@@ -1830,7 +1837,8 @@
             "card": {
               "envManaged": "Configured via environment variables. Unset the HADEHONE_BITBUCKET_* variables to manage this credential in Adehone.",
               "notConfigured": "Connect a Bitbucket Cloud account with an Atlassian API token or an access token. HADEHONE_BITBUCKET_* environment variables work too and take precedence.",
-              "storedCredential": "Saved in Adehone on this machine. HADEHONE_BITBUCKET_* environment variables take precedence when set."
+              "storedCredential": "Saved in Adehone on this machine. HADEHONE_BITBUCKET_* environment variables take precedence when set.",
+              "storedCredentialRemote": "Saved in Adehone on the selected server. ORCA_BITBUCKET_* environment variables there take precedence when set."
             }
           }
         },
@@ -1905,7 +1913,12 @@
           "loadFailed": "Adehone couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.",
           "outcome": {
             "failed": "Adehone couldn’t finish this on the server. Try again.",
+            "hostNewer": "Not done: a newer Adehone last ran this host’s server. Update Adehone, then try again.",
+            "policyRefused": "Not done: Adehone won’t activate this build on this host. Check the host and update again, or update Adehone first if a newer Adehone last ran it.",
+            "preflightFailed": "Not done: the new Adehone server failed its startup check on this host, so Adehone left the host as it was.",
+            "recoveryRequired": "Not done: an interrupted update or stop holds this host. Use Recover or Cancel stop if Adehone offers it, then try again.",
             "rollbackStopIncomplete": "Not done: Adehone couldn’t confirm the current server exited, so it did not roll back. Check orcad.log in the server’s install folder under ~/.orca-remote on the host before trying again.",
+            "snapshotSpace": "Not done: this host has no room for the copy Adehone takes before updating. Free space on the host, then try again.",
             "stopIncomplete": "Not done: Adehone couldn’t confirm the current server exited, so it did not start the update. Check orcad.log in the server’s install folder under ~/.orca-remote on the host before trying again.",
             "unverifiable": "Not done: Adehone couldn’t confirm what is running on this server. Try again when the host is reachable.",
             "wslMoveRunning": "Not done: a project is moving onto this server. Adehone updates it once the move finishes."
@@ -2512,6 +2525,7 @@
           "sparsePreviewMore_other": "{{preview}}, +{{count}} more"
         },
         "wslHostRemoval": {
+          "forgotten": "Removed the host from Adehone without stopping its server, which may still be running in the distro: {{value0}}",
           "keptForOthers": "Removed from this Adehone. The host keeps running for {{value0}}.",
           "pending": "Adehone didn’t remove the host yet: {{value0}} Remove it again to retry; if Adehone still can’t stop its server, it removes the host anyway. Or connect it to keep it."
         },
@@ -2998,6 +3012,9 @@
         "hostCannotOpen": "This chat can't be reopened until Adehone is updated.",
         "notLocated": "Adehone can't find where this agent is running, so it can't open it.",
         "notLocatedNamed": "Adehone can't find where {{agent}} is running, so it can't open it.",
+        "pairedServerElsewhere": "{{agent}} runs on a computer paired with {{server}}, not with this one, so Adehone can't open it here.",
+        "pairedServerUnpaired": "{{agent}} runs on a computer this Adehone is no longer paired with, so it can't open it.",
+        "pairedServerUnreachable": "Adehone couldn't reach {{server}} to open {{agent}}.",
         "projectRemoved": "The project was removed from Adehone."
       },
       "agent": {
@@ -3217,6 +3234,13 @@
         "invalidInput": "Enter an Adehone access link or bare pairing code.",
         "mobileOnly": "This link grants mobile-only access. Generate a link for another Adehone client."
       },
+      "simulator": {
+        "runtime": {
+          "emulatorRuntimeAttach": {
+            "updateServer": "Couldn't show {{host}}'s simulator here. Update Adehone on {{host}} and try again."
+          }
+        }
+      },
       "workspace": {
         "create": {
           "error": {
@@ -3244,6 +3268,9 @@
       }
     },
     "runtime": {
+      "bitbucket": {
+        "credentialsNeedNewerServer": "Update the remote Adehone server to save Bitbucket credentials there."
+      },
       "githubCheckDetailsTimeout": {
         "timedOut": "Timed out loading check details."
       },
@@ -3788,6 +3815,7 @@
       "remoteShortened": "Shortened. Full answer is on {{computer}}.",
       "remoteStopped": "Stopped here",
       "remoteUnknown": "Delivery unknown",
+      "renameThreadNeedsHostUpdate": "Update Adehone on {{host}} to rename threads.",
       "unavailableBot": "Unavailable bot"
     },
     "host": {
@@ -5174,6 +5202,7 @@
         "orcaSessionIdCopyFailed": "Unable to copy Adehone session ID",
         "orcaSessionIdTooltip": "Adehone's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through Adehone."
       },
+      "explicitChatWorkspaceAccess": "Adehone doesn't have permission to open this workspace folder. Check the folder's permissions and try again.",
       "failureWords": {
         "accountSwitchInProgress": "{{agent}}'s setup is changing on this host. Try again after it finishes.",
         "agentCommandFailed": "{{agent}}'s Command in Settings → Agents didn't start {{agent}}: {{detail}}. Change it or reset it.",
@@ -5629,6 +5658,7 @@
         "workerCount_other": "{{count}} workers"
       },
       "workers": {
+        "stopHelperUnconfirmed": "Adehone couldn’t confirm a helper of {{agent}} stopped.",
         "stopUnconfirmed": "Adehone couldn’t confirm the worker stopped."
       },
       "writeNotice": {
@@ -5996,7 +6026,8 @@
       "workspaceChanged": "The workspace changed while the emulator was starting. Reattach the emulator."
     },
     "opening": {
-      "firstUse": "Choose your first device. Adehone will remember successful selections on this computer."
+      "firstUse": "Choose your first device. Adehone will remember successful selections on this computer.",
+      "firstUseOnServer": "Choose your first device. Adehone will remember successful selections on {{host}}."
     }
   },
   "ephemeralVm": {
@@ -6357,7 +6388,7 @@
       "selfPairingCode": "This pairing code is for this Adehone itself. Generate the code on the other computer instead.",
       "sshAccessChangePending": "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Adehone Servers > SSH access for paired servers before replacing its pairing or removing it.",
       "sshAccessLinked": "Unlink this server's SSH access under Settings > Remote Adehone Servers > SSH access for paired servers before replacing its pairing or removing it.",
-      "wslHostDeployment": "Orca runs this server in a WSL distro for you; its pairing cannot be replaced or removed here. Remove the WSL host in Orca, or run `orca environment forget --environment <name> --yes` to remove it without contacting its distro."
+      "wslHostDeployment": "Adehone runs this server in a WSL distro for you; its pairing cannot be replaced or removed here. Remove the WSL host in Adehone, or run `orca environment forget --environment <name> --yes` to remove it without contacting its distro."
     }
   },
   "runtimeRpc": {
@@ -7181,7 +7212,8 @@
       "unverifiableOne": "Adehone cannot check a terminal right now"
     },
     "orchestrator": {
-      "finishPending": "An earlier move to the {{distro}} host is done there. Adehone finishes it here when it restarts, or now with Check again."
+      "finishPending": "An earlier move to the {{distro}} host is done there. Adehone finishes it here when it restarts, or now with Check again.",
+      "stateLost": "Adehone lost your earlier choice for {{distro}}, so it won't move these projects on its own."
     },
     "preview": {
       "changed": "Moved earlier, then changed here by an older version of Adehone. It is not moved again."

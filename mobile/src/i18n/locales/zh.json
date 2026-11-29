@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "发起此次登录的设备已停止响应",
         "superseded": "此主机上的账户变更中断了登录。请重新开始",
-        "noPrompt": "服务器上的登录命令在一分钟内没有显示登录链接。请更新服务器上的 Orca，然后重试。",
+        "noPrompt": "服务器上的登录命令在一分钟内没有显示登录链接。请更新服务器上的 Adehone，然后重试。",
         "failed": "登录失败。请重试"
       },
       "starting": "开始在 {{host}} 上登录...",
@@ -188,7 +188,7 @@
       "cameraOff": "相机已关闭",
       "allowCameraOrPaste": "允许使用相机扫描，或粘贴配对码",
       "allowCamera": "允许使用相机",
-      "pointAtCode": "将相机对准电脑上 Orca 中的二维码",
+      "pointAtCode": "将相机对准电脑上 Adehone 中的二维码",
       "scanCode": "扫描二维码",
       "downloadCodeScanned": "这是下载码。请扫描电脑上“设置” → “移动端”中的配对码"
     },
@@ -972,7 +972,7 @@
       "pasteHint": "当浏览器跳转到一个无法加载的页面时，复制它的地址并粘贴到这里",
       "manage": "管理 MCP 服务器",
       "stillFailing": "重新连接后仍然失败。",
-      "needsNewerOrca": "请更新 {{host}} 上的 Orca，以便在这里管理 MCP 服务器"
+      "needsNewerOrca": "请更新 {{host}} 上的 Adehone，以便在这里管理 MCP 服务器"
     },
     "fork": {
       "busy": "另一个聊天或终端正在打开。请稍候，再次为 {{agent}} 聊天创建分支",
@@ -2048,7 +2048,7 @@
         "reconnecting": "重新连接中",
         "authFailed": "需要重新配对"
       },
-      "sendReport": "向 Orca 发送报告",
+      "sendReport": "向 Adehone 发送报告",
       "sendHint": "已脱敏：绝不包含终端内容或凭据",
       "connectionLog": "连接日志",
       "pickComputer": "{{name}} 的连接日志，选择电脑",
@@ -2080,7 +2080,7 @@
       "disableVpn": "关闭该 VPN，或启用分流功能／“允许 LAN”选项",
       "notificationsIssue": "收不到通知",
       "wifiIssue": "不在同一 Wi-Fi 下",
-      "desktopIssue": "电脑上未运行 Orca",
+      "desktopIssue": "电脑上未运行 Adehone",
       "timeoutIssue": "连接超时",
       "tailscaleIssue": "Tailscale 无法连接到它",
       "vpnIssue": "开启了其他 VPN",
@@ -2298,7 +2298,7 @@
       "share": "共享",
       "shareFailed": "无法共享 {{name}}",
       "shareTooLarge": "大于 256 MB 的文件无法从手机共享",
-      "shareHostOutdated": "请更新运行此工作区的 Orca 以共享文件",
+      "shareHostOutdated": "请更新运行此工作区的 Adehone 以共享文件",
       "uploadHere": "上传到这里",
       "uploadFiles": "上传文件",
       "noFreeCopyName": "没有可用于 {{name}} 副本的名称"
@@ -2430,7 +2430,7 @@
     },
     "emptyState": {
       "connectComputer": "连接你的电脑",
-      "openSettingsMobile": "在电脑上打开 Orca，然后前往“设置” → “移动端”"
+      "openSettingsMobile": "在电脑上打开 Adehone，然后前往“设置” → “移动端”"
     },
     "automationsTab": {
       "connectDesktop": "请连接 {{desktop}}，才能查看和运行自动化",
@@ -2454,7 +2454,7 @@
       "removeComputerFailed": "无法移除主机",
       "removeComputerTitle": "移除主机",
       "removeComputerMessage": "要移除“{{name}}”吗？之后可重新配对",
-      "sameNetworkOnly": "仅能在同一 Wi-Fi 或 Tailscale 下连接。如需随时随地连接，请在电脑上登录 Orca 并重新配对"
+      "sameNetworkOnly": "仅能在同一 Wi-Fi 或 Tailscale 下连接。如需随时随地连接，请在电脑上登录 Adehone 并重新配对"
     },
     "bottomBar": {
       "newWorkspace": "新建工作区"
@@ -2488,7 +2488,7 @@
       "updatedAgo": "{{time}}前更新",
       "updatedJustNow": "刚刚更新",
       "pairComputer": "请先配对一台电脑，才能查看智能体账户使用情况",
-      "addAccountsOnComputer": "请在电脑上 Orca 的“设置 → 账户”中添加账户",
+      "addAccountsOnComputer": "请在电脑上 Adehone 的“设置 → 账户”中添加账户",
       "openComputerAccountsHint": "打开此电脑的账户"
     },
     "activeAgents": {
@@ -2547,7 +2547,7 @@
       "name": "名称",
       "editComputer": "编辑主机",
       "removeComputer": "移除主机",
-      "updateStepsDesktop": "在电脑上打开 Orca 并检查更新",
+      "updateStepsDesktop": "在电脑上打开 Adehone 并检查更新",
       "computerRemoved": "此主机已从这部手机上移除",
       "couldNotLoad": "加载主机失败",
       "couldNotSave": "保存主机失败",
@@ -2572,17 +2572,17 @@
       "title": "更新",
       "updateAll": "全部更新",
       "doneNote": "已更新的项会在下次打开此页面时从列表中移除",
-      "orca": "Orca",
+      "orca": "Adehone",
       "updatingTo": "正在更新到 {{version}}…",
       "hide": "隐藏",
       "version": "版本",
       "updateOrca": "更新 Adehone",
-      "restarting": "正在重启 {{host}} 上的 Orca…",
+      "restarting": "正在重启 {{host}} 上的 Adehone…",
       "notBack": "{{host}} 尚未恢复连接",
       "mayStillInstall": "可能仍在安装中",
       "checkAgain": "再次检查",
       "couldntUpdate": "无法更新",
-      "restartOrca": "重启 Orca",
+      "restartOrca": "重启 Adehone",
       "downloading": "正在下载",
       "percent": "{{percent}}%",
       "download": "下载",
@@ -2592,7 +2592,7 @@
       "failedDownload": "下载已中断",
       "failedTimeout": "电脑不再响应有关此更新的请求",
       "failedOffline": "与电脑的连接已断开",
-      "impactUnknown": "无法检查那里正在运行什么。Orca 自己运行的智能体和终端会停止",
+      "impactUnknown": "无法检查那里正在运行什么。Adehone 自己运行的智能体和终端会停止",
       "willRestart": "将会重启",
       "moreRestart": "另外 {{number}} 个",
       "sshTerminal": "SSH 终端",
@@ -2600,10 +2600,10 @@
       "terminals_one": "{{count}} 个终端",
       "terminals_other": "{{count}} 个终端",
       "upToDate": "已是最新",
-      "alreadyCurrent": "Orca 已是最新版本"
+      "alreadyCurrent": "Adehone 已是最新版本"
     },
     "updateNotice": {
-      "toast": "需要 {{host}} 上较新版本的 Orca",
+      "toast": "需要 {{host}} 上较新版本的 Adehone",
       "update": "更新",
       "howToUpdate": "如何更新",
       "title": "更新 {{host}} 上的 Adehone"
@@ -2760,7 +2760,7 @@
       "hostNotFound": "未找到主机"
     },
     "serverOwnPairing": {
-      "updateDesktop": "请更新 {{desktop}} 上的 Orca，以保持 {{server}} 可连接",
+      "updateDesktop": "请更新 {{desktop}} 上的 Adehone，以保持 {{server}} 可连接",
       "failed": "无法连接 {{server}}。请在 {{desktop}} 唤醒时重试",
       "thisServer": "此服务器",
       "keepReachable": "保持 {{server}} 可连接",
@@ -2840,7 +2840,7 @@
       "sessionViewTitle": "以何种方式打开会话？",
       "skipNotifications": "暂不启用通知",
       "sessionViewLine": "你可以随时在“设置” → “聊天界面”中更改",
-      "notificationsLine": "电脑空闲时，如果智能体已完成或需要你处理，Orca 的推送服务会通知这部手机",
+      "notificationsLine": "电脑空闲时，如果智能体已完成或需要你处理，Adehone 的推送服务会通知这部手机",
       "useChatUi": "使用聊天界面"
     }
   },
@@ -4141,11 +4141,11 @@
       "failed": "无法在聊天中继续。{{detail}}",
       "failedAfterClose": "无法在聊天中继续。{{detail}} 对话在智能体历史记录中。",
       "otherJob": "此终端中正在运行 {{process}}。请先退出它，然后在聊天中继续。",
-      "terminalChanged": "Orca 检查时此终端已更改。请重试。",
+      "terminalChanged": "Adehone 检查时此终端已更改。请重试。",
       "tryAgain": "请重试。",
       "unavailable": "此电脑上无法使用 {{agent}} 聊天。",
-      "uncheckable": "Orca 无法检查此终端中正在运行的内容。请重试。",
-      "unconfirmed": "Orca 无法确认聊天已打开。重试前请检查你的标签页。"
+      "uncheckable": "Adehone 无法检查此终端中正在运行的内容。请重试。",
+      "unconfirmed": "Adehone 无法确认聊天已打开。重试前请检查你的标签页。"
     }
   },
   "settings": {
@@ -5280,7 +5280,7 @@
       "status": "状态",
       "type": "类型",
       "workspaceCreationRequirement": "只能从 GitHub 议题和 PR 创建工作区",
-      "notInOrca": "不在 Orca 中",
+      "notInOrca": "不在 Adehone 中",
       "cloneTo": "克隆到 {{host}}",
       "chooseItsFolder": "选择其文件夹…"
     },
@@ -5474,7 +5474,7 @@
       "storageHint": "你的令牌存储在此主机上，并在其系统支持时加密。",
       "createToken": "创建 API 令牌",
       "failed": "连接失败",
-      "serverNeedsUpdate": "此服务器需要先更新 Orca。请改为在 Orca 桌面版中连接 Jira。"
+      "serverNeedsUpdate": "此服务器需要先更新 Adehone。请改为在 Adehone 桌面版中连接 Jira。"
     },
     "github": {
       "needsNewerOrca": "编辑 GitHub 项目需要更新的版本。",
@@ -5544,8 +5544,8 @@
     },
     "pageRouteUnavailable": {
       "updateTitle": "更新 Adehone",
-      "updateMessage": "此页面需要手机或 {{host}} 上更新版本的 Orca",
-      "updateMessageNoHost": "此页面需要更新版本的 Orca",
+      "updateMessage": "此页面需要手机或 {{host}} 上更新版本的 Adehone",
+      "updateMessageNoHost": "此页面需要更新版本的 Adehone",
       "serverTitle": "无法连接此服务器",
       "serverMessage": "你的手机无法通过 {{host}} 连接到此工作区的服务器"
     }
@@ -5591,7 +5591,7 @@
       "empty": "暂无工作区",
       "loadFailed": "无法从此主机加载工作区",
       "pairingRefused": "配对被拒绝",
-      "pairAgain": "请在电脑上的 Orca 中重新配对",
+      "pairAgain": "请在电脑上的 Adehone 中重新配对",
       "clearFilters": "清除筛选",
       "noFilterMatches": "没有符合筛选条件的工作区",
       "reopen": "重新打开以更新",
@@ -5821,7 +5821,7 @@
       },
       "wslDistroStopped": "WSL 发行版 {{distro}} 已停止，因此本次计划运行没有启动它。请启动该发行版或使用“立即运行”；它运行期间，后续运行会照常进行",
       "botsOff": "设置中已关闭机器人，因此 Adehone 跳过了这次运行",
-      "botsOffByTeam": "你的团队已关闭 Bots，因此 Orca 跳过了此次运行",
+      "botsOffByTeam": "你的团队已关闭 Bots，因此 Adehone 跳过了此次运行",
       "botMissing": "运行这个自动化的机器人已不存在",
       "botFolderMissing": "机器人的文件夹已不可用",
       "botPaused": "{{bot}} 已暂停，因此 Adehone 跳过了这次运行"
@@ -7730,7 +7730,7 @@
         "step3Title": "粘贴 Refresh Token"
       },
       "reconnect": {
-        "whyNeeded": "Orca 没有此工作区可用的 Slack 令牌",
+        "whyNeeded": "Adehone 没有此工作区可用的 Slack 令牌",
         "continue": "继续",
         "stopped": "Slack 已不再接受 {{host}} 使用的令牌"
       },
@@ -7978,7 +7978,7 @@
       "groupRemoteUnreachableRetry": "无法连接 {{host}}。{{detail}} 重新发布即可重试",
       "composioKeyCantCreateSessions": "这个 Composio 密钥无法创建会话。它需要 {{permission}}",
       "composioKeyNeedsPermission": "这个 Composio 密钥缺少一项权限。它需要 {{permission}}",
-      "composioKeyMissingPermission": "这个 Composio 密钥缺少 Orca 需要的一项权限"
+      "composioKeyMissingPermission": "这个 Composio 密钥缺少 Adehone 需要的一项权限"
     },
     "pairedServers": {
       "heading": "已配对的服务器",
@@ -8433,7 +8433,7 @@
       "addAccount": "添加另一个账户",
       "signIn": "登录 Google",
       "handoff": "选择你的账户，然后点击“允许”",
-      "signInWarning": "由于这是你刚创建的自有应用，Google 会显示一条警告。请选择“高级”，然后选择“转至 Orca”，并在下一个页面勾选所有复选框",
+      "signInWarning": "由于这是你刚创建的自有应用，Google 会显示一条警告。请选择“高级”，然后选择“转至 Adehone”，并在下一个页面勾选所有复选框",
       "signInRun": {
         "failed": "Google 登录失败。请重试"
       }
@@ -8701,8 +8701,8 @@
     "signIn": "登录",
     "projectsOnly": "仅限 {{projects}}",
     "moreFor": "{{name}} 的更多操作",
-    "moveToOrca": "移至 Orca",
-    "copyToOrca": "复制到 Orca",
+    "moveToOrca": "移至 Adehone",
+    "copyToOrca": "复制到 Adehone",
     "signInAgain": "重新登录",
     "signOut": "退出登录",
     "workspaces": "工作区",
@@ -8735,14 +8735,14 @@
     "restartSessions": "重启 {{count}} 个会话",
     "restarted": "已重启 {{count}} 个会话",
     "agentFileTitle": "为 {{agent}} 开启 {{server}}？",
-    "agentFileMessage": "Orca 会将你的 MCP 服务器保存在 {{agent}} 的设置文件（{{file}}）中。你自己的条目保持不变",
-    "agentFilesMessage": "Orca 会将你的 MCP 服务器保存在它们的设置文件中。你自己的条目保持不变",
+    "agentFileMessage": "Adehone 会将你的 MCP 服务器保存在 {{agent}} 的设置文件（{{file}}）中。你自己的条目保持不变",
+    "agentFilesMessage": "Adehone 会将你的 MCP 服务器保存在它们的设置文件中。你自己的条目保持不变",
     "allow": "允许",
     "removeTitle": "移除 {{name}}？",
     "removeMessageSavedData": "使用它的会话可能立即失去访问权限。这可能会删除为它保存的请求头、环境变量或登录信息。如果是这样，你可能需要重新输入这些信息或重新登录才能恢复访问",
     "remove": "移除",
-    "moveTitle": "将 {{name}} 移至 Orca？",
-    "moveMessage": "Orca 会将它从 {{agents}} 的设置中移除，并保留备份",
+    "moveTitle": "将 {{name}} 移至 Adehone？",
+    "moveMessage": "Adehone 会将它从 {{agents}} 的设置中移除，并保留备份",
     "move": "移动",
     "workspacesCount": "{{count}} 个工作区",
     "workspacesAllButCount": "除 {{count}} 个外的全部",

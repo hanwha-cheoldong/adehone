@@ -280,7 +280,7 @@
       "editComputer": "Edit computer",
       "save": "Save",
       "removeComputer": "Remove computer",
-      "updateStepsDesktop": "On the computer, open Orca and check for updates."
+      "updateStepsDesktop": "On the computer, open Adehone and check for updates."
     },
     "updates": {
       "cliFailedTitle": "{{product}} update failed",
@@ -301,17 +301,17 @@
       "title": "Updates",
       "updateAll": "Update all",
       "doneNote": "Updated rows leave the list next time you open this screen.",
-      "orca": "Orca",
+      "orca": "Adehone",
       "updatingTo": "Updating to {{version}}…",
       "hide": "Hide",
       "version": "Version",
       "updateOrca": "Update Adehone",
-      "restarting": "Restarting Orca on {{host}}…",
+      "restarting": "Restarting Adehone on {{host}}…",
       "notBack": "{{host}} hasn’t come back",
       "mayStillInstall": "It may still be installing.",
       "checkAgain": "Check again",
       "couldntUpdate": "Couldn’t update",
-      "restartOrca": "Restart Orca",
+      "restartOrca": "Restart Adehone",
       "downloading": "Downloading",
       "percent": "{{percent}}%",
       "download": "Download",
@@ -321,24 +321,24 @@
       "failedDownload": "The download was interrupted.",
       "failedTimeout": "The computer stopped answering about the update.",
       "failedOffline": "Lost the connection to the computer.",
-      "impactUnknown": "Couldn’t check what’s running there. Agents and terminals Orca runs itself will stop.",
+      "impactUnknown": "Couldn’t check what’s running there. Agents and terminals Adehone runs itself will stop.",
       "willRestart": "Will restart",
       "moreRestart": "{{number}} more",
       "chat": "Chat",
       "terminals_one": "{{count}} terminal",
       "terminals_other": "{{count}} terminals",
       "upToDate": "Up to date",
-      "alreadyCurrent": "Orca is up to date",
+      "alreadyCurrent": "Adehone is up to date",
       "serverUpdateAnyway": "Update {{server}} anyway?",
       "updateAnyway": "Update anyway",
       "notNow": "Not now",
-      "updateAnywayUncounted": "Orca couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Orca’s server runs itself will end.",
-      "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Orca’s server restarts.",
+      "updateAnywayUncounted": "Adehone couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Adehone’s server runs itself will end.",
+      "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Adehone’s server restarts.",
       "serverUpdatedTo": "{{server}} updated to {{version}}",
       "sshTerminal": "SSH terminal"
     },
     "updateNotice": {
-      "toast": "Needs a newer Orca on {{host}}",
+      "toast": "Needs a newer Adehone on {{host}}",
       "update": "Update",
       "howToUpdate": "How to update",
       "title": "Update Adehone on {{host}}"
@@ -379,7 +379,7 @@
       "cameraOff": "Camera is off",
       "allowCameraOrPaste": "Allow the camera to scan, or paste the code.",
       "allowCamera": "Allow camera",
-      "pointAtCode": "Point at the code in Orca on your computer",
+      "pointAtCode": "Point at the code in Adehone on your computer",
       "scanCode": "Scan code",
       "downloadCodeScanned": "That’s the download code. Scan the pairing code in Settings → Mobile on your computer."
     },
@@ -500,7 +500,7 @@
       "errors": {
         "ownerSilent": "The device that started this sign-in stopped answering.",
         "superseded": "An account change on this host stopped the sign-in. Start it again.",
-        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Orca on the server, then try again.",
+        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Adehone on the server, then try again.",
         "failed": "Sign-in failed. Try again."
       },
       "titleClaude": "Sign in to Claude",
@@ -623,7 +623,7 @@
         "reconnecting": "Reconnecting",
         "authFailed": "Needs pairing again"
       },
-      "sendReport": "Send report to Orca",
+      "sendReport": "Send report to Adehone",
       "sendHint": "Redacted: never terminal contents or credentials.",
       "connectionLog": "Connection log",
       "pickComputer": "Connection log for {{name}}, choose computer",
@@ -669,7 +669,7 @@
       "disableVpn": "Disable that VPN or enable split tunneling / \"Allow LAN\".",
       "notificationsIssue": "Notifications don’t arrive",
       "wifiIssue": "Not on the same Wi-Fi",
-      "desktopIssue": "Orca isn’t running on the computer",
+      "desktopIssue": "Adehone isn’t running on the computer",
       "timeoutIssue": "The connection times out",
       "tailscaleIssue": "Tailscale can’t reach it",
       "vpnIssue": "Another VPN is on",
@@ -829,7 +829,7 @@
     },
     "emptyState": {
       "connectComputer": "Connect your computer",
-      "openSettingsMobile": "Open Orca on your computer, then Settings → Mobile."
+      "openSettingsMobile": "Open Adehone on your computer, then Settings → Mobile."
     },
     "listFooter": {
       "openTasksOn": "Open Tasks on"
@@ -841,7 +841,7 @@
       "pairingCheckFailed": "Could not check pairing",
       "tryAgain": "Please try again.",
       "removeComputerFailed": "Couldn’t remove computer",
-      "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Orca on your computer and pair again.",
+      "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Adehone on your computer and pair again.",
       "removeComputerTitle": "Remove computer",
       "removeComputerMessage": "Remove “{{name}}”? You can pair it again later."
     },
@@ -887,7 +887,7 @@
       "active": "Active",
       "emptyTitle": "No usage yet",
       "pairComputer": "Pair a computer to see agent account usage.",
-      "addAccountsOnComputer": "Add accounts in Orca on your computer, in Settings → Accounts.",
+      "addAccountsOnComputer": "Add accounts in Adehone on your computer, in Settings → Accounts.",
       "openComputerAccountsHint": "Opens this computer’s accounts"
     },
     "activeAgents": {
@@ -1090,7 +1090,7 @@
       "hostNotFound": "Host not found"
     },
     "serverOwnPairing": {
-      "updateDesktop": "Update Orca on {{desktop}} to keep {{server}} reachable.",
+      "updateDesktop": "Update Adehone on {{desktop}} to keep {{server}} reachable.",
       "failed": "Could not reach {{server}}. Try again while {{desktop}} is awake.",
       "thisServer": "this server",
       "keepReachable": "Keep {{server}} reachable",
@@ -1168,7 +1168,7 @@
       "notNow": "Not now",
       "skipNotifications": "Skip notifications for now",
       "sessionViewLine": "You can change this any time in Settings → Chat UI.",
-      "notificationsLine": "Orca’s push service tells this phone when an agent finishes or needs you while your computer is idle."
+      "notificationsLine": "Adehone’s push service tells this phone when an agent finishes or needs you while your computer is idle."
     },
     "notificationOnboardingPreview": {
       "codexFinished": "Codex finished",
@@ -1254,7 +1254,7 @@
       "checkHost": "Check that your computer is awake and Adehone is running",
       "loadFailed": "Couldn’t load workspaces",
       "pairingRefused": "Pairing was refused",
-      "pairAgain": "Pair again from Orca on your computer.",
+      "pairAgain": "Pair again from Adehone on your computer.",
       "clearFilters": "Clear filters",
       "noFilterMatches": "No workspaces match filters",
       "empty": "No workspaces",
@@ -1560,7 +1560,7 @@
       "updateMobileTitle": "Update Adehone Mobile",
       "refreshWorkspaceTitle": "Refresh the mobile workspace",
       "refreshWorkspaceBody": "The workspace cached for this host is older than the host expects. Reconnect to this host to download the current one.",
-      "desktopUpdateFeature": "This phone needs a newer Orca there. On the computer, open Orca and check for updates.",
+      "desktopUpdateFeature": "This phone needs a newer Adehone there. On the computer, open Adehone and check for updates.",
       "mobileTooOldAppStore": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from the App Store, then try this host again.",
       "mobileTooOldGooglePlay": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from Google Play, then try this host again.",
       "mobileTooOldGitHubReleases": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from GitHub Releases, then try this host again.",
@@ -2432,7 +2432,7 @@
       "share": "Share",
       "shareFailed": "Couldn't share {{name}}",
       "shareTooLarge": "Files larger than 256 MB can’t be shared from the phone",
-      "shareHostOutdated": "Update Orca where this workspace runs to share files",
+      "shareHostOutdated": "Update Adehone where this workspace runs to share files",
       "uploadHere": "Upload Here",
       "uploadFiles": "Upload Files",
       "noFreeCopyName": "No free name for a copy of {{name}}"
@@ -3461,11 +3461,11 @@
       "failed": "Couldn't continue in chat. {{detail}}",
       "failedAfterClose": "Couldn't continue in chat. {{detail}} The conversation is in Agent History.",
       "otherJob": "{{process}} is running in this terminal. Quit it, then continue in chat.",
-      "terminalChanged": "This terminal changed while Orca checked it. Try again.",
+      "terminalChanged": "This terminal changed while Adehone checked it. Try again.",
       "tryAgain": "Try again.",
       "unavailable": "{{agent}} chats aren't available on this computer.",
-      "uncheckable": "Orca couldn't check what's running in this terminal. Try again.",
-      "unconfirmed": "Orca couldn't confirm the chat opened. Check your tabs before trying again."
+      "uncheckable": "Adehone couldn't check what's running in this terminal. Try again.",
+      "unconfirmed": "Adehone couldn't confirm the chat opened. Check your tabs before trying again."
     }
   },
   "chat": {
@@ -4091,7 +4091,7 @@
       "pasteHint": "When the browser lands on a page that won't load, copy its address and paste it here.",
       "manage": "Manage MCP servers",
       "stillFailing": "Still failing after reconnecting.",
-      "needsNewerOrca": "Update Orca on {{host}} to manage MCP servers here."
+      "needsNewerOrca": "Update Adehone on {{host}} to manage MCP servers here."
     },
     "selectionQuote": {
       "action": "Quote",
@@ -5307,7 +5307,7 @@
       "closeItem": "Close item",
       "mergePullRequest": "Merge pull request",
       "mergeRepositoryRequirement": "Merge requires this repository in Adehone.",
-      "notInOrca": "Not in Orca",
+      "notInOrca": "Not in Adehone",
       "cloneTo": "Clone to {{host}}",
       "chooseItsFolder": "Choose its folder…"
     },
@@ -5577,7 +5577,7 @@
       "storageHint": "Your token is stored on this host, encrypted where its OS supports it.",
       "createToken": "Create an API token",
       "failed": "Connection failed",
-      "serverNeedsUpdate": "This server needs an Orca update first. Connect Jira in Orca desktop instead."
+      "serverNeedsUpdate": "This server needs an Adehone update first. Connect Jira in Adehone desktop instead."
     },
     "github": {
       "needsNewerOrca": "Editing GitHub items needs a newer version.",

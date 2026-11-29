@@ -2379,10 +2379,10 @@
         "hostCannotOpen": "更新 Adehone 后才能重新打开此聊天",
         "notLocatedNamed": "Adehone 找不到 {{agent}} 的运行位置，因此无法打开它",
         "notLocated": "Adehone 找不到此智能体的运行位置，因此无法打开它",
-        "pairedServerUnpaired": "{{agent}} 运行在一台已不再与此 Orca 配对的电脑上，因此无法打开它",
-        "pairedServerUnreachable": "Orca 无法连接 {{server}}，因此无法打开 {{agent}}",
+        "pairedServerUnpaired": "{{agent}} 运行在一台已不再与此 Adehone 配对的电脑上，因此无法打开它",
+        "pairedServerUnreachable": "Adehone 无法连接 {{server}}，因此无法打开 {{agent}}",
         "pairedServerGone": "{{agent}} 已不在 {{server}} 上运行",
-        "pairedServerElsewhere": "{{agent}} 运行在与 {{server}} 配对的电脑上，而不是与这台电脑配对，因此 Orca 无法在这里打开它",
+        "pairedServerElsewhere": "{{agent}} 运行在与 {{server}} 配对的电脑上，而不是与这台电脑配对，因此 Adehone 无法在这里打开它",
         "thisAgent": "此智能体",
         "theAgent": "智能体",
         "worktreeDeleted": "工作树已删除",
@@ -2657,7 +2657,7 @@
         "runtime": {
           "emulatorRuntimeAttach": {
             "serverAndroid": "暂不支持 {{host}} 上的 Android 模拟器，请选择 iOS 模拟器",
-            "updateServer": "无法在此显示 {{host}} 的模拟器，请更新 {{host}} 上的 Orca 后重试"
+            "updateServer": "无法在此显示 {{host}} 的模拟器，请更新 {{host}} 上的 Adehone 后重试"
           },
           "emulatorRuntimeTarget": {
             "ambiguousOwner": "无法确定此工作区在哪台电脑上运行，请重新打开后重试"
@@ -7914,7 +7914,7 @@
         },
         "wslHostRemoval": {
           "keptForOthers": "已从此 Adehone 中移除。该主机将继续为 {{value0}} 运行",
-          "forgotten": "已从 Orca 中移除此主机，但未停止其服务器，服务器可能仍在发行版中运行：{{value0}}",
+          "forgotten": "已从 Adehone 中移除此主机，但未停止其服务器，服务器可能仍在发行版中运行：{{value0}}",
           "partial": "主机已被移除，但发行版中仍有内容在运行：{{value0}}",
           "pending": "Adehone 尚未移除该主机：{{value0}} 可再次移除以重试；如果 Adehone 仍无法停止其服务器，也会移除该主机。或者连接以保留它",
           "unavailable": "此电脑上无法使用 WSL 主机"
@@ -12686,10 +12686,10 @@
           "restarting": "正在重启…",
           "updated": "已更新",
           "failed": "更新失败",
-          "nodeServerHelp": "远程更新已关闭：此服务器运行 Orca 时没有内置更新程序，Orca 的 Node 服务器（orcad）就是这样。请在服务器上安装较新的 Orca 版本，然后重启 orca serve。",
-          "updaterNotStartedHelp": "远程更新已关闭：此服务器上的 Orca 尚未启动更新程序。请在服务器上重启 Orca 后再检查一次，或直接在服务器上更新。",
-          "headlessServeHelp": "远程更新已关闭：此服务器运行 orca serve 时没有更新监督程序，因此无法自行以新版本重启。请在服务器上更新 Orca，然后重启其服务。",
-          "systemPackageHelp": "远程更新已关闭：此服务器上的 Orca 是通过系统软件包或其他安装程序安装的，必须由它来更新。请按安装时的方式更新，例如 .deb 或 .rpm 使用 apt 或 dnf。",
+          "nodeServerHelp": "远程更新已关闭：此服务器运行 Adehone 时没有内置更新程序，Adehone 的 Node 服务器（orcad）就是这样。请在服务器上安装较新的 Adehone 版本，然后重启 orca serve。",
+          "updaterNotStartedHelp": "远程更新已关闭：此服务器上的 Adehone 尚未启动更新程序。请在服务器上重启 Adehone 后再检查一次，或直接在服务器上更新。",
+          "headlessServeHelp": "远程更新已关闭：此服务器运行 orca serve 时没有更新监督程序，因此无法自行以新版本重启。请在服务器上更新 Adehone，然后重启其服务。",
+          "systemPackageHelp": "远程更新已关闭：此服务器上的 Adehone 是通过系统软件包或其他安装程序安装的，必须由它来更新。请按安装时的方式更新，例如 .deb 或 .rpm 使用 apt 或 dnf。",
           "devBuildHelp": "远程更新已关闭：此服务器运行的是开发版本。请从其源码目录更新。",
           "legacyHelp": "此服务器无法远程更新，请在服务器主机上更新 Adehone",
           "managedOverSshHelp": "此桌面通过 SSH 更新此服务器。请在远程 Adehone 服务器中该服务器所在行使用“更新”"
@@ -12727,8 +12727,8 @@
             "appearanceWrite": "发布并选择桌面应用、编辑器和终端的颜色",
             "workspaceCreate": "在你的本地和 SSH 项目中创建工作区（新的 Git 分支和工作树）；项目的设置脚本会按该项目的设置运行",
             "automationRead": "读取你的自动化：名称、提示词、智能体、项目、工作区和计划",
-            "automationWrite": "创建按计划在你的项目中启动智能体的自动化（即使插件未运行也会按时启动），并更改或删除你的自动化（更改或删除不是该插件创建的自动化前，以及更改带有额外智能体设置的自动化所运行的内容前，Orca 都会先询问你）",
-            "historyRead": "读取这台电脑上你过往的智能体会话列表，来源是 Orca 支持的编码智能体的历史文件，在 Windows 上还包括正在运行的 WSL 发行版中的这些文件（不包括 SSH 或其他机器、Antigravity IDE 对话或子智能体对话记录）：每个会话的标题（通常是第一条消息的开头）、智能体、工作区、分支、时间，以及消息数和 Token 数；绝不读取对话本身"
+            "automationWrite": "创建按计划在你的项目中启动智能体的自动化（即使插件未运行也会按时启动），并更改或删除你的自动化（更改或删除不是该插件创建的自动化前，以及更改带有额外智能体设置的自动化所运行的内容前，Adehone 都会先询问你）",
+            "historyRead": "读取这台电脑上你过往的智能体会话列表，来源是 Adehone 支持的编码智能体的历史文件，在 Windows 上还包括正在运行的 WSL 发行版中的这些文件（不包括 SSH 或其他机器、Antigravity IDE 对话或子智能体对话记录）：每个会话的标题（通常是第一条消息的开头）、智能体、工作区、分支、时间，以及消息数和 Token 数；绝不读取对话本身"
           },
           "decisionFailed": "无法保存权限决定，请重试",
           "fullAccessWarning": "完全访问：作为普通程序运行，可以读取你的文件、使用你已保存的登录信息和 SSH 密钥、使用网络、运行其他程序，并控制 Adehone（包括你的终端和智能体）",
@@ -13327,7 +13327,7 @@
               "statusLoadFailed": "无法检查是否保存了 Bitbucket 凭据",
               "replaceCredentials": "管理凭据",
               "credentialName": "你的 Bitbucket 凭证",
-              "storedCredentialRemote": "保存在所选服务器上的 Orca 中，该服务器上设置了 ORCA_BITBUCKET_* 环境变量时，环境变量优先",
+              "storedCredentialRemote": "保存在所选服务器上的 Adehone 中，该服务器上设置了 ORCA_BITBUCKET_* 环境变量时，环境变量优先",
               "account_scope_prefix": "账户范围",
               "scopeFollowsWorkspace": "在运行当前打开工作区的主机上检查。在这里保存的凭据会存储在该主机上"
             }
@@ -13559,11 +13559,11 @@
             "failed": "Adehone 无法在服务器上完成此操作，请重试",
             "defaultServer": "未执行：此服务器是新项目的默认主机，停止前请在“新项目打开位置”中选择其他主机",
             "wslMoveRunning": "未完成：有项目正在移到此服务器上。移动完成后，Adehone 会更新它",
-            "recoveryRequired": "未完成：中断的更新或停止操作正占用此主机，如果 Orca 提供“恢复”或“取消停止”，请使用后重试",
-            "snapshotSpace": "未完成：此主机没有足够空间存放 Orca 在更新前创建的副本，请释放主机空间后重试",
-            "policyRefused": "未完成：Orca 不会在此主机上激活此构建版本，请检查主机后重新更新；如果上次运行它的是较新的 Orca 版本，请先更新 Orca",
-            "hostNewer": "未完成：上次运行此主机服务器的是较新的 Orca 版本，请更新 Orca 后重试",
-            "preflightFailed": "未完成：新的 Orca 服务器未通过此主机上的启动检查，因此 Orca 未改动此主机"
+            "recoveryRequired": "未完成：中断的更新或停止操作正占用此主机，如果 Adehone 提供“恢复”或“取消停止”，请使用后重试",
+            "snapshotSpace": "未完成：此主机没有足够空间存放 Adehone 在更新前创建的副本，请释放主机空间后重试",
+            "policyRefused": "未完成：Adehone 不会在此主机上激活此构建版本，请检查主机后重新更新；如果上次运行它的是较新的 Adehone 版本，请先更新 Adehone",
+            "hostNewer": "未完成：上次运行此主机服务器的是较新的 Adehone 版本，请更新 Adehone 后重试",
+            "preflightFailed": "未完成：新的 Adehone 服务器未通过此主机上的启动检查，因此 Adehone 未改动此主机"
           },
           "reassurance": "在各个主机上运行，通过你自己的 SSH 连接访问，你的代码和文件留在原处，只有 Adehone 的项目、标签页和终端列表会移到该主机"
         },
@@ -14425,7 +14425,7 @@
             "gitlabMoreActions": "更多 MR 操作",
             "gitlabLinkAnother": "关联另一个 MR",
             "reviewUpdatedAt": "{{review}} 更新于 {{time}}",
-            "5c1e8f0a7d": "启动智能体前请检查提示词，提示词送达后，Orca 会解决选中的主机话题",
+            "5c1e8f0a7d": "启动智能体前请检查提示词，提示词送达后，Adehone 会解决选中的主机话题",
             "3b7d0e95c2": "已启动代理，已解决话题 {{value0}} 个，失败 {{value1}} 个{{value2}}",
             "9e41c7a6d8": "已启动代理，已解决话题 {{value0}} 个",
             "6f2a8d13b4": "已启动代理",
@@ -20131,7 +20131,7 @@
         "resolveConflictNeedsNewerHost": "解决冲突需要此主机上安装更新版本的 Adehone。请更新该主机上的 Adehone"
       },
       "bitbucket": {
-        "credentialsNeedNewerServer": "请更新远程 Orca 服务器，才能在其上保存 Bitbucket 凭据"
+        "credentialsNeedNewerServer": "请更新远程 Adehone 服务器，才能在其上保存 Bitbucket 凭据"
       }
     },
     "ssh": {
@@ -21218,7 +21218,7 @@
       },
       "explicitChatSsh": "SSH 下无法使用聊天，请改为在终端中打开该代理",
       "explicitChatWsl": "WSL 中无法使用聊天，请改为在终端中打开该代理",
-      "explicitChatWorkspaceAccess": "Orca 没有打开此工作区文件夹的权限，请检查该文件夹的权限后重试",
+      "explicitChatWorkspaceAccess": "Adehone 没有打开此工作区文件夹的权限，请检查该文件夹的权限后重试",
       "explicitChatUnavailable": "此工作区无法运行聊天，请检查代理安装情况，或在终端中打开它",
       "structuredSessionTerminalNotVisible": "Adehone 已在终端中打开 {{value0}}，但启动完成后无法在此处显示，你的聊天草稿已保留",
       "goalControl": {
@@ -25250,9 +25250,9 @@
       "agyNotInstalled": "此主机上未安装",
       "agyInstallLink": "使用 Google 的安装程序安装",
       "switchSessions": {
-        "bodyFresh": "有 1 个 Antigravity 会话仍在使用 {{previous}} 运行。Orca 不知道它对应的对话，因此重启后会使用 {{next}} 开始新的对话。忙碌的会话会停止当前工作并立即重启",
+        "bodyFresh": "有 1 个 Antigravity 会话仍在使用 {{previous}} 运行。Adehone 不知道它对应的对话，因此重启后会使用 {{next}} 开始新的对话。忙碌的会话会停止当前工作并立即重启",
         "body_other": "有 {{count}} 个 Antigravity 会话仍在使用 {{previous}} 运行。重启后会使用 {{next}} 继续各自的对话。忙碌的会话会停止当前工作并立即重启",
-        "bodyFreshCount_other": "其中 {{count}} 个会开始新的对话，因为 Orca 不知道原来对应的是哪个对话",
+        "bodyFreshCount_other": "其中 {{count}} 个会开始新的对话，因为 Adehone 不知道原来对应的是哪个对话",
         "reviewBody_other": "{{count}} 个 Antigravity 会话未切换到 {{next}}",
         "listLabel": "要重启的 Antigravity 会话",
         "session": "Antigravity 会话",
@@ -25264,9 +25264,9 @@
         "strandedOne": "有 1 个 Antigravity 会话可能仍在使用 {{previous}}，请手动重启以切换",
         "strandedOther": "有 {{count}} 个 Antigravity 会话可能仍在使用 {{previous}}，请手动重启以切换",
         "settingTitle": "在终端中运行 agy 时切换账户",
-        "settingDescription": "重启后会使用新账户继续每个终端对话；Orca 不知道对应对话时会开始新的对话。忙碌的会话会停止当前工作",
+        "settingDescription": "重启后会使用新账户继续每个终端对话；Adehone 不知道对应对话时会开始新的对话。忙碌的会话会停止当前工作",
         "unsavedLogin": "agy 之前的登录",
-        "freshRestarts_other": "{{count}} 个会开始新的对话，因为 Orca 不知道原来对应的是哪个对话"
+        "freshRestarts_other": "{{count}} 个会开始新的对话，因为 Adehone 不知道原来对应的是哪个对话"
       }
     },
     "claude": {
@@ -25364,7 +25364,7 @@
       "errors": {
         "ownerSilent": "发起此次登录的设备已停止响应",
         "superseded": "此主机上的账户变更中断了登录。请重新开始",
-        "noPrompt": "服务器上的登录命令在一分钟内没有显示登录链接。请更新服务器上的 Orca，然后重试。",
+        "noPrompt": "服务器上的登录命令在一分钟内没有显示登录链接。请更新服务器上的 Adehone，然后重试。",
         "failed": "登录失败。请重试"
       }
     },
@@ -26599,7 +26599,7 @@
       "invalidPairingCode": "配对码无效。需要 orca://pair?... URL 或原始配对数据",
       "selfPairingCode": "这是当前 Adehone 的配对码。请改在另一台计算机上生成配对码",
       "managedDeployment": "Adehone 为你在 SSH 主机上运行此服务器；无法在此替换或移除其配对。要停用它，请运行 `orca environment stop --environment <name> --yes`，或前往设置 > SSH 主机上的 Adehone；如果主机已不存在，请运行 `orca environment forget --environment <name> --yes`",
-      "wslHostDeployment": "Orca 会在 WSL 发行版中为你运行此服务器，无法在这里替换或移除它的配对。请在 Orca 中移除该 WSL 主机，或运行 `orca environment forget --environment <name> --yes` 在不联系其发行版的情况下移除它",
+      "wslHostDeployment": "Adehone 会在 WSL 发行版中为你运行此服务器，无法在这里替换或移除它的配对。请在 Adehone 中移除该 WSL 主机，或运行 `orca environment forget --environment <name> --yes` 在不联系其发行版的情况下移除它",
       "sshAccessChangePending": "此服务器的 SSH 访问更改未完成。替换配对或移除此服务器之前，请在设置 > 远程 Adehone 服务器 > 已配对服务器的 SSH 访问下重试或取消更改",
       "sshAccessLinked": "替换配对或移除此服务器之前，请在设置 > 远程 Adehone 服务器 > 已配对服务器的 SSH 访问下解除此服务器的 SSH 访问关联",
       "alreadyPairedCloudWorkspace": "此服务器已作为“{{name}}”配对。它属于一个云工作区，该工作区恢复运行时会再次与其配对",
@@ -26974,7 +26974,7 @@
       "deferred": "正在完成到 {{distro}} 主机的移动：部分终端仍在忙碌",
       "stuck": "之前一次到 {{distro}} 主机的移动尚未完全结束",
       "declined": "移动已暂停，因为你已将这些项目恢复到此电脑",
-      "stateLost": "Orca 丢失了你之前为 {{distro}} 做的选择，因此不会自动移动这些项目",
+      "stateLost": "Adehone 丢失了你之前为 {{distro}} 做的选择，因此不会自动移动这些项目",
       "doneToast": "项目已移到 {{distro}} 主机",
       "terminalGone": "该终端已不在此窗口中打开。请重新检查以刷新",
       "blocker": "{{title}}。{{hint}}",
@@ -27381,7 +27381,7 @@
       "askPrompt": "选择要打开的设备",
       "firstUse": "选择第一台设备。Adehone 会记住在此计算机上成功选择的设备",
       "missingOnServer": "已保存的设备已不在 {{host}} 上，请选择其他设备",
-      "firstUseOnServer": "首次使用时，请选择一台设备。Orca 会记住你在 {{host}} 上成功连接的设备"
+      "firstUseOnServer": "首次使用时，请选择一台设备。Adehone 会记住你在 {{host}} 上成功连接的设备"
     },
     "picker": {
       "choose": "选择模拟器",
@@ -29621,7 +29621,7 @@
       "deliveryUnconfirmed": "投递未确认",
       "starting": "正在启动…",
       "notStarted": "尚未启动",
-      "renameThreadNeedsHostUpdate": "需要先更新 {{host}} 上的 Orca，才能重命名话题",
+      "renameThreadNeedsHostUpdate": "需要先更新 {{host}} 上的 Adehone，才能重命名话题",
       "pickLocalBot": "请选择此电脑上的 bot"
     },
     "settingsView": {

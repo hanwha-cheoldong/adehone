@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "Bu oturum açma işlemini başlatan cihaz yanıt vermeyi bıraktı.",
         "superseded": "Bu sunucudaki bir hesap değişikliği oturum açma işlemini durdurdu. Yeniden başlatın.",
-        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Orca'yı güncelleyin, ardından tekrar deneyin.",
+        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Adehone'yı güncelleyin, ardından tekrar deneyin.",
         "failed": "Oturum açılamadı. Yeniden deneyin."
       },
       "starting": "{{host}} üzerinde oturum açma başlatılıyor…",
@@ -188,7 +188,7 @@
       "cameraOff": "Kamera kapalı",
       "allowCameraOrPaste": "Tarama için kameraya izin verin veya kodu yapıştırın.",
       "allowCamera": "Kameraya izin ver",
-      "pointAtCode": "Kamerayı bilgisayarınızdaki Orca'da gösterilen koda yöneltin",
+      "pointAtCode": "Kamerayı bilgisayarınızdaki Adehone'da gösterilen koda yöneltin",
       "scanCode": "Kodu tara",
       "downloadCodeScanned": "Bu indirme kodu. Bilgisayarınızda Ayarlar → Mobil bölümündeki eşleştirme kodunu tarayın."
     },
@@ -946,7 +946,7 @@
       "pasteHint": "Tarayıcı yüklenmeyen bir sayfaya yönlendiğinde adresi kopyalayıp buraya yapıştırın.",
       "manage": "MCP sunucularını yönet",
       "stillFailing": "Yeniden bağlandıktan sonra hâlâ başarısız.",
-      "needsNewerOrca": "MCP sunucularını burada yönetmek için {{host}} üzerindeki Orca'yı güncelleyin."
+      "needsNewerOrca": "MCP sunucularını burada yönetmek için {{host}} üzerindeki Adehone'yı güncelleyin."
     },
     "restartNote": {
       "continued": "Adehone, yeniden başlatmanın ardından bu ajandan devam etmesini istedi. İsteminiz yeniden gönderilmedi.",
@@ -2056,7 +2056,7 @@
         "reconnecting": "Yeniden bağlanılıyor",
         "authFailed": "Yeniden eşleştirme gerekiyor"
       },
-      "sendReport": "Raporu Orca'ya gönder",
+      "sendReport": "Raporu Adehone'ya gönder",
       "sendHint": "Gizlendi: Terminal içeriği veya kimlik bilgileri hiçbir zaman eklenmez.",
       "connectionLog": "Bağlantı günlüğü",
       "pickComputer": "{{name}} için bağlantı günlüğü; bilgisayar seçin",
@@ -2102,7 +2102,7 @@
       "windowsFirewall": "Windows: Defender Firewall → Allow app — Adehone'yı Private ağlarda etkinleştirin.",
       "notificationsIssue": "Bildirimler gelmiyor",
       "wifiIssue": "Aynı Wi-Fi ağına bağlı değil",
-      "desktopIssue": "Orca bilgisayarda çalışmıyor",
+      "desktopIssue": "Adehone bilgisayarda çalışmıyor",
       "timeoutIssue": "Bağlantı zaman aşımına uğruyor",
       "tailscaleIssue": "Tailscale bilgisayara ulaşamıyor",
       "vpnIssue": "Başka bir VPN açık",
@@ -2302,7 +2302,7 @@
       "share": "Paylaş",
       "shareFailed": "{{name}} paylaşılamadı",
       "shareTooLarge": "256 MB’tan büyük dosyalar telefondan paylaşılamaz",
-      "shareHostOutdated": "Dosya paylaşmak için bu çalışma alanının çalıştığı yerde Orca’yı güncelleyin",
+      "shareHostOutdated": "Dosya paylaşmak için bu çalışma alanının çalıştığı yerde Adehone’yı güncelleyin",
       "uploadHere": "Buraya yükle",
       "uploadFiles": "Dosya yükle",
       "noFreeCopyName": "{{name}} kopyası için boş ad yok"
@@ -2434,7 +2434,7 @@
     },
     "emptyState": {
       "connectComputer": "Bilgisayarınızı bağlayın",
-      "openSettingsMobile": "Bilgisayarınızda Orca'yı açın, ardından Ayarlar → Mobil bölümüne gidin."
+      "openSettingsMobile": "Bilgisayarınızda Adehone'yı açın, ardından Ayarlar → Mobil bölümüne gidin."
     },
     "automationsTab": {
       "connectDesktop": "Otomasyonları görüntülemek ve çalıştırmak için {{desktop}} ile bağlantı kurun.",
@@ -2551,7 +2551,7 @@
       "computerNotFound": "Bu bilgisayar bu telefonda bulunmuyor.",
       "editComputer": "Sunucuyu düzenle",
       "removeComputer": "Sunucuyu kaldır",
-      "updateStepsDesktop": "Bilgisayarda Orca'yı açın ve güncellemeleri denetleyin.",
+      "updateStepsDesktop": "Bilgisayarda Adehone'yı açın ve güncellemeleri denetleyin.",
       "computerRemoved": "Bu sunucu bu telefondan kaldırıldı.",
       "couldNotLoad": "Sunucu yüklenemedi.",
       "couldNotSave": "Sunucu kaydedilemedi.",
@@ -2576,17 +2576,17 @@
       "title": "Güncellemeler",
       "updateAll": "Tümünü güncelle",
       "doneNote": "Güncellenen satırlar, bu ekranı bir sonraki açışınızda listeden kalkar.",
-      "orca": "Orca",
+      "orca": "Adehone",
       "updatingTo": "{{version}} sürümüne güncelleniyor…",
       "hide": "Gizle",
       "version": "Sürüm",
-      "updateOrca": "Orca'yı güncelle",
-      "restarting": "{{host}} üzerinde Orca yeniden başlatılıyor…",
+      "updateOrca": "Adehone'yı güncelle",
+      "restarting": "{{host}} üzerinde Adehone yeniden başlatılıyor…",
       "notBack": "{{host}} henüz yeniden bağlanmadı",
       "mayStillInstall": "Kurulum hâlâ sürüyor olabilir.",
       "checkAgain": "Yeniden kontrol et",
       "couldntUpdate": "Güncellenemedi",
-      "restartOrca": "Orca'yı yeniden başlat",
+      "restartOrca": "Adehone'yı yeniden başlat",
       "downloading": "İndiriliyor",
       "percent": "%{{percent}}",
       "download": "İndir",
@@ -2596,7 +2596,7 @@
       "failedDownload": "İndirme kesintiye uğradı.",
       "failedTimeout": "Bilgisayar güncellemeyle ilgili yanıt vermeyi bıraktı.",
       "failedOffline": "Bilgisayarla bağlantı kesildi.",
-      "impactUnknown": "Orada nelerin çalıştığı kontrol edilemedi. Orca'nın kendi çalıştırdığı ajanlar ve terminaller duracak.",
+      "impactUnknown": "Orada nelerin çalıştığı kontrol edilemedi. Adehone'nın kendi çalıştırdığı ajanlar ve terminaller duracak.",
       "willRestart": "Yeniden başlatılacaklar",
       "moreRestart": "{{number}} tane daha",
       "sshTerminal": "SSH terminali",
@@ -2606,7 +2606,7 @@
       "upToDate": "Güncel"
     },
     "updateNotice": {
-      "toast": "{{host}} üzerinde daha yeni bir Orca sürümü gerekiyor",
+      "toast": "{{host}} üzerinde daha yeni bir Adehone sürümü gerekiyor",
       "update": "Güncelle",
       "howToUpdate": "Nasıl güncellenir",
       "title": "{{host}} üzerindeki Adehone'yı güncelle"
@@ -2769,7 +2769,7 @@
       "hostNotFound": "Sunucu bulunamadı"
     },
     "serverOwnPairing": {
-      "updateDesktop": "{{server}} erişilebilir kalsın diye {{desktop}} üzerindeki Orca'yı güncelleyin.",
+      "updateDesktop": "{{server}} erişilebilir kalsın diye {{desktop}} üzerindeki Adehone'yı güncelleyin.",
       "failed": "{{server}} ile bağlantı kurulamadı. {{desktop}} uyanıkken yeniden deneyin.",
       "thisServer": "Bu sunucu",
       "keepReachable": "{{server}} erişilebilir kalsın",
@@ -2844,7 +2844,7 @@
       "skipNotifications": "Bildirimleri şimdilik atla",
       "useChatUi": "Sohbet Arayüzünü kullan",
       "sessionViewLine": "Bunu istediğiniz zaman Ayarlar → Sohbet arayüzü bölümünden değiştirebilirsiniz.",
-      "notificationsLine": "Orca'nın anlık bildirim hizmeti, bilgisayarınız boştayken bir ajan işi bitirdiğinde veya size ihtiyaç duyduğunda bu telefonu bilgilendirir."
+      "notificationsLine": "Adehone'nın anlık bildirim hizmeti, bilgisayarınız boştayken bir ajan işi bitirdiğinde veya size ihtiyaç duyduğunda bu telefonu bilgilendirir."
     }
   },
   "pullRequest": {
@@ -4144,11 +4144,11 @@
       "failed": "Sohbette devam edilemedi. {{detail}}",
       "failedAfterClose": "Sohbette devam edilemedi. {{detail}} Konuşma Ajan Geçmişi'nde.",
       "otherJob": "Bu terminalde {{process}} çalışıyor. Kapatın, ardından sohbette devam edin.",
-      "terminalChanged": "Orca kontrol ederken bu terminal değişti. Tekrar deneyin.",
+      "terminalChanged": "Adehone kontrol ederken bu terminal değişti. Tekrar deneyin.",
       "tryAgain": "Tekrar deneyin.",
       "unavailable": "{{agent}} sohbetleri bu bilgisayarda kullanılamıyor.",
-      "uncheckable": "Orca bu terminalde neyin çalıştığını kontrol edemedi. Tekrar deneyin.",
-      "unconfirmed": "Orca sohbetin açıldığını doğrulayamadı. Tekrar denemeden önce sekmelerinizi kontrol edin."
+      "uncheckable": "Adehone bu terminalde neyin çalıştığını kontrol edemedi. Tekrar deneyin.",
+      "unconfirmed": "Adehone sohbetin açıldığını doğrulayamadı. Tekrar denemeden önce sekmelerinizi kontrol edin."
     }
   },
   "settings": {
@@ -5219,7 +5219,7 @@
       "status": "Durum",
       "type": "Tür",
       "workspaceCreationRequirement": "Çalışma alanları yalnızca GitHub sorunlarından ve pull request'lerinden oluşturulabilir.",
-      "notInOrca": "Orca'da değil",
+      "notInOrca": "Adehone'da değil",
       "cloneTo": "{{host}} üzerine klonla",
       "chooseItsFolder": "Klasörünü seç…"
     },
@@ -5477,7 +5477,7 @@
       "storageHint": "Belirtecin bu ana bilgisayarda saklanır, işletim sistemi destekliyorsa şifrelenir.",
       "createToken": "API belirteci oluştur",
       "failed": "Bağlantı başarısız",
-      "serverNeedsUpdate": "Bu sunucunun önce Orca güncellemesi alması gerekiyor. Bunun yerine Jira’yı Orca masaüstünden bağla."
+      "serverNeedsUpdate": "Bu sunucunun önce Adehone güncellemesi alması gerekiyor. Bunun yerine Jira’yı Adehone masaüstünden bağla."
     },
     "github": {
       "needsNewerOrca": "GitHub öğelerini düzenlemek için daha yeni bir sürüm gerekiyor.",
@@ -5594,7 +5594,7 @@
       "empty": "Çalışma alanı yok",
       "loadFailed": "Bu sunucudan çalışma alanları yüklenemedi",
       "pairingRefused": "Eşleştirme reddedildi",
-      "pairAgain": "Bilgisayarınızdaki Orca'dan yeniden eşleştirin.",
+      "pairAgain": "Bilgisayarınızdaki Adehone'dan yeniden eşleştirin.",
       "clearFilters": "Filtreleri temizle",
       "noFilterMatches": "Filtrelerle eşleşen çalışma alanı yok",
       "reopen": "Güncellemek için yeniden açın",
@@ -8182,7 +8182,7 @@
       "groupRemoteUnreachableRetry": "{{host}} cihazına ulaşılamadı. {{detail}} Yeniden denemek için tekrar gönderin.",
       "composioKeyCantCreateSessions": "Bu Composio anahtarı oturum oluşturamıyor. {{permission}} izni gerekir.",
       "composioKeyNeedsPermission": "Bu Composio anahtarında bir izin eksik. {{permission}} izni gerekir.",
-      "composioKeyMissingPermission": "Bu Composio anahtarında Orca'nın ihtiyaç duyduğu bir izin eksik."
+      "composioKeyMissingPermission": "Bu Composio anahtarında Adehone'nın ihtiyaç duyduğu bir izin eksik."
     },
     "pairedServers": {
       "heading": "Eşleştirilmiş sunucular",
@@ -8715,8 +8715,8 @@
     "signIn": "Oturum aç",
     "projectsOnly": "Yalnızca {{projects}}",
     "moreFor": "{{name}} için diğer işlemler",
-    "moveToOrca": "Orca'ya taşı",
-    "copyToOrca": "Orca'ya kopyala",
+    "moveToOrca": "Adehone'ya taşı",
+    "copyToOrca": "Adehone'ya kopyala",
     "signInAgain": "Yeniden oturum aç",
     "signOut": "Oturumu kapat",
     "workspaces": "Çalışma alanları",
@@ -8749,14 +8749,14 @@
     "restartSessions": "{{count}} oturumu yeniden başlat",
     "restarted": "{{count}} oturum yeniden başlatıldı",
     "agentFileTitle": "{{server}}, {{agent}} için açılsın mı?",
-    "agentFileMessage": "Orca, MCP sunucularınızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
-    "agentFilesMessage": "Orca, MCP sunucularınızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFileMessage": "Adehone, MCP sunucularınızı {{agent}} ajanının ayar dosyasında ({{file}}) tutacak. Kendi girdileriniz olduğu gibi kalır.",
+    "agentFilesMessage": "Adehone, MCP sunucularınızı bu ajanların ayar dosyalarında tutacak. Kendi girdileriniz olduğu gibi kalır.",
     "allow": "İzin ver",
     "removeTitle": "{{name}} kaldırılsın mı?",
     "removeMessageSavedData": "Bu sunucuyu kullanan oturumlar erişimi hemen kaybedebilir. Bu işlem, bu sunucu için kaydedilmiş üstbilgileri, ortam değişkenlerini veya oturum açma bilgilerini silebilir. Bu durumda erişimi geri almak için bunları yeniden girmeniz veya yeniden oturum açmanız gerekebilir.",
     "remove": "Kaldır",
-    "moveTitle": "{{name}}, Orca'ya taşınsın mı?",
-    "moveMessage": "Orca bunu {{agents}} ayarlarından kaldırır ve bir yedeğini saklar.",
+    "moveTitle": "{{name}}, Adehone'ya taşınsın mı?",
+    "moveMessage": "Adehone bunu {{agents}} ayarlarından kaldırır ve bir yedeğini saklar.",
     "move": "Taşı",
     "workspacesCount": "{{count}} çalışma alanı",
     "workspacesAllButCount": "{{count}} hariç tümü",

@@ -3136,10 +3136,10 @@
         "folderWorkspaceRemoved": "Klasör çalışma alanı kaldırıldı.",
         "notLocatedNamed": "Adehone, {{agent}} ajanının nerede çalıştığını bulamadığı için ajanı açamıyor.",
         "notLocated": "Adehone, bu ajanın nerede çalıştığını bulamadığı için ajanı açamıyor.",
-        "pairedServerUnpaired": "{{agent}}, bu Orca'nın artık eşleşmiş olmadığı bir bilgisayarda çalışıyor; bu nedenle açılamıyor.",
-        "pairedServerUnreachable": "{{agent}} açılamadı: Orca, {{server}} sunucusuna ulaşamadı.",
+        "pairedServerUnpaired": "{{agent}}, bu Adehone'nın artık eşleşmiş olmadığı bir bilgisayarda çalışıyor; bu nedenle açılamıyor.",
+        "pairedServerUnreachable": "{{agent}} açılamadı: Adehone, {{server}} sunucusuna ulaşamadı.",
         "pairedServerGone": "{{agent}} artık {{server}} üzerinde çalışmıyor.",
-        "pairedServerElsewhere": "{{agent}}, bu bilgisayarla değil, {{server}} ile eşleştirilmiş bir bilgisayarda çalışıyor; bu nedenle Orca onu burada açamıyor.",
+        "pairedServerElsewhere": "{{agent}}, bu bilgisayarla değil, {{server}} ile eşleştirilmiş bir bilgisayarda çalışıyor; bu nedenle Adehone onu burada açamıyor.",
         "thisAgent": "Bu ajan",
         "theAgent": "Ajan",
         "chatStillStarting": "Sohbet hâlâ başlatılıyor. Birazdan tekrar deneyin.",
@@ -3297,7 +3297,7 @@
         "runtime": {
           "emulatorRuntimeAttach": {
             "serverAndroid": "{{host}} üzerindeki Android emülatörleri henüz desteklenmiyor. Bir iOS simülatörü seçin.",
-            "updateServer": "{{host}} üzerindeki simülatör burada gösterilemedi. {{host}} üzerindeki Orca'yı güncelleyip yeniden deneyin."
+            "updateServer": "{{host}} üzerindeki simülatör burada gösterilemedi. {{host}} üzerindeki Adehone'yı güncelleyip yeniden deneyin."
           },
           "emulatorRuntimeTarget": {
             "ambiguousOwner": "Bu çalışma alanını hangi bilgisayarın çalıştırdığı belirlenemedi. Yeniden açıp tekrar deneyin."
@@ -8801,7 +8801,7 @@
         },
         "wslHostRemoval": {
           "keptForOthers": "Bu Adehone’dan kaldırıldı. Ana bilgisayar {{value0}} için çalışmaya devam ediyor.",
-          "forgotten": "Ana makine, sunucusu durdurulmadan Orca'dan kaldırıldı; sunucu dağıtım içinde hâlâ çalışıyor olabilir: {{value0}}",
+          "forgotten": "Ana makine, sunucusu durdurulmadan Adehone'dan kaldırıldı; sunucu dağıtım içinde hâlâ çalışıyor olabilir: {{value0}}",
           "partial": "Ana makine kaldırıldı ancak dağıtım içinde hâlâ çalışan bir şey var: {{value0}}",
           "pending": "Adehone ana makineyi henüz kaldırmadı: {{value0}} Tekrar denemek için yeniden kaldırın; Adehone, ana makinenin sunucusunu yine durduramazsa ana makineyi her durumda kaldırır. Ya da tutmak için bağlanın.",
           "unavailable": "Bu bilgisayarda WSL sunucuları kullanılamıyor."
@@ -13542,10 +13542,10 @@
           "restarting": "Yeniden başlatılıyor…",
           "updated": "Güncellendi",
           "failed": "Güncelleme başarısız oldu",
-          "nodeServerHelp": "Uzaktan güncellemeler kapalı: Bu sunucu Orca'yı, Orca'nın Node sunucusu (orcad) gibi yerleşik güncelleyicisi olmadan çalıştırıyor. Sunucuya yeni Orca sürümünü kurun, ardından orca serve komutunu yeniden başlatın.",
-          "updaterNotStartedHelp": "Uzaktan güncellemeler kapalı: Bu sunucudaki Orca güncelleyicisini başlatmadı. Orca'yı orada yeniden başlatıp tekrar kontrol edin ya da sunucuda güncelleyin.",
-          "headlessServeHelp": "Uzaktan güncellemeler kapalı: Bu sunucu orca serve komutunu bir güncelleme denetleyicisi olmadan çalıştırıyor, bu yüzden kendini yeni bir sürümle yeniden başlatamıyor. Orca'yı sunucuda güncelleyin, ardından hizmetini yeniden başlatın.",
-          "systemPackageHelp": "Uzaktan güncellemeler kapalı: Bu sunucudaki Orca, onu güncellemesi gereken bir sistem paketi veya başka bir yükleyiciyle kuruldu. Kurulduğu şekilde güncelleyin, örneğin .deb veya .rpm için apt ya da dnf ile.",
+          "nodeServerHelp": "Uzaktan güncellemeler kapalı: Bu sunucu Adehone'yı, Adehone'nın Node sunucusu (orcad) gibi yerleşik güncelleyicisi olmadan çalıştırıyor. Sunucuya yeni Adehone sürümünü kurun, ardından orca serve komutunu yeniden başlatın.",
+          "updaterNotStartedHelp": "Uzaktan güncellemeler kapalı: Bu sunucudaki Adehone güncelleyicisini başlatmadı. Adehone'yı orada yeniden başlatıp tekrar kontrol edin ya da sunucuda güncelleyin.",
+          "headlessServeHelp": "Uzaktan güncellemeler kapalı: Bu sunucu orca serve komutunu bir güncelleme denetleyicisi olmadan çalıştırıyor, bu yüzden kendini yeni bir sürümle yeniden başlatamıyor. Adehone'yı sunucuda güncelleyin, ardından hizmetini yeniden başlatın.",
+          "systemPackageHelp": "Uzaktan güncellemeler kapalı: Bu sunucudaki Adehone, onu güncellemesi gereken bir sistem paketi veya başka bir yükleyiciyle kuruldu. Kurulduğu şekilde güncelleyin, örneğin .deb veya .rpm için apt ya da dnf ile.",
           "devBuildHelp": "Uzaktan güncellemeler kapalı: Bu sunucu bir geliştirme derlemesi çalıştırıyor. Kaynak kodu kopyasından güncelleyin.",
           "legacyHelp": "Bu sunucu uzaktan güncellenemiyor. Sunucunun ana makinesinde Adehone'yı güncelleyin.",
           "managedOverSshHelp": "Bu masaüstü uygulaması bu sunucuyu SSH üzerinden günceller. Uzak Adehone sunucuları bölümünde sunucunun satırındaki Güncelle seçeneğini kullanın."
@@ -13597,8 +13597,8 @@
             "appearanceWrite": "Masaüstü uygulaması, düzenleyici ve terminal renklerini yayımla ve seç",
             "workspaceCreate": "Projelerinizde yerel olarak ve SSH üzerinden çalışma alanları (yeni Git branch'leri ve worktree'leri) oluşturur; projenin kurulum betiği ayarlarında belirtildiği şekilde çalışır",
             "automationRead": "Otomasyonlarınızın adlarını, istemlerini, ajanlarını, projelerini, çalışma alanlarını ve zamanlamalarını okur",
-            "automationWrite": "Eklenti çalışmıyorken bile projelerinizde zamanlanmış ajanlar başlatan otomasyonlar oluşturur, bunları değiştirir veya siler (Orca, eklentinin oluşturmadığı otomasyonlarda ve ek ajan ayarlarına sahip bir otomasyonun çalıştıracağı şeyi değiştirmeden önce size sorar)",
-            "historyRead": "Bu bilgisayarda Orca'nın desteklediği kodlama ajanlarının geçmiş dosyalarından geçmiş ajan oturumlarınızın listesini okur; Windows'ta çalışan WSL dağıtımları buna dahildir (SSH veya diğer makineler, Antigravity IDE konuşmaları ve alt ajan dökümleri dahil değildir): her oturumun başlığı (çoğunlukla ilk iletinin başlangıcı), ajanı, çalışma alanı, branch'i, zamanları ve ileti ile token sayıları; konuşmanın kendisini hiçbir zaman okumaz"
+            "automationWrite": "Eklenti çalışmıyorken bile projelerinizde zamanlanmış ajanlar başlatan otomasyonlar oluşturur, bunları değiştirir veya siler (Adehone, eklentinin oluşturmadığı otomasyonlarda ve ek ajan ayarlarına sahip bir otomasyonun çalıştıracağı şeyi değiştirmeden önce size sorar)",
+            "historyRead": "Bu bilgisayarda Adehone'nın desteklediği kodlama ajanlarının geçmiş dosyalarından geçmiş ajan oturumlarınızın listesini okur; Windows'ta çalışan WSL dağıtımları buna dahildir (SSH veya diğer makineler, Antigravity IDE konuşmaları ve alt ajan dökümleri dahil değildir): her oturumun başlığı (çoğunlukla ilk iletinin başlangıcı), ajanı, çalışma alanı, branch'i, zamanları ve ileti ile token sayıları; konuşmanın kendisini hiçbir zaman okumaz"
           },
           "decisionFailed": "İzin kararı kaydedilemedi. Tekrar deneyin.",
           "fullAccessWarning": "Tam erişim: normal bir program gibi çalışır; dosyalarınızı okuyabilir, kayıtlı oturum bilgilerinizi ve SSH anahtarlarınızı kullanabilir, ağı kullanabilir, başka programlar çalıştırabilir ve terminalleriniz ile ajanlarınız dahil Adehone'yı kontrol edebilir.",
@@ -14138,7 +14138,7 @@
               "statusLoadFailed": "Kaydedilen bir Bitbucket kimlik bilgisi kontrol edilemedi.",
               "replaceCredentials": "Kimlik bilgilerini yönet",
               "credentialName": "Bitbucket kimlik bilginiz",
-              "storedCredentialRemote": "Seçili sunucudaki Orca'da kaydedildi. Ayarlandığında o sunucudaki ORCA_BITBUCKET_* ortam değişkenleri önceliklidir.",
+              "storedCredentialRemote": "Seçili sunucudaki Adehone'da kaydedildi. Ayarlandığında o sunucudaki ORCA_BITBUCKET_* ortam değişkenleri önceliklidir.",
               "account_scope_prefix": "Hesap kapsamı",
               "scopeFollowsWorkspace": "Açık çalışma alanını çalıştıran ana makinede kontrol edilir. Burada kaydedilen kimlik bilgileri o ana makinede saklanır."
             }
@@ -14315,11 +14315,11 @@
             "failed": "Adehone bu işlemi sunucuda tamamlayamadı. Yeniden deneyin.",
             "defaultServer": "Tamamlanamadı: bu sunucu yeni projeler için varsayılan ana makine. Durdurmadan önce Yeni projelerin açılacağı yer bölümünden başka bir ana makine seçin.",
             "wslMoveRunning": "Tamamlanamadı: bu sunucuya bir proje taşınıyor. Taşıma bittiğinde Adehone sunucuyu günceller.",
-            "recoveryRequired": "Tamamlanamadı: yarıda kesilen bir güncelleme veya durdurma işlemi bu ana makineyi kilitliyor. Orca sunuyorsa Kurtar veya Durdurmayı iptal et seçeneğini kullanın, ardından yeniden deneyin.",
-            "snapshotSpace": "Tamamlanamadı: bu ana makinede Orca'nın güncellemeden önce aldığı kopya için yer yok. Ana makinede yer açın, ardından yeniden deneyin.",
-            "policyRefused": "Tamamlanamadı: Orca bu derlemeyi bu ana makinede etkinleştirmeyecek. Ana makineyi kontrol edip yeniden güncelleyin ya da onu en son daha yeni bir Orca sürümü çalıştırdıysa önce Orca'yı güncelleyin.",
-            "hostNewer": "Tamamlanamadı: bu ana makinedeki sunucuyu en son daha yeni bir Orca sürümü çalıştırdı. Orca'yı güncelleyin, ardından yeniden deneyin.",
-            "preflightFailed": "Tamamlanamadı: yeni Orca sunucusu bu ana makinedeki başlatma denetiminden geçemedi, bu yüzden Orca ana makineyi olduğu gibi bıraktı."
+            "recoveryRequired": "Tamamlanamadı: yarıda kesilen bir güncelleme veya durdurma işlemi bu ana makineyi kilitliyor. Adehone sunuyorsa Kurtar veya Durdurmayı iptal et seçeneğini kullanın, ardından yeniden deneyin.",
+            "snapshotSpace": "Tamamlanamadı: bu ana makinede Adehone'nın güncellemeden önce aldığı kopya için yer yok. Ana makinede yer açın, ardından yeniden deneyin.",
+            "policyRefused": "Tamamlanamadı: Adehone bu derlemeyi bu ana makinede etkinleştirmeyecek. Ana makineyi kontrol edip yeniden güncelleyin ya da onu en son daha yeni bir Adehone sürümü çalıştırdıysa önce Adehone'yı güncelleyin.",
+            "hostNewer": "Tamamlanamadı: bu ana makinedeki sunucuyu en son daha yeni bir Adehone sürümü çalıştırdı. Adehone'yı güncelleyin, ardından yeniden deneyin.",
+            "preflightFailed": "Tamamlanamadı: yeni Adehone sunucusu bu ana makinedeki başlatma denetiminden geçemedi, bu yüzden Adehone ana makineyi olduğu gibi bıraktı."
           },
           "reassurance": "Her ana makinede çalışır ve kendi SSH bağlantınız üzerinden erişilir. Kodunuz ve dosyalarınız bulundukları yerde kalır. Ana makineye yalnızca Adehone'nın proje, sekme ve terminal listesi taşınır."
         },
@@ -15300,7 +15300,7 @@
             "gitlabMoreActions": "Diğer MR işlemleri",
             "gitlabLinkAnother": "Başka bir MR bağla",
             "reviewUpdatedAt": "{{review}} {{time}} güncellendi",
-            "5c1e8f0a7d": "Bir ajan başlatmadan önce istemi gözden geçirin. İstem iletildikten sonra Orca, sunucudaki seçili yorum dizilerini çözüldü olarak işaretler.",
+            "5c1e8f0a7d": "Bir ajan başlatmadan önce istemi gözden geçirin. İstem iletildikten sonra Adehone, sunucudaki seçili yorum dizilerini çözüldü olarak işaretler.",
             "3b7d0e95c2": "Ajan başlatıldı. Çözülen yorum dizisi: {{value0}}, başarısız: {{value1}}.{{value2}}",
             "9e41c7a6d8": "Ajan başlatıldı. Çözülen yorum dizisi: {{value0}}.",
             "6f2a8d13b4": "Ajan başlatıldı.",
@@ -21068,7 +21068,7 @@
         "resolveConflictNeedsNewerHost": "Çakışmaları çözmek için bu ana makinede daha yeni bir Adehone sürümü gerekir. Bu ana makinedeki Adehone’yı güncelleyin."
       },
       "bitbucket": {
-        "credentialsNeedNewerServer": "Bitbucket kimlik bilgilerini uzak Orca sunucusuna kaydetmek için sunucuyu güncelleyin."
+        "credentialsNeedNewerServer": "Bitbucket kimlik bilgilerini uzak Adehone sunucusuna kaydetmek için sunucuyu güncelleyin."
       },
       "remoteTerminal": {
         "connectionClosed": "Uzak çalışma ortamının bağlantısı kapandı.",
@@ -22297,7 +22297,7 @@
       "thoughtForDuration": "{{duration}} boyunca düşündü",
       "explicitChatWsl": "Sohbet WSL'de kullanılamıyor. Ajanı bir terminalde açın.",
       "explicitChatSsh": "Sohbet SSH üzerinden kullanılamıyor. Ajanı bir terminalde açın.",
-      "explicitChatWorkspaceAccess": "Orca'nın bu çalışma alanı klasörünü açma izni yok. Klasörün izinlerini kontrol edip yeniden deneyin.",
+      "explicitChatWorkspaceAccess": "Adehone'nın bu çalışma alanı klasörünü açma izni yok. Klasörün izinlerini kontrol edip yeniden deneyin.",
       "explicitChatUnavailable": "Bu çalışma alanı sohbeti çalıştıramıyor. Ajan kurulumunu kontrol edin veya ajanı bir terminalde açın.",
       "structuredSessionHostDeclined": "{{value0}} bir terminalde açıldı",
       "structuredSessionTerminalNotVisible": "Adehone, {{value0}} öğesini terminalde açtı ancak başlatma tamamlandığında burada gösteremedi. Sohbet taslağınız korundu.",
@@ -25767,11 +25767,11 @@
       "agyNotInstalled": "Bu ana makinede yüklü değil.",
       "agyInstallLink": "Google'ın yükleyicisiyle yükleyin",
       "switchSessions": {
-        "bodyFresh": "1 Antigravity oturumu hâlâ {{previous}} ile çalışıyor. Orca bu oturumun konuşmasını bilmediği için yeniden başlatma, {{next}} ile yeni bir konuşma başlatır. Meşgul bir oturum yaptığı işi keser ve hemen yeniden başlar.",
+        "bodyFresh": "1 Antigravity oturumu hâlâ {{previous}} ile çalışıyor. Adehone bu oturumun konuşmasını bilmediği için yeniden başlatma, {{next}} ile yeni bir konuşma başlatır. Meşgul bir oturum yaptığı işi keser ve hemen yeniden başlar.",
         "body_one": "{{count}} Antigravity oturumu hâlâ {{previous}} ile çalışıyor. Yeniden başlatma, konuşmayı {{next}} ile sürdürür. Meşgul oturumlar yaptıkları işi keser ve hemen yeniden başlar.",
         "body_other": "{{count}} Antigravity oturumu hâlâ {{previous}} ile çalışıyor. Yeniden başlatma, her konuşmayı {{next}} ile sürdürür. Meşgul oturumlar yaptıkları işi keser ve hemen yeniden başlar.",
-        "bodyFreshCount_one": "Bunlardan {{count}} tanesi yeni bir konuşma başlatır çünkü Orca o oturumun hangi konuşmaya ait olduğunu bilmiyor.",
-        "bodyFreshCount_other": "Orca hangi konuşmalarda olduklarını bilmediği için bunlardan {{count}} tanesi yeni konuşma başlatır.",
+        "bodyFreshCount_one": "Bunlardan {{count}} tanesi yeni bir konuşma başlatır çünkü Adehone o oturumun hangi konuşmaya ait olduğunu bilmiyor.",
+        "bodyFreshCount_other": "Adehone hangi konuşmalarda olduklarını bilmediği için bunlardan {{count}} tanesi yeni konuşma başlatır.",
         "reviewBody_one": "{{count}} Antigravity oturumu şu hesaba taşınmadı: {{next}}.",
         "reviewBody_other": "{{count}} Antigravity oturumu şu hesaba taşınmadı: {{next}}.",
         "listLabel": "Yeniden başlatılacak Antigravity oturumları",
@@ -25784,10 +25784,10 @@
         "strandedOne": "1 Antigravity oturumu hâlâ {{previous}} ile çalışıyor olabilir. Geçirmek için kendiniz yeniden başlatın.",
         "strandedOther": "{{count}} Antigravity oturumu hâlâ {{previous}} ile çalışıyor olabilir. Geçirmek için kendiniz yeniden başlatın.",
         "settingTitle": "Terminallerde agy çalışırken hesap değiştirdiğinizde",
-        "settingDescription": "Yeniden başlatma, her terminal konuşmasını yeni hesapta sürdürür; Orca konuşmayı bilmiyorsa yeni bir konuşma başlatır. Meşgul oturumlar yaptıkları işi keser.",
+        "settingDescription": "Yeniden başlatma, her terminal konuşmasını yeni hesapta sürdürür; Adehone konuşmayı bilmiyorsa yeni bir konuşma başlatır. Meşgul oturumlar yaptıkları işi keser.",
         "unsavedLogin": "agy'nin önceki hesabı",
-        "freshRestarts_one": "{{count}} oturum yeni bir konuşma başlatır çünkü Orca o oturumun hangi konuşmaya ait olduğunu bilmiyor.",
-        "freshRestarts_other": "Orca hangi konuşmalarda olduklarını bilmediği için {{count}} oturum yeni konuşma başlatır."
+        "freshRestarts_one": "{{count}} oturum yeni bir konuşma başlatır çünkü Adehone o oturumun hangi konuşmaya ait olduğunu bilmiyor.",
+        "freshRestarts_other": "Adehone hangi konuşmalarda olduklarını bilmediği için {{count}} oturum yeni konuşma başlatır."
       }
     },
     "claude": {
@@ -25900,7 +25900,7 @@
       "errors": {
         "ownerSilent": "Bu oturum açma işlemini başlatan cihaz yanıt vermeyi bıraktı.",
         "superseded": "Bu sunucudaki bir hesap değişikliği oturum açma işlemini durdurdu. Yeniden başlatın.",
-        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Orca'yı güncelleyin, ardından tekrar deneyin.",
+        "noPrompt": "Sunucudaki oturum açma komutu bir dakika içinde oturum açma bağlantısı göstermedi. Sunucudaki Adehone'yı güncelleyin, ardından tekrar deneyin.",
         "failed": "Oturum açılamadı. Yeniden deneyin."
       }
     },
@@ -26985,7 +26985,7 @@
       "invalidPairingCode": "Geçersiz eşleştirme kodu. orca://pair?... biçiminde bir URL veya salt eşleştirme verisi bekleniyor.",
       "selfPairingCode": "Bu eşleştirme kodu bu Adehone örneğinin kendisi içindir. Kodu diğer bilgisayarda oluşturun.",
       "managedDeployment": "Adehone bu sunucuyu sizin için bir SSH sunucusunda çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. Hizmetten çıkarmak için `orca environment stop --environment <name> --yes` komutunu çalıştırın ya da Ayarlar > SSH sunucularınızda Adehone bölümünü kullanın; SSH sunucusu artık yoksa `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
-      "wslHostDeployment": "Orca bu sunucuyu sizin için bir WSL dağıtımında çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. WSL ana makinesini Orca'da kaldırın ya da dağıtımıyla iletişim kurmadan kaldırmak için `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
+      "wslHostDeployment": "Adehone bu sunucuyu sizin için bir WSL dağıtımında çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. WSL ana makinesini Adehone'da kaldırın ya da dağıtımıyla iletişim kurmadan kaldırmak için `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
       "sshAccessChangePending": "Bu sunucunun SSH erişimi değişikliği tamamlanamadı. Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Adehone Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden yeniden deneyin veya iptal edin.",
       "sshAccessLinked": "Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Adehone Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden bu sunucunun SSH erişimi bağlantısını kaldırın.",
       "alreadyPairedCloudWorkspace": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Devam ettirildiğinde sunucuyu yeniden eşleştiren bir bulut çalışma alanına ait.",
@@ -27285,7 +27285,7 @@
       "deferred": "{{distro}} ana makinesine taşıma tamamlanıyor: bazı terminaller hâlâ meşgul.",
       "stuck": "{{distro}} ana makinesine yapılan önceki bir taşıma henüz tamamen sonuçlanmadı.",
       "declined": "Bu projeleri bu bilgisayara geri getirdiğiniz için taşıma duraklatıldı.",
-      "stateLost": "Orca, {{distro}} için önceki seçiminizi kaybettiğinden bu projeleri kendiliğinden taşımayacak.",
+      "stateLost": "Adehone, {{distro}} için önceki seçiminizi kaybettiğinden bu projeleri kendiliğinden taşımayacak.",
       "doneToast": "Projeler {{distro}} ana makinesine taşındı",
       "terminalGone": "Bu terminal artık bu pencerede açık değil. Yenilemek için yeniden kontrol edin.",
       "blocker": "{{title}}. {{hint}}",
@@ -27692,7 +27692,7 @@
       "askPrompt": "Açılacak bir cihaz seçin.",
       "firstUse": "İlk cihazınızı seçin. Adehone bu bilgisayarda başarılı seçimleri hatırlar.",
       "missingOnServer": "Kayıtlı cihaz artık {{host}} üzerinde değil. Başka bir cihaz seçin.",
-      "firstUseOnServer": "İlk cihazınızı seçin. Orca {{host}} üzerinde seçip başarıyla bağlandığınız cihazları hatırlar."
+      "firstUseOnServer": "İlk cihazınızı seçin. Adehone {{host}} üzerinde seçip başarıyla bağlandığınız cihazları hatırlar."
     },
     "picker": {
       "starting": "Başlatılıyor",
@@ -29348,7 +29348,7 @@
         "membersCount": "Üye sayısı: {{count}}",
         "noMembers": "Bu grupta bot yok"
       },
-      "renameThreadNeedsHostUpdate": "İleti dizilerini yeniden adlandırmak için {{host}} üzerindeki Orca'yı güncelleyin."
+      "renameThreadNeedsHostUpdate": "İleti dizilerini yeniden adlandırmak için {{host}} üzerindeki Adehone'yı güncelleyin."
     },
     "host": {
       "botWorkspaceUnavailable": "Bu ajanın çalışma alanı şu anda burada kullanılamıyor, bu yüzden sayfa orada açılamıyor.",

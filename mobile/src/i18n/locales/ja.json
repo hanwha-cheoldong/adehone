@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "このサインインを開始したデバイスが応答しなくなりました。",
         "superseded": "このホスト上でアカウントが変更されたため、サインインが中止されました。やり直してください。",
-        "noPrompt": "サーバーのログインコマンドが1分以内にサインインリンクを表示しませんでした。サーバーのOrcaを更新してから、もう一度お試しください。",
+        "noPrompt": "サーバーのログインコマンドが1分以内にサインインリンクを表示しませんでした。サーバーのAdehoneを更新してから、もう一度お試しください。",
         "failed": "サインインに失敗しました。もう一度お試しください。"
       },
       "starting": "{{host}} にサインインを開始しています…",
@@ -72,7 +72,7 @@
       "showDetails": "詳細を表示",
       "loading": "Agent セッションを読み込み中…",
       "showAllAgents": "すべての Agent を表示",
-      "needsNewerOrca": "Agent セッション履歴を使用するには Orca の更新が必要です。",
+      "needsNewerOrca": "Agent セッション履歴を使用するには Adehone の更新が必要です。",
       "missingResumeId": "このセッションには再開用の ID がありません。",
       "noSearchResults": "検索に一致するセッションはありません。",
       "noSessions": "Agent セッションはありません",
@@ -181,14 +181,14 @@
       "pasteCodeMessage": "コンピュータの QR コードの下に表示されているコードをコピーしてください。",
       "pasteCodePlaceholder": "orca://pair?code=... またはコードを貼り付け",
       "pasteCodeTitle": "ペアリングコードを貼り付け",
-      "runtimeAccessLink": "このリンクは別の Orca アプリ用です。コンピュータの「設定」→「モバイル」にあるコードをスキャンするか、サーバーで orca pair --mobile を実行してください。",
+      "runtimeAccessLink": "このリンクは別の Adehone アプリ用です。コンピュータの「設定」→「モバイル」にあるコードをスキャンするか、サーバーで orca pair --mobile を実行してください。",
       "couldNotPair": "ペアリングできませんでした",
       "pasteCode": "コードを貼り付け",
       "retry": "再試行",
       "cameraOff": "カメラがオフです",
       "allowCameraOrPaste": "カメラを許可してスキャンするか、コードを貼り付けてください。",
       "allowCamera": "カメラを許可",
-      "pointAtCode": "コンピュータの Orca に表示されたコードにカメラを向けてください",
+      "pointAtCode": "コンピュータの Adehone に表示されたコードにカメラを向けてください",
       "scanCode": "コードをスキャン",
       "downloadCodeScanned": "これはダウンロード用のコードです。コンピュータの「設定」→「モバイル」にあるペアリングコードをスキャンしてください。"
     },
@@ -214,7 +214,7 @@
       "weightMedium": "中太",
       "fontPickerTitle": "ターミナルのフォント",
       "fontsOnDevice": "このデバイス",
-      "fontsIncluded": "Orca に同梱",
+      "fontsIncluded": "Adehone に同梱",
       "systemMono": "システム等幅",
       "defaultFont": "デフォルト",
       "resetFont": "フォント設定をリセット",
@@ -301,7 +301,7 @@
       "typingFailed": "入力をページに送信できませんでした"
     },
     "stream": {
-      "updateApp": "ここでブラウザのタブをストリーミングするには、Orca アプリを更新してください。",
+      "updateApp": "ここでブラウザのタブをストリーミングするには、Adehone アプリを更新してください。",
       "hostCannotStream": "このホストはブラウザのタブをここにストリーミングできません。",
       "checking": "デスクトップのブラウザストリーミングへの対応を確認しています。",
       "pageUnavailable": "ブラウザのページはまだ利用できません。",
@@ -1026,7 +1026,7 @@
           "guideHere": "ここで案内してもらう",
           "guideBrowser": "ブラウザで案内してもらう",
           "doItNote": "{{bot}} が操作します",
-          "guideHereNote": "Orca であなたが操作します",
+          "guideHereNote": "Adehone であなたが操作します",
           "guideBrowserNote": "ブラウザであなたが操作します"
         },
         "notNow": "後で",
@@ -1053,7 +1053,7 @@
         "connect": {
           "titleAccount": "サインインして {{email}} を接続",
           "title": "サインインして接続",
-          "onComputer": "コンピュータの Orca で Google にサインインしてください。",
+          "onComputer": "コンピュータの Adehone で Google にサインインしてください。",
           "signIn": "Google にサインイン"
         },
         "movedDown": "この続きは下にあります。",
@@ -1063,7 +1063,7 @@
         },
         "copied": "コピーしました。Google 管理者に送信してください。",
         "action": {
-          "onComputer": "「{{action}}」はコンピュータの Orca で行ってください。",
+          "onComputer": "「{{action}}」はコンピュータの Adehone で行ってください。",
           "makeNewKey": "新規キーを作成",
           "importKey": "キーファイルをインポート",
           "allow": "{{services}} を許可",
@@ -1113,7 +1113,7 @@
           },
           "branding": {
             "start": "<b>スタートガイド</b>をクリックしてください。",
-            "name": "アプリ名に <b>Orca</b>、サポートメールにあなたのメールアドレスを指定してください。",
+            "name": "アプリ名に <b>Adehone</b>、サポートメールにあなたのメールアドレスを指定してください。",
             "external": "対象: <b>外部</b>。",
             "internal": "対象: <b>内部</b>。",
             "either": "対象: Gmail アカウントなら<b>外部</b>、仕事用アカウントなら<b>内部</b>。",
@@ -1132,7 +1132,7 @@
           "client": {
             "type": "アプリケーションの種類で<b>デスクトップアプリ</b>を選択し、<b>作成</b>をクリックしてください。",
             "agent": "<b>このクライアントを AI 搭載 Agent に使用する</b>が表示されたら、チェックを入れてください。",
-            "download": "<b>JSON をダウンロード</b>をクリックしてください。キーは Orca が保存します。"
+            "download": "<b>JSON をダウンロード</b>をクリックしてください。キーは Adehone が保存します。"
           }
         },
         "blocker": {
@@ -1140,7 +1140,7 @@
           "stopped": "セットアップを停止しました。",
           "paused": "セットアップは「{{step}}」で一時停止しました。ここまでの内容は保存されています。",
           "yourTurn": "あなたの番です: {{step}}。",
-          "noKey": "Orca には先にアプリのキーが必要です。",
+          "noKey": "Adehone には先にアプリのキーが必要です。",
           "keyGone": "このアプリのキーは使用できなくなりました: Google Cloud で削除されています。",
           "keyOtherProject": "保存されたキーは {{project}} ではなく、プロジェクト {{keyProject}} のものです。",
           "otherAccount": "{{signedIn}} としてサインインしましたが、このセットアップは {{wanted}} 用です。",
@@ -1148,7 +1148,7 @@
           "needsPermission": "あと少しです: {{services}} を許可してください。Google はサービスごとにチェックボックスを表示するので、すべてにチェックを入れてください。",
           "apiOff": "Google Cloud で {{services}} がオフになっています。",
           "adminBlocked": "会社の Google 管理者が {{services}} をブロックしています。",
-          "checkFailed": "Orca は {{services}} を確認できませんでした。"
+          "checkFailed": "Adehone は {{services}} を確認できませんでした。"
         },
         "ownerStep": "3 ステップ中 {{step}} ステップ目",
         "adminRequest": "管理コンソール（セキュリティ › API の制御 › サードパーティ製アプリのアクセスを管理）で、この Google アプリを「信頼できる」に設定してください: {{clientId}}"
@@ -1160,7 +1160,7 @@
         "stayed": "{{app}} に残したもの: {{things}}。{{app}} では何も変更されていません。",
         "unchanged": "{{app}} では何も変更されていません。",
         "paused": "二重に実行されないよう、オートメーションは一時停止しています。{{app}} で古いボットをオフにしてから、オートメーションをオンにしてください。",
-        "soulOnComputer": "ソウルとメモリーはコンピュータの Orca で開いてください。"
+        "soulOnComputer": "ソウルとメモリーはコンピュータの Adehone で開いてください。"
       },
       "importPlan": {
         "comes": "インポートする項目",
@@ -1188,8 +1188,8 @@
         "checkAgain": "再確認",
         "connectTitle": "{{app}} を接続",
         "connecting": "ブラウザでのサインインの完了を待っています",
-        "connectKeyNote": "Composio を開いて {{app}} の API キーを入力します。キーは Orca ではなく Composio が保管します。",
-        "connectNote": "Composio から {{app}} のサインインをブラウザで開きます。このサインイン情報は Orca ではなく Composio が保管します。",
+        "connectKeyNote": "Composio を開いて {{app}} の API キーを入力します。キーは Adehone ではなく Composio が保管します。",
+        "connectNote": "Composio から {{app}} のサインインをブラウザで開きます。このサインイン情報は Adehone ではなく Composio が保管します。",
         "signInOnComposio": "Composio のページで {{app}} にサインインしてください。",
         "openAgain": "もう一度開く",
         "cancel": "キャンセル",
@@ -1199,10 +1199,10 @@
         "byHandPaste": "Composio でプロジェクトの設定を開き、Webhooks を開いて貼り付けてください。",
         "byHandOpen": "Composio を開く",
         "byHandDone": "完了",
-        "byHandDoneNote": "その後、Orca が {{trigger}} をオンにし、Composio の署名シークレットを保存します。",
+        "byHandDoneNote": "その後、Adehone が {{trigger}} をオンにし、Composio の署名シークレットを保存します。",
         "eventsTitle": "{{trigger}} のときに Composio から {{bot}} を呼び出す",
         "eventsReplaceNote": "Composio プロジェクトはすでに別のアドレスにイベントを送信しています。この設定を行うと、イベントは代わりにここへ送信され、そのアドレスには届かなくなります。",
-        "eventsOneAddressNote": "Orca はあなたのサインインに対して {{trigger}} をオンにします。Composio プロジェクトのイベントは 1 つのアドレスで Orca に届き、それぞれ対象のボットに送られます。",
+        "eventsOneAddressNote": "Adehone はあなたのサインインに対して {{trigger}} をオンにします。Composio プロジェクトのイベントは 1 つのアドレスで Adehone に届き、それぞれ対象のボットに送られます。",
         "eventsDone": "✓ 設定しました",
         "eventsChosenByHand": "Composio で設定",
         "eventsReplace": "置き換えて設定",
@@ -1229,7 +1229,7 @@
         "goneDetail": "ボットのツールからもう一度設定してください。",
         "readyAs": "{{label}} として接続しました。アプリのサインイン情報は Composio が保管しています。",
         "custody": "アプリのサインイン情報は Composio が保管しています。",
-        "browseOnComputer": "その他のアプリは、コンピュータの Orca でボットのツールから探してください。",
+        "browseOnComputer": "その他のアプリは、コンピュータの Adehone でボットのツールから探してください。",
         "browse": "その他のアプリを見る"
       },
       "webhookSetup": {
@@ -1342,7 +1342,7 @@
       "pasteHint": "ブラウザーが読み込めないページに移動したら、そのアドレスをコピーしてここに貼り付けてください。",
       "manage": "MCP サーバーを管理",
       "stillFailing": "再接続後も失敗しています。",
-      "needsNewerOrca": "ここで MCP サーバーを管理するには、{{host}} の Orca を更新してください。"
+      "needsNewerOrca": "ここで MCP サーバーを管理するには、{{host}} の Adehone を更新してください。"
     }
   },
   "common": {
@@ -1604,7 +1604,7 @@
       "connectTitle": "Jira アカウントを接続",
       "connectMessage": "割り当てられた Jira 課題をタスクから直接閲覧して作業を始められます。",
       "connect": "Jira を接続",
-      "needsNewerOrca": "Jira を使用するには Orca の更新が必要です。"
+      "needsNewerOrca": "Jira を使用するには Adehone の更新が必要です。"
     },
     "markdownBlocks": {
       "copyCode": "コードをコピーする",
@@ -2048,7 +2048,7 @@
         "reconnecting": "再接続中",
         "authFailed": "再ペアリングが必要"
       },
-      "sendReport": "レポートを Orca に送信",
+      "sendReport": "レポートを Adehone に送信",
       "sendHint": "機密情報は除去されます。ターミナルの内容や認証情報は含まれません。",
       "connectionLog": "接続ログ",
       "pickComputer": "{{name}} の接続ログ、コンピュータを選択",
@@ -2080,7 +2080,7 @@
       "disableVpn": "その VPN を無効にするか、スプリットトンネリングまたは「LAN を許可」を有効にしてください。",
       "notificationsIssue": "通知が届かない",
       "wifiIssue": "同じ Wi-Fi に接続していない",
-      "desktopIssue": "コンピュータで Orca が起動していない",
+      "desktopIssue": "コンピュータで Adehone が起動していない",
       "timeoutIssue": "接続がタイムアウトする",
       "tailscaleIssue": "Tailscale で接続できない",
       "vpnIssue": "別の VPN がオンになっている",
@@ -2297,7 +2297,7 @@
       "share": "共有",
       "shareFailed": "{{name}} を共有できませんでした",
       "shareTooLarge": "256 MB を超えるファイルはスマートフォンから共有できません",
-      "shareHostOutdated": "ファイルを共有するには、このワークスペースを実行している Orca を更新してください",
+      "shareHostOutdated": "ファイルを共有するには、このワークスペースを実行している Adehone を更新してください",
       "uploadHere": "ここにアップロード",
       "uploadFiles": "ファイルをアップロード",
       "noFreeCopyName": "{{name}} のコピーに使える名前がありません"
@@ -2429,7 +2429,7 @@
     },
     "emptyState": {
       "connectComputer": "コンピュータを接続",
-      "openSettingsMobile": "コンピュータで Orca を開き、「設定」→「モバイル」に進んでください。"
+      "openSettingsMobile": "コンピュータで Adehone を開き、「設定」→「モバイル」に進んでください。"
     },
     "automationsTab": {
       "connectDesktop": "自動化を表示・実行するには、{{desktop}} に接続してください。",
@@ -2497,10 +2497,10 @@
     "bots": {
       "noBotsTitle": "ボットはまだありません",
       "seeAll": "すべてのボットを表示",
-      "offOneBody": "オンにするには、{{host}} で Orca を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
-      "offServerBody": "オンにするには、{{desktop}} で Orca を開き、「設定」›「Bots」›「{{host}} でボットを有効にする」に進んでください。",
+      "offOneBody": "オンにするには、{{host}} で Adehone を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
+      "offServerBody": "オンにするには、{{desktop}} で Adehone を開き、「設定」›「Bots」›「{{host}} でボットを有効にする」に進んでください。",
       "offManyTitle": "コンピュータでボットがオフになっています",
-      "offManyBody": "オンにするには、各コンピュータで Orca を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
+      "offManyBody": "オンにするには、各コンピュータで Adehone を開き、「設定」›「Bots」›「ボットを有効にする」に進んでください。",
       "waits": {
         "questions_other": "{{count}} 件の質問",
         "access_other": "{{count}} 件のアクセスリクエスト",
@@ -2546,7 +2546,7 @@
       "couldNotSave": "ホストの保存に失敗しました。",
       "save": "保存",
       "removeComputer": "ホストを削除",
-      "updateStepsDesktop": "コンピュータで Orca を開き、アップデートを確認してください。"
+      "updateStepsDesktop": "コンピュータで Adehone を開き、アップデートを確認してください。"
     },
     "updates": {
       "cliFailedTitle": "{{product}} の更新に失敗しました",
@@ -2567,17 +2567,17 @@
       "title": "アップデート",
       "updateAll": "すべて更新",
       "doneNote": "更新済みの行は、次にこの画面を開いたときに一覧から消えます。",
-      "orca": "Orca",
+      "orca": "Adehone",
       "updatingTo": "{{version}} に更新中…",
       "hide": "非表示",
       "version": "バージョン",
       "updateOrca": "Adehone を更新",
-      "restarting": "{{host}} の Orca を再起動中…",
+      "restarting": "{{host}} の Adehone を再起動中…",
       "notBack": "{{host}} がまだオンラインに戻っていません",
       "mayStillInstall": "まだインストール中の可能性があります。",
       "checkAgain": "再確認",
       "couldntUpdate": "更新できませんでした",
-      "restartOrca": "Orca を再起動",
+      "restartOrca": "Adehone を再起動",
       "downloading": "ダウンロード中",
       "percent": "{{percent}}%",
       "download": "ダウンロード",
@@ -2587,7 +2587,7 @@
       "failedDownload": "ダウンロードが中断されました。",
       "failedTimeout": "更新について、コンピュータからの応答がなくなりました。",
       "failedOffline": "コンピュータとの接続が切れました。",
-      "impactUnknown": "実行中の項目を確認できませんでした。Orca が直接実行している Agent とターミナルは停止します。",
+      "impactUnknown": "実行中の項目を確認できませんでした。Adehone が直接実行している Agent とターミナルは停止します。",
       "willRestart": "再起動の対象",
       "moreRestart": "ほか {{number}} 件",
       "sshTerminal": "SSH ターミナル",
@@ -2596,7 +2596,7 @@
       "upToDate": "最新"
     },
     "updateNotice": {
-      "toast": "{{host}} の Orca を更新する必要があります",
+      "toast": "{{host}} の Adehone を更新する必要があります",
       "update": "更新",
       "howToUpdate": "更新方法",
       "title": "{{host}} の Adehone を更新"
@@ -2638,7 +2638,7 @@
       "ignoredNamesCount": "{{names}} 他 {{value0}} 件",
       "ignoredUnchecked": "無視されたファイルを完全には確認できませんでした",
       "removeTitle": "ワークスペースを削除",
-      "removeFolderMessage": "「{{name}}」を Orca から削除しますか？ディスク上のフォルダーは残ります。"
+      "removeFolderMessage": "「{{name}}」を Adehone から削除しますか？ディスク上のフォルダーは残ります。"
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "「{{name}}」（{{branch}}）を削除しますか？",
@@ -2753,7 +2753,7 @@
       "hostNotFound": "ホストが見つかりません"
     },
     "serverOwnPairing": {
-      "updateDesktop": "{{server}} を接続可能に保つには、{{desktop}} の Orca を更新してください。",
+      "updateDesktop": "{{server}} を接続可能に保つには、{{desktop}} の Adehone を更新してください。",
       "failed": "{{server}} に接続できませんでした。{{desktop}} がスリープしていないときに、もう一度お試しください。",
       "thisServer": "このサーバー",
       "keepReachable": "{{server}} を接続可能に保つ",
@@ -2833,7 +2833,7 @@
       "sessionViewTitle": "セッションの表示方法は？",
       "skipNotifications": "今は通知を有効にしない",
       "sessionViewLine": "「設定」→「チャット」でいつでも変更できます。",
-      "notificationsLine": "コンピュータがアイドル状態のときに Agent の作業が完了するか、対応が必要になると、Orca のプッシュサービスがこのスマートフォンに通知します。",
+      "notificationsLine": "コンピュータがアイドル状態のときに Agent の作業が完了するか、対応が必要になると、Adehone のプッシュサービスがこのスマートフォンに通知します。",
       "useChatUi": "チャット UI を使用"
     }
   },
@@ -3300,7 +3300,7 @@
       "committedDiffUnavailable": "コミット済みの差分は利用できません。",
       "commitLoadFailed": "このコミットを読み込めません。",
       "commitDiffUnavailable": "コミットの差分は利用できません。",
-      "needsNewerOrca": "レビューを使用するには Orca の更新が必要です。",
+      "needsNewerOrca": "レビューを使用するには Adehone の更新が必要です。",
       "diffLoadFailed": "差分を読み込めません。",
       "reviewNotesLoadFailed": "レビューノートを読み込めません。"
     },
@@ -4129,11 +4129,11 @@
       "failed": "チャットで続行できませんでした。{{detail}}",
       "failedAfterClose": "チャットで続行できませんでした。{{detail}} 会話は Agent の履歴にあります。",
       "otherJob": "このターミナルで {{process}} が実行中です。終了してからチャットで続行してください。",
-      "terminalChanged": "Orca が確認している間にこのターミナルが変わりました。再試行してください。",
+      "terminalChanged": "Adehone が確認している間にこのターミナルが変わりました。再試行してください。",
       "tryAgain": "再試行してください。",
       "unavailable": "このコンピューターでは {{agent}} のチャットを利用できません。",
-      "uncheckable": "このターミナルで何が実行中か Orca が確認できませんでした。再試行してください。",
-      "unconfirmed": "チャットが開いたことを Orca が確認できませんでした。再試行する前にタブを確認してください。"
+      "uncheckable": "このターミナルで何が実行中か Adehone が確認できませんでした。再試行してください。",
+      "unconfirmed": "チャットが開いたことを Adehone が確認できませんでした。再試行する前にタブを確認してください。"
     }
   },
   "settings": {
@@ -4346,12 +4346,12 @@
         "empty": "まだ変更はありません。"
       },
       "githubStatus": {
-        "notInstalled": "Orca 未インストール",
+        "notInstalled": "Adehone 未インストール",
         "unlinked": "未リンク"
       },
       "linearStatus": {
         "unlinked": "未リンク",
-        "notInstalled": "Orca 未インストール"
+        "notInstalled": "Adehone 未インストール"
       }
     },
     "sharedLinks": {
@@ -5268,7 +5268,7 @@
       "status": "状態",
       "type": "種類",
       "workspaceCreationRequirement": "ワークスペースは GitHub の Issue と PR からのみ作成できます。",
-      "notInOrca": "Orca にありません",
+      "notInOrca": "Adehone にありません",
       "cloneTo": "{{host}} にクローン",
       "chooseItsFolder": "フォルダーを選択…"
     },
@@ -5462,7 +5462,7 @@
       "storageHint": "トークンはこのホストに保存され、OS が対応していれば暗号化されます。",
       "createToken": "API トークンを作成",
       "failed": "接続に失敗しました",
-      "serverNeedsUpdate": "このサーバーは先に Orca の更新が必要です。代わりに Orca デスクトップで Jira を接続してください。"
+      "serverNeedsUpdate": "このサーバーは先に Adehone の更新が必要です。代わりに Adehone デスクトップで Jira を接続してください。"
     },
     "github": {
       "needsNewerOrca": "GitHub の項目を編集するには新しいバージョンが必要です。",
@@ -5579,7 +5579,7 @@
       "empty": "ワークスペースがありません",
       "loadFailed": "このホストからワークスペースを読み込めませんでした。",
       "pairingRefused": "ペアリングが拒否されました",
-      "pairAgain": "コンピュータの Orca からもう一度ペアリングしてください。",
+      "pairAgain": "コンピュータの Adehone からもう一度ペアリングしてください。",
       "clearFilters": "フィルターをクリア",
       "noFilterMatches": "フィルターに一致するワークスペースがありません",
       "reopen": "開き直して更新",
@@ -5807,7 +5807,7 @@
       },
       "wslDistroStopped": "WSL ディストリビューション {{distro}} が停止しているため、このスケジュール実行では起動しませんでした。ディストリビューションを起動するか、「今すぐ実行」を使ってください。起動中は以降の実行が行われます。",
       "botsOff": "設定でボットがオフになっているため、Adehone はこの実行をスキップしました。",
-      "botsOffByTeam": "チームによってボットがオフになっているため、Orca はこの実行をスキップしました。",
+      "botsOffByTeam": "チームによってボットがオフになっているため、Adehone はこの実行をスキップしました。",
       "botMissing": "このオートメーションを実行するボットはもう存在しません。",
       "botFolderMissing": "ボットのフォルダーは利用できなくなりました。",
       "botPaused": "{{bot}} は一時停止中のため、Adehone はこの実行をスキップしました。"
@@ -6298,10 +6298,10 @@
     },
     "connectorOffer": {
       "connected": "接続済み",
-      "paused": "{{host}} で Orca にサインインするまで一時停止中です。",
-      "onComputer": "コンピュータの Orca で、このチャットのカードから接続してください。",
-      "addGitHubAccess": "コンピュータの Orca で、このチャットのカードからリポジトリまたは組織を追加してください。",
-      "addWorkspace": "コンピュータの Orca で、このチャットのカードから別のワークスペースを追加してください。",
+      "paused": "{{host}} で Adehone にサインインするまで一時停止中です。",
+      "onComputer": "コンピュータの Adehone で、このチャットのカードから接続してください。",
+      "addGitHubAccess": "コンピュータの Adehone で、このチャットのカードからリポジトリまたは組織を追加してください。",
+      "addWorkspace": "コンピュータの Adehone で、このチャットのカードから別のワークスペースを追加してください。",
       "slack": "Slack のチャンネルやダイレクトメッセージからボットとチャットできます。",
       "google": "Gmail、カレンダー、Drive でボットに作業させ、新着メールでオートメーションを開始します。",
       "linear": "@メンションまたは割り当てでボットに Issue を任せ、Linear のイベントでオートメーションを開始します。",
@@ -6360,7 +6360,7 @@
       "remoteMayAnswer": "{{computer}} 上でまだ回答する可能性があります。",
       "remoteShortened": "短縮されています。回答の全文は {{computer}} にあります。",
       "needsLocalBot": "このグループには、このコンピュータ上のボットが少なくとも 1 つ必要です。",
-      "remoteOnComputer": "他のコンピュータのボットは、{{host}} の Orca で追加または削除してください。",
+      "remoteOnComputer": "他のコンピュータのボットは、{{host}} の Adehone で追加または削除してください。",
       "handoffsPaused": "引き継ぎを {{count}} 回行ったため一時停止しました。続けるには返信してください。",
       "deleteTitle": "{{name}} を削除しますか？",
       "deleteDescription": "グループ内のボットは削除されません。",
@@ -6396,7 +6396,7 @@
       "title": "ボットテンプレート",
       "blank": "空のボット",
       "blankLine": "最初のチャットで用途を伝えましょう。",
-      "byOrca": "{{category}} · Orca 提供",
+      "byOrca": "{{category}} · Adehone 提供",
       "useTemplate": "テンプレートを使う…",
       "firstChat": "最初にすること",
       "needsSetup": "設定が必要",
@@ -6786,8 +6786,8 @@
     },
     "accessDecide": {
       "expired": "このリクエストはすでに回答済みか、期限切れです。",
-      "grantedNotAdded": "アクセスは許可されましたが、{{person}} はまだ一覧に表示されていません。Orca が追加します。",
-      "signedOut": "リクエストに回答するには、お使いのコンピュータで Orca にサインインしてください。",
+      "grantedNotAdded": "アクセスは許可されましたが、{{person}} はまだ一覧に表示されていません。Adehone が追加します。",
+      "signedOut": "リクエストに回答するには、お使いのコンピュータで Adehone にサインインしてください。",
       "whatTheyCanDoMany": "アクセスを許可した人ができること"
     },
     "waits": {
@@ -7399,7 +7399,7 @@
       "groupRemoteUnreachableRetry": "{{host}} に接続できませんでした。{{detail}} もう一度投稿すると再試行します。",
       "composioKeyCantCreateSessions": "この Composio のキーではセッションを作成できません。{{permission}} が必要です。",
       "composioKeyNeedsPermission": "この Composio のキーには権限が不足しています。{{permission}} が必要です。",
-      "composioKeyMissingPermission": "この Composio のキーには、Orca が必要とする権限がありません。"
+      "composioKeyMissingPermission": "この Composio のキーには、Adehone が必要とする権限がありません。"
     },
     "pairedServers": {
       "heading": "ペアリング済みサーバー",
@@ -7576,9 +7576,9 @@
       "safetyCheck": "安全性チェック",
       "done": "完了",
       "waitingSignIn": "ブラウザでのサインインを待っています",
-      "signInFor": "{{host}} で Orca にサインインします。",
+      "signInFor": "{{host}} で Adehone にサインインします。",
       "cancelSignIn": "サインインをキャンセル",
-      "signIn": "共有するには Orca にサインインしてください。",
+      "signIn": "共有するには Adehone にサインインしてください。",
       "signInToPublish": "サインインして公開",
       "reload": "再読み込み",
       "updateLink": "リンクを更新",
@@ -7633,11 +7633,11 @@
         "prepareAgain": "その間に別のウィンドウからこのボットが共有されました。「ボットを共有」をもう一度開いてください。",
         "stopped": "このリンクは停止されました。公開すると新規リンクが作成されます。",
         "moved": "このリンクは別の場所で更新されました。確認するには「ボットを共有」をもう一度開いてください。",
-        "unavailable": "Orca Cloud はまだボットの共有に対応していません。",
-        "avatarRefused": "Orca Cloud がボットの画像を受け付けませんでした。別の画像を選んでから、もう一度お試しください。",
+        "unavailable": "Adehone Cloud はまだボットの共有に対応していません。",
+        "avatarRefused": "Adehone Cloud がボットの画像を受け付けませんでした。別の画像を選んでから、もう一度お試しください。",
         "tooLarge": "このボットは大きすぎて共有できません。メモリーやスキルの一部を除外してから、もう一度お試しください。"
       },
-      "reconnect": "共有するには、もう一度 Orca にサインインしてください。",
+      "reconnect": "共有するには、もう一度 Adehone にサインインしてください。",
       "flag": {
         "secret": "シークレット",
         "pipeToShell": "ダウンロードしたスクリプトを実行",
@@ -7713,7 +7713,7 @@
       "takesOverList": "{{names}} を引き継ぎます。各ワークスペースの Agent は引き続き動作します。",
       "runsOn": "実行場所",
       "cantReach": "{{host}} に接続できません。別のコンピュータを選んでください。",
-      "otherAccount": "{{host}} は独自の Orca アカウント（{{email}}）を使います。そのボットはこのアカウントとして投稿や接続を行います。",
+      "otherAccount": "{{host}} は独自の Adehone アカウント（{{email}}）を使います。そのボットはこのアカウントとして投稿や接続を行います。",
       "agent": "Agent",
       "computer": "コンピュータ",
       "computerMessage": "ボットの実行場所です。",
@@ -7721,7 +7721,7 @@
       "noAgent": "なし",
       "noChatAgents": "{{host}} で利用できるチャット Agent はありません。",
       "botsOffOn": "{{host}} のボットはオフです",
-      "updateDesktopFirst": "先に {{host}} の Orca を更新",
+      "updateDesktopFirst": "先に {{host}} の Adehone を更新",
       "checking": "確認中…",
       "longerPurposeNeedsNewerOrca": "用途が 200 文字を超えています。短くするか、更新して長い用途を使えるようにしてください。"
     },
@@ -7742,9 +7742,9 @@
     },
     "host": {
       "errors": {
-        "signedOut": "{{service}} を接続するには、{{host}} で Orca Cloud にサインインしてください。",
-        "accountChanged": "{{host}} の Orca のサインインが変わりました。もう一度始めてください。",
-        "notRouted": "{{host}} では、{{service}} のページを Orca のブラウザで開く必要があります。{{host}} に再接続してから、もう一度始めてください。"
+        "signedOut": "{{service}} を接続するには、{{host}} で Adehone Cloud にサインインしてください。",
+        "accountChanged": "{{host}} の Adehone のサインインが変わりました。もう一度始めてください。",
+        "notRouted": "{{host}} では、{{service}} のページを Adehone のブラウザで開く必要があります。{{host}} に再接続してから、もう一度始めてください。"
       }
     },
     "slack": {
@@ -7754,10 +7754,10 @@
         "rateLimited": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
         "slackUnavailable": "Slack から応答がありませんでした。もう一度お試しください。",
         "slackRefused": "Slack がアプリのセットアップを拒否しました。",
-        "unknownBot": "Orca Cloud はまだこのボットを認識していません。1 分ほどしてから、もう一度お試しください。",
+        "unknownBot": "Adehone Cloud はまだこのボットを認識していません。1 分ほどしてから、もう一度お試しください。",
         "wrongWorkspace": "このボットの Slack アプリは別のワークスペースにあります。先に Slack から削除してください。",
         "notInstalled": "先にこのボットを Slack に追加してください。",
-        "unreachable": "Orca Cloud に接続できませんでした。接続を確認して、もう一度お試しください。"
+        "unreachable": "Adehone Cloud に接続できませんでした。接続を確認して、もう一度お試しください。"
       },
       "setup": {
         "checking": "Slack を確認中…",
@@ -7774,7 +7774,7 @@
         "approve": "Slack で承認",
         "waiting": "Slack を待っています…",
         "newLink": "新規リンクを取得",
-        "uncertain": "Orca が使用できない {{name}} という名前のアプリが Slack に作成された可能性があります。ある場合は Slack アプリの設定で削除してから、もう一度セットアップしてください。",
+        "uncertain": "Adehone が使用できない {{name}} という名前のアプリが Slack に作成された可能性があります。ある場合は Slack アプリの設定で削除してから、もう一度セットアップしてください。",
         "uncertainChecked": "Slack を確認しました: そのアプリは存在しないか、削除済みです",
         "again": "もう一度セットアップ",
         "tryIt": "任意のチャンネルや DM で試してください",
@@ -7804,10 +7804,10 @@
       "postAs": {
         "title": "投稿者",
         "changeOn": "{{host}} で変更してください",
-        "orcaUser": "Orca ユーザー",
-        "viaOrca": "{{name}}（Orca 経由）",
+        "orcaUser": "Adehone ユーザー",
+        "viaOrca": "{{name}}（Adehone 経由）",
         "sample": "そのあとでリリースしましょう",
-        "linePlain": "Orca から Slack スレッドに返信すると、{{name}} として投稿されます。",
+        "linePlain": "Adehone から Slack スレッドに返信すると、{{name}} として投稿されます。",
         "approve": "Slack で承認",
         "waitingOn": "{{name}} に切り替えるには、{{installer}} が Slack で承認する必要があります。",
         "waiting": "{{name}} に切り替えるには、Slack での承認が必要です。"
@@ -7820,7 +7820,7 @@
         "label": "設定用リフレッシュトークン",
         "paste": "貼り付け",
         "accessPasted": "それは Access Token です。その隣にある Refresh Token をコピーしてください。",
-        "kept": "このトークンは Orca Cloud に暗号化して保持されるため、このワークスペースで次に作るボットはワンクリックで設定できます。",
+        "kept": "このトークンは Adehone Cloud に暗号化して保持されるため、このワークスペースで次に作るボットはワンクリックで設定できます。",
         "step2Title": "ワークスペースを選択",
         "step3Title": "Refresh Token を貼り付け"
       },
@@ -7834,7 +7834,7 @@
         "workspace": "ワークスペース"
       },
       "reconnect": {
-        "whyNeeded": "Orca にはこのワークスペースで使用できる Slack のトークンがありません。",
+        "whyNeeded": "Adehone にはこのワークスペースで使用できる Slack のトークンがありません。",
         "continue": "続行",
         "stopped": "{{host}} が使用しているトークンを Slack が受け付けなくなりました。"
       }
@@ -7948,7 +7948,7 @@
       "search": "プロジェクトを検索する",
       "noMatch": "検索条件に一致するプロジェクトはありません。",
       "remoteShort": "別のホスト上",
-      "missingShort": "Orca にはもうありません",
+      "missingShort": "Adehone にはもうありません",
       "remove": "削除",
       "removeProject": "{{project}} を削除"
     },
@@ -7960,14 +7960,14 @@
       "errors": {
         "off": "Linear は近日対応予定です。",
         "replaced": "Linear の接続が完了しませんでした。その後に開始された Linear または GitHub の接続に置き換えられた可能性があります。もう一度始めてください。",
-        "wrongAccount": "このサインインは別の Orca アカウントから開始されました。このアカウントからもう一度 Linear に接続してください。",
-        "alreadyLinked": "この Orca アカウントは、そのワークスペースの別の Linear ユーザーにリンクされています。先に Linear ページの ⋯ からリンクを解除してください。",
+        "wrongAccount": "このサインインは別の Adehone アカウントから開始されました。このアカウントからもう一度 Linear に接続してください。",
+        "alreadyLinked": "この Adehone アカウントは、そのワークスペースの別の Linear ユーザーにリンクされています。先に Linear ページの ⋯ からリンクを解除してください。",
         "notAMember": "Linear ワークスペースからユーザーを選べるのは、そのワークスペースの正式メンバーのみです。",
         "rateLimited": "試行回数が多すぎます。1 分ほど待ってから、もう一度お試しください。",
         "unavailable": "Linear から応答がありませんでした。もう一度お試しください。"
       },
       "connection": {
-        "removeNote": "{{workspace}} のユーザーはこのボットに Issue を任せられなくなり、このボットの Linear ユーザーの一覧は消去されます。Orca はそこにインストールされたままです。",
+        "removeNote": "{{workspace}} のユーザーはこのボットに Issue を任せられなくなり、このボットの Linear ユーザーの一覧は消去されます。Adehone はそこにインストールされたままです。",
         "removeConfirm": "削除",
         "finishSetup": "セットアップを完了"
       },
@@ -7976,7 +7976,7 @@
         "isOn": "{{name}} は Linear に参加しています",
         "checking": "Linear を確認中…",
         "retry": "再試行",
-        "install": "{{workspace}} にはまだ Orca がインストールされていません。Linear の管理者が 1 回インストールすれば、全員が使えます。",
+        "install": "{{workspace}} にはまだ Adehone がインストールされていません。Linear の管理者が 1 回インストールすれば、全員が使えます。",
         "copyForAdmin": "管理者用リンクをコピー",
         "installing": "インストールを待っています…",
         "copied": "リンクをコピーしました。",
@@ -7987,7 +7987,7 @@
       },
       "connect": {
         "another": "別のワークスペースを使用",
-        "stuck": "Linear のページで「Could not find OAuth client」と表示されて進めませんか？Orca の Linear アプリはまだこのワークスペースに公開されていません。アプリを所有するワークスペースの管理者がアプリを公開する必要があります。",
+        "stuck": "Linear のページで「Could not find OAuth client」と表示されて進めませんか？Adehone の Linear アプリはまだこのワークスペースに公開されていません。アプリを所有するワークスペースの管理者がアプリを公開する必要があります。",
         "pick": "Linear ワークスペースを選択してください。",
         "handoffPick": "ワークスペースを選び、「Authorize」を選択してください。",
         "signIn": "Linear にサインイン",
@@ -8011,8 +8011,8 @@
       "errors": {
         "off": "GitHub は近日対応予定です。",
         "replaced": "GitHub の接続が完了しませんでした。その後に開始された Linear または GitHub の接続に置き換えられた可能性があります。もう一度始めてください。",
-        "wrongAccount": "このサインインは別の Orca アカウントから開始されました。このアカウントからもう一度 GitHub でサインインしてください。",
-        "alreadyLinked": "この Orca アカウントは別の GitHub ユーザーにリンクされています。先に GitHub ページの ⋯ からリンクを解除してください。",
+        "wrongAccount": "このサインインは別の Adehone アカウントから開始されました。このアカウントからもう一度 GitHub でサインインしてください。",
+        "alreadyLinked": "この Adehone アカウントは別の GitHub ユーザーにリンクされています。先に GitHub ページの ⋯ からリンクを解除してください。",
         "unavailable": "GitHub から応答がありませんでした。もう一度お試しください。"
       },
       "setup": {
@@ -8021,7 +8021,7 @@
         "checking": "GitHub を確認中…",
         "retry": "再試行",
         "installing": "インストール、または組織のオーナーによる承認を待っています…",
-        "install": "Orca アプリをインストール",
+        "install": "Adehone アプリをインストール",
         "finish": "完了",
         "connectTitle": "GitHub に接続",
         "close": "閉じる",
@@ -8032,7 +8032,7 @@
         "pushesOnHost": "{{name}} は {{host}} 上の git ログインを使ってコードをプッシュします。"
       },
       "connection": {
-        "removeNote": "GitHub でこのボットに質問できなくなり、このボットの GitHub ユーザーの一覧は消去されます。Orca アプリはインストールされたままです。",
+        "removeNote": "GitHub でこのボットに質問できなくなり、このボットの GitHub ユーザーの一覧は消去されます。Adehone アプリはインストールされたままです。",
         "removeConfirm": "削除",
         "finishSetup": "セットアップを完了",
         "refresh": "更新",
@@ -8047,9 +8047,9 @@
       "addMore": "リポジトリまたは組織を追加",
       "checkingInstalls": "GitHub の変更を確認中…",
       "connect": {
-        "readsOnly": "Orca が読み取るのは GitHub のユーザー名と ID のみです。",
-        "requested": "組織のオーナーに Orca アプリの承認を依頼しました。",
-        "notInstalled": "Orca アプリはまだどのリポジトリにもインストールされていません。",
+        "readsOnly": "Adehone が読み取るのは GitHub のユーザー名と ID のみです。",
+        "requested": "組織のオーナーに Adehone アプリの承認を依頼しました。",
+        "notInstalled": "Adehone アプリはまだどのリポジトリにもインストールされていません。",
         "handoffPick": "サインインしてリポジトリを選択してください。",
         "signIn": "GitHub にサインイン",
         "pickSubtitle": "作業できるリポジトリを選択"
@@ -8061,13 +8061,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "{{host}} の Orca で {{service}} の接続を完了してください。",
+      "finishOnHost": "{{host}} の Adehone で {{service}} の接続を完了してください。",
       "otherComputer": "別のコンピュータ上のボット",
       "askEachTime": "どのボットにするか確認",
       "account": "アカウント",
       "linkedAs": "リンク済みアカウント",
       "defaultBot": "自分のリクエストに使うデフォルトのボット",
-      "opensOnHost": "{{host}} の Orca のブラウザで開きます。",
+      "opensOnHost": "{{host}} の Adehone のブラウザで開きます。",
       "signedInAs": "{{who}} としてサインイン済み",
       "continueOn": "{{host}} で続行",
       "openSignInPage": "サインインページを開く",
@@ -8095,7 +8095,7 @@
         "description": "{{bot}} が Gmail、カレンダー、ドライブにサインインする方法を選択してください。",
         "self": "セルフホスト",
         "selfNote": "自分の Google アプリ。",
-        "orca": "Orca ホスト",
+        "orca": "Adehone ホスト",
         "orcaNote": "Google でサインイン。",
         "soon": "近日公開"
       },
@@ -8144,7 +8144,7 @@
       },
       "disconnect": {
         "title": "{{email}} を切断しますか？",
-        "revokeNote": "ここではボットがこのアカウントを使用しなくなり、Google は許可されていたすべての場所で Orca のアクセスを取り消します。",
+        "revokeNote": "ここではボットがこのアカウントを使用しなくなり、Google は許可されていたすべての場所で Adehone のアクセスを取り消します。",
         "removeOneNote": "ここではボットがこのアカウントを使用しなくなります。",
         "removeNote": "ここではボットがこのアカウントを使用しなくなります。ボットの設定は残るため、「Google に接続」で再びオンにできます。",
         "promotes": "{{email}} がデフォルトになります。",
@@ -8160,7 +8160,7 @@
       "addAccount": "別のアカウントを追加",
       "signIn": "Google にサインイン",
       "handoff": "アカウントを選び、「許可」を選択してください。",
-      "signInWarning": "このアプリはあなたが作成したばかりのものなので、Google に警告が表示されます。「詳細」、「Orca に移動」の順に選択し、次の画面ですべてのチェックボックスにチェックを入れてください。",
+      "signInWarning": "このアプリはあなたが作成したばかりのものなので、Google に警告が表示されます。「詳細」、「Adehone に移動」の順に選択し、次の画面ですべてのチェックボックスにチェックを入れてください。",
       "signInRun": {
         "failed": "Google のサインインに失敗しました。もう一度お試しください。"
       }
@@ -8178,7 +8178,7 @@
       "offline": "オフライン",
       "offEnd": "{{host}} のボットはオフです。",
       "readFailed": "{{host}} のボットを読み込めませんでした。",
-      "updateToSee": "ボットを表示するには、{{host}} の Orca を更新してください。"
+      "updateToSee": "ボットを表示するには、{{host}} の Adehone を更新してください。"
     },
     "search": {
       "pausedMatches_other": "一時停止中のボットに {{count}} 件一致",
@@ -8259,8 +8259,8 @@
     "signIn": "サインイン",
     "projectsOnly": "{{projects}} のみ",
     "moreFor": "{{name}} のその他の操作",
-    "moveToOrca": "Orca に移動",
-    "copyToOrca": "Orca にコピー",
+    "moveToOrca": "Adehone に移動",
+    "copyToOrca": "Adehone にコピー",
     "signInAgain": "もう一度サインイン",
     "signOut": "サインアウト",
     "workspaces": "ワークスペース",
@@ -8293,14 +8293,14 @@
     "restartSessions": "{{count}} 件のセッションを再起動",
     "restarted": "{{count}} 件のセッションを再起動しました",
     "agentFileTitle": "{{agent}} で {{server}} をオンにしますか？",
-    "agentFileMessage": "Orca は MCP サーバーを {{agent}} の設定ファイル（{{file}}）で管理します。自分で追加した項目はそのまま残ります。",
-    "agentFilesMessage": "Orca は MCP サーバーを各 Agent の設定ファイルで管理します。自分で追加した項目はそのまま残ります。",
+    "agentFileMessage": "Adehone は MCP サーバーを {{agent}} の設定ファイル（{{file}}）で管理します。自分で追加した項目はそのまま残ります。",
+    "agentFilesMessage": "Adehone は MCP サーバーを各 Agent の設定ファイルで管理します。自分で追加した項目はそのまま残ります。",
     "allow": "許可",
     "removeTitle": "{{name}} を削除しますか？",
     "removeMessageSavedData": "これを使用しているセッションは、すぐにアクセスできなくなる場合があります。保存済みのヘッダー、環境変数、サインイン情報が削除されることがあります。その場合、アクセスを回復するには、それらを入力し直すか、もう一度サインインする必要があります。",
     "remove": "削除",
-    "moveTitle": "{{name}} を Orca に移動しますか？",
-    "moveMessage": "Orca は {{agents}} の設定からこれを削除し、バックアップを保存します。",
+    "moveTitle": "{{name}} を Adehone に移動しますか？",
+    "moveMessage": "Adehone は {{agents}} の設定からこれを削除し、バックアップを保存します。",
     "move": "移動",
     "workspacesCount": "{{count}} 件のワークスペース",
     "workspacesAllButCount": "{{count}} 件以外すべて",

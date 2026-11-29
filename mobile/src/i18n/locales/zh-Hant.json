@@ -43,7 +43,7 @@
       "errors": {
         "ownerSilent": "發起這次登入的裝置已停止回應。",
         "superseded": "此主機上的帳戶變更中斷了登入。請重新開始。",
-        "noPrompt": "伺服器的登入指令在一分鐘內沒有顯示登入連結。請更新伺服器上的 Orca，然後再試一次。",
+        "noPrompt": "伺服器的登入指令在一分鐘內沒有顯示登入連結。請更新伺服器上的 Adehone，然後再試一次。",
         "failed": "登入失敗。請再試一次。"
       },
       "starting": "正在 {{host}} 上啟動登入…",
@@ -72,7 +72,7 @@
       "showDetails": "顯示詳情",
       "loading": "正在載入代理程式工作階段…",
       "showAllAgents": "顯示所有代理程式",
-      "needsNewerOrca": "代理程式工作階段歷史需要較新版本的 Orca。",
+      "needsNewerOrca": "代理程式工作階段歷史需要較新版本的 Adehone。",
       "missingResumeId": "此工作階段缺少恢復識別碼。",
       "noSearchResults": "沒有符合搜尋條件的工作階段。",
       "noSessions": "沒有代理程式工作階段",
@@ -181,14 +181,14 @@
       "pasteCodeMessage": "複製電腦上 QR Code 下方顯示的配對碼。",
       "pasteCodePlaceholder": "orca://pair?code=... 或貼上配對碼",
       "pasteCodeTitle": "貼上配對碼",
-      "runtimeAccessLink": "此連結是給另一個 Orca App 使用的。請在電腦上的「設定」→「行動版」中掃描 QR Code，或在伺服器上執行 orca pair --mobile。",
+      "runtimeAccessLink": "此連結是給另一個 Adehone App 使用的。請在電腦上的「設定」→「行動版」中掃描 QR Code，或在伺服器上執行 orca pair --mobile。",
       "couldNotPair": "無法配對",
       "pasteCode": "貼上配對碼",
       "retry": "重試",
       "cameraOff": "相機已關閉",
       "allowCameraOrPaste": "請允許使用相機掃描，或貼上配對碼。",
       "allowCamera": "允許使用相機",
-      "pointAtCode": "對準電腦上 Orca 顯示的 QR Code",
+      "pointAtCode": "對準電腦上 Adehone 顯示的 QR Code",
       "scanCode": "掃描 QR Code",
       "downloadCodeScanned": "這是下載用的 QR Code。請掃描電腦上「設定」→「行動版」中的配對 QR Code。"
     },
@@ -214,7 +214,7 @@
       "weightMedium": "中等",
       "fontPickerTitle": "終端機字型",
       "fontsOnDevice": "此裝置上",
-      "fontsIncluded": "Orca 內建",
+      "fontsIncluded": "Adehone 內建",
       "systemMono": "系統等寬",
       "defaultFont": "預設",
       "resetFont": "重設字型設定",
@@ -301,7 +301,7 @@
       "typingFailed": "輸入內容未能送達網頁"
     },
     "stream": {
-      "updateApp": "請更新 Orca App，才能在這裡串流瀏覽器分頁。",
+      "updateApp": "請更新 Adehone App，才能在這裡串流瀏覽器分頁。",
       "hostCannotStream": "此主機無法在這裡串流瀏覽器分頁。",
       "checking": "正在檢查電腦是否支援瀏覽器串流。",
       "pageUnavailable": "瀏覽器頁面尚未就緒。",
@@ -1342,7 +1342,7 @@
       "pasteHint": "當瀏覽器前往無法載入的頁面時，請複製網址並貼到這裡。",
       "manage": "管理 MCP 伺服器",
       "stillFailing": "重新連線後仍然失敗。",
-      "needsNewerOrca": "請更新 {{host}} 上的 Orca，才能在此管理 MCP 伺服器。"
+      "needsNewerOrca": "請更新 {{host}} 上的 Adehone，才能在此管理 MCP 伺服器。"
     }
   },
   "common": {
@@ -1376,7 +1376,7 @@
     "offline": {
       "waitingFor": "正在等待 {{host}}",
       "waiting": "正在等待主機",
-      "message": "確認主機已喚醒，且 Orca 正在執行。",
+      "message": "確認主機已喚醒，且 Adehone 正在執行。",
       "reconnect": "重新連線"
     },
     "noMatch": {
@@ -1604,7 +1604,7 @@
       "connectTitle": "連接你的 Jira 帳號",
       "connectMessage": "直接在「任務」中瀏覽指派給你的 Jira 問題並開始工作。",
       "connect": "連接 Jira",
-      "needsNewerOrca": "Jira 需要較新版本的 Orca。"
+      "needsNewerOrca": "Jira 需要較新版本的 Adehone。"
     },
     "markdownBlocks": {
       "copyCode": "複製程式碼",
@@ -2048,7 +2048,7 @@
         "reconnecting": "重新連線中",
         "authFailed": "需要重新配對"
       },
-      "sendReport": "傳送報告給 Orca",
+      "sendReport": "傳送報告給 Adehone",
       "sendHint": "已遮蔽敏感資訊：絕不包含終端機內容或憑證。",
       "connectionLog": "連線記錄",
       "pickComputer": "{{name}} 的連線記錄，選擇電腦",
@@ -2080,7 +2080,7 @@
       "disableVpn": "停用該 VPN，或啟用分割通道／「允許 LAN」。",
       "notificationsIssue": "收不到通知",
       "wifiIssue": "未連上同一個 Wi-Fi",
-      "desktopIssue": "Orca 未在電腦上執行",
+      "desktopIssue": "Adehone 未在電腦上執行",
       "timeoutIssue": "連線逾時",
       "tailscaleIssue": "無法透過 Tailscale 連線",
       "vpnIssue": "已開啟其他 VPN",
@@ -2297,7 +2297,7 @@
       "share": "分享",
       "shareFailed": "無法分享 {{name}}",
       "shareTooLarge": "大於 256 MB 的檔案無法從手機分享",
-      "shareHostOutdated": "請更新執行此工作區的 Orca 以分享檔案",
+      "shareHostOutdated": "請更新執行此工作區的 Adehone 以分享檔案",
       "uploadHere": "上傳到這裡",
       "uploadFiles": "上傳檔案",
       "noFreeCopyName": "沒有可用於 {{name}} 副本的名稱"
@@ -2429,7 +2429,7 @@
     },
     "emptyState": {
       "connectComputer": "連線至你的電腦",
-      "openSettingsMobile": "在電腦上開啟 Orca，然後前往「設定」→「行動版」。"
+      "openSettingsMobile": "在電腦上開啟 Adehone，然後前往「設定」→「行動版」。"
     },
     "automationsTab": {
       "connectDesktop": "請連線 {{desktop}}，才能檢視及執行自動化。",
@@ -2439,7 +2439,7 @@
       "showFor": "選擇要顯示自動化的電腦",
       "toggleFailed": "無法更新 {{name}}",
       "pairComputer": "請先配對電腦，才能檢視及執行自動化。",
-      "needsNewerOrca": "自動化需要較新版本的 Orca。"
+      "needsNewerOrca": "自動化需要較新版本的 Adehone。"
     },
     "listFooter": {
       "openTasksOn": "選擇開啟任務的主機"
@@ -2497,10 +2497,10 @@
     "bots": {
       "noBotsTitle": "還沒有機器人",
       "seeAll": "查看所有機器人",
-      "offOneBody": "若要啟用，請在 {{host}} 上開啟 Orca，前往「設定 › Bots › 啟用機器人」。",
-      "offServerBody": "若要啟用，請在 {{desktop}} 上開啟 Orca，前往「設定 › Bots › 在 {{host}} 上啟用機器人」。",
+      "offOneBody": "若要啟用，請在 {{host}} 上開啟 Adehone，前往「設定 › Bots › 啟用機器人」。",
+      "offServerBody": "若要啟用，請在 {{desktop}} 上開啟 Adehone，前往「設定 › Bots › 在 {{host}} 上啟用機器人」。",
       "offManyTitle": "你的電腦已關閉機器人功能",
-      "offManyBody": "若要啟用，請在每台電腦上開啟 Orca，前往「設定 › Bots › 啟用機器人」。",
+      "offManyBody": "若要啟用，請在每台電腦上開啟 Adehone，前往「設定 › Bots › 啟用機器人」。",
       "waits": {
         "questions_other": "{{count}} 個問題",
         "access_other": "{{count}} 個存取要求",
@@ -2508,7 +2508,7 @@
         "items_other": "{{count}} 個項目"
       },
       "pairComputer": "請先配對電腦，才能在這裡查看其機器人。",
-      "needsNewerOrca": "機器人需要較新版本的 Orca。"
+      "needsNewerOrca": "機器人需要較新版本的 Adehone。"
     },
     "computers": {
       "pairComputer": "配對電腦"
@@ -2535,8 +2535,8 @@
       "connectionPreview": "將連線至 {{endpoint}}",
       "updateStepsServiceManager": "請使用其套件管理員或服務管理員更新。",
       "updateStepsSourceCheckout": "請在其原始碼檢出目錄中更新。",
-      "updateStepsServer": "請更新伺服器上的 Orca，然後重新啟動。",
-      "orcaVersion": "Orca 版本",
+      "updateStepsServer": "請更新伺服器上的 Adehone，然後重新啟動。",
+      "orcaVersion": "Adehone 版本",
       "computerNotFound": "這支手機上沒有此主機。",
       "goBack": "返回",
       "name": "名稱",
@@ -2546,7 +2546,7 @@
       "couldNotSave": "無法儲存主機資料。",
       "save": "儲存",
       "removeComputer": "移除主機",
-      "updateStepsDesktop": "請在電腦上開啟 Orca 並檢查更新。"
+      "updateStepsDesktop": "請在電腦上開啟 Adehone 並檢查更新。"
     },
     "updates": {
       "cliFailedTitle": "{{product}} 更新失敗",
@@ -2567,17 +2567,17 @@
       "title": "更新",
       "updateAll": "全部更新",
       "doneNote": "下次開啟此畫面時，已更新的項目會從清單中移除。",
-      "orca": "Orca",
+      "orca": "Adehone",
       "updatingTo": "正在更新至 {{version}}…",
       "hide": "隱藏",
       "version": "版本",
-      "updateOrca": "更新 Orca",
-      "restarting": "正在重新啟動 {{host}} 上的 Orca…",
+      "updateOrca": "更新 Adehone",
+      "restarting": "正在重新啟動 {{host}} 上的 Adehone…",
       "notBack": "{{host}} 尚未恢復連線",
       "mayStillInstall": "可能仍在安裝中。",
       "checkAgain": "重新檢查",
       "couldntUpdate": "無法更新",
-      "restartOrca": "重新啟動 Orca",
+      "restartOrca": "重新啟動 Adehone",
       "downloading": "正在下載",
       "percent": "{{percent}}%",
       "download": "下載",
@@ -2587,7 +2587,7 @@
       "failedDownload": "下載已中斷。",
       "failedTimeout": "電腦已停止回報更新狀態。",
       "failedOffline": "與電腦的連線已中斷。",
-      "impactUnknown": "無法檢查電腦上正在執行的內容。由 Orca 自行執行的代理程式和終端機將會停止。",
+      "impactUnknown": "無法檢查電腦上正在執行的內容。由 Adehone 自行執行的代理程式和終端機將會停止。",
       "willRestart": "將重新啟動",
       "moreRestart": "還有 {{number}} 個",
       "sshTerminal": "SSH 終端機",
@@ -2596,7 +2596,7 @@
       "upToDate": "已是最新"
     },
     "updateNotice": {
-      "toast": "{{host}} 需要較新版本的 Orca",
+      "toast": "{{host}} 需要較新版本的 Adehone",
       "update": "更新",
       "howToUpdate": "如何更新",
       "title": "更新 {{host}} 上的 Adehone"
@@ -2638,7 +2638,7 @@
       "ignoredNamesCount": "{{names}} 及另外 {{value0}} 個",
       "ignoredUnchecked": "無法完整檢查 Git 忽略的檔案",
       "removeTitle": "移除工作區",
-      "removeFolderMessage": "要從 Orca 移除「{{name}}」嗎？磁碟上的資料夾會保留。"
+      "removeFolderMessage": "要從 Adehone 移除「{{name}}」嗎？磁碟上的資料夾會保留。"
     },
     "hostScreenOverlays": {
       "deleteConfirmMessage": "要刪除「{{name}}」（{{branch}}）嗎？",
@@ -2753,7 +2753,7 @@
       "hostNotFound": "找不到主機"
     },
     "serverOwnPairing": {
-      "updateDesktop": "請更新 {{desktop}} 上的 Orca，讓 {{server}} 保持可連線。",
+      "updateDesktop": "請更新 {{desktop}} 上的 Adehone，讓 {{server}} 保持可連線。",
       "failed": "無法連線至 {{server}}。請在 {{desktop}} 處於喚醒狀態時重試。",
       "thisServer": "此伺服器",
       "keepReachable": "讓 {{server}} 保持可連線",
@@ -2792,7 +2792,7 @@
       "loading": "載入中"
     },
     "createdSetupReview": {
-      "hostUnsupported": "已核准。請更新工作區主機上的 Orca，才能為既有工作區執行設定指令碼。",
+      "hostUnsupported": "已核准。請更新工作區主機上的 Adehone，才能為既有工作區執行設定指令碼。",
       "changedAgain": "設定指令碼未執行：你審查後，此工作區的 orca.yaml 又有變更。",
       "runFailed": "無法執行設定指令碼。"
     },
@@ -2833,7 +2833,7 @@
       "sessionViewTitle": "如何開啟工作階段？",
       "skipNotifications": "暫不啟用通知",
       "sessionViewLine": "你可以隨時在「設定」→「聊天」中變更此設定。",
-      "notificationsLine": "電腦閒置時，若代理程式完成工作或需要你，Orca 的推播服務會通知此手機。",
+      "notificationsLine": "電腦閒置時，若代理程式完成工作或需要你，Adehone 的推播服務會通知此手機。",
       "useChatUi": "使用聊天介面"
     }
   },
@@ -3300,7 +3300,7 @@
       "committedDiffUnavailable": "無法取得已提交的差異",
       "commitLoadFailed": "無法載入此提交",
       "commitDiffUnavailable": "無法取得提交的差異",
-      "needsNewerOrca": "審查需要較新版本的 Orca。",
+      "needsNewerOrca": "審查需要較新版本的 Adehone。",
       "diffLoadFailed": "無法載入差異",
       "reviewNotesLoadFailed": "無法載入審查備註"
     },
@@ -4129,11 +4129,11 @@
       "failed": "無法在聊天中繼續。{{detail}}",
       "failedAfterClose": "無法在聊天中繼續。{{detail}} 對話在代理程式歷史紀錄中。",
       "otherJob": "此終端機中正在執行 {{process}}。請先結束它，然後在聊天中繼續。",
-      "terminalChanged": "Orca 檢查時此終端機已變更。請再試一次。",
+      "terminalChanged": "Adehone 檢查時此終端機已變更。請再試一次。",
       "tryAgain": "請再試一次。",
       "unavailable": "此電腦上無法使用 {{agent}} 聊天。",
-      "uncheckable": "Orca 無法檢查此終端機中正在執行的內容。請再試一次。",
-      "unconfirmed": "Orca 無法確認聊天已開啟。再試一次前請檢查你的分頁。"
+      "uncheckable": "Adehone 無法檢查此終端機中正在執行的內容。請再試一次。",
+      "unconfirmed": "Adehone 無法確認聊天已開啟。再試一次前請檢查你的分頁。"
     }
   },
   "settings": {
@@ -4603,7 +4603,7 @@
     },
     "loaders": {
       "loadFailed": "無法載入原始碼控制",
-      "needsNewerOrca": "原始碼控制需要較新版本的 Orca。"
+      "needsNewerOrca": "原始碼控制需要較新版本的 Adehone。"
     },
     "modals": {
       "discardButton": "放棄",
@@ -5145,7 +5145,7 @@
     },
     "listSurface": {
       "connectLinearButton": "連線 Linear",
-      "needsNewerOrca": "「任務」需要較新版本的 Orca。",
+      "needsNewerOrca": "「任務」需要較新版本的 Adehone。",
       "connectLinearMessage": "直接從「任務」瀏覽並開始處理指派給你的 Linear 議題。",
       "connectLinearTitle": "連線你的 Linear 帳戶",
       "jiraStatusFailed": "無法讀取 Jira 狀態"
@@ -5268,7 +5268,7 @@
       "status": "狀態",
       "type": "類型",
       "workspaceCreationRequirement": "僅能從 GitHub 議題和 PR 建立工作區。",
-      "notInOrca": "不在 Orca 中",
+      "notInOrca": "不在 Adehone 中",
       "cloneTo": "複製到 {{host}}",
       "chooseItsFolder": "選擇其資料夾…"
     },
@@ -5462,7 +5462,7 @@
       "storageHint": "你的權杖儲存在此主機上，並在其系統支援時加密。",
       "createToken": "建立 API 權杖",
       "failed": "連線失敗",
-      "serverNeedsUpdate": "此伺服器需要先更新 Orca。請改為在 Orca 桌面版中連接 Jira。"
+      "serverNeedsUpdate": "此伺服器需要先更新 Adehone。請改為在 Adehone 桌面版中連接 Jira。"
     },
     "github": {
       "needsNewerOrca": "編輯 GitHub 項目需要更新的版本。",
@@ -5523,7 +5523,7 @@
       "downloadingLatestApp": "正在下載最新版應用程式",
       "hostProfileUnreadable": "裝置無法讀取此主機的資料。請重試。",
       "isolationUnavailable": "此裝置的 WebView 版本過舊，無法安全開啟工作區。",
-      "isolationUnavailableAndroid": "Orca 需要 Android System WebView 或 Chrome 101 以上版本。請從 Play 商店更新，或在「開發人員選項」>「WebView 實作」中選擇較新的版本。",
+      "isolationUnavailableAndroid": "Adehone 需要 Android System WebView 或 Chrome 101 以上版本。請從 Play 商店更新，或在「開發人員選項」>「WebView 實作」中選擇較新的版本。",
       "webViewInUse": "此裝置使用的是 {{name}} {{version}}。",
       "openingWorkspace": "正在開啟工作區",
       "renderProcessGone": "工作區已停止回應。",
@@ -5531,9 +5531,9 @@
       "tryAgain": "重試"
     },
     "pageRouteUnavailable": {
-      "updateTitle": "更新 Orca",
-      "updateMessage": "此畫面需要在手機或 {{host}} 上使用較新版本的 Orca。",
-      "updateMessageNoHost": "此畫面需要較新版本的 Orca。",
+      "updateTitle": "更新 Adehone",
+      "updateMessage": "此畫面需要在手機或 {{host}} 上使用較新版本的 Adehone。",
+      "updateMessageNoHost": "此畫面需要較新版本的 Adehone。",
       "serverTitle": "無法連線至此伺服器",
       "serverMessage": "你的手機無法透過 {{host}} 連線至此工作區的伺服器。"
     }
@@ -5579,7 +5579,7 @@
       "empty": "沒有工作區",
       "loadFailed": "無法從此主機載入工作區",
       "pairingRefused": "配對遭拒絕",
-      "pairAgain": "請從電腦上的 Orca 重新配對。",
+      "pairAgain": "請從電腦上的 Adehone 重新配對。",
       "clearFilters": "清除篩選",
       "noFilterMatches": "沒有符合篩選條件的工作區",
       "reopen": "重新開啟以更新",
@@ -6018,7 +6018,7 @@
           "grokNotSignedIn": "尚未登入 Grok：請執行 grok login",
           "grokAuthInvalid": "Grok 驗證檔案無效",
           "grokAuthUnreadable": "無法讀取 Grok 驗證檔案",
-          "grokSignInExpired": "Grok 登入已過期：請在執行 Orca 的電腦上執行 grok，若出現提示就登入。不需要傳送聊天訊息。",
+          "grokSignInExpired": "Grok 登入已過期：請在執行 Adehone 的電腦上執行 grok，若出現提示就登入。不需要傳送聊天訊息。",
           "grokBillingConfigMissing": "Grok 的計費回應未包含設定資料",
           "grokBillingUsageMissing": "Grok 的計費回應未包含額度使用量",
           "grokUsageUnauthorizedHttp": "Grok 用量請求未獲授權（HTTP {{status}}）",
@@ -6155,7 +6155,7 @@
   },
   "bots": {
     "link": {
-      "updateOrca": "更新 Orca",
+      "updateOrca": "更新 Adehone",
       "openRequestFailed": "無法開啟請求",
       "botNotFound": "找不到機器人",
       "openOn": "選擇開啟 {{name}} 的位置",
@@ -6298,10 +6298,10 @@
     },
     "connectorOffer": {
       "connected": "已連線",
-      "paused": "已暫停，直到 {{host}} 登入 Orca 為止。",
-      "onComputer": "請在電腦上的 Orca 中，透過此聊天中的卡片連線。",
-      "addGitHubAccess": "請在電腦上的 Orca 中，透過此聊天中的卡片新增存放庫或組織。",
-      "addWorkspace": "請在電腦上的 Orca 中，透過此聊天中的卡片新增其他工作區。",
+      "paused": "已暫停，直到 {{host}} 登入 Adehone 為止。",
+      "onComputer": "請在電腦上的 Adehone 中，透過此聊天中的卡片連線。",
+      "addGitHubAccess": "請在電腦上的 Adehone 中，透過此聊天中的卡片新增存放庫或組織。",
+      "addWorkspace": "請在電腦上的 Adehone 中，透過此聊天中的卡片新增其他工作區。",
       "slack": "在 Slack 頻道和私訊中與機器人聊天。",
       "google": "讓機器人在你的 Gmail、行事曆和 Drive 中工作，並在收到新郵件時啟動自動化。",
       "linear": "透過 @ 提及機器人或將議題分配給它來交辦工作，並在 Linear 事件發生時啟動自動化。",
@@ -6403,7 +6403,7 @@
       "title": "機器人範本",
       "blank": "空白機器人",
       "blankLine": "在第一次聊天中告訴它用途。",
-      "byOrca": "{{category}} · 由 Orca 提供",
+      "byOrca": "{{category}} · 由 Adehone 提供",
       "useTemplate": "使用範本…",
       "firstChat": "它首先要做的事",
       "needsSetup": "需要設定",
@@ -6469,7 +6469,7 @@
       "offline": "離線",
       "offEnd": "{{host}} 已關閉機器人功能。",
       "readFailed": "無法載入 {{host}} 上的機器人。",
-      "updateToSee": "請更新 {{host}} 上的 Orca，以檢視其機器人。"
+      "updateToSee": "請更新 {{host}} 上的 Adehone，以檢視其機器人。"
     },
     "items": {
       "chat": {
@@ -7240,9 +7240,9 @@
     },
     "host": {
       "errors": {
-        "signedOut": "要連線 {{service}}，請先讓 {{host}} 登入 Orca Cloud。",
-        "accountChanged": "{{host}} 的 Orca 登入已變更。請重新開始。",
-        "notRouted": "{{service}} 的頁面必須在 Orca 中 {{host}} 的瀏覽器裡開啟。請重新連線 {{host}}，然後重新開始。"
+        "signedOut": "要連線 {{service}}，請先讓 {{host}} 登入 Adehone Cloud。",
+        "accountChanged": "{{host}} 的 Adehone 登入已變更。請重新開始。",
+        "notRouted": "{{service}} 的頁面必須在 Adehone 中 {{host}} 的瀏覽器裡開啟。請重新連線 {{host}}，然後重新開始。"
       }
     },
     "slack": {
@@ -7252,10 +7252,10 @@
         "rateLimited": "嘗試次數過多。請等待一分鐘，然後重試。",
         "slackUnavailable": "Slack 未回應。請重試。",
         "slackRefused": "Slack 拒絕設定該應用程式。",
-        "unknownBot": "Orca Cloud 尚未識別此機器人。請過一分鐘後重試。",
+        "unknownBot": "Adehone Cloud 尚未識別此機器人。請過一分鐘後重試。",
         "wrongWorkspace": "此機器人的 Slack 應用程式位於另一個工作區。請先將其從 Slack 中移除。",
         "notInstalled": "請先將此機器人新增到 Slack。",
-        "unreachable": "無法連線到 Orca Cloud。請檢查網路連線，然後重試。"
+        "unreachable": "無法連線到 Adehone Cloud。請檢查網路連線，然後重試。"
       },
       "setup": {
         "checking": "正在檢查 Slack…",
@@ -7272,7 +7272,7 @@
         "approve": "在 Slack 中核准",
         "waiting": "正在等待 Slack…",
         "newLink": "取得新連結",
-        "uncertain": "Slack 可能已建立一個名為 {{name}} 的應用程式，但 Orca 無法使用它。如果該應用程式存在，請在 Slack 應用程式設定中將其刪除，然後重新設定。",
+        "uncertain": "Slack 可能已建立一個名為 {{name}} 的應用程式，但 Adehone 無法使用它。如果該應用程式存在，請在 Slack 應用程式設定中將其刪除，然後重新設定。",
         "uncertainChecked": "我已檢查 Slack：沒有這個應用程式，或我已將其刪除",
         "again": "重新設定",
         "tryIt": "在任意頻道或私訊中試試",
@@ -7302,10 +7302,10 @@
       "postAs": {
         "title": "發布身分",
         "changeOn": "在 {{host}} 上更改",
-        "orcaUser": "Orca 使用者",
-        "viaOrca": "{{name}}（透過 Orca）",
+        "orcaUser": "Adehone 使用者",
+        "viaOrca": "{{name}}（透過 Adehone）",
         "sample": "那之後就發布吧",
-        "linePlain": "你從 Orca 回覆 Slack 討論串時，會以 {{name}} 的身分發布。",
+        "linePlain": "你從 Adehone 回覆 Slack 討論串時，會以 {{name}} 的身分發布。",
         "approve": "在 Slack 中核准",
         "waitingOn": "切換為 {{name}} 需要 {{installer}} 在 Slack 中核准。",
         "waiting": "切換為 {{name}} 需要在 Slack 中獲得核准。"
@@ -7318,7 +7318,7 @@
         "label": "設定重新整理權杖",
         "paste": "貼上",
         "accessPasted": "這是 Access Token。請複製它旁邊的 Refresh Token。",
-        "kept": "Orca Cloud 會加密儲存此權杖，之後在此工作區新增機器人只需點選一下。",
+        "kept": "Adehone Cloud 會加密儲存此權杖，之後在此工作區新增機器人只需點選一下。",
         "step2Title": "選擇工作區",
         "step3Title": "貼上 Refresh Token"
       },
@@ -7332,7 +7332,7 @@
         "workspace": "工作區"
       },
       "reconnect": {
-        "whyNeeded": "Orca 沒有此工作區可用的 Slack 權杖。",
+        "whyNeeded": "Adehone 沒有此工作區可用的 Slack 權杖。",
         "continue": "繼續",
         "stopped": "Slack 已不再接受 {{host}} 使用的權杖。"
       }
@@ -7919,7 +7919,7 @@
       "search": "搜尋專案",
       "noMatch": "沒有符合搜尋的專案。",
       "remoteShort": "位於另一台主機",
-      "missingShort": "已不在 Orca 中",
+      "missingShort": "已不在 Adehone 中",
       "remove": "移除",
       "removeProject": "移除 {{project}}"
     },
@@ -7950,14 +7950,14 @@
       "errors": {
         "off": "Linear 即將推出。",
         "replaced": "Linear 連線未完成，可能已被之後發起的 Linear 或 GitHub 連線取代。請重新開始。",
-        "wrongAccount": "此登入是從另一個 Orca 帳戶發起的。請從目前帳戶重新連線 Linear。",
-        "alreadyLinked": "此 Orca 帳戶已連結到該工作區中的另一個 Linear 使用者。請先在 Linear 頁面的 ⋯ 中取消連結。",
+        "wrongAccount": "此登入是從另一個 Adehone 帳戶發起的。請從目前帳戶重新連線 Linear。",
+        "alreadyLinked": "此 Adehone 帳戶已連結到該工作區中的另一個 Linear 使用者。請先在 Linear 頁面的 ⋯ 中取消連結。",
         "notAMember": "只有該 Linear 工作區的正式成員才能從中選擇人員。",
         "rateLimited": "嘗試次數過多。請等待一分鐘，然後重試。",
         "unavailable": "Linear 未回應。請重試。"
       },
       "connection": {
-        "removeNote": "{{workspace}} 中的人將無法再把議題交給它，它的 Linear 人員名單也會被清除。Orca 不會從該工作區解除安裝。",
+        "removeNote": "{{workspace}} 中的人將無法再把議題交給它，它的 Linear 人員名單也會被清除。Adehone 不會從該工作區解除安裝。",
         "removeConfirm": "移除",
         "finishSetup": "完成設定"
       },
@@ -7966,7 +7966,7 @@
         "isOn": "{{name}} 已在 Linear 上啟用",
         "checking": "正在檢查 Linear…",
         "retry": "重試",
-        "install": "Orca 尚未安裝到 {{workspace}}。Linear 管理員只需為所有人安裝一次。",
+        "install": "Adehone 尚未安裝到 {{workspace}}。Linear 管理員只需為所有人安裝一次。",
         "copyForAdmin": "複製連結發給管理員",
         "installing": "正在等待安裝…",
         "copied": "已複製連結。",
@@ -7977,7 +7977,7 @@
       },
       "connect": {
         "another": "使用其他工作區",
-        "stuck": "卡在顯示「Could not find OAuth client」的 Linear 頁面上？Orca 的 Linear 應用程式尚未向此工作區開放。擁有該應用程式的工作區的管理員必須將其設為公開。",
+        "stuck": "卡在顯示「Could not find OAuth client」的 Linear 頁面上？Adehone 的 Linear 應用程式尚未向此工作區開放。擁有該應用程式的工作區的管理員必須將其設為公開。",
         "pick": "選擇一個 Linear 工作區。",
         "handoffPick": "選擇工作區並點選 Authorize。",
         "signIn": "登入 Linear",
@@ -8001,8 +8001,8 @@
       "errors": {
         "off": "GitHub 即將推出。",
         "replaced": "GitHub 連線未完成，可能已被之後發起的 Linear 或 GitHub 連線取代。請重新開始。",
-        "wrongAccount": "此登入是從另一個 Orca 帳戶發起的。請從目前帳戶重新使用 GitHub 登入。",
-        "alreadyLinked": "此 Orca 帳戶已連結到另一個 GitHub 使用者。請先在 GitHub 頁面的 ⋯ 中取消連結。",
+        "wrongAccount": "此登入是從另一個 Adehone 帳戶發起的。請從目前帳戶重新使用 GitHub 登入。",
+        "alreadyLinked": "此 Adehone 帳戶已連結到另一個 GitHub 使用者。請先在 GitHub 頁面的 ⋯ 中取消連結。",
         "unavailable": "GitHub 未回應。請重試。"
       },
       "setup": {
@@ -8011,7 +8011,7 @@
         "checking": "正在檢查 GitHub…",
         "retry": "重試",
         "installing": "正在等待安裝完成或組織擁有者核准…",
-        "install": "安裝 Orca 應用程式",
+        "install": "安裝 Adehone 應用程式",
         "finish": "完成",
         "connectTitle": "連線 GitHub",
         "close": "關閉",
@@ -8022,7 +8022,7 @@
         "pushesOnHost": "{{name}} 會在 {{host}} 上使用該電腦的 git 憑證推送程式碼。"
       },
       "connection": {
-        "removeNote": "大家將無法再在 GitHub 上向它提問，它的 GitHub 人員名單也會被清除。Orca 應用程式不會被解除安裝。",
+        "removeNote": "大家將無法再在 GitHub 上向它提問，它的 GitHub 人員名單也會被清除。Adehone 應用程式不會被解除安裝。",
         "removeConfirm": "移除",
         "finishSetup": "完成設定",
         "refresh": "重新整理",
@@ -8037,9 +8037,9 @@
       "addMore": "新增存放庫或組織",
       "checkingInstalls": "正在檢查 GitHub 上的變更…",
       "connect": {
-        "readsOnly": "Orca 只會讀取你的 GitHub 使用者名稱和 ID。",
-        "requested": "已請求組織擁有者核准 Orca 應用程式。",
-        "notInstalled": "Orca 應用程式尚未安裝在你的任何存放庫上。",
+        "readsOnly": "Adehone 只會讀取你的 GitHub 使用者名稱和 ID。",
+        "requested": "已請求組織擁有者核准 Adehone 應用程式。",
+        "notInstalled": "Adehone 應用程式尚未安裝在你的任何存放庫上。",
         "handoffPick": "登入並選擇存放庫。",
         "signIn": "登入 GitHub",
         "pickSubtitle": "選擇它可以使用的存放庫"
@@ -8051,13 +8051,13 @@
       }
     },
     "connect": {
-      "finishOnHost": "請在 {{host}} 上的 Orca 中完成 {{service}} 的連線。",
+      "finishOnHost": "請在 {{host}} 上的 Adehone 中完成 {{service}} 的連線。",
       "otherComputer": "另一台電腦上的機器人",
       "askEachTime": "詢問使用哪個機器人",
       "account": "帳戶",
       "linkedAs": "已連結為",
       "defaultBot": "處理我的請求的預設機器人",
-      "opensOnHost": "將在 {{host}} 上的 Orca 瀏覽器中開啟。",
+      "opensOnHost": "將在 {{host}} 上的 Adehone 瀏覽器中開啟。",
       "signedInAs": "已以 {{who}} 身分登入",
       "continueOn": "在 {{host}} 上繼續",
       "openSignInPage": "開啟登入頁面",
@@ -8085,7 +8085,7 @@
         "description": "選擇 {{bot}} 登入你的 Gmail、日曆和雲端硬碟的方式。",
         "self": "自行託管",
         "selfNote": "使用你自己的 Google 應用程式。",
-        "orca": "Orca 託管",
+        "orca": "Adehone 託管",
         "orcaNote": "使用 Google 登入。",
         "soon": "即將推出"
       },
@@ -8134,7 +8134,7 @@
       },
       "disconnect": {
         "title": "要中斷 {{email}} 的連線嗎？",
-        "revokeNote": "機器人將停止在此處使用此帳戶，Google 也會在所有已授權的地方撤銷 Orca 的存取權限。",
+        "revokeNote": "機器人將停止在此處使用此帳戶，Google 也會在所有已授權的地方撤銷 Adehone 的存取權限。",
         "removeOneNote": "機器人將停止在此處使用此帳戶。",
         "removeNote": "機器人將停止在此處使用此帳戶。機器人設定會保留，之後點選「連線 Google」即可重新開啟。",
         "promotes": "{{email}} 將成為預設帳戶。",
@@ -8150,7 +8150,7 @@
       "addAccount": "新增另一個帳戶",
       "signIn": "登入 Google",
       "handoff": "選擇你的帳戶，然後選擇「允許」。",
-      "signInWarning": "由於此應用程式屬於你且是全新的，Google 會顯示警告。請選擇「進階」，再選擇「前往 Orca」，並在下一個畫面勾選所有方塊。",
+      "signInWarning": "由於此應用程式屬於你且是全新的，Google 會顯示警告。請選擇「進階」，再選擇「前往 Adehone」，並在下一個畫面勾選所有方塊。",
       "signInRun": {
         "failed": "Google 登入失敗。請再試一次。"
       }
@@ -8179,7 +8179,7 @@
       "takesOverList": "接手 {{names}}。它們的代理程式會繼續執行。",
       "runsOn": "執行於",
       "cantReach": "無法連線至 {{host}}。請選擇其他電腦。",
-      "otherAccount": "{{host}} 使用自己的 Orca 帳戶（{{email}}）。其機器人會以該帳戶的身分發布內容和連線。",
+      "otherAccount": "{{host}} 使用自己的 Adehone 帳戶（{{email}}）。其機器人會以該帳戶的身分發布內容和連線。",
       "agent": "代理程式",
       "computer": "電腦",
       "computerMessage": "機器人執行的位置。",
@@ -8187,14 +8187,14 @@
       "noAgent": "無",
       "noChatAgents": "{{host}} 上沒有可用的聊天代理程式。",
       "botsOffOn": "{{host}} 已關閉機器人功能",
-      "updateDesktopFirst": "請先更新 {{host}} 上的 Orca",
+      "updateDesktopFirst": "請先更新 {{host}} 上的 Adehone",
       "checking": "檢查中…",
       "longerPurposeNeedsNewerOrca": "用途超過 200 個字元。請縮短，或更新以支援更長的內容。"
     }
   },
   "hostMutation": {
     "renameOffline": "{{host}} 已離線。你的文字會保留在這裡，直到可以儲存為止。",
-    "renameUnconfirmed": "尚未確認。{{host}} 恢復連線後，Orca 會檢查名稱。",
+    "renameUnconfirmed": "尚未確認。{{host}} 恢復連線後，Adehone 會檢查名稱。",
     "saving": "儲存中",
     "serverUnreachable": "無法連線至其伺服器。"
   },
@@ -8259,8 +8259,8 @@
     "signIn": "登入",
     "projectsOnly": "僅限 {{projects}}",
     "moreFor": "{{name}} 的更多操作",
-    "moveToOrca": "移至 Orca",
-    "copyToOrca": "複製到 Orca",
+    "moveToOrca": "移至 Adehone",
+    "copyToOrca": "複製到 Adehone",
     "signInAgain": "重新登入",
     "signOut": "登出",
     "workspaces": "工作區",
@@ -8293,14 +8293,14 @@
     "restartSessions": "重新啟動 {{count}} 個工作階段",
     "restarted": "已重新啟動 {{count}} 個工作階段",
     "agentFileTitle": "要為 {{agent}} 開啟 {{server}} 嗎？",
-    "agentFileMessage": "Orca 會將你的 MCP 伺服器保存在 {{agent}} 的設定檔（{{file}}）中。你自己的項目會維持原狀。",
-    "agentFilesMessage": "Orca 會將你的 MCP 伺服器保存在各代理程式的設定檔中。你自己的項目會維持原狀。",
+    "agentFileMessage": "Adehone 會將你的 MCP 伺服器保存在 {{agent}} 的設定檔（{{file}}）中。你自己的項目會維持原狀。",
+    "agentFilesMessage": "Adehone 會將你的 MCP 伺服器保存在各代理程式的設定檔中。你自己的項目會維持原狀。",
     "allow": "允許",
     "removeTitle": "要移除 {{name}} 嗎？",
     "removeMessageSavedData": "使用此伺服器的工作階段可能會立即失去存取權。這可能會刪除為此伺服器儲存的標頭、環境變數或登入資訊。若是如此，你可能需要重新輸入這些資訊或重新登入，才能恢復存取權。",
     "remove": "移除",
-    "moveTitle": "要將 {{name}} 移至 Orca 嗎？",
-    "moveMessage": "Orca 會將它從 {{agents}} 的設定中移除，並保留備份。",
+    "moveTitle": "要將 {{name}} 移至 Adehone 嗎？",
+    "moveMessage": "Adehone 會將它從 {{agents}} 的設定中移除，並保留備份。",
     "move": "移動",
     "workspacesCount": "{{count}} 個工作區",
     "workspacesAllButCount": "全部（排除 {{count}} 個）",
