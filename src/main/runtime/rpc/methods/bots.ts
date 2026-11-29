@@ -41,6 +41,7 @@ import { botOwnSkillsView, linkBotOwnSkills } from '../../../bots/bot-own-skills
 import { botHomeFolder } from '../../../bots/bot-home'
 import { listedBotsFacts } from './bots-list-facts'
 import { normalizeBotSidebarView } from '../../../../shared/bots/bot-sidebar-view'
+import { migrateLegacyTemplateBotNames } from '../../../bots/bot-template-name-migration'
 import { OWNER_ACTS_FOR } from '../../../../shared/bots/bot-acts-for'
 import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
 import { refuseUnsavedFolderDrafts } from '../../repositories/folder-workspace-deletion'
@@ -119,6 +120,7 @@ export const BOT_METHODS = [
     // signInServer: this host's name when it is a headless server, whose signed-out copy names it;
     // null with a window (an older host omits it, so the CLI can't tell which).
     handler: async (_params, { runtime }) => {
+      await migrateLegacyTemplateBotNames(runtime.bots)
       const webhooks = runtime.getWebhooks()
       const listing = runtime.bots.listing()
       const signInServer = orcaSignInServer(runtime)
