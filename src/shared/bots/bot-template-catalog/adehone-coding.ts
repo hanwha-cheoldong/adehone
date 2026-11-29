@@ -4,7 +4,7 @@ export const BOT_TEMPLATES_ADEHONE_CODING: readonly BotTemplate[] = [
   {
     id: 'adehone-dev',
     category: 'coding',
-    name: 'Adehone development',
+    name: 'Electron development',
     line: 'Plans, builds, proves, and reviews Adehone features and fixes with Electron architecture and security guides.',
     firstChat:
       'Point it at an Adehone workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.',
