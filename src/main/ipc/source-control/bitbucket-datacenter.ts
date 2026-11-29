@@ -1,4 +1,5 @@
 import { ipcMain } from 'electron'
+import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import {
   connectBitbucketDataCenter,
   disconnectBitbucketDataCenter,
@@ -44,8 +45,8 @@ function normalizeConnectInput(value: unknown): BitbucketDataCenterConnectArgs |
   }
 }
 
-export function registerBitbucketDataCenterHandlers(): void {
-  ipcMain.handle(
+export function registerBitbucketDataCenterHandlers(ipc: IpcHandleRegistrar = ipcMain): void {
+  ipc.handle(
     'bitbucket-datacenter:connect',
     async (_event, args: unknown): Promise<BitbucketDataCenterConnectResult> => {
       const input = normalizeConnectInput(args)
@@ -61,7 +62,7 @@ export function registerBitbucketDataCenterHandlers(): void {
     }
   )
 
-  ipcMain.handle(
+  ipc.handle(
     'bitbucket-datacenter:disconnect',
     async (_event, baseUrl?: unknown): Promise<void> => {
       await disconnectBitbucketDataCenter(typeof baseUrl === 'string' ? baseUrl : null)
@@ -69,7 +70,7 @@ export function registerBitbucketDataCenterHandlers(): void {
     }
   )
 
-  ipcMain.handle(
+  ipc.handle(
     'bitbucket-datacenter:status',
     async (): Promise<BitbucketDataCenterConnectionStatus> => {
       return getBitbucketDataCenterConnectionStatus()

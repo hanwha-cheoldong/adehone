@@ -11,6 +11,7 @@ export function getRequiredReleaseAssetNames(tag) {
     'latest-linux-arm64.yml',
     'latest-mac.yml',
     'latest.yml',
+    'latest-arm64.yml',
     'adehone-linux.AppImage',
     'adehone-linux-arm64.AppImage',
     `adehone_${version}_amd64.deb`,
@@ -19,6 +20,8 @@ export function getRequiredReleaseAssetNames(tag) {
     `adehone-${version}.aarch64.rpm`,
     'adehone-windows-setup.exe',
     'adehone-windows-setup.exe.blockmap',
+    'adehone-windows-setup-arm64.exe',
+    'adehone-windows-setup-arm64.exe.blockmap',
     `Adehone-${version}-mac.zip`,
     `Adehone-${version}-mac.zip.blockmap`,
     `Adehone-${version}-arm64-mac.zip`,
@@ -94,7 +97,8 @@ export async function verifyRequiredReleaseAssets({ repo, tag, token }) {
     'latest-linux.yml',
     'latest-linux-arm64.yml',
     'latest-mac.yml',
-    'latest.yml'
+    'latest.yml',
+    'latest-arm64.yml'
   ]
 
   for (const manifestName of manifestNames) {

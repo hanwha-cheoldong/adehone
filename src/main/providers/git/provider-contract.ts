@@ -12,6 +12,7 @@ import type {
   GitForkSyncResult
 } from '../../../shared/git/remotes/git-fork-sync'
 import type {
+  GitAbortOperationRequest,
   ContinueRebaseAction,
   ContinueRebaseRequest,
   ContinueRebaseResult,
@@ -61,7 +62,8 @@ export type IGitProvider = {
   recoverSequencer(
     worktreePath: string,
     operation: GitCommitAction,
-    action: 'abort' | 'continue'
+    action: 'abort' | 'continue',
+    request?: GitAbortOperationRequest
   ): Promise<GitCommitActionResult | void>
   completeMerge(worktreePath: string): Promise<{ success: boolean; error?: string }>
   getStagedCommitContext(worktreePath: string): Promise<CommitMessageDraftContext | null>
@@ -90,8 +92,8 @@ export type IGitProvider = {
   bulkDiscardChanges(worktreePath: string, filePaths: string[]): Promise<void>
   addToGitignore(worktreePath: string, relativePath: string, isDirectory: boolean): Promise<boolean>
   detectConflictOperation(worktreePath: string): Promise<GitConflictOperation>
-  abortMerge(worktreePath: string): Promise<void>
-  abortRebase(worktreePath: string): Promise<void>
+  abortMerge(worktreePath: string, request?: GitAbortOperationRequest): Promise<void>
+  abortRebase(worktreePath: string, request?: GitAbortOperationRequest): Promise<void>
   continueRebase(
     worktreePath: string,
     action: ContinueRebaseAction,

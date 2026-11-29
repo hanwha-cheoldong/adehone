@@ -1,4 +1,11 @@
-const { chmodSync, existsSync, readdirSync, readFileSync, writeFileSync } = require('node:fs')
+const {
+  chmodSync,
+  existsSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync
+} = require('node:fs')
 const { execFileSync } = require('node:child_process')
 const { join, resolve } = require('node:path')
 const {
@@ -25,6 +32,7 @@ const {
   createPackagedRuntimeNodeModuleResources,
   normalizeElectronArchitecture,
   prunePackagedRuntimeNodeModules,
+  prunePackagedUnusedSharedFiles,
   readPackage,
   verifyPackagedMainRuntimeDeps
 } = require('./packaged-runtime-node-modules.cjs')
@@ -81,6 +89,13 @@ const {
   verifySkillsCliRuntime
 } = require('./scripts/runtime-verification/skills-cli/verify-skills-cli-runtime.cjs')
 const { assertNotDarkBuild } = require('./dark-build-switches.cjs')
+const {
+  applyWindowsInstallerArchiveFilter,
+  getWindowsInstallerArtifactName,
+  getWindowsUpdateChannelPublishOptions
+} = require('./windows-package-architecture.cjs')
+
+applyWindowsInstallerArchiveFilter()
 const {
   verifyStaticAppImagePackage
 } = require('./scripts/desktop-distribution/appimage/static-appimage-package-contract.cjs')
@@ -223,7 +238,10 @@ const rpmElectronRuntimeDependencies = [
   'xdg-utils',
   'at-spi2-core',
   '(libuuid or libuuid1)',
-  'alsa-lib'
+  'libsecret',
+  // Electron links these but electron-builder's RPM defaults omit them.
+  'alsa-lib',
+  '(mesa-libgbm or libgbm1)'
 ]
 
 // Mirror OS document extensions: CJS packager cannot import TS; keep startup/os-opened-documents.ts and NSIS hooks aligned.
@@ -299,8 +317,11 @@ module.exports = {
     '!cloud{,/**/*}',
     // Release archives and other build staging are not runtime resources.
     '!.build{,/**/*}',
-    // Worktree-local Vite dependency caches are development inputs.
-    '!.cache/vite{,.lock}{,/**/*}',
+    // Worktree-local build, typecheck, test, and lint caches are development inputs.
+    '!.cache{,/**/*}',
+    '!.tmp{,/**/*}',
+    '!.anti-slop-plugin{,/**/*}',
+    '!.mcp.json',
     '!docs{,/**/*}',
     '!mobile{,/**/*}',
     '!native{,/**/*}',
@@ -328,8 +349,10 @@ module.exports = {
     '!out/renderer/.vite{,/**/*}',
     // The installed browser serves its allowlisted assets from the unpacked renderer.
     '!out/web{,/**/*}',
-    // Local dev Electron.app caches (~270MB/branch) must not enter packaged builds.
+    // Local dev Electron.app caches (~270MB/branch) and dev-only native/fixture outputs must not enter packaged builds.
     '!out/electron-dev{,/**/*}',
+    '!out/native{,/**/*}',
+    '!out/packages{,/**/*}',
     // extraResources already ships relay; duplicating it in asar added 14MB and let script-heuristic quarantine gut the whole archive (#20966/#20972).
     '!out/relay{,/**/*}',
     '!electron.vite.config.{js,ts,mjs,cjs}',
@@ -343,10 +366,19 @@ module.exports = {
     '!resources/native-chat-visuals/**',
     // extraResources already ships plugin bytes; exclude source duplicates.
     '!resources/plugins/launch/**',
-    // afterPack copies the target's speech engine to resources/node_modules; asar would duplicate it and ship other variants.
-    '!node_modules/{transcribe-cpp,@transcribe-cpp,koffi,@koromix}{,/**/*}',
+    // extraResources/afterPack copy pruned runtime deps to resources/node_modules; exclude node_modules from app.asar so CI does not duplicate unpruned deps.
+    '!node_modules{,/**/*}',
     // CLI shim belongs beside resources/bin/orca.exe; unpacking source creates a second .cmd without its executable (#7351).
-    '!resources/win32{,/**/*}'
+    '!resources/win32{,/**/*}',
+    // Platform CLI launchers/scripts and ripgrep licenses ship via extraResources, not app.asar.
+    '!resources/darwin{,/**/*}',
+    '!resources/linux{,/**/*}',
+    '!resources/licenses/ripgrep{,/**/*}',
+    // Renderer-only assets bundled into out/renderer/assets by Vite (?url) and icon source scripts.
+    '!resources/{gremlin,opencode,claude}.webp',
+    '!resources/ghostty.svg',
+    '!resources/openclaude-logo.png',
+    '!resources/icon-source{,/**/*}'
   ],
   // Node-mode CLI/daemon/foreign SQLite reader/serve entries cannot read asar; unpack their shared/main dependencies too.
   // Keep out/package.json’s CommonJS boundary and remote CLI WebSocket/E2EE deps. Electron-only workers may stay packed.
@@ -406,11 +438,7 @@ module.exports = {
     'out/main/chunks/**',
     'out/renderer/**',
     'out/mobile-web/**',
-    'resources/**',
-    'node_modules/ws/**',
-    'node_modules/tweetnacl/**',
-    'node_modules/zod/**',
-    'node_modules/yaml/**'
+    'resources/**'
   ],
   artifactBuildCompleted: ({ file, arch }) => {
     if (file.endsWith('.AppImage')) {
@@ -518,6 +546,20 @@ module.exports = {
       normalizeElectronArchitecture(context.arch)
     )
     prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch)
+    prunePackagedUnusedSharedFiles(resourcesDir)
+    // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
+    if (context.electronPlatformName === 'darwin') {
+      rmSync(
+        join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/orca-watercolor.png'),
+        {
+          force: true
+        }
+      )
+    } else {
+      for (const macIcon of ['app-icons/orca-watercolor-mac.png', 'icon-dev-mac.png']) {
+        rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', macIcon), { force: true })
+      }
+    }
     assertNoWindowsExecutablesInRuntimeNodeModules(resourcesDir, context.electronPlatformName)
     // Gate native glibc floor after pruning foreign CPU variants; GLIBC_2.34 once broke Ubuntu 20.04 startup (#9902).
     let appImageNodeRuntime = null
@@ -604,6 +646,16 @@ module.exports = {
         join(resourcesDir, 'Adehone Computer Use.app'),
         context.packager
       )
+      const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
+      if (!existsSync(join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'))) {
+        throw new Error('Missing Orca Menu Bar helper app')
+      }
+      await signMacStandaloneHelper(
+        join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'),
+        'orca-menu-bar',
+        context.packager
+      )
+      await signMacStandaloneHelper(menuBarApp, 'Orca Menu Bar app', context.packager)
       await signMacStandaloneHelper(
         join(resourcesDir, '..', 'MacOS', 'orca-notification-status'),
         'orca-notification-status',
@@ -695,7 +747,7 @@ module.exports = {
     ]
   },
   nsis: {
-    artifactName: 'adehone-windows-setup.${ext}',
+    artifactName: getWindowsInstallerArtifactName(),
     shortcutName: '${productName}',
     uninstallDisplayName: '${productName}',
     createDesktopShortcut: 'always',
@@ -735,6 +787,8 @@ module.exports = {
       ...orcadTemplateMacSignIgnore,
       // afterPack signs it before the orcad template hashes it.
       '/Contents/Resources/agent-browser-darwin-[^/]+$',
+      // afterPack signs this permission-free nested app before sealing the outer bundle.
+      '/Contents/Resources/Orca Menu Bar\\.app(?:/|$)',
       ...macTerminalHostSignIgnore
     ],
     extendInfo: macUsageDescriptions,
@@ -756,6 +810,10 @@ module.exports = {
       {
         from: 'native/computer-use-macos/.build/release/Adehone Computer Use.app',
         to: 'Adehone Computer Use.app'
+      },
+      {
+        from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app',
+        to: 'Orca Menu Bar.app'
       },
       featureWallResources
     ],
@@ -798,7 +856,9 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'adehone-macos-${arch}.${ext}'
+    artifactName: 'adehone-macos-${arch}.${ext}',
+    // LZFSE (macOS 10.11+, app requires 13.4+) is smaller and faster to mount than UDZO.
+    format: 'ULFO'
   },
   linux: {
     // shared-mime-info already maps md/markdown: advertise handler only, leaving mimeapps.list defaults intact.
@@ -899,7 +959,8 @@ module.exports = {
     owner: 'hanwha-cheoldong',
     repo: devChannelRepo ?? 'adehone',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
-    releaseType: devChannelRepo ? 'prerelease' : 'draft'
+    releaseType: devChannelRepo ? 'prerelease' : 'draft',
+    ...getWindowsUpdateChannelPublishOptions()
   }
 }
 
