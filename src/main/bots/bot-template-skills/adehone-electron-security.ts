@@ -1,11 +1,11 @@
 import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
-name: adehone-electron-security
+name: electron-security
 description: Electron security review for Adehone, covering the 20 items of the official checklist, secrets, and packaging/signing/auto-update review. Use when a change touches windows, webviews, preload, IPC, URLs, permissions, CSP, protocols, fuses, dependencies, or packaging.
 ---
 
-# Adehone Electron Security Review
+# Electron Security Review
 
 Repository paths are relative to the Adehone workspace.
 
