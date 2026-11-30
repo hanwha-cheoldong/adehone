@@ -1,3 +1,7 @@
+import {
+  isRepoConfigFileName,
+  reportedRepoConfigFileName
+} from '../../../../src/shared/workspace-setup/repo-config-file'
 import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
 import {
   PROJECT_GROUP_FOLDER_SETUP_RUNTIME_CAPABILITY,
@@ -5,7 +9,7 @@ import {
 } from '../../../../src/shared/remote-runtime/protocol/worktree-runtime-capabilities'
 import type { SetupTrustMismatch } from '../../../../src/shared/worktree/create-types'
 import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
-import { translate } from '../../i18n/mobile-i18n'
+import { translate, type Translate } from '../../i18n/mobile-i18n'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { isMobileMethodUnavailableError } from '../../transport/rpc/mobile-method-unavailable'
 import {
@@ -31,7 +35,12 @@ export function readSetupTrustMismatch(result: unknown): SetupTrustMismatch | un
   ) {
     return undefined
   }
-  return { contentHash: mismatch.contentHash, scriptContent: mismatch.scriptContent }
+  const configFileName = 'configFileName' in mismatch ? mismatch.configFileName : undefined
+  return {
+    contentHash: mismatch.contentHash,
+    scriptContent: mismatch.scriptContent,
+    ...(isRepoConfigFileName(configFileName) ? { configFileName } : {})
+  }
 }
 
 export function createdSetupReviewPrompt(args: {
@@ -46,10 +55,23 @@ export function createdSetupReviewPrompt(args: {
     repoId: args.repo.id,
     repoName: args.repo.displayName,
     scriptContent: args.mismatch.scriptContent,
+    configFileName: args.mismatch.configFileName,
     contentHash: args.mismatch.contentHash,
     previouslyApproved: wasOrcaHookPreviouslyApproved(args.trust, args.repo.id, 'setup'),
     versionOnly: usesVersionedOrcaHookTrust(args.repos, args.repo.id)
   }
+}
+
+function createdSetupHostOutdatedMessage(t: Translate = translate): string {
+  return t(
+    'newWorkspace.createdSetupReview.hostUnsupported',
+    'Approved. Update Orca on the workspace host to run setup for an existing workspace.'
+  )
+}
+
+/** The new workspace's warning is that its host can't run the approved setup; the session shows the update notice. */
+export function createdSetupNeedsNewerHost(warning: string, t: Translate): boolean {
+  return warning === createdSetupHostOutdatedMessage(t)
 }
 
 /** Runs the reviewed setup in the created workspace; returns a notice when it didn't start. */
@@ -58,10 +80,7 @@ export async function runReviewedCreatedSetup(
   worktreeId: string,
   approvedSetupHash: string
 ): Promise<string | undefined> {
-  const unsupported = translate(
-    'newWorkspace.createdSetupReview.hostUnsupported',
-    'Approved. Update Orca on the workspace host to run setup for an existing workspace.'
-  )
+  const unsupported = createdSetupHostOutdatedMessage()
   try {
     const status = worktreeCreateCapabilityRead.interpret(
       await worktreeCreateCapabilityRead.request(client)
@@ -80,10 +99,12 @@ export async function runReviewedCreatedSetup(
     if (!reply.ok && isMobileMethodUnavailableError(reply.error.code, reply.error.message)) {
       return unsupported
     }
-    return worktreeRunApprovedSetupRun.interpret(reply).status === 'mismatch'
+    const outcome = worktreeRunApprovedSetupRun.interpret(reply)
+    return outcome.status === 'mismatch'
       ? translate(
           'newWorkspace.createdSetupReview.changedAgain',
-          "Setup didn't run: this workspace's orca.yaml changed again since you reviewed it."
+          "Setup didn't run: this workspace's {{fileName}} changed again since you reviewed it.",
+          { fileName: reportedRepoConfigFileName(readSetupTrustMismatch(outcome)?.configFileName) }
         )
       : undefined
   } catch {

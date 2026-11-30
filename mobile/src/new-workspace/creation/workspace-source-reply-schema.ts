@@ -56,6 +56,7 @@ export const repoSetupHooksSchema = z.looseObject({
       .nullable()
   ),
   source: salvagedOptional('source', z.string().nullable()),
+  configFileName: sourceText('configFileName'),
   setupRunPolicy: salvagedOptional(
     'setupRunPolicy',
     openEnum(SETUP_RUN_POLICIES, 'skip-by-default')
@@ -66,7 +67,8 @@ export const repoSetupHooksSchema = z.looseObject({
     z
       .looseObject({
         contentHash: sourceText('contentHash'),
-        scriptContent: sourceText('scriptContent')
+        scriptContent: sourceText('scriptContent'),
+        configFileName: sourceText('configFileName')
       })
       .nullable()
   )

@@ -1,5 +1,9 @@
 import type { Store } from '../../persistence/loading-store/store'
 import { loadHooks } from '../../workspace-hooks/hooks'
+import {
+  readWorkspaceRepoConfig,
+  unusableRepoConfigMessage
+} from '../../workspace-hooks/repo-config-read'
 import type { EphemeralVmRecipeDoctorResult } from '../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import { listEphemeralVmRuntimes } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store'
 import type { EphemeralVmRuntimeRecord } from '../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
@@ -38,11 +42,11 @@ export type RecipeRepoResult =
       doctor: (recipeId: string) => EphemeralVmRecipeDoctorResult
     }
 
-export function listRecipes(
+export async function listRecipes(
   store: Store,
   repoId: string,
   pluginRecipes: readonly OrcaVmRecipe[] = []
-): EphemeralVmRecipeListResult {
+): Promise<EphemeralVmRecipeListResult> {
   const repo = store.getRepo(repoId)
   if (!repo || isFolderRepo(repo)) {
     return failedRecipeList(null, ephemeralVmFailure('repoNotFound', { repoId }))
@@ -50,7 +54,15 @@ export function listRecipes(
   if (repo.connectionId) {
     return failedRecipeList(repo.path, ephemeralVmFailure('remoteRepoUnsupported'))
   }
-  const hooks = loadHooks(repo.path)
+  const config = await readWorkspaceRepoConfig(repo.path)
+  const hooks = config?.hooks
+  const unusableConfig = unusableRepoConfigMessage(repo.path, config)
+  if (unusableConfig) {
+    return {
+      ...failedRecipeList(repo.path, { error: unusableConfig }),
+      recipes: combineEphemeralVmRecipes([], pluginRecipes)
+    }
+  }
   return {
     status: 'ok',
     repoPath: repo.path,

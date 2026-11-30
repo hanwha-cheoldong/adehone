@@ -2,7 +2,11 @@ export type SetupRunPolicy = 'ask' | 'run-by-default' | 'skip-by-default'
 export type SetupAgentStartupPolicy = 'start-immediately' | 'wait-for-setup'
 export type HookCommandSourcePolicy = 'shared-only' | 'local-only' | 'run-both'
 
+import type { RepoConfigFileName } from './repo-config-file'
+
 export type OrcaHooks = {
+  /** The repo config file these were read from. Absent from hosts that only read orca.yaml. */
+  configFileName?: RepoConfigFileName
   scripts: {
     setup?: string // Runs after worktree is created
     archive?: string // Runs before worktree is archived

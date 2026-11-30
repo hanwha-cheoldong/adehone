@@ -1,3 +1,7 @@
+import {
+  LEGACY_REPO_CONFIG_FILE_NAME,
+  reportedRepoConfigFileName
+} from '../../../../src/shared/workspace-setup/repo-config-file'
 import { resolveRepoBadgeColor } from '../../../../src/shared/repository/appearance/repo-badge-color'
 import {
   getRepoExecutionHostId,
@@ -7,11 +11,11 @@ import {
   getHostContextLabel,
   type HostContextLabelSources
 } from '../../../../src/shared/worktree/row-display/host-context-labels'
-import { colors } from '../../theme/mobile-theme'
 import { taskTime } from '../item-detail/mobile-tasks-item-mapping'
 import type { TaskItem } from '../mobile-tasks-project-workspace-types'
 import type { RepoSummary } from '../mobile-tasks-provider-detail-types'
 import type { TaskSort } from '../mobile-tasks-view-state-types'
+import type { MobilePalette } from '../../theme/mobile-theme'
 
 export function repositoryCount(count: number): string {
   return `${count} ${count === 1 ? 'repository' : 'repositories'}`
@@ -46,9 +50,13 @@ export function getRepoBadgeColor(repo: RepoSummary | undefined): string {
   return resolveRepoBadgeColor(repo?.badgeColor)
 }
 
-export function setupSourceLabel(source: string | null | undefined): string {
-  if (source === 'orca.yaml') {
-    return 'orca.yaml'
+export function setupSourceLabel(
+  source: string | null | undefined,
+  configFileName?: string
+): string {
+  // `source` is a wire identifier; the host names the file it read separately.
+  if (source === LEGACY_REPO_CONFIG_FILE_NAME) {
+    return reportedRepoConfigFileName(configFileName)
   }
   if (source === 'legacy') {
     return 'local hooks'
@@ -58,7 +66,8 @@ export function setupSourceLabel(source: string | null | undefined): string {
 
 export function taskRepositoryMeta(
   item: TaskItem,
-  reposById: Map<string, RepoSummary>
+  reposById: Map<string, RepoSummary>,
+  colors: MobilePalette
 ): { key: string; label: string; color: string } {
   if (item.provider === 'github' || item.provider === 'gitlab') {
     const repo = reposById.get(item.source.repoId)
@@ -93,7 +102,8 @@ export function taskRepositoryMeta(
 export function sortMobileTaskItems(
   items: readonly TaskItem[],
   sort: TaskSort,
-  reposById: Map<string, RepoSummary>
+  reposById: Map<string, RepoSummary>,
+  colors: MobilePalette
 ): TaskItem[] {
   if (items.length < 2) {
     return [...items]
@@ -104,7 +114,7 @@ export function sortMobileTaskItems(
     .map((item) => ({
       item,
       updatedAt: taskTime(item.updatedAt),
-      repositoryLabel: byRepository ? taskRepositoryMeta(item, reposById).label : ''
+      repositoryLabel: byRepository ? taskRepositoryMeta(item, reposById, colors).label : ''
     }))
     .sort(
       (a, b) =>

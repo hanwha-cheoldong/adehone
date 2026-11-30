@@ -5,6 +5,8 @@ import type {
 } from '../../../../shared/worktree/create-types'
 import type { WorkspaceHookOwner } from '../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { loadHooks, runHook } from '../../../workspace-hooks/hooks'
+import { describeUnusableRepoConfig } from '../../../workspace-hooks/repo-config-read'
+import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../../../shared/workspace-setup/repo-config-file'
 import {
   createSetupRunnerScript,
   resolveSetupRunnerShell
@@ -56,7 +58,11 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
   didStartInProcessSetupHook: boolean
 }> {
   const { request, repo, worktreePath, settings } = args
-  let warning = args.warning
+  const unusableConfig = await describeUnusableRepoConfig(worktreePath)
+  let warning =
+    unusableConfig && args.warning
+      ? `${args.warning} Also ${unusableConfig}`
+      : (unusableConfig ?? args.warning)
   let setup: CreateWorktreeResult['setup']
   const yamlHooks = scopeHooksToRepoKind(repo, loadHooks(worktreePath))
   // One parse feeds both the trust check and the runner, so approved bytes are the bytes that run.
@@ -78,8 +84,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
     console.warn(`[hooks] setup skipped for ${worktreePath}: it differs from the approved content`)
   }
   if (lacksFolderApproval) {
-    const skipped =
-      'orca.yaml setup skipped for this folder workspace because it was not approved; pass --setup run to run it.'
+    const skipped = `${yamlHooks?.configFileName ?? PREFERRED_REPO_CONFIG_FILE_NAME} setup skipped for this folder workspace because it was not approved; pass --setup run to run it.`
     warning = warning ? `${warning} Also ${skipped}` : skipped
   }
   let defaultTabs: CreateWorktreeResult['defaultTabs']
@@ -124,7 +129,9 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
     } else {
       didStartInProcessSetupHook = true
       void runHook('setup', worktreePath, repo, worktreePath, args.runtimeTarget, {
-        identity: args.identity
+        identity: args.identity,
+        // The checked parse, not a second read that could select another file.
+        hooks
       }).then((result) => {
         if (!result.success) {
           console.error(`[hooks] setup hook failed for ${worktreePath}:`, result.output)
@@ -132,7 +139,7 @@ export async function prepareRuntimeLocalWorktreeSetup(args: {
       })
     }
   } else if (hooks?.scripts.setup && runDecision !== 'skip') {
-    const skipped = `orca.yaml setup hook skipped for ${worktreePath}; pass --setup run to run it.`
+    const skipped = `${yamlHooks?.configFileName ?? PREFERRED_REPO_CONFIG_FILE_NAME} setup hook skipped for ${worktreePath}; pass --setup run to run it.`
     warning = warning ? `${warning} Also ${skipped}` : skipped
     console.warn(`[hooks] ${skipped}`)
   }

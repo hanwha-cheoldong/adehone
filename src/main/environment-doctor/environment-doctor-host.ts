@@ -1,3 +1,4 @@
+import { findRepoConfigFile } from '../../shared/workspace-setup/repo-config-file-selection'
 import { access, mkdtemp, readFile, rm, stat, statfs, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -60,6 +61,8 @@ export function createHostEnvironmentDoctorDeps(
         () => true,
         () => false
       ),
+    selectRepoConfigFileName: async (rootPath) =>
+      (await findRepoConfigFile(rootPath))?.fileName ?? null,
     isDirectory: async (path) => (await stat(path).catch(() => null))?.isDirectory() ?? false,
     freeBytes: async (path) => {
       const stats = await statfs(path)

@@ -1,8 +1,12 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
+import { readFileSync } from 'node:fs'
 import type { CommandHandler } from '../dispatch/dispatch'
 import { RuntimeClientError } from '../runtime/connection/types'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
+import {
+  LEGACY_REPO_CONFIG_FILE_NAME,
+  PREFERRED_REPO_CONFIG_FILE_NAME
+} from '../../shared/workspace-setup/repo-config-file'
+import { findRepoConfigFile } from '../../shared/workspace-setup/repo-config-file-selection'
 import {
   getEphemeralVmRecipeResultProjectRoot,
   type EphemeralVmRecipeDoctorCheck,
@@ -28,7 +32,7 @@ export const VM_HANDLERS: Record<string, CommandHandler> = {
     const shouldProvision = flags.get('provision') === true || flags.get('connect') === true
     const result = shouldProvision
       ? await doctorRecipeWithProvision(repoPath, recipeId)
-      : doctorRecipe(repoPath, recipeId)
+      : (await doctorRecipe(repoPath, recipeId)).result
     if (json) {
       console.log(JSON.stringify(result, null, 2))
     } else {
@@ -40,46 +44,64 @@ export const VM_HANDLERS: Record<string, CommandHandler> = {
   }
 }
 
-function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
-  const yamlPath = join(repoPath, 'orca.yaml')
-  if (!existsSync(yamlPath)) {
+/** `recipes` is the one parse the checks ran against; provisioning must not re-read the repo. */
+async function doctorRecipe(
+  repoPath: string,
+  recipeId: string
+): Promise<{ result: DoctorResult; recipes: OrcaVmRecipe[] }> {
+  const file = await findRepoConfigFile(repoPath)
+  if (!file) {
     return {
-      recipeId,
-      repoPath,
-      ok: false,
-      checks: [
-        {
-          id: 'orca_yaml.exists',
-          status: 'fail',
-          message: `No orca.yaml found at ${yamlPath}`,
-          remediation: 'Add environmentRecipes to the repo orca.yaml.'
-        }
-      ]
+      recipes: [],
+      result: {
+        recipeId,
+        repoPath,
+        ok: false,
+        checks: [
+          {
+            id: 'orca_yaml.exists',
+            status: 'fail',
+            message: `No ${PREFERRED_REPO_CONFIG_FILE_NAME} or ${LEGACY_REPO_CONFIG_FILE_NAME} found in ${repoPath}`,
+            remediation: `Add environmentRecipes to the repo ${PREFERRED_REPO_CONFIG_FILE_NAME}.`
+          }
+        ]
+      }
     }
   }
 
-  const hooks = parseOrcaYaml(readTextFile(yamlPath))
+  const { fileName } = file
+  let content: string | null = null
+  try {
+    content = readFileSync(file.path, 'utf8')
+  } catch {
+    // Reported by the parse check; the other file name is never tried.
+  }
+  const hooks = content === null ? null : parseRepoConfigFile(content, fileName)
   const parseCheck: EphemeralVmRecipeDoctorCheck = {
     id: 'orca_yaml.parse',
     status: hooks ? 'pass' : 'fail',
-    message: hooks ? 'orca.yaml parsed successfully.' : 'orca.yaml has no supported Orca config.',
-    ...(hooks ? {} : { remediation: 'Add an environmentRecipes entry to orca.yaml.' })
+    message: hooks
+      ? `${fileName} parsed successfully.`
+      : content === null
+        ? `${fileName} could not be read.`
+        : `${fileName} has no supported Orca config.`,
+    ...(hooks ? {} : { remediation: `Add an environmentRecipes entry to ${fileName}.` })
   }
+  const recipes = hooks?.environmentRecipes ?? []
   const result = doctorEphemeralVmRecipe({
     repoPath,
     recipeId,
-    recipes: hooks?.environmentRecipes ?? [],
+    recipes,
     localExecutionSupported: true
   })
   return {
-    ...result,
-    ok: parseCheck.status !== 'fail' && result.ok,
-    checks: [parseCheck, ...result.checks]
+    recipes,
+    result: {
+      ...result,
+      ok: parseCheck.status !== 'fail' && result.ok,
+      checks: [parseCheck, ...result.checks]
+    }
   }
-}
-
-function readTextFile(path: string): string {
-  return readFileSync(path, 'utf8')
 }
 
 type ProvisionStageTranscript = {
@@ -116,7 +138,7 @@ async function doctorRecipeWithProvision(
   repoPath: string,
   recipeId: string
 ): Promise<DoctorResult> {
-  const baseline = doctorRecipe(repoPath, recipeId)
+  const { result: baseline, recipes } = await doctorRecipe(repoPath, recipeId)
   if (!baseline.ok) {
     return {
       ...baseline,
@@ -132,7 +154,7 @@ async function doctorRecipeWithProvision(
     }
   }
 
-  const recipe = loadRecipe(repoPath, recipeId)
+  const recipe = recipes.find((entry) => entry.id === recipeId)
   if (!recipe) {
     return baseline
   }
@@ -248,11 +270,6 @@ function buildProvisionFailureRemediation(stderr: string, stdout: string): strin
   return detail
     ? `Check recipe output. Last captured output: ${detail.slice(-500)}`
     : 'Check recipe stderr and ensure stdout contains the VM recipe result JSON.'
-}
-
-function loadRecipe(repoPath: string, recipeId: string): OrcaVmRecipe | null {
-  const hooks = parseOrcaYaml(readTextFile(join(repoPath, 'orca.yaml')))
-  return hooks?.environmentRecipes?.find((entry) => entry.id === recipeId) ?? null
 }
 
 function formatDoctorResult(result: DoctorResult): string {

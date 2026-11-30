@@ -2,7 +2,12 @@
 // for bots made from a link) and the review's tool ticks. Create writes the reviewed version whole.
 import { useState, type ReactElement, type ReactNode } from 'react'
 import { View } from 'react-native'
-import { isBotMascotId, mascotAvatar, randomMascotAvatar } from '../../../../src/shared/bot-avatar'
+import {
+  botAvatarForHost,
+  isBotMascotId,
+  mascotAvatar,
+  randomMascotAvatar
+} from '../../../../src/shared/bot-avatar'
 import { BOT_NAME_MAX_LENGTH, type BotAgent } from '../../../../src/shared/bot-types'
 import { freeBotName } from '../../../../src/shared/bots/bot-template-view'
 import { TextField } from '../../components/composer-input/TextField'
@@ -13,13 +18,13 @@ import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { triggerError } from '../../platform/haptics/haptics'
 import { SettingsNote } from '../../settings/settings-screen-frame'
 import { spacing } from '../../theme/mobile-theme'
-import { themedStyleSheet } from '../../theme/themed-styles'
-import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
+import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { botCreate } from '../bot-sheet-operations'
 import type { ListedBot, PhoneBot } from '../host-bots-operations'
 import { mobileBotAvatarSource } from '../host-bot-row-facts'
-import { groupFieldStyles, NewBotPicture } from '../MobileNewBotPickers'
+import { NewBotPicture } from '../MobileNewBotPickers'
+import { groupFieldStylesSheet } from '../../components/composer-input/composer-input-styles'
 import { botShareErrorMessage } from './bot-share-copy'
 import { botShareMoved, type PhoneShareReview } from './bot-share-receive-operations'
 import { ReviewToolTicks } from './MobileBotShareReview'
@@ -58,6 +63,7 @@ export function MobileBotShareCreate(props: {
   permissionsOpen: boolean
   setPermissionsOpen: (open: boolean) => void
   client: RpcClient | null
+  takesNewMascots: boolean
   bots: readonly ListedBot[]
   agent: BotAgent
   pickerRows: readonly ReactElement[]
@@ -67,8 +73,9 @@ export function MobileBotShareCreate(props: {
   onMoved: (why: 'updated' | 'stopped' | 'expired') => void
   onCreated: (bot: PhoneBot) => void
 }) {
+  const groupFieldStyles = useThemedStyles(groupFieldStylesSheet)
+  const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
-  useMobileColorScheme()
   const { review } = props
   const { avatar, permission } = props.draft
   const setName = (name: string) => props.setDraft((draft) => ({ ...draft, name }))
@@ -86,8 +93,9 @@ export function MobileBotShareCreate(props: {
     sharedMascot && isBotMascotId(sharedMascot) ? mascotAvatar(sharedMascot) : null
   // The shared picture until the owner shuffles to another mascot; shuffling back to the shared one
   // keeps the shared picture, an uploaded image included.
-  const chosen =
+  const picked =
     avatar ?? (review.avatarDataUrl || sharedMascotAvatar ? null : props.draft.blankMascot)
+  const chosen = picked && botAvatarForHost(picked, props.takesNewMascots)
   const keepsShared = !chosen || chosen === sharedMascotAvatar
   const { creating } = props.draft
   const setCreating = (next: boolean) => props.setDraft((draft) => ({ ...draft, creating: next }))
@@ -102,14 +110,14 @@ export function MobileBotShareCreate(props: {
     setCreating(true)
     setError(null)
     // Create writes a shared image itself; the shared mascot gets its shared look from the host.
-    const picked = keepsShared ? (review.avatarDataUrl ? null : sharedMascotAvatar) : chosen
+    const sent = keepsShared ? (review.avatarDataUrl ? null : sharedMascotAvatar) : chosen
     try {
       const { bot } = botCreate.interpret(
         await botCreate.request(props.client, {
           name: trimmed,
           agent: props.agent,
           ...(permission === 'chats' ? {} : { permissionMode: permission }),
-          ...(picked ? { avatar: picked } : {}),
+          ...(sent ? { avatar: botAvatarForHost(sent, props.takesNewMascots) } : {}),
           fromShare: { reviewId: review.reviewId, toolIds: props.toolIds }
         })
       )
@@ -187,7 +195,11 @@ export function MobileBotShareCreate(props: {
       <View style={styles.picture}>
         <NewBotPicture
           avatar={picture}
-          onShuffle={() => setAvatar(randomMascotAvatar(chosen ?? sharedMascotAvatar))}
+          onShuffle={() =>
+            setAvatar(
+              randomMascotAvatar(chosen ?? sharedMascotAvatar, Math.random, props.takesNewMascots)
+            )
+          }
         />
       </View>
       <ListGroup>
@@ -227,6 +239,6 @@ export function MobileBotShareCreate(props: {
   )
 }
 
-const styles = themedStyleSheet(() => ({
+const stylesSheet = themedStyleSheet(() => ({
   picture: { alignItems: 'center', paddingTop: spacing.sm, paddingBottom: spacing.lg }
 }))

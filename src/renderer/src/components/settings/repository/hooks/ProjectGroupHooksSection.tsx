@@ -176,6 +176,7 @@ function GroupHooksEditor({
         hasHooksFile={inspection?.hasHooks ?? false}
         hooksInspectionReady={inspectionReady}
         mayNeedUpdate={inspection?.mayNeedUpdate ?? false}
+        configFileName={inspection?.configFileName}
         copiedTemplate={false}
         onCopyTemplate={() => void window.api.ui.writeClipboardText(yamlPresentation.template)}
         setupExample={example}

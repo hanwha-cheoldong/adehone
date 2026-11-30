@@ -127,7 +127,8 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
             ...(sparseCheckoutOverride ? { sparseCheckoutOverride } : {}),
             repoName: targetRepo.displayName,
             command: setupResolution.command,
-            source: setupResolution.source
+            source: setupResolution.source,
+            configFileName: setupResolution.configFileName
           })
           return
         }
@@ -324,7 +325,7 @@ export function useMobileTasksWorkspaceCreateActions(model: WorkspaceSshStateMod
       workspaceLastAutoName
     ]
   )
-  return Object.assign(model, { createWorkspace })
+  return { ...model, createWorkspace }
 }
 
 export type WorkspaceCreateActionsModel = ReturnType<typeof useMobileTasksWorkspaceCreateActions>

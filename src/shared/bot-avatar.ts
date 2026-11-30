@@ -27,7 +27,9 @@ export const BOT_MASCOT_IDS = [
   'T1',
   'AND',
   'APL',
-  'MWB'
+  'MWB',
+  'PLN',
+  'ELC'
 ] as const
 
 export type BotMascotId = (typeof BOT_MASCOT_IDS)[number]
@@ -39,6 +41,23 @@ const RETIRED_BOT_MASCOT_IDS: readonly BotMascotId[] = ['S2']
 export const PICKABLE_BOT_MASCOT_IDS = BOT_MASCOT_IDS.filter(
   (id) => !RETIRED_BOT_MASCOT_IDS.includes(id)
 )
+
+// A host without `bots.mascots.v2` refuses these ids, so it is sent each one's stand-in.
+const OLDER_HOST_MASCOTS: Partial<Record<BotMascotId, BotMascotId>> = { PLN: 'O1', ELC: 'T1' }
+
+/** What a picker offers for a bot on a host; an unknown capability is passed as false. */
+export function pickableBotMascotIds(hostTakesNewMascots: boolean): readonly BotMascotId[] {
+  return hostTakesNewMascots
+    ? PICKABLE_BOT_MASCOT_IDS
+    : PICKABLE_BOT_MASCOT_IDS.filter((id) => !OLDER_HOST_MASCOTS[id])
+}
+
+/** `avatar` as it may be sent to a host. */
+export function botAvatarForHost(avatar: string, hostTakesNewMascots: boolean): string {
+  const parsed = parseBotAvatar(avatar)
+  const standIn = parsed?.kind === 'mascot' ? OLDER_HOST_MASCOTS[parsed.id] : undefined
+  return hostTakesNewMascots || !standIn ? avatar : mascotAvatar(standIn)
+}
 
 /** An upload, stored as this file in the bot's home. */
 export const BOT_AVATAR_FILE = 'avatar.png'
@@ -113,9 +132,13 @@ export function parseBotAvatar(value: string | null): ParsedBotAvatar | null {
 }
 
 /** Any mascot but the current one, so a shuffle always changes the picture. */
-export function randomMascotAvatar(current: string | null, random = Math.random): string {
+export function randomMascotAvatar(
+  current: string | null,
+  random = Math.random,
+  hostTakesNewMascots = true
+): string {
   const shown = parseBotAvatar(current)
-  const pool = PICKABLE_BOT_MASCOT_IDS.filter(
+  const pool = pickableBotMascotIds(hostTakesNewMascots).filter(
     (id) => !(shown?.kind === 'mascot' && shown.id === id)
   )
   return mascotAvatar(pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))] ?? 'A1')

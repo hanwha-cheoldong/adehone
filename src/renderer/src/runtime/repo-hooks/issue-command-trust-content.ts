@@ -1,3 +1,4 @@
+import { reportedRepoConfigFileName } from '../../../../shared/workspace-setup/repo-config-file'
 import type { IssueCommandReadResult } from '@/runtime/repo-hooks/runtime-hooks-client'
 
 export function getIssueCommandTrustContent(result: IssueCommandReadResult): string {
@@ -10,7 +11,13 @@ export function getIssueCommandTrustContent(result: IssueCommandReadResult): str
   return ''
 }
 
-// A committed .orca/issue-command came from the repo, so it needs the same trust as orca.yaml.
+// A committed .orca/issue-command came from the repo, so it needs the same trust as the repo config.
 export function isUserOwnedIssueCommand(result: IssueCommandReadResult): boolean {
   return result.source === 'local' && result.localUntracked === true
+}
+
+export function getIssueCommandTrustSourceName(result: IssueCommandReadResult): string {
+  return result.source === 'local'
+    ? '.orca/issue-command'
+    : reportedRepoConfigFileName(result.sharedFileName)
 }

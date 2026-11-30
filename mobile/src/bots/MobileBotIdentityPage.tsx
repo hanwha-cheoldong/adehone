@@ -7,7 +7,7 @@ import { ImageUp } from 'lucide-react-native'
 import {
   mascotAvatar,
   parseBotAvatar,
-  PICKABLE_BOT_MASCOT_IDS,
+  pickableBotMascotIds,
   type BotMascotId
 } from '../../../src/shared/bot-avatar'
 import {
@@ -32,9 +32,9 @@ import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { ImageLibraryPermissionError } from '../platform/media-picking/media-picker-contract'
 import { useMediaPicker } from '../platform/media-picking/media-picker'
 import { SettingsNote } from '../settings/settings-screen-frame'
-import { colors, radii, spacing } from '../theme/mobile-theme'
-import { themedStyleSheet } from '../theme/themed-styles'
-import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
+import { radii, spacing } from '../theme/mobile-theme'
+import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
+import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { BotAvatarPhotoError, botAvatarPngFromPhoto } from './bot-avatar-photo'
 import type { SheetBot } from './bot-sheet-operations'
 import type { MobileBotAvatarSource } from './host-bot-row-facts'
@@ -55,6 +55,8 @@ export function MobileBotIdentityPage(props: {
   takesColor: boolean
   /** The host keeps what a mascot wears; an older one refuses it, so the outfits hide. */
   takesOutfit: boolean
+  /** The host takes the newer mascots; an older one refuses them, so they hide. */
+  takesNewMascots: boolean
   disabled: boolean
   banner: ReactNode
   onCancel: () => void
@@ -64,7 +66,8 @@ export function MobileBotIdentityPage(props: {
   onUpload: (png: string) => Promise<boolean>
   showToast: (message: string) => void
 }) {
-  useMobileColorScheme()
+  const colors = useMobileColors()
+  const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
   const picker = useMediaPicker()
   const { bot } = props
@@ -99,6 +102,7 @@ export function MobileBotIdentityPage(props: {
     ...(tint ? { color: tint } : {}),
     ...(worn ? { outfit: worn } : {})
   })
+  const mascotIds = pickableBotMascotIds(props.takesNewMascots)
   const preview: MobileBotAvatarSource = mascot
     ? look(mascot, outfit)
     : photo
@@ -269,12 +273,12 @@ export function MobileBotIdentityPage(props: {
                     size={tile}
                   />
                 ))
-              : PICKABLE_BOT_MASCOT_IDS.map((id, index) => (
+              : mascotIds.map((id, index) => (
                   <Tile
                     key={id}
                     label={t('bots.picture.mascotN', 'Mascot {{n}} of {{total}}', {
                       n: index + 1,
-                      total: PICKABLE_BOT_MASCOT_IDS.length
+                      total: mascotIds.length
                     })}
                     checked={id === mascot}
                     disabled={locked}
@@ -311,6 +315,7 @@ function Tile(props: {
   avatar: MobileBotAvatarSource
   size: number
 }) {
+  const styles = useThemedStyles(stylesSheet)
   return (
     <Pressable
       accessibilityRole="radio"
@@ -325,7 +330,7 @@ function Tile(props: {
   )
 }
 
-const styles = themedStyleSheet(() => ({
+const stylesSheet = themedStyleSheet((colors) => ({
   hero: { alignItems: 'center', paddingTop: spacing.sm, paddingBottom: spacing.lg },
   tabs: { marginTop: spacing.lg, marginBottom: spacing.sm },
   grid: { flexDirection: 'row', flexWrap: 'wrap', alignContent: 'flex-start' },

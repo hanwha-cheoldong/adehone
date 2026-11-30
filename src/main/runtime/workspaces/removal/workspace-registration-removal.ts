@@ -1,3 +1,5 @@
+import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../../../shared/workspace-setup/repo-config-file'
+import { findWorkspaceConfigFile } from '../../../workspace-hooks/repo-config-read'
 import type { OrcaRuntimeWithRemoveManagedWorktree } from './workspace-removal'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { RuntimeWorktreeRemovalTarget } from '../catalog/runtime-worktree-selection'
@@ -21,7 +23,7 @@ import {
 import { invalidateAuthorizedRootsCache } from '../../../ipc/worktrees/removal/registered-worktree-roots-cache'
 import { isFolderRepo } from '../../../../shared/repository/repo-kind'
 import { getRuntimeFolderWorkspaceRootId } from '../catalog/runtime-folder-workspace'
-import { killAllProcessesForWorktree } from './worktree-teardown'
+import { killAllProcessesForWorktree } from './lazy-worktree-teardown'
 import { teardownFolderWorkspacePtys } from './folder-workspace-pty-teardown'
 import { teardownStops } from './owned-session-teardown-policy'
 
@@ -163,8 +165,7 @@ export async function removeOrphanOrFolderWorktree({
       ...(archiveHookOverride ? { archiveHookOverride } : {}),
       ...(archiveSkipped
         ? {
-            warning:
-              'orca.yaml archive hook skipped for this folder workspace; pass --run-hooks to run it.'
+            warning: `${(await findWorkspaceConfigFile(repo.path))?.fileName ?? PREFERRED_REPO_CONFIG_FILE_NAME} archive hook skipped for this folder workspace; pass --run-hooks to run it.`
           }
         : {})
     }

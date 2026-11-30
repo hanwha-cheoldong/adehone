@@ -3,14 +3,19 @@ import {
   isRepoOnCatalogHost
 } from '../../../shared/execution-host/execution-host'
 import { scopeHooksToRepoKind } from '../../../shared/folder-workspaces/folder-workspace-hooks'
+import { projectGroupIdFromRepoId } from '../../../shared/folder-workspaces/folder-workspace-worktree'
 import { windowsFsPath } from '../../wsl/filesystem/wsl-unc-drive-fs-path'
 import { readFile } from 'node:fs/promises'
 import type { WorkspaceHookOwner } from '../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { OrcaHooks } from '../../../shared/workspace-setup/orca-yaml-hook-types'
-import { getEffectiveHooks, hasHooksFile, loadHooks } from '../../workspace-hooks/hooks'
+import { readWorkspaceRepoConfig } from '../../workspace-hooks/repo-config-read'
+import { LEGACY_REPO_CONFIG_FILE_NAME } from '../../../shared/workspace-setup/repo-config-file'
 import { inspectWorkspaceHooks } from '../../workspace-hooks/workspace-hook-inspection'
-import { getEffectiveSetupRunPolicy } from '../../workspace-hooks/effective-hook-config'
+import {
+  getEffectiveHooksFromConfig,
+  getEffectiveSetupRunPolicy
+} from '../../workspace-hooks/effective-hook-config'
 import { resolveHookCommandSourcePolicy } from '../../../shared/workspace-setup/hooks/hook-command-source-policy'
 import {
   getSetupConfig,
@@ -23,9 +28,11 @@ import { joinWorktreeRelativePath } from '../files/paths/runtime-relative-paths'
 import { blockedWslDistroForPath } from '../../wsl/filesystem/wsl-unc-access-gate'
 import { hashOrcaHookTrustContent } from '../../workspace-hooks/created-worktree-setup-trust'
 import type { SetupHooksCreateSource } from '../../../shared/worktree/setup-hooks-create-source'
+import type { SetupTrustMismatch } from '../../../shared/worktree/create-types'
 
 type RuntimeRepositoryHooksCommandsDeps<TRepo extends WorkspaceHookOwner> = {
   resolveRepo: (selector: string) => Promise<TRepo>
+  resolveProjectGroupOwner?: (groupId: string) => WorkspaceHookOwner | null
   readCreateSourceHooks: (
     repo: TRepo,
     source: SetupHooksCreateSource
@@ -39,7 +46,35 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
     repoSelector: string,
     options: { createSource?: SetupHooksCreateSource } = {}
   ) {
+    const groupId = projectGroupIdFromRepoId(
+      repoSelector.startsWith('id:') ? repoSelector.slice(3) : repoSelector
+    )
+    if (groupId && this.deps.resolveProjectGroupOwner) {
+      const owner = this.deps.resolveProjectGroupOwner(groupId)
+      if (!owner) {
+        return {
+          hasHooksFile: false,
+          hooks: null,
+          setupRunPolicy: 'ask' as const,
+          source: null,
+          archiveTrust: null
+        }
+      }
+      return this.readRepoHooks(owner, options)
+    }
     const repo = await this.deps.resolveRepo(repoSelector)
+    return this.readRepoHooks(repo, options, (source) =>
+      this.deps.readCreateSourceHooks(repo, source)
+    )
+  }
+
+  private async readRepoHooks(
+    repo: WorkspaceHookOwner,
+    options: { createSource?: SetupHooksCreateSource },
+    readCreateSourceHooks?: (
+      source: SetupHooksCreateSource
+    ) => Promise<{ hooks: OrcaHooks | null } | undefined>
+  ) {
     const connectionId = getRepoDialableSshTargetId(repo)
     // Why: an `ssh:` repo is not served here, nor a folder another host owns; neither reports hooks.
     if (connectionId || (isFolderRepo(repo) && !isRepoOnCatalogHost(repo))) {
@@ -50,27 +85,31 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
         source: null
       }
     }
-    const hasFile = hasHooksFile(repo.path)
-    const hooks = getEffectiveHooks(repo)
-    // A create's setup prompt shows the orca.yaml of the ref it checks out; unreadable falls back to the checkout.
-    const created = options.createSource
-      ? await this.deps.readCreateSourceHooks(repo, options.createSource)
-      : undefined
-    const sharedHooks = created
-      ? created.hooks
-      : scopeHooksToRepoKind(repo, hasFile ? loadHooks(repo.path) : null)
+    // One read feeds the effective hooks and the shared ones, so they can't come from two files.
+    const config = await readWorkspaceRepoConfig(repo.path)
+    const hasFile = config !== null
+    const checkoutHooks = config?.hooks ?? null
+    const hooks = getEffectiveHooksFromConfig(repo, checkoutHooks)
+    // A create's setup prompt shows the config file of the ref it checks out; unreadable falls back to the checkout.
+    const created =
+      readCreateSourceHooks && options.createSource
+        ? await readCreateSourceHooks(options.createSource)
+        : undefined
+    const sharedHooks = created ? created.hooks : scopeHooksToRepoKind(repo, checkoutHooks)
     const setupConfig = getSetupConfig(repo, sharedHooks)
     return {
       hasHooksFile: hasFile,
       hooks,
       setupRunPolicy: getEffectiveSetupRunPolicy(repo),
-      source: hasFile ? ('orca.yaml' as const) : hooks ? ('legacy' as const) : null,
+      // A wire identifier shipped clients compare; configFileName names the file actually read.
+      source: hasFile ? LEGACY_REPO_CONFIG_FILE_NAME : hooks ? ('legacy' as const) : null,
+      ...(config ? { configFileName: config.fileName } : {}),
       // Why: `hooks` drops defaultTabs, so clients gate the setup choice on this instead.
       setupConfig,
       // Local-only setup runs the user's own script, which needs no orca.yaml trust.
       setupTrust:
         setupConfig && setupConfig.source !== 'local'
-          ? hookTrust(getSetupTrustContent(sharedHooks))
+          ? hookTrust(getSetupTrustContent(sharedHooks), sharedHooks)
           : undefined,
       // As desktop's archive prompt: only a shared orca.yaml script needs trust. null tells clients none is needed; older hosts omit it.
       archiveTrust: archiveTrust(repo, sharedHooks)
@@ -126,18 +165,22 @@ export class RuntimeRepositoryHooksCommands<TRepo extends WorkspaceHookOwner = R
   }
 }
 
-function hookTrust(scriptContent: string): { contentHash: string; scriptContent: string } {
-  return { contentHash: hashOrcaHookTrustContent(scriptContent), scriptContent }
+function hookTrust(scriptContent: string, sharedHooks: OrcaHooks | null): SetupTrustMismatch {
+  return {
+    contentHash: hashOrcaHookTrustContent(scriptContent),
+    scriptContent,
+    ...(sharedHooks?.configFileName ? { configFileName: sharedHooks.configFileName } : {})
+  }
 }
 
 function archiveTrust(
   repo: WorkspaceHookOwner,
   sharedHooks: OrcaHooks | null
-): { contentHash: string; scriptContent: string } | null {
+): SetupTrustMismatch | null {
   const localArchive = repo.hookSettings?.scripts.archive?.trim()
   const policy = resolveHookCommandSourcePolicy(repo.hookSettings?.commandSourcePolicy, {
     hasLocalScript: Boolean(localArchive)
   })
   const sharedArchive = sharedHooks?.scripts.archive?.trim()
-  return policy === 'local-only' || !sharedArchive ? null : hookTrust(sharedArchive)
+  return policy === 'local-only' || !sharedArchive ? null : hookTrust(sharedArchive, sharedHooks)
 }

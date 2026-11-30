@@ -15,7 +15,7 @@ export const SETUP_RUN_POLICIES = hostUnionArms<SetupRunPolicy>({
   'skip-by-default': true
 })
 
-// Require nullable source because SetupHookDetails reads it without guard; host explicitly sends null for absent orca.yaml.
+// Require nullable source because SetupHookDetails reads it without guard; host explicitly sends null for an absent config file.
 // Keep hooks nullable for binary/unparsable YAML. Salvage unknown policy to existing run-by-default fallback; host union arms stay type-pinned.
 // setupTrust is optional+nullable because real components-setup-ask normal reply carries null; do not count it as dropped member.
 export const newWorkspaceRepoHooksSchema = z.looseObject({
@@ -31,6 +31,7 @@ export const newWorkspaceRepoHooksSchema = z.looseObject({
       .nullable()
   ),
   source: z.string().nullable(),
+  configFileName: salvagedOptional('configFileName', z.string()),
   setupRunPolicy: salvagedOptional('setupRunPolicy', z.enum(SETUP_RUN_POLICIES)),
   setupConfig: salvagedOptional(
     'setupConfig',
@@ -38,7 +39,13 @@ export const newWorkspaceRepoHooksSchema = z.looseObject({
   ),
   setupTrust: salvagedOptional(
     'setupTrust',
-    z.looseObject({ contentHash: z.string(), scriptContent: z.string() }).nullable()
+    z
+      .looseObject({
+        contentHash: z.string(),
+        scriptContent: z.string(),
+        configFileName: salvagedOptional('configFileName', z.string())
+      })
+      .nullable()
   )
 })
 

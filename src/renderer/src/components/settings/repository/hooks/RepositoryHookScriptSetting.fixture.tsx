@@ -5,6 +5,7 @@ export const environmentHelp = defineFixture({
   width: 420,
   render: () => (
     <RepositoryHookScriptSetting
+      sharedFileName="adehone.yaml"
       field={{
         name: 'setup',
         label: 'Setup',

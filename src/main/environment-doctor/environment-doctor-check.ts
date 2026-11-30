@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../../shared/workspace-setup/repo-config-file'
 import type {
   EnvironmentDoctorCategory,
   EnvironmentDoctorCheck,
@@ -32,6 +33,8 @@ export type EnvironmentDoctorDeps = {
   detectAgents: () => Promise<string[]>
   readFile: (path: string) => Promise<string | null>
   exists: (path: string) => Promise<boolean>
+  /** The repo config file Orca reads here, readable or not. */
+  selectRepoConfigFileName: (rootPath: string) => Promise<RepoConfigFileName | null>
   isDirectory: (path: string) => Promise<boolean>
   freeBytes: (path: string) => Promise<number | null>
   /** Runs scripts.setup the way Orca's setup runner does; only called with runSetup. */

@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../../../../../../shared/workspace-setup/repo-config-file'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -5,6 +6,7 @@ import { useTranslate } from '@/i18n/use-translate'
 const ARTIFACT_URL_TEMPLATE_TOKEN = '{{artifact_url}}'
 
 export function RepositoryIssueCommandSetting({
+  sharedFileName,
   issueCommandDraft,
   setIssueCommandDraft,
   hasSharedIssueCommand,
@@ -13,6 +15,7 @@ export function RepositoryIssueCommandSetting({
   issueCommandStoppedDistro,
   commitIssueCommand
 }: {
+  sharedFileName: RepoConfigFileName
   issueCommandDraft: string
   setIssueCommandDraft: (value: string) => void
   hasSharedIssueCommand: boolean
@@ -69,11 +72,13 @@ export function RepositoryIssueCommandSetting({
             hasSharedIssueCommand
               ? t(
                   'auto.components.settings.RepositoryHooksSection.issueCommandSharedDefault',
-                  'Leave blank to use the repo default from <yaml>orca.yaml</yaml>.'
+                  'Leave blank to use the repo default from <yaml>{{fileName}}</yaml>.',
+                  { fileName: sharedFileName }
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.issueCommandOptionalDefault',
-                  'Leave blank to use the repo default from <yaml>orca.yaml</yaml> when one exists.'
+                  'Leave blank to use the repo default from <yaml>{{fileName}}</yaml> when one exists.',
+                  { fileName: sharedFileName }
                 )
           }
           components={{ yaml: <code className="rounded bg-muted px-1 py-0.5" /> }}

@@ -8,7 +8,13 @@ import { hashOrcaHookScript } from './orca-hook-trust'
 import type { OrcaHookTrustKind } from '../../../../shared/workspace-setup/hooks/orca-hook-trust-entries'
 import { getVmRecipeTrustContent } from './vm-recipe-trust-content'
 import type { SetupHooksCreateSource } from '../../../../shared/worktree/setup-hooks-create-source'
-import { getIssueCommandTrustContent, isUserOwnedIssueCommand } from './issue-command-trust-content'
+import {
+  getIssueCommandTrustContent,
+  getIssueCommandTrustSourceName,
+  isUserOwnedIssueCommand
+} from './issue-command-trust-content'
+import { reportedRepoConfigFileName } from '../../../../shared/workspace-setup/repo-config-file'
+import type { SetupTrustMismatch } from '../../../../shared/worktree/create-types'
 import {
   checkRuntimeHooks,
   checkRuntimeGroupHooks,
@@ -67,7 +73,8 @@ async function confirmIssueCommandReadResult(
     isCancelled,
     undefined,
     undefined,
-    context
+    context,
+    getIssueCommandTrustSourceName(result)
   )
   return approval.decision
 }
@@ -139,7 +146,7 @@ export async function ensureHooksConfirmed(
 export function confirmCreatedWorktreeSetupContent(
   getState: () => AppState,
   repoId: string,
-  scriptContent: string,
+  { scriptContent, configFileName }: Pick<SetupTrustMismatch, 'scriptContent' | 'configFileName'>,
   hostId?: ExecutionHostId,
   review: SkippedSetupReview = 'created-branch',
   context: HookTrustContext = review === 'automation' ? 'automation' : 'workspace'
@@ -154,7 +161,8 @@ export function confirmCreatedWorktreeSetupContent(
       undefined,
       undefined,
       review,
-      context
+      context,
+      reportedRepoConfigFileName(configFileName)
     )
     // Repo-wide trust approves any content, but the host runs only content it can match.
     return approval.decision === 'run' && approval.approvedContentHash === undefined
@@ -172,7 +180,7 @@ export async function ensureHooksApproved(
   runtimeOwnerEnvironmentId?: string | null,
   isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
   signal?: AbortSignal,
-  /** Setup for a create: read orca.yaml at the ref it checks out, not the project checkout. */
+  /** Setup for a create: read the repo config at the ref it checks out, not the project checkout. */
   createSource?: SetupHooksCreateSource,
   context: HookTrustContext = 'workspace'
 ): Promise<HookTrustApproval> {
@@ -186,6 +194,7 @@ export async function ensureHooksApproved(
     }
 
     let scriptContent = ''
+    let sourceFileName: string
     try {
       if (scriptKind === 'issueCommand') {
         // Repo-provided commands need trust; untracked user overrides do not. Pass hostId to disambiguate same-ID repos, as checkRuntimeHooks does.
@@ -205,6 +214,7 @@ export async function ensureHooksApproved(
           return RUN_ANY
         }
         scriptContent = getIssueCommandTrustContent(result)
+        sourceFileName = getIssueCommandTrustSourceName(result)
       } else {
         const repo = findHookRepo(state, repoId, hostId)
         const localScript = repo?.hookSettings?.scripts?.[scriptKind]?.trim()
@@ -231,6 +241,8 @@ export async function ensureHooksApproved(
           return SKIP
         }
         const yamlHooks = (result.hooks as OrcaHooks | null) ?? null
+        // The same parse as the content below, so the prompt names the bytes it shows.
+        sourceFileName = reportedRepoConfigFileName(yamlHooks?.configFileName)
         scriptContent =
           scriptKind === 'setup'
             ? getSetupTrustContent(yamlHooks)
@@ -252,7 +264,8 @@ export async function ensureHooksApproved(
       isCancelled,
       signal,
       undefined,
-      context
+      context,
+      sourceFileName
     )
   })
 }

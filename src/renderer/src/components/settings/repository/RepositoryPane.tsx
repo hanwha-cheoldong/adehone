@@ -1,3 +1,5 @@
+import { COPIED_REPO_HOOKS_TEMPLATE } from './hooks/repository-hook-settings-draft'
+import type { RepoConfigFileName } from '../../../../../shared/workspace-setup/repo-config-file'
 import { useCallback, useRef, useState } from 'react'
 import type {
   OrcaHooks,
@@ -60,6 +62,7 @@ type RepositoryPaneProps = {
   hasHooksFile: boolean
   hooksInspectionReady: boolean
   mayNeedUpdate: boolean
+  configFileName?: RepoConfigFileName
   updateRepo: (
     repoId: string,
     updates: RepositoryPaneRepoUpdate,
@@ -91,6 +94,7 @@ export function RepositoryPane({
   hasHooksFile,
   hooksInspectionReady,
   mayNeedUpdate,
+  configFileName,
   updateRepo,
   removeProject,
   project = null,
@@ -166,12 +170,8 @@ export function RepositoryPane({
   }
 
   const handleCopyTemplate = async () => {
-    // Make missing-orca.yaml migration a one-click copy of the expected shared-template shape.
-    await window.api.ui.writeClipboardText(`scripts:
-  setup: |
-    pnpm worktree:setup
-  archive: |
-    echo "Cleaning up before archive"`)
+    // Make creating the shared config a one-click copy of the expected shared-template shape.
+    await window.api.ui.writeClipboardText(COPIED_REPO_HOOKS_TEMPLATE)
     if (!isMountedRef.current) {
       return
     }
@@ -207,6 +207,7 @@ export function RepositoryPane({
         hasHooksFile={hasHooksFile}
         hooksInspectionReady={hooksInspectionReady}
         mayNeedUpdate={mayNeedUpdate}
+        configFileName={configFileName}
         copiedTemplate={copiedTemplate}
         forceVisible={forceFullPaneForRepoMatch}
         onCopyTemplate={() => void handleCopyTemplate()}

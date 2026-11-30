@@ -1,10 +1,13 @@
 import { resolveHookCommandSourcePolicy } from './hook-command-source-policy'
 import type { OrcaHooks, SetupRunPolicy } from '../orca-yaml-hook-types'
+import type { RepoConfigFileName } from '../repo-config-file'
 
 export type SetupConfig = {
   source: 'yaml' | 'local' | 'both'
   command: string
   kind: 'setup' | 'default-tabs' | 'setup-and-default-tabs'
+  /** The file the shared part came from. Absent from hosts that only read orca.yaml. */
+  configFileName?: RepoConfigFileName
 }
 
 function getDefaultTabCommandEntries(yamlHooks: OrcaHooks | null): string[] {
@@ -24,7 +27,7 @@ function joinSetupTrustContent(yamlSetup: string | undefined, defaultTabEntries:
   return [yamlSetup, ...defaultTabEntries].filter(Boolean).join('\n\n')
 }
 
-/** The orca.yaml commands a setup trust approval covers: setup plus every defaultTabs command. */
+/** The shared config commands a setup trust approval covers: setup plus every defaultTabs command. */
 export function getSetupTrustContent(yamlHooks: OrcaHooks | null): string {
   return joinSetupTrustContent(
     yamlHooks?.scripts?.setup?.trim(),
@@ -69,13 +72,16 @@ export function getSetupConfig(
   const defaultTabEntries = getDefaultTabCommandEntries(yamlHooks)
   const hasDefaultTabCommands = defaultTabEntries.length > 0
   const yamlCommand = joinSetupTrustContent(yamlSetup, defaultTabEntries)
+  const configFileName = yamlHooks?.configFileName
+  const sharedFile = configFileName ? { configFileName } : {}
   if (sourcePolicy === 'run-both' && localSetup) {
     // Why: the host still runs the local script here, so the create must still ask about it.
     return yamlCommand
       ? {
           source: 'both',
           command: `${yamlCommand}\n\n${localSetup}`,
-          kind: getSetupConfigKind(true, hasDefaultTabCommands)
+          kind: getSetupConfigKind(true, hasDefaultTabCommands),
+          ...sharedFile
         }
       : { source: 'local', command: localSetup, kind: 'setup' }
   }
@@ -84,7 +90,8 @@ export function getSetupConfig(
     return {
       source: 'yaml',
       command: yamlCommand,
-      kind: getSetupConfigKind(Boolean(yamlSetup), hasDefaultTabCommands)
+      kind: getSetupConfigKind(Boolean(yamlSetup), hasDefaultTabCommands),
+      ...sharedFile
     }
   }
   return null

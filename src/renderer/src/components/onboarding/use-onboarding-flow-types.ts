@@ -1,4 +1,4 @@
-export type StepNumber = 1 | 2 | 3 | 4 | 5
+export type StepNumber = 1 | 2 | 3 | 4 | 5 | 6
 export type StepId =
   | 'agent_surface'
   | 'agent'
@@ -6,6 +6,7 @@ export type StepId =
   | 'integrations'
   | 'windows_terminal'
   | 'notifications'
+  | 'starter_bots'
 
 export type AgentSurface = 'chat' | 'terminal'
 
@@ -13,14 +14,21 @@ export type AgentSurface = 'chat' | 'terminal'
 export const STEPS: readonly {
   id: StepId
   stepNumber: StepNumber
-  valueKind: 'agent' | 'theme' | 'integrations' | 'windows_terminal' | 'notifications'
+  valueKind:
+    | 'agent'
+    | 'theme'
+    | 'integrations'
+    | 'windows_terminal'
+    | 'notifications'
+    | 'starter_bots'
 }[] = [
   { id: 'agent_surface', stepNumber: 1, valueKind: 'agent' },
   { id: 'agent', stepNumber: 1, valueKind: 'agent' },
   { id: 'theme', stepNumber: 2, valueKind: 'theme' },
   { id: 'integrations', stepNumber: 3, valueKind: 'integrations' },
   { id: 'windows_terminal', stepNumber: 4, valueKind: 'windows_terminal' },
-  { id: 'notifications', stepNumber: 5, valueKind: 'notifications' }
+  { id: 'notifications', stepNumber: 5, valueKind: 'notifications' },
+  { id: 'starter_bots', stepNumber: 6, valueKind: 'starter_bots' }
 ]
 
 /** Resume at the first page past the last completed step number; finished flows reopen on the last page. */

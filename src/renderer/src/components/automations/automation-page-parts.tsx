@@ -1,3 +1,5 @@
+import type { SetupTrustMismatch } from '../../../../shared/worktree/create-types'
+import { reportedRepoConfigFileName } from '../../../../shared/workspace-setup/repo-config-file'
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -166,9 +168,12 @@ export function AutomationRunErrorNotice({
 /** The run's new workspace skipped setup because its branch's setup differs from the approved one. */
 export function AutomationRunSetupSkippedNotice({
   review,
+  skippedContent,
   onReview,
   className
 }: {
+  /** What the run skipped, if its host recorded it; names the config file. */
+  skippedContent?: SetupTrustMismatch
   /** Null once the automation approved setup again. */
   review: PendingAutomationSetupReview | null
   onReview?: () => void
@@ -176,6 +181,7 @@ export function AutomationRunSetupSkippedNotice({
 }): React.JSX.Element {
   const t = useTranslate()
   const canReview = Boolean(review?.content && onReview)
+  const fileName = reportedRepoConfigFileName(skippedContent?.configFileName)
   return (
     <div
       role="status"
@@ -188,16 +194,19 @@ export function AutomationRunSetupSkippedNotice({
         {!review
           ? t(
               'automations.setupTrust.skippedSinceApproved',
-              "Setup didn't run for this run because its branch's orca.yaml setup commands changed. They've since been approved, so later runs run them."
+              "Setup didn't run for this run because its branch's {{fileName}} setup commands changed. They've since been approved, so later runs run them.",
+              { fileName }
             )
           : canReview
             ? t(
                 'automations.setupTrust.skippedReview',
-                "Setup didn't run: this run's branch has different orca.yaml setup commands than the ones approved for this automation. Review them to run setup in later runs."
+                "Setup didn't run: this run's branch has different {{fileName}} setup commands than the ones approved for this automation. Review them to run setup in later runs.",
+                { fileName }
               )
             : t(
                 'auto.components.automations.AutomationsPage.setupSkippedChanged',
-                "Setup didn't run: this run's branch has different orca.yaml setup commands than the ones approved when the automation was saved. Save the automation again to review the current commands."
+                "Setup didn't run: this run's branch has different {{fileName}} setup commands than the ones approved when the automation was saved. Save the automation again to review the current commands.",
+                { fileName }
               )}
       </span>
       {canReview ? (

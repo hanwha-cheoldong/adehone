@@ -16,10 +16,10 @@ test.use({ dismissOnboarding: false, seedTestRepo: false })
 async function completeOnboarding(page: Page): Promise<void> {
   const footer = page.locator('[data-onboarding-modal] footer')
   const heading = page.locator('[data-onboarding-modal]').getByRole('heading').first()
-  for (let step = 0; step < 5; step += 1) {
+  for (let step = 0; step < 6; step += 1) {
     const title = await heading.innerText()
     await footer.getByRole('button', { name: /^Continue\b/ }).click()
-    if (/Set up notifications/i.test(title)) {
+    if (/Set up your starter bots/i.test(title)) {
       break
     }
     await expect(heading).not.toHaveText(title)

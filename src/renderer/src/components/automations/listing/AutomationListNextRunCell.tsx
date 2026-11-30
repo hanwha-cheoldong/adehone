@@ -1,3 +1,7 @@
+import {
+  reportedRepoConfigFileName,
+  type RepoConfigFileName
+} from '../../../../../shared/workspace-setup/repo-config-file'
 import React from 'react'
 import { TriangleAlert } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
@@ -13,7 +17,8 @@ export function AutomationListNextRunCell({
   nextRunTitle,
   movedToDistro = null,
   needsMigration = false,
-  setupSkipped = false
+  setupSkipped = false,
+  setupSkippedFileName
 }: {
   enabled: boolean
   nextRunLabel: string
@@ -25,6 +30,7 @@ export function AutomationListNextRunCell({
   needsMigration?: boolean
   /** The last run skipped setup whose commands changed and still need approval. */
   setupSkipped?: boolean
+  setupSkippedFileName?: RepoConfigFileName
 }): React.JSX.Element {
   const t = useTranslate()
   if (movedToDistro) {
@@ -67,7 +73,8 @@ export function AutomationListNextRunCell({
         className={cn(CELL_CLASS, 'inline-flex items-center gap-1 text-status-warning-text')}
         title={t(
           'automations.setupTrust.listSkippedTitle',
-          "The last run skipped setup because its branch's orca.yaml setup commands changed. Review them from the actions menu."
+          "The last run skipped setup because its branch's {{fileName}} setup commands changed. Review them from the actions menu.",
+          { fileName: reportedRepoConfigFileName(setupSkippedFileName) }
         )}
       >
         <TriangleAlert className="size-3.5 shrink-0" />

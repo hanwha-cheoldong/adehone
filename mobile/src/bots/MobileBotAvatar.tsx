@@ -1,11 +1,10 @@
 import { Image, StyleSheet, Text, View } from 'react-native'
-import { themedStyleSheet } from '../theme/themed-styles'
-import { useMobileColorScheme } from '../theme/use-mobile-color-scheme'
-import { colors } from '../theme/mobile-theme'
+import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import type { MobileBotAvatarSource } from './host-bot-row-facts'
 import { useBotAvatarUpload } from './bot-avatar-uploads'
 import { mobileBotMascotAsset, mobileBotMascotRimAsset } from './mobile-bot-mascot-assets'
 import {
+  mobileBotDrawnOutfit,
   mobileBotOutfitAsset,
   mobileBotOutfitReplacesPicture,
   OUTFIT_SHEET_COLUMNS,
@@ -28,7 +27,7 @@ export function MobileBotAvatar({
   size?: number
   circular?: boolean
 }) {
-  useMobileColorScheme()
+  const styles = useThemedStyles(stylesSheet)
   const upload = useBotAvatarUpload(
     avatar.kind === 'upload' ? avatar.botId : null,
     avatar.kind === 'upload' ? avatar.avatar : null
@@ -55,6 +54,7 @@ export function MobileBotAvatar({
   const color = avatar.color ?? DEFAULT_BOT_AVATAR_COLOR
   // A bundled picture keeps its own pixel size unless told otherwise.
   const layer = { width: size, height: size }
+  const outfit = mobileBotDrawnOutfit(avatar.outfit, avatar.id)
   return (
     <View style={[styles.tile, frame, { backgroundColor: color }]}>
       {isDarkBotAvatarColor(color) ? (
@@ -64,14 +64,14 @@ export function MobileBotAvatar({
           accessibilityIgnoresInvertColors
         />
       ) : null}
-      {avatar.outfit && mobileBotOutfitReplacesPicture(avatar.outfit) ? null : (
+      {outfit && mobileBotOutfitReplacesPicture(outfit) ? null : (
         <Image
           source={mobileBotMascotAsset(avatar.id)}
           style={[StyleSheet.absoluteFill, layer]}
           accessibilityIgnoresInvertColors
         />
       )}
-      {avatar.outfit ? <OutfitLayer outfit={avatar.outfit} id={avatar.id} size={size} /> : null}
+      {outfit ? <OutfitLayer outfit={outfit} id={avatar.id} size={size} /> : null}
     </View>
   )
 }
@@ -86,6 +86,7 @@ function OutfitLayer({
   id: BotMascotId
   size: number
 }) {
+  const styles = useThemedStyles(stylesSheet)
   const { sheet, left, top } = mobileBotOutfitAsset(outfit, id)
   return (
     <View style={[StyleSheet.absoluteFill, styles.window]}>
@@ -104,7 +105,7 @@ function OutfitLayer({
   )
 }
 
-const styles = themedStyleSheet(() => ({
+const stylesSheet = themedStyleSheet((colors) => ({
   tile: {
     alignItems: 'center',
     justifyContent: 'center',

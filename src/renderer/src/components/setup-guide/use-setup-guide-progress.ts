@@ -21,13 +21,13 @@ import { useOnboardingSkillRuntime } from '@/hooks/skills/runtime/use-onboarding
 import { getSetupGuideProgressSnapshot } from '../feature-wall/setup/feature-wall-setup-progress'
 import type { FeatureWallSetupProgress } from '../feature-wall/setup/feature-wall-setup-progress'
 import { deriveIntegrationConnectionStatus } from '../feature-wall/setup/integrations/use-integration-connection-status'
-import { useComputerUsePermissionReadiness } from './use-computer-use-permission-readiness'
 import { useSetupGuideBrowserMilestoneProgress } from './setup-guide-browser-milestone-progress'
 import {
   getCurrentSetupScriptProbeState,
   getSetupGuideProgressReady,
   getSetupScriptProbeSignature
 } from './setup-guide-progress-readiness'
+import { useSetupGuideComputerUsePermissions } from './setup-guide-computer-use-permissions'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import {
   readSetupScriptProbeCache,
@@ -73,6 +73,7 @@ export function useSetupGuideProgress(
     readSetupScriptProbeCache
   )
   const computerUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse)
+  const browserUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.browserUse)
   const skillOptions = {
     enabled: shouldRefreshCoreState && activeSkillRuntime.enabled,
     discoveryTarget: activeSkillRuntime.discoveryTarget,
@@ -81,7 +82,10 @@ export function useSetupGuideProgress(
     sourceKinds: GLOBAL_AGENT_SKILL_SOURCE_KINDS
   }
   const { installed: detectedBrowserUseSkillInstalled, loading: detectedBrowserUseSkillLoading } =
-    useInstalledAgentSkill(ORCA_CLI_SKILL_NAME, skillOptions)
+    useInstalledAgentSkill(ORCA_CLI_SKILL_NAME, {
+      ...skillOptions,
+      enabled: skillOptions.enabled && !browserUseBlocked
+    })
   const { installed: computerUseSkillInstalled, loading: computerUseSkillLoading } =
     useInstalledAgentSkill(COMPUTER_USE_SKILL_NAME, {
       ...skillOptions,
@@ -190,10 +194,10 @@ export function useSetupGuideProgress(
   const shouldReadComputerUsePermissions =
     shouldRefreshCoreState && !computerUseBlocked && computerUseSkillInstalled
   const {
-    computerUsePermissionsReady,
-    computerUsePermissionStatusChecked,
-    computerUseUnavailable
-  } = useComputerUsePermissionReadiness(shouldReadComputerUsePermissions)
+    ready: computerUsePermissionsReady,
+    checked: computerUsePermissionStatusChecked,
+    unavailable: computerUseUnavailable
+  } = useSetupGuideComputerUsePermissions(shouldReadComputerUsePermissions)
 
   const mobileBotSetupDone = useMobileBotSetupDone(shouldRefreshCoreState)
   const taskSourceStatus = deriveIntegrationConnectionStatus({
@@ -224,7 +228,7 @@ export function useSetupGuideProgress(
     preflightStatusChecked: !taskSourceStatus.checking,
     linearStatusChecked: true,
     jiraStatusChecked: true,
-    browserUseSkillDiscoveryLoading: detectedBrowserUseSkillLoading,
+    browserUseSkillDiscoveryLoading: !browserUseBlocked && detectedBrowserUseSkillLoading,
     computerUseSkillDiscoveryLoading: !computerUseBlocked && computerUseSkillLoading,
     orchestrationSkillDiscoveryLoading: detectedOrchestrationSkillLoading,
     setupScriptProbeReady: currentSetupScriptProbe.ready,
@@ -240,6 +244,7 @@ export function useSetupGuideProgress(
         settings,
         featureInteractions,
         hasConnectedTaskSource,
+        browserUseBlocked,
         browserUseSkillInstalled: shouldRefreshCoreState
           ? detectedBrowserUseSkillInstalled
           : browserUseSkillInstalled,
@@ -258,6 +263,7 @@ export function useSetupGuideProgress(
       }),
     [
       shouldRefreshCoreState,
+      browserUseBlocked,
       browserUseSkillInstalled,
       ready,
       computerUseUnavailable,

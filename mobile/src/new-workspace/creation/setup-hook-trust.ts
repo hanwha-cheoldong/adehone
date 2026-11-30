@@ -17,6 +17,8 @@ import { repoSetupHooksRead } from './mobile-workspace-source-operations'
 export type SetupHookTrust = {
   contentHash: string
   scriptContent: string
+  /** The file the host read. Absent from hosts that only read orca.yaml. */
+  configFileName?: string
 }
 
 /** Same-id repos on several hosts keep per-version approvals; an unknown repo list can't rule that out. */
@@ -105,6 +107,7 @@ export async function resolveCreateSetupApproval(args: {
       repoId,
       repoName: args.repo.displayName,
       scriptContent: setupTrust.scriptContent,
+      configFileName: setupTrust.configFileName,
       contentHash: setupTrust.contentHash,
       previouslyApproved: wasOrcaHookPreviouslyApproved(args.trust, repoId, 'setup'),
       versionOnly: usesVersionedOrcaHookTrust(args.repos, repoId)
@@ -156,7 +159,10 @@ export function persistSetupHookTrustApproval(
 
 // Hooks may omit setupTrust; validate the pair here while preserving other host fields.
 export function normalizeSetupHookTrust(
-  setupTrust: { contentHash?: string; scriptContent?: string } | null | undefined
+  setupTrust:
+    | { contentHash?: string; scriptContent?: string; configFileName?: string }
+    | null
+    | undefined
 ): SetupHookTrust | null {
   const contentHash = setupTrust?.contentHash
   const scriptContent = setupTrust?.scriptContent
@@ -166,7 +172,7 @@ export function normalizeSetupHookTrust(
   return { ...setupTrust, contentHash, scriptContent }
 }
 
-// New hosts send setupConfig (orca.yaml setup plus defaultTabs commands); older ones only the effective setup script.
+// New hosts send setupConfig (shared config setup plus defaultTabs commands); older ones only the effective setup script.
 export function readRepoHooksSetupCommand(reply: {
   hooks?: { scripts?: { setup?: string } } | null
   setupConfig?: { command: string } | null

@@ -1,4 +1,5 @@
 import { BrowserWindow, ipcMain } from 'electron'
+import type { IpcHandleRegistrar } from '../ipc/lazy-ipc-handle-group'
 import { STAR_NAG_INITIAL_THRESHOLD } from '../../shared/feature-education/star-nag/star-nag-threshold'
 import { checkOrcaStarred } from '../github/client/fetch/orca-star'
 import type { Store } from '../persistence/loading-store/store'
@@ -15,12 +16,10 @@ import { logStarNagConsoleEvent } from './console-events'
 import { StarNagAgentValueMoment, type AgentValueMomentPreparation } from './agent-value-moment'
 import { deferAfterStarNagWebHandoff } from './web-handoff'
 import { runStarNagDirectStarAttempt } from './direct-star-attempt'
-import { handleStarNagOnboardingCompleted } from './onboarding-completed'
 import { ensureStarNagBaseline, shouldShowStarNagThresholdPrompt } from './threshold-trigger'
 
 const STAR_NAG_COOLDOWN_DAYS = 3
 const STAR_NAG_COOLDOWN_MS = STAR_NAG_COOLDOWN_DAYS * 24 * 60 * 60 * 1000
-type StarNagSurface = 'card' | 'toast'
 
 export class StarNagService {
   private store: Store
@@ -31,7 +30,6 @@ export class StarNagService {
   // Serialize evaluation across rapid spawns while the first gh check is pending.
   private evaluating = false
   private pendingForceShow = false
-  private pendingOnboardingCompleted = false
   // Dismissal backoff/telemetry must use delivered prompt context, not later thresholds or sources.
   private promptSession: StarNagPromptSession | null = null
   private agentValueMoment: StarNagAgentValueMoment
@@ -65,17 +63,16 @@ export class StarNagService {
     this.disposeStatsListener = null
   }
 
-  registerIpcHandlers(): void {
-    ipcMain.handle('star-nag:dismiss', () => this.dismiss())
-    ipcMain.handle('star-nag:later', () => this.defer('later'))
-    ipcMain.handle('star-nag:complete', () => this.markCompleted())
-    ipcMain.handle('star-nag:disable', () => this.disable())
-    ipcMain.handle('star-nag:openWeb', () => this.openWeb())
-    ipcMain.handle('star-nag:starOrca', () => this.starOrcaFromNag())
-    ipcMain.handle('star-nag:forceShow', () => this.forceShow())
-    ipcMain.handle('star-nag:agentValueMoment', () => this.prepareAgentValueMoment())
-    ipcMain.handle('star-nag:showAgentValueMoment', () => this.showPreparedAgentValueMoment())
-    ipcMain.handle('star-nag:onboardingCompleted', () => this.onboardingCompleted())
+  registerIpcHandlers(ipc: IpcHandleRegistrar = ipcMain): void {
+    ipc.handle('star-nag:dismiss', () => this.dismiss())
+    ipc.handle('star-nag:later', () => this.defer('later'))
+    ipc.handle('star-nag:complete', () => this.markCompleted())
+    ipc.handle('star-nag:disable', () => this.disable())
+    ipc.handle('star-nag:openWeb', () => this.openWeb())
+    ipc.handle('star-nag:starOrca', () => this.starOrcaFromNag())
+    ipc.handle('star-nag:forceShow', () => this.forceShow())
+    ipc.handle('star-nag:agentValueMoment', () => this.prepareAgentValueMoment())
+    ipc.handle('star-nag:showAgentValueMoment', () => this.showPreparedAgentValueMoment())
   }
 
   private handleAgentSpawned(total: number): void {
@@ -94,10 +91,7 @@ export class StarNagService {
     void this.maybeShow('threshold')
   }
 
-  private async maybeShow(
-    source: StarNagPromptSource,
-    surface: StarNagSurface = 'card'
-  ): Promise<boolean> {
+  private async maybeShow(source: StarNagPromptSource): Promise<boolean> {
     if (this.promptVisible || this.evaluating) {
       return false
     }
@@ -110,7 +104,7 @@ export class StarNagService {
         return false
       }
       if (starred === null) {
-        return this.broadcastShow(source, 'web', surface)
+        return this.broadcastShow(source, 'web')
       }
       if (starred) {
         this.trackAlreadyStarredSuppressed(source)
@@ -121,7 +115,7 @@ export class StarNagService {
       if (this.promptVisible) {
         return false
       }
-      return this.broadcastShow(source, 'gh', surface)
+      return this.broadcastShow(source, 'gh')
     } finally {
       this.setEvaluating(false)
       this.flushPendingForceShow()
@@ -130,9 +124,6 @@ export class StarNagService {
 
   private setEvaluating(value: boolean): void {
     this.evaluating = value
-    if (!value) {
-      this.flushPendingOnboardingCompleted()
-    }
   }
 
   private flushPendingForceShow(): void {
@@ -146,19 +137,7 @@ export class StarNagService {
     this.broadcastShow('force_show', 'gh')
   }
 
-  private flushPendingOnboardingCompleted(): void {
-    if (!this.pendingOnboardingCompleted || this.evaluating) {
-      return
-    }
-    this.pendingOnboardingCompleted = false
-    void this.onboardingCompleted()
-  }
-
-  private broadcastShow(
-    source: StarNagPromptSource,
-    mode: StarNagPromptMode,
-    surface: StarNagSurface = 'card'
-  ): boolean {
+  private broadcastShow(source: StarNagPromptSource, mode: StarNagPromptMode): boolean {
     const win = BrowserWindow.getAllWindows().find((w) => !w.isDestroyed())
     if (!win) {
       this.promptVisible = false
@@ -166,20 +145,12 @@ export class StarNagService {
       return false
     }
     const context = createStarNagPromptContext(this.store, this.stats, source, mode)
-    win.webContents.send('star-nag:show', { mode, surface })
+    win.webContents.send('star-nag:show', { mode })
     this.promptVisible = true
     this.promptSession = context
     this.trackOutcome('shown')
     logStarNagConsoleEvent(this.store, this.stats, 'star_nag_shown', source)
     return true
-  }
-
-  private broadcastHide(): void {
-    for (const win of BrowserWindow.getAllWindows()) {
-      if (!win.isDestroyed()) {
-        win.webContents.send('star-nag:hide')
-      }
-    }
   }
 
   private trackOutcome(
@@ -207,28 +178,6 @@ export class StarNagService {
   private showPreparedAgentValueMoment(): void {
     // Renderer rechecks idle/not-typing after the slow gh probe before showing.
     this.agentValueMoment.showPrepared()
-  }
-
-  private async onboardingCompleted(): Promise<void> {
-    await handleStarNagOnboardingCompleted({
-      store: this.store,
-      isCooldownActive: (deferredUntil) => this.isCooldownActive(deferredUntil),
-      isEvaluating: () => this.evaluating,
-      queueAfterEvaluation: () => {
-        this.pendingOnboardingCompleted = true
-      },
-      isPromptVisible: () => this.promptVisible,
-      clearVisiblePrompt: () => this.clearVisiblePromptForOnboarding(),
-      showToast: () => this.maybeShow('onboarding_completed', 'toast')
-    })
-  }
-
-  private clearVisiblePromptForOnboarding(): void {
-    // Onboarding completion outranks a threshold prompt potentially hidden behind the wizard.
-    this.promptVisible = false
-    this.promptSession = null
-    this.agentValueMoment.clear()
-    this.broadcastHide()
   }
 
   /** Keep legacy threshold fields coherent for old builds/dashboards while applying cross-version dismissal cooldown. */
@@ -312,7 +261,6 @@ export class StarNagService {
     this.promptVisible = false
     this.promptSession = null
     this.pendingForceShow = false
-    this.pendingOnboardingCompleted = false
     this.agentValueMoment.clear()
   }
 

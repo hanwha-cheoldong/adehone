@@ -19,7 +19,7 @@ type SetupReviewSaveContext = {
   list: Pick<AutomationSaveContext['list'], 'visibleRows'>
 }
 
-/** Runs create from the automation's base, so approve the orca.yaml there, not the project checkout's. */
+/** Runs create from the automation's base, so approve the repo config there, not the project checkout's. */
 export function approveAutomationSetup(
   repoId: string,
   hostId: ExecutionHostId | undefined,
@@ -82,7 +82,7 @@ export async function reviewAutomationSkippedSetup(
   const approval = await confirmCreatedWorktreeSetupContent(
     useAppStore.getState,
     getAutomationRunRepoId(automation),
-    content.scriptContent,
+    content,
     automation.runContext?.hostId,
     'automation'
   )
@@ -171,7 +171,7 @@ async function reconfirmSkippedSetup(
     ? await confirmCreatedWorktreeSetupContent(
         useAppStore.getState,
         repoId,
-        review.content.scriptContent,
+        review.content,
         hostId,
         'automation'
       )

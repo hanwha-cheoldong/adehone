@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../../../shared/workspace-setup/repo-config-file'
 import type { OrcaHooks } from '../../../shared/workspace-setup/orca-yaml-hook-types'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { SetupScriptImportCandidate } from '../../../shared/workspace-setup/setup-script-imports'
@@ -31,6 +32,7 @@ export type HooksApi = {
     status?: 'ok' | 'error'
     localContent: string | null
     sharedContent: string | null
+    sharedFileName?: RepoConfigFileName
     effectiveContent: string | null
     localFilePath: string
     source: 'local' | 'shared' | 'none'

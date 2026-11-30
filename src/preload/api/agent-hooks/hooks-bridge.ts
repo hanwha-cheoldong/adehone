@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../../../shared/workspace-setup/repo-config-file'
 import { ipcRenderer } from 'electron'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { PreloadApi } from '../../api-types'
@@ -22,6 +23,7 @@ export const hooksApi = {
     status?: 'ok' | 'error'
     localContent: string | null
     sharedContent: string | null
+    sharedFileName?: RepoConfigFileName
     effectiveContent: string | null
     localFilePath: string
     source: 'local' | 'shared' | 'none'

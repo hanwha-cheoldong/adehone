@@ -59,6 +59,7 @@ import type {
 } from '../../runtime/repositories/runtime-remote-fetch-controller'
 import { getProjectHostSetupWorktreeMeta } from '../../../shared/project/host-setup/project-host-setup-lookup'
 import { getEffectiveHooks, loadHooks } from '../../workspace-hooks/hooks'
+import { describeUnusableRepoConfig } from '../../workspace-hooks/repo-config-read'
 import {
   createSetupRunnerScript,
   resolveSetupRunnerShell
@@ -80,6 +81,7 @@ type CreateWorktreeArgsWithSystemProvenance = CreateWorktreeArgs & {
   cliProvenance?: CliWorkspaceProvenance
 }
 import {
+  getWorktreeNameGitPlatform,
   sanitizeWorktreeName,
   computeWorktreePath,
   computeWorkspaceRootAsync,
@@ -1087,8 +1089,9 @@ async function performLocalWorktreeCreate(
   })
 
   const requestedName = args.name
-  const sanitizedName = sanitizeWorktreeName(args.name)
-  const branchSeed = createBranchNameSeed(args)
+  const gitPlatform = getWorktreeNameGitPlatform(repo.path, localWorktreeGitOptions)
+  const sanitizedName = sanitizeWorktreeName(args.name, gitPlatform)
+  const branchSeed = createBranchNameSeed(args, gitPlatform)
   const displayNameRequest = resolveWorktreeCreateDisplayNameRequest(
     args.displayName,
     args.displayNameKind,
@@ -1924,7 +1927,12 @@ async function performLocalWorktreeCreate(
     repo.id,
     worktreeLineage?.parentWorktreeId
   )
-  const createWarning = [includeCopyWarning, addResult.upstreamWarning, stagedStartup.warning]
+  const createWarning = [
+    includeCopyWarning,
+    await describeUnusableRepoConfig(worktreePath),
+    addResult.upstreamWarning,
+    stagedStartup.warning
+  ]
     .filter((warning): warning is string => Boolean(warning))
     .reduce<string | undefined>(appendWorktreeCreateWarning, undefined)
   return {

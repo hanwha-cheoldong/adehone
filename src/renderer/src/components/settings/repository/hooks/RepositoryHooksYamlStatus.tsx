@@ -1,3 +1,7 @@
+import {
+  PREFERRED_REPO_CONFIG_FILE_NAME,
+  type RepoConfigFileName
+} from '../../../../../../shared/workspace-setup/repo-config-file'
 import { AlertTriangle, ChevronRight } from 'lucide-react'
 import { Trans } from 'react-i18next'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
@@ -26,6 +30,7 @@ const YAML_WARNING_CARD_STYLES = {
 
 function getYamlStateCopy(
   yamlState: string,
+  fileName: RepoConfigFileName,
   t: Translate = translate
 ): { heading: string; description: string } {
   switch (yamlState) {
@@ -33,7 +38,8 @@ function getYamlStateCopy(
       return {
         heading: t(
           'auto.components.settings.RepositoryHooksSection.623e0c9f31',
-          '`orca.yaml` could not be parsed'
+          '`{{fileName}}` could not be read or parsed',
+          { fileName }
         ),
         description: t(
           'auto.components.settings.RepositoryHooksSection.aba825233f',
@@ -44,7 +50,8 @@ function getYamlStateCopy(
       return {
         heading: t(
           'auto.components.settings.RepositoryHooksSection.623e0c9f31',
-          '`orca.yaml` could not be parsed'
+          '`{{fileName}}` could not be read or parsed',
+          { fileName }
         ),
         description: t(
           'auto.components.settings.RepositoryHooksSection.0cc712b823',
@@ -82,10 +89,12 @@ function getParseErrorFixes(t: Translate, support: HookYamlPresentation): string
 }
 
 function ExampleTemplateCard({
+  fileName,
   template,
   copiedTemplate,
   onCopyTemplate
 }: {
+  fileName: RepoConfigFileName
   template: string
   copiedTemplate: boolean
   onCopyTemplate: () => void
@@ -95,9 +104,7 @@ function ExampleTemplateCard({
     <div className="space-y-2">
       <p className="text-[10px] tracking-[0.18em] text-muted-foreground">
         {t('auto.components.settings.RepositoryHooksSection.175daba180', 'Example')}{' '}
-        <code className="rounded bg-muted px-1 py-0.5">
-          {t('auto.components.settings.RepositoryHooksSection.39da2ae12f', 'orca.yaml')}
-        </code>{' '}
+        <code className="rounded bg-muted px-1 py-0.5">{fileName}</code>{' '}
         {t('auto.components.settings.RepositoryHooksSection.95a0411b3e', 'template')}
       </p>
       <div className="relative rounded-lg border border-border/50 bg-background/70">
@@ -124,12 +131,14 @@ const YAML_CODE_COMPONENTS = { yaml: <code className="rounded bg-muted px-1 py-0
 
 // Healthy states are a plain disclosure row; only problems get a tinted card.
 function YamlScriptsDisclosure({
+  sharedFileName,
   presentation,
   yamlState,
   yamlHooks,
   copiedTemplate,
   onCopyTemplate
 }: {
+  sharedFileName: RepoConfigFileName
   presentation: HookYamlPresentation
   yamlState: 'loaded' | 'missing'
   yamlHooks: OrcaHooks | null
@@ -155,11 +164,13 @@ function YamlScriptsDisclosure({
                     loaded
                       ? t(
                           'auto.components.settings.RepositoryHooksSection.yamlDetected',
-                          '<yaml>orca.yaml</yaml> detected'
+                          '<yaml>{{fileName}}</yaml> detected',
+                          { fileName: sharedFileName }
                         )
                       : t(
                           'auto.components.settings.RepositoryHooksSection.yamlNotDetected',
-                          'No <yaml>orca.yaml</yaml> detected'
+                          'No <yaml>{{fileName}}</yaml> detected',
+                          { fileName: sharedFileName }
                         )
                   }
                   components={YAML_CODE_COMPONENTS}
@@ -172,6 +183,10 @@ function YamlScriptsDisclosure({
               {t(
                 'auto.components.settings.RepositoryHooksSection.yamlNotDetectedDescription',
                 'Add one to share scripts with your team.'
+              )}{' '}
+              {t(
+                'settings.repoConfigFile.fallback',
+                'If there is no adehone.yaml, orca.yaml is used.'
               )}
             </p>
           )}
@@ -195,6 +210,7 @@ function YamlScriptsDisclosure({
 
 export function RepositoryHooksYamlStatus({
   setupOnly = false,
+  sharedFileName,
   yamlPresentation,
   yamlState,
   yamlHooks,
@@ -202,6 +218,7 @@ export function RepositoryHooksYamlStatus({
   onCopyTemplate
 }: {
   setupOnly?: boolean
+  sharedFileName: RepoConfigFileName
   yamlPresentation?: HookYamlPresentation
   yamlState: string
   yamlHooks: OrcaHooks | null
@@ -217,6 +234,7 @@ export function RepositoryHooksYamlStatus({
   if (yamlState === 'loaded' || yamlState === 'missing') {
     return (
       <YamlScriptsDisclosure
+        sharedFileName={sharedFileName}
         presentation={presentation}
         yamlState={yamlState}
         yamlHooks={yamlHooks}
@@ -225,7 +243,7 @@ export function RepositoryHooksYamlStatus({
       />
     )
   }
-  const copy = getYamlStateCopy(yamlState, t)
+  const copy = getYamlStateCopy(yamlState, sharedFileName, t)
   const parseErrorFixes = getParseErrorFixes(t, presentation)
   return (
     <div className={`space-y-3 rounded-xl border p-3 ${YAML_WARNING_CARD_STYLES.card}`}>
@@ -234,6 +252,14 @@ export function RepositoryHooksYamlStatus({
           {copy.heading}
         </p>
         <p className="text-xs text-muted-foreground">{copy.description}</p>
+        {sharedFileName === PREFERRED_REPO_CONFIG_FILE_NAME ? (
+          <p className="text-xs text-muted-foreground">
+            {t(
+              'settings.repoConfigFile.noFallback',
+              'orca.yaml is not used while adehone.yaml exists.'
+            )}
+          </p>
+        ) : null}
       </div>
       {yamlState === 'invalid' ? (
         <div className="space-y-4">
@@ -266,6 +292,7 @@ export function RepositoryHooksYamlStatus({
             </div>
           </div>
           <ExampleTemplateCard
+            fileName={sharedFileName}
             template={presentation.template}
             copiedTemplate={copiedTemplate}
             onCopyTemplate={onCopyTemplate}
@@ -273,6 +300,7 @@ export function RepositoryHooksYamlStatus({
         </div>
       ) : (
         <ExampleTemplateCard
+          fileName={sharedFileName}
           template={presentation.template}
           copiedTemplate={copiedTemplate}
           onCopyTemplate={onCopyTemplate}

@@ -5,7 +5,8 @@ import {
   BOTS_CREATE_RUNTIME_CAPABILITY,
   BOTS_MOBILE_RUNTIME_CAPABILITY,
   BOTS_SESSION_LINKS_RUNTIME_CAPABILITY,
-  BOTS_TEMPLATES_RUNTIME_CAPABILITY
+  BOTS_TEMPLATES_RUNTIME_CAPABILITY,
+  BOTS_MASCOTS_RUNTIME_CAPABILITY
 } from '../../../src/shared/bot-runtime-capabilities'
 import { folderWorkspaceKey } from '../../../src/shared/workspace/identity/workspace-scope'
 import { readProbedHostCapabilities } from '../transport/connection/host-status-probe-operations'
@@ -18,10 +19,11 @@ import { rpcResultVariant } from '../transport/rpc/rpc-operation-result-reader'
 import { noteListedBots } from './bot-avatar-uploads'
 import { publishHostBots } from './host-bot-store'
 import { botsListRead, type PhoneBot } from './host-bots-operations'
-import { mobileBotRefusalText } from './mobile-bot-refusal-text'
+import { mobileAgentSessionRefusalText } from '../session/native-chat/agent-session/mobile-agent-session-refusal-text'
 import { readAgentSessionErrorRefusal } from '../../../src/shared/agent-session/failures/agent-session-write-failure'
 import type { BotSidebarView } from '../../../src/shared/bots/bot-sidebar-view'
 import type { BotListWaits } from '../../../src/shared/bots/bot-list-waits'
+import { translate } from '../i18n/mobile-i18n'
 
 /** What a link or count needs of a bot; every reader gets the full `PhoneBot`. */
 export type HostBot = Pick<PhoneBot, 'id' | 'name' | 'folderWorkspaceId'>
@@ -45,6 +47,8 @@ export type HostBotsRead =
       sessionItemLinks?: true
       /** The host makes bots from template packages; older ones take only the five seed-only templates. */
       takesTemplates: boolean
+      /** The host takes the newer mascots (`bots.mascots.v2`). */
+      takesNewMascots?: boolean
       /** Each bot's waits still waiting, by bot id; empty from an older host. */
       waits: BotListWaits
       /** Each bot's Needs you items that aren't stale, by bot id; empty from an older host. */
@@ -65,6 +69,12 @@ export function hostBotsKey(
   executionHostId: string = LOCAL_EXECUTION_HOST_ID
 ): string {
   return `${pairedHostId}\n${executionHostId}`
+}
+
+/** The paired host a `hostBotsKey` names; a bare id (one paired computer's own screen) is undefined. */
+export function pairedHostIdOfBotsKey(key: string): string | undefined {
+  const newline = key.indexOf('\n')
+  return newline === -1 ? undefined : key.slice(0, newline)
 }
 
 // Readers that ask while a list is out join it instead of sending their own.
@@ -114,7 +124,8 @@ export async function readHostBots(
         ? { sessionItemLinks: true as const }
         : {}),
       takesCreate: capabilities.includes(BOTS_CREATE_RUNTIME_CAPABILITY),
-      takesTemplates: capabilities.includes(BOTS_TEMPLATES_RUNTIME_CAPABILITY)
+      takesTemplates: capabilities.includes(BOTS_TEMPLATES_RUNTIME_CAPABILITY),
+      ...(capabilities.includes(BOTS_MASCOTS_RUNTIME_CAPABILITY) ? { takesNewMascots: true } : {})
     }
     if (options?.signal?.aborted) {
       return { kind: 'unreadable' }
@@ -151,7 +162,7 @@ export async function ensureBotHomeChat(
   } catch (error) {
     // Opening the workspace without the chat beats not opening it.
     const refusal = readAgentSessionErrorRefusal(error)
-    return refusal ? mobileBotRefusalText(refusal) : null
+    return refusal ? mobileAgentSessionRefusalText(refusal, translate) : null
   }
 }
 
