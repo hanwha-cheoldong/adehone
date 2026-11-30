@@ -1,3 +1,4 @@
+import { LEGACY_REPO_CONFIG_FILE_NAME } from '../../../../../../shared/workspace-setup/repo-config-file'
 import React, { useCallback } from 'react'
 import {
   Dialog,
@@ -49,6 +50,10 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
           ? 'vmRecipe'
           : 'setup'
   const scriptContent = typeof modalData.scriptContent === 'string' ? modalData.scriptContent : ''
+  const sourceFileName =
+    typeof modalData.sourceFileName === 'string'
+      ? modalData.sourceFileName
+      : LEGACY_REPO_CONFIG_FILE_NAME
   const contentHash = typeof modalData.contentHash === 'string' ? modalData.contentHash : ''
   const versionOnly = modalData.versionOnly === true
   const repoWideTrust = modalData.repoWideTrust === true
@@ -56,9 +61,9 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
   const previouslyApproved = versionOnly && modalData.previouslyApproved === true
   const reviewCopy =
     modalData.skippedSetupReview === 'created-branch'
-      ? getCreatedBranchCopy(t)
+      ? getCreatedBranchCopy(sourceFileName, t)
       : modalData.skippedSetupReview === 'automation'
-        ? getAutomationReviewCopy(t)
+        ? getAutomationReviewCopy(sourceFileName, t)
         : null
   const onResolve = typeof modalData.onResolve === 'function' ? modalData.onResolve : null
 
@@ -107,7 +112,8 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
             <Trans
               i18n={i18n}
               defaults={
-                reviewCopy?.description ?? getDescription(scriptKind, previouslyApproved, t)
+                reviewCopy?.description ??
+                getDescription(scriptKind, previouslyApproved, sourceFileName, t)
               }
               components={{ code: <code />, repo: <>{repoName}</> }}
             />
@@ -131,7 +137,7 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
               i18n={i18n}
               defaults={t(
                 'worktree.setupTrust.alwaysTrustScope',
-                'Always trust runs future <code>orca.yaml</code> changes in <repo/> without asking.'
+                'Always trust runs future shared config changes (<code>adehone.yaml</code> or <code>orca.yaml</code>) in <repo/> without asking.'
               )}
               components={{ code: <code />, repo: <>{repoName}</> }}
             />

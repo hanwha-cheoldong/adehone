@@ -89,6 +89,7 @@ export function renderProjectSettingsSections(
                 hasHooksFile={repoHooksState?.hasHooks ?? false}
                 hooksInspectionReady={Boolean(repoHooksState)}
                 mayNeedUpdate={repoHooksState?.mayNeedUpdate ?? false}
+                configFileName={repoHooksState?.configFileName}
                 updateRepo={model.updateRepo}
                 removeProject={() => void model.removeProjectAllHosts(settingsProject.setups)}
                 project={project}

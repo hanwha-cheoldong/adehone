@@ -1,3 +1,4 @@
+import { reportedRepoConfigFileName } from '../../../../../../shared/workspace-setup/repo-config-file'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { AppState } from '@/store/types'
@@ -14,7 +15,8 @@ import {
 import type {
   CreateWorktreeResult,
   RunApprovedWorktreeSetupArgs,
-  RunApprovedWorktreeSetupResult
+  RunApprovedWorktreeSetupResult,
+  SetupTrustMismatch
 } from '../../../../../../shared/worktree/create-types'
 
 /**
@@ -36,7 +38,7 @@ export function reviewSetupTrustMismatch(
   }
   reviewCreatedWorktreeSetup(
     { getState, repoId, hostId, worktreeId: result.worktree.id, target, context },
-    mismatch.scriptContent
+    mismatch
   )
 }
 
@@ -51,19 +53,19 @@ type CreatedWorktreeSetupReview = {
 
 function reviewCreatedWorktreeSetup(
   review: CreatedWorktreeSetupReview,
-  scriptContent: string
+  mismatch: SetupTrustMismatch
 ): void {
   void (async () => {
     const approval = await confirmCreatedWorktreeSetupContent(
       review.getState,
       review.repoId,
-      scriptContent,
+      mismatch,
       review.hostId,
       'created-branch',
       review.context
     )
     if (approval.decision !== 'run' || approval.approvedContentHash === undefined) {
-      showSetupSkippedToast(review, scriptContent)
+      showSetupSkippedToast(review, mismatch)
       return
     }
     const outcome = await runApprovedWorktreeSetup(review.target, {
@@ -72,7 +74,7 @@ function reviewCreatedWorktreeSetup(
     })
     if (outcome.status === 'mismatch') {
       // The file changed again after the review; offer the new content rather than run the old.
-      showSetupSkippedToast(review, outcome.setupTrustMismatch.scriptContent, 'changed-again')
+      showSetupSkippedToast(review, outcome.setupTrustMismatch, 'changed-again')
     } else if (outcome.status === 'unsupported') {
       toast.warning(
         translate(
@@ -89,24 +91,27 @@ function reviewCreatedWorktreeSetup(
 
 function showSetupSkippedToast(
   review: CreatedWorktreeSetupReview,
-  scriptContent: string,
+  mismatch: SetupTrustMismatch,
   reason: 'declined' | 'changed-again' = 'declined'
 ): void {
+  const fileName = reportedRepoConfigFileName(mismatch.configFileName)
   toast.warning(
     reason === 'changed-again'
       ? translate(
           'worktree.setupTrust.changedAgain',
-          "Setup didn't run: this workspace's orca.yaml changed again since you reviewed it."
+          "Setup didn't run: this workspace's {{fileName}} changed again since you reviewed it.",
+          { fileName }
         )
       : translate(
           'worktree.setupTrust.createdBranchSkipped',
-          "Setup didn't run: this workspace's branch has different orca.yaml setup commands than the ones you approved."
+          "Setup didn't run: this workspace's branch has different {{fileName}} setup commands than the ones you approved.",
+          { fileName }
         ),
     {
       duration: SETUP_SKIPPED_TOAST_MS,
       action: {
         label: translate('worktree.setupTrust.reviewAction', 'Review setup'),
-        onClick: () => reviewCreatedWorktreeSetup(review, scriptContent)
+        onClick: () => reviewCreatedWorktreeSetup(review, mismatch)
       }
     }
   )

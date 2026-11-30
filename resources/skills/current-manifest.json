@@ -132,16 +132,16 @@
     {
       "name": "orca-per-workspace-env",
       "sourcePath": "skills/orca-per-workspace-env",
-      "packageDigest": "52054c5be98ebc71ce309cca5df2e1d6481c07f05c43f55a42c830e3e9f85eff",
+      "packageDigest": "1c97290224e5e4d9fe164985562fc62afcc39e6825aa2429ca4f33d13a4e5507",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3425,
+          "size": 3428,
           "executable": false,
           "classification": "text",
-          "exactSha256": "7b449975d16efe714c9a43c1f03e36ca616bf363c128fe381393b6b87c0c9dbe",
-          "textNormalizedSha256": "7b449975d16efe714c9a43c1f03e36ca616bf363c128fe381393b6b87c0c9dbe",
-          "identitySha256": "7b449975d16efe714c9a43c1f03e36ca616bf363c128fe381393b6b87c0c9dbe"
+          "exactSha256": "38a2b35f9d23db68ab9f19a4975fee9dd16b01af86986941ca6732393158e9f5",
+          "textNormalizedSha256": "38a2b35f9d23db68ab9f19a4975fee9dd16b01af86986941ca6732393158e9f5",
+          "identitySha256": "38a2b35f9d23db68ab9f19a4975fee9dd16b01af86986941ca6732393158e9f5"
         }
       ]
     },

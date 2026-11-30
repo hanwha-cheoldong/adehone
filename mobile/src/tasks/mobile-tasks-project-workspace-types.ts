@@ -101,6 +101,7 @@ export type SetupPrompt = {
   repoName: string
   command: string
   source: string | null | undefined
+  configFileName?: string
 }
 
 export type WorkspaceCreateArgs = {

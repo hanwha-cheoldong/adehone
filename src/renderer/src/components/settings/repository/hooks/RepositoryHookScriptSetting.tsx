@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../../../../../../shared/workspace-setup/repo-config-file'
 import { useEffect, useRef, useState } from 'react'
 import { AlertTriangle, Plus } from 'lucide-react'
 import { Button } from '../../../ui/button'
@@ -84,6 +85,7 @@ export function RepositoryHookScriptSetting({
   value,
   hasShared,
   sharedScript,
+  sharedFileName,
   onChange,
   onCommit,
   sectionId
@@ -92,6 +94,7 @@ export function RepositoryHookScriptSetting({
   value: string
   hasShared: boolean
   sharedScript: string | undefined
+  sharedFileName: RepoConfigFileName
   onChange: (next: string) => void
   onCommit: () => void
   sectionId?: string
@@ -137,7 +140,7 @@ export function RepositoryHookScriptSetting({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-              {t('auto.components.settings.RepositoryHooksSection.39da2ae12f', 'orca.yaml')}
+              {sharedFileName}
               <span className="font-normal text-emerald-700/80 dark:text-emerald-300/80">
                 {t(
                   'auto.components.settings.RepositoryHooksSection.f828e1de19',
@@ -147,9 +150,7 @@ export function RepositoryHookScriptSetting({
             </span>
             <span className="text-[11px] text-muted-foreground">
               {t('auto.components.settings.RepositoryHooksSection.b113344b6a', 'Edit')}{' '}
-              <code className="rounded bg-muted px-1 py-0.5">
-                {t('auto.components.settings.RepositoryHooksSection.39da2ae12f', 'orca.yaml')}
-              </code>{' '}
+              <code className="rounded bg-muted px-1 py-0.5">{sharedFileName}</code>{' '}
               {t('auto.components.settings.RepositoryHooksSection.7e4427b4a2', 'to change.')}
             </span>
           </div>
@@ -232,11 +233,11 @@ export function LocalCommandSourceNotice({
             {notice.kind === 'checking'
               ? t(
                   'auto.components.settings.RepositoryHooksSection.7f78e5eea6',
-                  'Local scripts are saved. Orca is still checking orca.yaml before it can recommend which script source to use.'
+                  'Local scripts are saved. Orca is still checking adehone.yaml and orca.yaml before it can recommend which script source to use.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.0ce113fd7b',
-                  'Local scripts are saved, but Script Source is set to orca.yaml only.'
+                  'Local scripts are saved, but Script Source is set to shared config only.'
                 )}
           </p>
         </div>

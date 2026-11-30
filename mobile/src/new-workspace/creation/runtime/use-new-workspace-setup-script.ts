@@ -21,6 +21,7 @@ export function useNewWorkspaceSetupScript(args: {
 }): {
   setupCommand: string | null
   setupSource: string | null
+  setupConfigFileName?: string
   setupRunPolicy: SetupHookDetails['runPolicy']
   setupDecisionChoice: Exclude<WorkspaceCreateSetupDecision, 'inherit'> | null
   setSetupDecisionChoice: (decision: Exclude<WorkspaceCreateSetupDecision, 'inherit'>) => void
@@ -90,6 +91,7 @@ export function useNewWorkspaceSetupScript(args: {
             repoId,
             command,
             source: result.source,
+            configFileName: result.configFileName,
             runPolicy,
             // As desktop: default tabs alone are no setup to wait for; older hosts send no setupConfig.
             agentCanWaitForSetup: !!result.setupConfig && result.setupConfig.kind !== 'default-tabs'
@@ -113,6 +115,7 @@ export function useNewWorkspaceSetupScript(args: {
   return {
     setupCommand: activeDetails?.command ?? null,
     setupSource: activeDetails?.source ?? null,
+    setupConfigFileName: activeDetails?.configFileName,
     setupRunPolicy: activeDetails?.runPolicy ?? 'run-by-default',
     setupDecisionChoice,
     setSetupDecisionChoice: (setupDecisionChoice) => updateChoices({ setupDecisionChoice }),

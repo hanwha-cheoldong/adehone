@@ -1,3 +1,7 @@
+import {
+  isRepoConfigFileName,
+  reportedRepoConfigFileName
+} from '../../../../src/shared/workspace-setup/repo-config-file'
 import type { PersistedTrustedOrcaHooks } from '../../../../src/shared/workspace-setup/orca-yaml-hook-types'
 import {
   PROJECT_GROUP_FOLDER_SETUP_RUNTIME_CAPABILITY,
@@ -31,7 +35,12 @@ export function readSetupTrustMismatch(result: unknown): SetupTrustMismatch | un
   ) {
     return undefined
   }
-  return { contentHash: mismatch.contentHash, scriptContent: mismatch.scriptContent }
+  const configFileName = 'configFileName' in mismatch ? mismatch.configFileName : undefined
+  return {
+    contentHash: mismatch.contentHash,
+    scriptContent: mismatch.scriptContent,
+    ...(isRepoConfigFileName(configFileName) ? { configFileName } : {})
+  }
 }
 
 export function createdSetupReviewPrompt(args: {
@@ -46,6 +55,7 @@ export function createdSetupReviewPrompt(args: {
     repoId: args.repo.id,
     repoName: args.repo.displayName,
     scriptContent: args.mismatch.scriptContent,
+    configFileName: args.mismatch.configFileName,
     contentHash: args.mismatch.contentHash,
     previouslyApproved: wasOrcaHookPreviouslyApproved(args.trust, args.repo.id, 'setup'),
     versionOnly: usesVersionedOrcaHookTrust(args.repos, args.repo.id)
@@ -89,10 +99,12 @@ export async function runReviewedCreatedSetup(
     if (!reply.ok && isMobileMethodUnavailableError(reply.error.code, reply.error.message)) {
       return unsupported
     }
-    return worktreeRunApprovedSetupRun.interpret(reply).status === 'mismatch'
+    const outcome = worktreeRunApprovedSetupRun.interpret(reply)
+    return outcome.status === 'mismatch'
       ? translate(
           'newWorkspace.createdSetupReview.changedAgain',
-          "Setup didn't run: this workspace's orca.yaml changed again since you reviewed it."
+          "Setup didn't run: this workspace's {{fileName}} changed again since you reviewed it.",
+          { fileName: reportedRepoConfigFileName(readSetupTrustMismatch(outcome)?.configFileName) }
         )
       : undefined
   } catch {

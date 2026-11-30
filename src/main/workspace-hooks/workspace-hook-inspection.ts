@@ -1,13 +1,11 @@
-import { access } from 'node:fs/promises'
+import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import { PrioritySemaphore } from '../../shared/concurrency/priority-semaphore'
-import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
 import { readNodeFileWithinLimit } from '../../shared/file-content/node-bounded-file-reader'
 import { scopeHooksToRepoKind } from '../../shared/folder-workspaces/folder-workspace-hooks'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
 import { MAX_ORCA_YAML_BYTES } from '../../shared/workspace-setup/orca-yaml-file-limit'
 import type { WorkspaceHookOwner } from '../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { blockedWslDistroForPath } from '../wsl/filesystem/wsl-unc-access-gate'
-import { orcaYamlPath } from './hooks'
+import { findWorkspaceConfigFile } from './repo-config-read'
 import { iterateLfScriptLines } from './setup-runner-script-text'
 
 // Unknown keys suggest a newer config format; let the UI offer an update.
@@ -61,27 +59,27 @@ export async function inspectWorkspaceHooks(
 }
 
 async function readWorkspaceHookConfig(repo: Pick<WorkspaceHookOwner, 'path' | 'kind'>) {
-  const yamlPath = orcaYamlPath(repo.path)
+  const file = await findWorkspaceConfigFile(repo.path)
+  if (!file) {
+    return { hasHooks: false, hooks: null, mayNeedUpdate: false }
+  }
+  const configFileName = file.fileName
   let content: string
   try {
-    const { buffer } = await readNodeFileWithinLimit(yamlPath, MAX_ORCA_YAML_BYTES, {
+    const { buffer } = await readNodeFileWithinLimit(file.path, MAX_ORCA_YAML_BYTES, {
       regularFileOnly: true
     })
     content = buffer.toString('utf-8')
-  } catch (error) {
-    const hasHooks =
-      !isDefinitiveAbsence(error) &&
-      (await access(yamlPath).then(
-        () => true,
-        () => false
-      ))
-    return { hasHooks, hooks: null, mayNeedUpdate: false }
+  } catch {
+    // Present but unreadable (a dangling symlink too): report that file as unusable.
+    return { hasHooks: true, hooks: null, mayNeedUpdate: false, configFileName }
   }
 
-  const hooks = scopeHooksToRepoKind(repo, parseOrcaYaml(content))
+  const hooks = scopeHooksToRepoKind(repo, parseRepoConfigFile(content, configFileName))
   return {
     hasHooks: true,
     hooks,
-    mayNeedUpdate: !hooks && hasUnrecognizedOrcaYamlKeys(content)
+    mayNeedUpdate: !hooks && hasUnrecognizedOrcaYamlKeys(content),
+    configFileName
   }
 }

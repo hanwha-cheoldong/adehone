@@ -1,3 +1,7 @@
+import {
+  LEGACY_REPO_CONFIG_FILE_NAME,
+  reportedRepoConfigFileName
+} from '../../../../../src/shared/workspace-setup/repo-config-file'
 import { Text, View } from 'react-native'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import type { SetupDecision as WorkspaceCreateSetupDecision } from '../../../../../src/shared/worktree/create-types'
@@ -10,6 +14,7 @@ import { useThemedStyles } from '../../../theme/themed-styles'
 export function NewWorkspaceSetupScriptField({
   command,
   source,
+  configFileName,
   runPolicy,
   decision,
   runSetup,
@@ -20,6 +25,7 @@ export function NewWorkspaceSetupScriptField({
 }: {
   command: string
   source: string | null
+  configFileName?: string
   runPolicy: SetupRunPolicy
   decision: Exclude<WorkspaceCreateSetupDecision, 'inherit'> | null
   runSetup: boolean
@@ -43,7 +49,9 @@ export function NewWorkspaceSetupScriptField({
         <Text style={styles.setupLabel}>
           {t('components.newWorkspaceSetupScriptField.label', 'Setup script')}
         </Text>
-        {source === 'orca.yaml' ? <Text style={styles.setupSource}>orca.yaml</Text> : null}
+        {source === LEGACY_REPO_CONFIG_FILE_NAME ? (
+          <Text style={styles.setupSource}>{reportedRepoConfigFileName(configFileName)}</Text>
+        ) : null}
       </View>
       <ListGroup>
         {runPolicy === 'ask' ? (

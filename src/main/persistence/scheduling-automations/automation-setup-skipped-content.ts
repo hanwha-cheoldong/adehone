@@ -1,4 +1,5 @@
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
+import { isRepoConfigFileName } from '../../../shared/workspace-setup/repo-config-file'
 
 // orca.yaml setup is small; a larger value is not worth keeping on every run record.
 const MAX_SETUP_SKIPPED_CONTENT_CHARS = 64 * 1024
@@ -21,5 +22,12 @@ export function normalizeSetupSkippedContent(
   ) {
     return {}
   }
-  return { setupSkippedContent: { contentHash, scriptContent } }
+  const configFileName = 'configFileName' in value ? value.configFileName : undefined
+  return {
+    setupSkippedContent: {
+      contentHash,
+      scriptContent,
+      ...(isRepoConfigFileName(configFileName) ? { configFileName } : {})
+    }
+  }
 }

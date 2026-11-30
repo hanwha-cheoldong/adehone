@@ -2,7 +2,10 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { WorkspaceSetupLabels } from './workspace-setup-section-model'
 
-export function getDirectWorkspaceSetupLabels(t: Translate = translate): WorkspaceSetupLabels {
+export function getDirectWorkspaceSetupLabels(
+  fileName: string,
+  t: Translate = translate
+): WorkspaceSetupLabels {
   const run = t('components.newWorkspace.directSetup.run', 'Run setup')
   const skip = t('components.newWorkspace.directSetup.skip', 'Skip setup')
   return {
@@ -42,8 +45,10 @@ export function getDirectWorkspaceSetupLabels(t: Translate = translate): Workspa
       }
     },
     sources: {
-      yaml: t('components.newWorkspace.directSetup.yamlSource', 'orca.yaml'),
-      both: t('components.newWorkspace.directSetup.bothSources', 'orca.yaml + local'),
+      yaml: t('components.newWorkspace.directSetup.yamlSource', '{{fileName}}', { fileName }),
+      both: t('components.newWorkspace.directSetup.bothSources', '{{fileName}} + local', {
+        fileName
+      }),
       local: t('components.newWorkspace.directSetup.localSource', 'local settings')
     },
     help: t(

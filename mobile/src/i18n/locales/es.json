@@ -1772,18 +1772,18 @@
       "clearSearch": "Borrar búsqueda"
     },
     "setupHookTrustDrawer": {
-      "description": "El archivo orca.yaml de este repositorio se ejecuta antes de iniciar el espacio de trabajo. Ejecútalo solo si confías en este repositorio.",
+      "description": "El archivo {{fileName}} de este repositorio se ejecuta antes de iniciar el espacio de trabajo. Ejecútalo solo si confías en este repositorio.",
       "dontRun": "No ejecutar",
       "runArchiveTitle": "¿Ejecutar el script de archivado de {{repoName}}?",
       "archiveScriptChangedTitle": "El script de archivado de {{repoName}} ha cambiado",
-      "archiveDescription": "El archivo orca.yaml de este repositorio se ejecuta antes de eliminar el espacio de trabajo. Ejecútalo solo si confías en este repositorio.",
+      "archiveDescription": "El archivo {{fileName}} de este repositorio se ejecuta antes de eliminar el espacio de trabajo. Ejecútalo solo si confías en este repositorio.",
       "archiveScriptLabel": "Script de archivado",
       "newArchiveScriptLabel": "Nuevo script de archivado",
       "runOnce": "Ejecutar una vez",
       "alwaysTrust": "Confiar siempre",
-      "alwaysTrustScope": "Con «Confiar siempre», los futuros cambios de orca.yaml en {{repoName}} se ejecutan sin preguntar.",
+      "alwaysTrustScope": "Con «Confiar siempre», los futuros cambios de la configuración compartida (adehone.yaml u orca.yaml) en {{repoName}} se ejecutan sin preguntar.",
       "branchDiffersTitle": "La rama de este espacio de trabajo tiene otros comandos de configuración",
-      "branchDiffersDescription": "El espacio de trabajo se creó, pero su configuración no se ejecutó: el orca.yaml de su rama difiere del que aprobaste. Ejecútalo en este espacio de trabajo solo si confías en este repositorio.",
+      "branchDiffersDescription": "El espacio de trabajo se creó, pero su configuración no se ejecutó: el {{fileName}} de su rama difiere del que aprobaste. Ejecútalo en este espacio de trabajo solo si confías en este repositorio.",
       "branchSetupLabel": "Script de configuración de la rama",
       "newScriptLabel": "Nuevo script de configuración",
       "runHooks": "Ejecutar hooks",
@@ -2874,7 +2874,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "Aprobado. Actualiza Adehone en el host del espacio de trabajo para ejecutar la configuración en un espacio de trabajo existente.",
-      "changedAgain": "La configuración no se ejecutó: el orca.yaml de este espacio de trabajo volvió a cambiar después de que lo revisaras.",
+      "changedAgain": "La configuración no se ejecutó: el {{fileName}} de este espacio de trabajo volvió a cambiar después de que lo revisaras.",
       "runFailed": "No se pudo iniciar la configuración."
     },
     "groupProjects_one": "Grupo · {{count}} proyecto",

@@ -18,6 +18,11 @@ import {
   reportGlossaryProblems
 } from './locale-glossary-checks.mjs'
 import {
+  collectLocaleConfigFileNameDrift,
+  collectSourceConfigFileNameDrift,
+  reportConfigFileNameDrift
+} from './config-file-name-parity.mjs'
+import {
   interpolationVariablesMatch,
   pluralFamilyDefaults,
   resolveLocaleSourceKey,
@@ -548,6 +553,11 @@ export async function main(
     return 1
   }
 
+  const enValues = flattenCatalogEntries(catalog)
+  if (reportConfigFileNameDrift(collectSourceConfigFileNameDrift(references, enValues))) {
+    return 1
+  }
+
   console.log(`Verified ${references.length} localization key references against en.json.`)
 
   const localeFiles = (await fs.readdir(localesDir))
@@ -579,6 +589,14 @@ export async function main(
         return 1
       }
       localeCatalog = plural.catalog
+    }
+    const nameDrift = collectLocaleConfigFileNameDrift(
+      enValues,
+      flattenCatalogEntries(localeCatalog),
+      fileName
+    )
+    if (reportConfigFileNameDrift(nameDrift)) {
+      return 1
     }
     const exitCode = verifyLocaleCatalog(catalog, localeName, localeCatalog)
     if (exitCode !== 0) {

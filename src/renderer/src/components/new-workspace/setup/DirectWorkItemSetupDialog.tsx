@@ -1,3 +1,4 @@
+import { reportedRepoConfigFileName } from '../../../../../shared/workspace-setup/repo-config-file'
 import { useState } from 'react'
 import {
   Dialog,
@@ -57,7 +58,12 @@ export function DirectWorkItemSetupDialog({
           setupConfig={inspection.kind === 'needs-modal' ? inspection.setupConfig : null}
           copy={selectWorkspaceSetupCopy(
             inspection.kind === 'needs-modal' ? inspection.setupConfig : null,
-            getDirectWorkspaceSetupLabels(t)
+            getDirectWorkspaceSetupLabels(
+              reportedRepoConfigFileName(
+                inspection.kind === 'needs-modal' ? inspection.setupConfig?.configFileName : null
+              ),
+              t
+            )
           )}
           requiresExplicitSetupChoice
           resolvedSetupDecision={null}

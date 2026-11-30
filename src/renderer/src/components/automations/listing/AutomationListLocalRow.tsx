@@ -322,6 +322,7 @@ export function AutomationListLocalRow({
             movedToDistro={movedToDistro}
             needsMigration={needsMigration?.(row)}
             setupSkipped={Boolean(setupReview)}
+            setupSkippedFileName={setupReview?.content?.configFileName}
           />
           <AutomationListLastRunCell snapshot={lastRunSnapshot} now={relativeNow} />
           <DropdownMenu>

@@ -74,6 +74,7 @@ export type SetupHookDetails = {
   repoId: string
   command: string | null
   source: string | null
+  configFileName?: string
   runPolicy: SetupRunPolicy
   /** The host reported a setup script (not only default tabs) that an agent can wait for. */
   agentCanWaitForSetup: boolean

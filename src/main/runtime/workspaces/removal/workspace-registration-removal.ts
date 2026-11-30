@@ -1,3 +1,5 @@
+import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../../../shared/workspace-setup/repo-config-file'
+import { findWorkspaceConfigFile } from '../../../workspace-hooks/repo-config-read'
 import type { OrcaRuntimeWithRemoveManagedWorktree } from './workspace-removal'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { RuntimeWorktreeRemovalTarget } from '../catalog/runtime-worktree-selection'
@@ -163,8 +165,7 @@ export async function removeOrphanOrFolderWorktree({
       ...(archiveHookOverride ? { archiveHookOverride } : {}),
       ...(archiveSkipped
         ? {
-            warning:
-              'orca.yaml archive hook skipped for this folder workspace; pass --run-hooks to run it.'
+            warning: `${(await findWorkspaceConfigFile(repo.path))?.fileName ?? PREFERRED_REPO_CONFIG_FILE_NAME} archive hook skipped for this folder workspace; pass --run-hooks to run it.`
           }
         : {})
     }

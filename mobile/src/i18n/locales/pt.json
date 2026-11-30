@@ -1772,7 +1772,7 @@
       "clearSearch": "Limpar busca"
     },
     "setupHookTrustDrawer": {
-      "description": "O orca.yaml deste repositório é executado antes de o espaço de trabalho iniciar. Só o execute se você confiar neste repositório.",
+      "description": "O {{fileName}} deste repositório é executado antes de o espaço de trabalho iniciar. Só o execute se você confiar neste repositório.",
       "dontRun": "Não executar",
       "newScriptLabel": "Novo script de configuração",
       "runHooks": "Executar hooks",
@@ -1781,14 +1781,14 @@
       "scriptLabel": "Script de configuração",
       "runArchiveTitle": "Executar o script de arquivamento de {{repoName}}?",
       "archiveScriptChangedTitle": "O script de arquivamento de {{repoName}} foi alterado",
-      "archiveDescription": "O orca.yaml deste repositório é executado antes que o espaço de trabalho seja excluído. Execute-o apenas se você confiar neste repositório.",
+      "archiveDescription": "O {{fileName}} deste repositório é executado antes que o espaço de trabalho seja excluído. Execute-o apenas se você confiar neste repositório.",
       "archiveScriptLabel": "Script de arquivamento",
       "newArchiveScriptLabel": "Novo script de arquivamento",
       "runOnce": "Executar uma vez",
       "alwaysTrust": "Sempre confiar",
-      "alwaysTrustScope": "Sempre confiar executa as próximas alterações do orca.yaml em {{repoName}} sem perguntar.",
+      "alwaysTrustScope": "Sempre confiar executa sem perguntar as próximas alterações da configuração compartilhada (adehone.yaml ou orca.yaml) em {{repoName}}.",
       "branchDiffersTitle": "A branch deste espaço de trabalho tem comandos de configuração diferentes",
-      "branchDiffersDescription": "O espaço de trabalho foi criado, mas a configuração não foi executada: o orca.yaml da branch é diferente do que você aprovou. Execute-a neste espaço de trabalho apenas se você confiar neste repositório.",
+      "branchDiffersDescription": "O espaço de trabalho foi criado, mas a configuração não foi executada: o {{fileName}} da branch é diferente do que você aprovou. Execute-a neste espaço de trabalho apenas se você confiar neste repositório.",
       "branchSetupLabel": "Script de configuração da branch"
     },
     "smartWorkspaceAdvancedFields": {
@@ -2874,7 +2874,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "Aprovado. Atualize o Adehone no host do espaço de trabalho para executar a configuração em um espaço de trabalho existente.",
-      "changedAgain": "A configuração não foi executada: o orca.yaml deste espaço de trabalho mudou novamente desde a sua revisão.",
+      "changedAgain": "A configuração não foi executada: o {{fileName}} deste espaço de trabalho mudou novamente desde a sua revisão.",
       "runFailed": "Não foi possível iniciar a configuração."
     },
     "groupProjects_one": "Grupo · {{count}} projeto",

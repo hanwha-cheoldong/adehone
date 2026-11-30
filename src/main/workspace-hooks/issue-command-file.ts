@@ -1,7 +1,8 @@
-// .orca/issue-command is local; orca.yaml supplies the tracked project default.
+// .orca/issue-command is local; the repo config file supplies the tracked project default.
 import { readFileSync, existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { loadHooks } from './hooks'
+import type { RepoConfigFileName } from '../../shared/workspace-setup/repo-config-file'
 import type { GitRuntimeOptions } from '../git/command-runner/git-runtime-options'
 import { checkIgnoredPaths } from '../git/source-control/ignores/check-ignored-paths'
 import { listTrackedPathSpecs } from '../git/source-control/mutations/discard-changes'
@@ -20,14 +21,20 @@ export function getIssueCommandFilePath(repoPath: string): string {
   return join(repoPath, ORCA_DIR, ISSUE_COMMAND_FILENAME)
 }
 
-export function getSharedIssueCommand(repoPath: string): string | null {
-  return loadHooks(repoPath)?.issueCommand?.trim() || null
+export function getSharedIssueCommand(
+  repoPath: string
+): { command: string; fileName?: RepoConfigFileName } | null {
+  const hooks = loadHooks(repoPath)
+  const command = hooks?.issueCommand?.trim()
+  return command ? { command, fileName: hooks?.configFileName } : null
 }
 
 export type ResolvedIssueCommand = {
   localContent: string | null
   sharedContent: string | null
   effectiveContent: string | null
+  /** The repo config file sharedContent came from. */
+  sharedFileName?: RepoConfigFileName
   localFilePath: string
   source: 'local' | 'shared' | 'none'
   /** Set only once Git confirms the local file is not committed; a committed file came from the repo. */
@@ -47,12 +54,14 @@ export function readIssueCommand(repoPath: string): ResolvedIssueCommand {
     }
   }
 
-  const sharedContent = getSharedIssueCommand(repoPath)
+  const shared = getSharedIssueCommand(repoPath)
+  const sharedContent = shared?.command ?? null
   const effectiveContent = localContent ?? sharedContent
 
   return {
     localContent,
     sharedContent,
+    ...(shared?.fileName ? { sharedFileName: shared.fileName } : {}),
     effectiveContent,
     localFilePath: filePath,
     source: localContent ? 'local' : sharedContent ? 'shared' : 'none'
@@ -129,7 +138,7 @@ function gitWslDistro(gitOptions: IssueCommandGitOptions): string | undefined {
   }
 }
 
-/** Empty content removes the local override so the shared orca.yaml command applies. */
+/** Empty content removes the local override so the shared repo config command applies. */
 export async function writeIssueCommand(
   repoPath: string,
   content: string,

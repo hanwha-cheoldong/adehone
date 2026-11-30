@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from './repo-config-file'
 import { parseDocument } from 'yaml'
 import { isOrcaYamlConversionWithinLimit } from './orca-yaml-merge-expansion'
 import type {
@@ -285,4 +286,13 @@ export function parseOrcaYaml(content: string): OrcaHooks | null {
     ...(environmentRecipeDiagnostics.length > 0 ? { environmentRecipeDiagnostics } : {}),
     ...(sharedDirectories.length > 0 ? { worktree: { sharedDirectories } } : {})
   }
+}
+
+/** Parsed hooks carry the file they came from, so prompts name the bytes they show. */
+export function parseRepoConfigFile(
+  content: string,
+  fileName: RepoConfigFileName
+): OrcaHooks | null {
+  const hooks = parseOrcaYaml(content)
+  return hooks ? { ...hooks, configFileName: fileName } : null
 }

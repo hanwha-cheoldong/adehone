@@ -1,3 +1,8 @@
+import {
+  describeUnusableRepoConfig,
+  findWorkspaceConfigFile
+} from '../../../workspace-hooks/repo-config-read'
+import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../../../shared/workspace-setup/repo-config-file'
 import { worktreeRemovalLifetime } from '../../../workspaces/removal/worktree-removal-lifetime'
 import { CheckoutIdentityRefusal } from '../../../workspaces/removal/worktree-removal-leftover'
 import type { GitPushTarget, GitWorktreeInfo } from '../../../../shared/worktree/types'
@@ -88,7 +93,8 @@ async function acceptRuntimeRegisteredLocalWorktreeRemoval(args: {
   const { repo, registeredWorktree, localOptions } = args
   const canonicalPath = registeredWorktree.path
   const hooks = getEffectiveHooks(repo)
-  let warning: string | undefined
+  // Archive runs from the project checkout, so that is the file to report.
+  let warning = args.runHooks ? await describeUnusableRepoConfig(repo.path) : undefined
   // Archive refusal precedes refresh, preflights, PTY stop and Git deletion; failure must leave them untouched (#19334).
   let archiveHookOverride: ArchiveHookOverride | undefined
   if (
@@ -110,7 +116,9 @@ async function acceptRuntimeRegisteredLocalWorktreeRemoval(args: {
       allowFailure: args.allowFailedArchiveHook
     })
   } else if (hooks?.scripts.archive) {
-    warning = `orca.yaml archive hook skipped for ${canonicalPath}; pass --run-hooks to run it.`
+    const configFileName =
+      (await findWorkspaceConfigFile(repo.path))?.fileName ?? PREFERRED_REPO_CONFIG_FILE_NAME
+    warning = `${configFileName} archive hook skipped for ${canonicalPath}; pass --run-hooks to run it.`
     console.warn(`[hooks] ${warning}`)
   }
 
