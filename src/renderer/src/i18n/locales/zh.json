@@ -19412,22 +19412,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "双击 {{value0}}"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "已Star，谢谢！",
-            "githubOpened": "已打开 GitHub",
-            "opening": "正在打开…",
-            "starring": "正在Star…",
-            "openGithub": "打开 GitHub",
-            "starOnGithub": "在 GitHub 上点击 Star",
-            "onboardingCompleted": "入门流程已完成！",
-            "body": "如果你目前喜欢 Adehone，在 GitHub 上点击 Star 可以帮助其他开发者发现它",
-            "dismiss": "关闭",
-            "later": "稍后"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "复制"
@@ -22611,6 +22595,10 @@
         "userMessage": "修复不稳定的上传测试",
         "agentMessage": "找到了，重试计时器没有被 mock",
         "cliReady": "{{agent}} CLI 已就绪"
+      },
+      "completionNotice": {
+        "title": "入门流程已完成！",
+        "close": "关闭"
       }
     },
     "jiraUserPicker": {

@@ -20361,22 +20361,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} tuşuna iki kez basın"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Yıldızlandı, teşekkürler!",
-            "githubOpened": "GitHub açıldı",
-            "opening": "Açılıyor…",
-            "starring": "Yıldızlanıyor…",
-            "openGithub": "GitHub'ı aç",
-            "starOnGithub": "GitHub'da yıldızla",
-            "onboardingCompleted": "Kurulum tamamlandı!",
-            "body": "Adehone'yı şu ana kadar beğendiyseniz bir GitHub yıldızı, diğer geliştiricilerin onu keşfetmesine yardımcı olur.",
-            "dismiss": "Kapat",
-            "later": "Daha sonra"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Kopyala"
@@ -21282,6 +21266,10 @@
         "userMessage": "Bazen başarısız olan yükleme testini düzelt",
         "agentMessage": "Sorunu buldum. Testte yeniden deneme zamanlayıcısının yerine bir test nesnesi kullanılmamış.",
         "cliReady": "{{agent}} CLI hazır."
+      },
+      "completionNotice": {
+        "title": "Kurulum tamamlandı!",
+        "close": "Kapat"
       }
     },
     "jiraIssueAssigneeField": {

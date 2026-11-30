@@ -20361,22 +20361,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} zweimal drücken"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Stern vergeben — vielen Dank!",
-            "githubOpened": "GitHub geöffnet",
-            "opening": "Wird geöffnet…",
-            "starring": "Stern wird vergeben…",
-            "openGithub": "GitHub öffnen",
-            "starOnGithub": "Stern auf GitHub vergeben",
-            "onboardingCompleted": "Einführung abgeschlossen!",
-            "body": "Wenn dir Adehone bisher gefällt, hilft ein Stern auf GitHub anderen Entwicklern, die App zu entdecken.",
-            "dismiss": "Ausblenden",
-            "later": "Später"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Kopieren"
@@ -21282,6 +21266,10 @@
         "userMessage": "Behebe den instabilen Upload-Test",
         "agentMessage": "Gefunden. Der Retry-Timer war nicht gemockt.",
         "cliReady": "{{agent}}-CLI bereit."
+      },
+      "completionNotice": {
+        "title": "Einführung abgeschlossen!",
+        "close": "Schließen"
       }
     },
     "jiraIssueAssigneeField": {

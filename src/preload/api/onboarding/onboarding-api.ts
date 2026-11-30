@@ -14,10 +14,7 @@ export type OnboardingApi = {
 }
 
 export type StarNagApi = {
-  onShow: (
-    callback: (payload?: { mode?: 'gh' | 'web'; surface?: 'card' | 'toast' }) => void
-  ) => () => void
-  onHide: (callback: () => void) => () => void
+  onShow: (callback: (payload?: { mode?: 'gh' | 'web' }) => void) => () => void
   dismiss: () => Promise<void>
   later: () => Promise<void>
   complete: () => Promise<void>
@@ -27,5 +24,4 @@ export type StarNagApi = {
   forceShow: () => Promise<void>
   agentValueMoment: () => Promise<{ status: 'ready'; mode: 'gh' | 'web' } | { status: 'skipped' }>
   showAgentValueMoment: () => Promise<void>
-  onboardingCompleted: () => Promise<void>
 }

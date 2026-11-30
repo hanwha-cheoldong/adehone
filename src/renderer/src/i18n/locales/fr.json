@@ -20251,22 +20251,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "Appuyez deux fois sur {{value0}}"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Étoile ajoutée — merci !",
-            "githubOpened": "GitHub ouvert",
-            "opening": "Ouverture…",
-            "starring": "Ajout de l'étoile…",
-            "openGithub": "Ouvrir GitHub",
-            "starOnGithub": "Mettre une étoile sur GitHub",
-            "onboardingCompleted": "Prise en main terminée !",
-            "body": "Si Adehone vous plaît jusqu'ici, une étoile GitHub aide d'autres développeurs à le découvrir.",
-            "dismiss": "Ignorer",
-            "later": "Plus tard"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Copier"
@@ -23630,6 +23614,10 @@
         "userMessage": "Corrigez le test d'envoi instable",
         "agentMessage": "Trouvé. Le minuteur de nouvelle tentative n'était pas simulé.",
         "cliReady": "CLI {{agent}} prêt."
+      },
+      "completionNotice": {
+        "title": "Prise en main terminée !",
+        "close": "Fermer"
       }
     },
     "jiraUserPicker": {

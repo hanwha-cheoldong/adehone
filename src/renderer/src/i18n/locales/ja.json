@@ -19390,22 +19390,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} を 2 回押す"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "スターを付けました。ありがとうございます！",
-            "githubOpened": "GitHub を開きました",
-            "opening": "開いています…",
-            "starring": "スターを付けています…",
-            "openGithub": "GitHub を開く",
-            "starOnGithub": "GitHub でスターを付ける",
-            "onboardingCompleted": "初期設定が完了しました！",
-            "body": "ここまでの Adehone を気に入っていただけたら、GitHub でスターを付けると他の開発者が見つけやすくなります。",
-            "dismiss": "閉じる",
-            "later": "後で"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "コピー"
@@ -20313,6 +20297,10 @@
         "userMessage": "不安定なアップロードテストを修正して",
         "agentMessage": "原因がわかりました。再試行タイマーがモックされていませんでした。",
         "cliReady": "{{agent}} CLI の準備ができました。"
+      },
+      "completionNotice": {
+        "title": "初期設定が完了しました！",
+        "close": "閉じる"
       }
     },
     "native-chat": {

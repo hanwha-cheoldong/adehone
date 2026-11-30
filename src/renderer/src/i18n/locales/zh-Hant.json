@@ -20126,22 +20126,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "連按兩下 {{value0}}"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "已加星，謝謝！",
-            "githubOpened": "已開啟 GitHub",
-            "opening": "正在開啟…",
-            "starring": "正在加星…",
-            "openGithub": "開啟 GitHub",
-            "starOnGithub": "在 GitHub 上加星",
-            "onboardingCompleted": "入門流程已完成！",
-            "body": "如果你目前喜歡 Adehone，在 GitHub 上加星可以幫助其他開發者發現它。",
-            "dismiss": "關閉",
-            "later": "稍後"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "複製"
@@ -21032,6 +21016,10 @@
         "userMessage": "修正不穩定的上傳測試",
         "agentMessage": "找到了。重試計時器沒有被模擬。",
         "cliReady": "{{agent}} CLI 已就緒。"
+      },
+      "completionNotice": {
+        "title": "入門流程已完成！",
+        "close": "關閉"
       }
     },
     "jiraIssueAssigneeField": {

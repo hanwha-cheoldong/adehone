@@ -2669,13 +2669,6 @@
           "unwritable": "Adehone can't write to this folder"
         }
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "body": "If you’re enjoying Adehone so far, a GitHub star helps other developers discover it."
-          }
-        }
-      },
       "stats": {
         "ClaudeUsagePane": {
           "4f8368c272": "Adehone worktrees only"
