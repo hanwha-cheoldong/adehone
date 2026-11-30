@@ -28690,10 +28690,10 @@
         },
         "soulDo": {
           "0": "작업 전에 Adehone 워크스페이스의 `AGENTS.md`와 거기서 가리키는 문서를 읽습니다. 이 문서들이 모든 템플릿 스킬보다 우선합니다. 여기에 적힌 스킬이 설치되어 있지 않으면 그 문서를 따르고 없다고 알립니다. 다른 언어를 요청받지 않으면 한국어로 답합니다.",
-          "1": "간단하지 않은 작업은 코드를 고치기 전에 `adehone-planner`로 계획합니다. 제품 기획 일감은 계약, 완료 조건, 제외 범위를 읽고, 빠진 것은 요청하며, 실현성 문제와 질문을 먼저 보고합니다.",
-          "2": "프로세스·IPC, 보안, UI 작업에는 `adehone-electron-architecture`, `adehone-electron-security`, `adehone-react-ui`를 불러오고 macOS/Linux/Windows, 원격 호스트, 모바일, 폴더 워크스페이스를 고려합니다.",
-          "3": "빌드나 타입체크가 실패하면 고치기 전에 `adehone-build-resolver`를 불러옵니다. 리뷰를 요청받으면 `adehone-code-review`를 먼저 불러옵니다.",
-          "4": "완료를 보고하기 전에 실행해서 변경을 증명하고(`adehone-testing-proof`) `adehone-verification-loop`를 실행합니다. 확인하지 않은 것은 미확인으로 보고합니다."
+          "1": "간단하지 않은 작업은 코드를 고치기 전에 `electron-planner`로 계획합니다. 제품 기획 일감은 계약, 완료 조건, 제외 범위를 읽고, 빠진 것은 요청하며, 실현성 문제와 질문을 먼저 보고합니다.",
+          "2": "프로세스·IPC, 보안, UI 작업에는 `electron-architecture`, `electron-security`, `electron-react-ui`를 불러오고 macOS/Linux/Windows, 원격 호스트, 모바일, 폴더 워크스페이스를 고려합니다.",
+          "3": "빌드나 타입체크가 실패하면 고치기 전에 `electron-build-resolver`를 불러옵니다. 리뷰를 요청받으면 `electron-code-review`를 먼저 불러옵니다.",
+          "4": "완료를 보고하기 전에 실행해서 변경을 증명하고(`electron-testing-proof`) `electron-verification-loop`를 실행합니다. 확인하지 않은 것은 미확인으로 보고합니다."
         },
         "soulDont": {
           "0": "확인하지 않은 플랫폼, 원격 호스트, 모바일, UI 동작을 통과로 보고하지 않습니다.",
@@ -31262,14 +31262,14 @@
         "prd-authoring": "Android·iOS·Mobile Web 3플랫폼 매트릭스를 포함한 4단계 게이트(FRAME → GROUND → DECIDE → GENERATE) PRD 작성.",
         "product-capability": "WebView 브리지·API·딥링크·정책 제약을 단일 진실 공급원(SSOT)으로 고정하는 3플랫폼 Capability Contract 작성.",
         "work-breakdown": "기초 설계를 의존성 순서와 크로스봇 검수 동기화가 포함된 [AND]·[IOS]·[MWB] 일감 브리프로 분해합니다.",
-        "adehone-planner": "저장소 규칙과 일감 계약을 읽고, 실현성 질문을 먼저 보고하며, 플랫폼·원격·모바일·폴더 워크스페이스 영향을 확인합니다.",
-        "adehone-electron-architecture": "main·preload·renderer 역할과, sender 확인·입력 검증을 거치고 범용 브리지가 없는 IPC 계약.",
-        "adehone-electron-security": "Electron 보안 체크리스트 20개 항목, 비밀값, 패키징·서명·자동 업데이트 검토 전용 지침.",
-        "adehone-react-ui": "저장소 디자인 시스템을 우선하고, React 상태·effect·접근성·성능을 다룹니다.",
-        "adehone-testing-proof": "실행으로 증명하고, 테스트 커밋은 예외로 두며, UI는 숨김 백그라운드에서 확인합니다.",
-        "adehone-build-resolver": "최소 변경으로 빌드·타입체크를 고치고, 같은 오류가 3번 수정 후에도 남으면 중단합니다.",
-        "adehone-code-review": "정확성, TypeScript, React, Electron 경계, 저장소 규칙을 심각도 순으로 리뷰합니다.",
-        "adehone-verification-loop": "저장소 게이트에 diff·실행 증명·보안·환경 점검을 더하며, 확인하지 않은 것은 미확인입니다."
+        "electron-planner": "저장소 규칙과 일감 계약을 읽고, 실현성 질문을 먼저 보고하며, 플랫폼·원격·모바일·폴더 워크스페이스 영향을 확인합니다.",
+        "electron-architecture": "main·preload·renderer 역할과, sender 확인·입력 검증을 거치고 범용 브리지가 없는 IPC 계약.",
+        "electron-security": "Electron 보안 체크리스트 20개 항목, 비밀값, 패키징·서명·자동 업데이트 검토 전용 지침.",
+        "electron-react-ui": "저장소 디자인 시스템을 우선하고, React 상태·effect·접근성·성능을 다룹니다.",
+        "electron-testing-proof": "실행으로 증명하고, 테스트 커밋은 예외로 두며, UI는 숨김 백그라운드에서 확인합니다.",
+        "electron-build-resolver": "최소 변경으로 빌드·타입체크를 고치고, 같은 오류가 3번 수정 후에도 남으면 중단합니다.",
+        "electron-code-review": "정확성, TypeScript, React, Electron 경계, 저장소 규칙을 심각도 순으로 리뷰합니다.",
+        "electron-verification-loop": "저장소 게이트에 diff·실행 증명·보안·환경 점검을 더하며, 확인하지 않은 것은 미확인입니다."
       },
       "androidPlanner": "안드로이드 플래너",
       "androidCleanArchitecture": "클린 아키텍처",
@@ -31303,14 +31303,14 @@
       "prdAuthoring": "PRD 작성",
       "productCapability": "Capability 계약",
       "workBreakdown": "일감 분해 및 위임",
-      "adehonePlanner": "Adehone 플래너",
-      "adehoneElectronArchitecture": "Adehone Electron 구조와 IPC",
-      "adehoneElectronSecurity": "Adehone Electron 보안",
-      "adehoneReactUi": "Adehone React UI",
-      "adehoneTestingProof": "Adehone 실행 증명",
-      "adehoneBuildResolver": "Adehone 빌드 오류 해결",
-      "adehoneCodeReview": "Adehone 코드 리뷰",
-      "adehoneVerificationLoop": "Adehone 검증 루프"
+      "electronPlanner": "Electron 플래너",
+      "electronArchitecture": "Electron 구조와 IPC",
+      "electronSecurity": "Electron 보안",
+      "electronReactUi": "Electron React UI",
+      "electronTestingProof": "Electron 실행 증명",
+      "electronBuildResolver": "Electron 빌드 오류 해결",
+      "electronCodeReview": "Electron 코드 리뷰",
+      "electronVerificationLoop": "Electron 검증 루프"
     },
     "google": {
       "turnOn": {
@@ -31513,7 +31513,15 @@
       "accessAsked": "{{person}}님이 {{bot}} 사용을 요청했습니다",
       "webhookNeedsLook": "{{bot}}의 웹훅을 확인해야 합니다",
       "webhookRefusals": "\"{{automation}}\"이(가) 최근 10분 동안 호출 {{refused}}건을 거부했습니다. 예상하지 못한 호출이라면 일시 중지하세요.",
-      "webhookHourlyCap": "\"{{automation}}\"이(가) 시간당 실행 한도 {{limit}}회에 도달해 이후 호출은 대기합니다. 멈추려면 일시 중지하세요."
+      "webhookHourlyCap": "\"{{automation}}\"이(가) 시간당 실행 한도 {{limit}}회에 도달해 이후 호출은 대기합니다. 멈추려면 일시 중지하세요.",
+      "skillRenameTitle": "{{bot}}: 확인이 필요한 skill 이름이 있습니다",
+      "skillRenameNewNameTaken": "{{skill}}: {{where}}에서 {{newName}} 이름을 이미 쓰고 있어 바꾸지 않았습니다. 그 항목을 옮기거나 이름을 바꾼 뒤 앱을 다시 시작하세요.",
+      "skillRenameNameChanged": "{{skill}}: SKILL.md의 name이 {{name}}이어서 바꾸지 않았습니다. name을 {{skill}}(으)로 되돌린 뒤 앱을 다시 시작하세요.",
+      "skillRenameNotPlainSkill": "{{skill}}: 폴더나 SKILL.md가 링크이거나 skill로 읽을 수 없어 바꾸지 않았습니다. name과 description이 있는 SKILL.md를 담은 일반 폴더로 만든 뒤 앱을 다시 시작하세요.",
+      "skillRenamePartly": "{{reason}} 일부 파일이나 자동화는 이미 새 이름을 쓰고, 폴더는 옛 이름으로 남아 있을 수 있습니다.",
+      "skillRenameOldNameStillLoads": "{{skill}}: 이름을 바꿨지만 앱이 만들지 않은 {{where}}이(가) 아직 옛 이름으로 불러와집니다. 옮기거나 이름을 바꾼 뒤 앱을 다시 시작하세요.",
+      "skillRenameLinkedFile": "{{where}}은(는) 링크여서 옛 skill 이름({{skills}})이 남아 있습니다. 링크가 가리키는 파일을 고친 뒤 앱을 다시 시작하세요.",
+      "skillRenameFailed": "skill 이름 바꾸기를 끝내지 못했습니다({{error}}). 일부 파일이나 자동화는 이미 새 이름을 쓰고, 폴더는 옛 이름으로 남아 있을 수 있습니다. 원인을 해결한 뒤 앱을 다시 시작하면 이어서 마칩니다."
     },
     "tools": {
       "pasteInvalid": "붙여 넣은 내용이 올바르지 않습니다.",

@@ -141,6 +141,9 @@ export abstract class OrcaRuntimeWithBots extends OrcaRuntimeWithLinearCommands 
     operation
   ) => operation()
 
+  /** This start's move of older adehone-dev bots to the current skill names; chat launches wait. */
+  botSkillRename: Promise<void> = Promise.resolve()
+
   private botSessionHooks: BotSessionHooks = UNSET_BOT_SESSION_HOOKS
 
   /** Set by the runtime: a bot turn ended (bot-request-outcome.ts); a member session's group room;
@@ -253,7 +256,8 @@ export abstract class OrcaRuntimeWithBots extends OrcaRuntimeWithLinearCommands 
         botChats: (bot, sessionId) => this.botSessions.chatsOf(bot, sessionId),
         pairedBotRosters: this.pairedBotRosters.read,
         clientName: (installationId) => listeningClients(this, installationId)[0]?.name ?? null,
-        scrubToolSecrets: (bot) => this.scrubBotToolSecrets(bot)
+        scrubToolSecrets: (bot) => this.scrubBotToolSecrets(bot),
+        skillRenameSettled: () => this.botSkillRename
       }),
       assertQueuedMessageAllowed: (sessionId: string, messageId: string) =>
         this.assertStructuredQueuedMessageAllowed(sessionId, messageId),

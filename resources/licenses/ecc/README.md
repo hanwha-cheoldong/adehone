@@ -30,11 +30,11 @@ ECC's test-first and coverage-target rules are not included.
 
 | Orca skill | ECC source |
 |---|---|
-| `adehone-planner` | `agents/planner.md` |
-| `adehone-electron-security` | `agents/security-reviewer.md` |
-| `adehone-react-ui` | `rules/react/hooks.md`, `rules/react/patterns.md`, `agents/react-reviewer.md` |
-| `adehone-build-resolver` | `agents/build-error-resolver.md`, `agents/react-build-resolver.md` |
-| `adehone-code-review` | `agents/code-reviewer.md`, `agents/react-reviewer.md`, `agents/typescript-reviewer.md` |
-| `adehone-verification-loop` | `skills/verification-loop` |
+| `electron-planner` | `agents/planner.md` |
+| `electron-security` | `agents/security-reviewer.md` |
+| `electron-react-ui` | `rules/react/hooks.md`, `rules/react/patterns.md`, `agents/react-reviewer.md` |
+| `electron-build-resolver` | `agents/build-error-resolver.md`, `agents/react-build-resolver.md` |
+| `electron-code-review` | `agents/code-reviewer.md`, `agents/react-reviewer.md`, `agents/typescript-reviewer.md` |
+| `electron-verification-loop` | `skills/verification-loop` |
 
 These skills carry the notice in their own `references/ecc-license.md`.

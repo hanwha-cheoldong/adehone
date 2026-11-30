@@ -1,11 +1,11 @@
 import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
-name: adehone-react-ui
+name: electron-react-ui
 description: React renderer work in Adehone following its design system, with React state, effect, accessibility, and performance rules. Use when creating or changing any UI, hook, or renderer state.
 ---
 
-# Adehone React UI
+# Electron React UI
 
 Repository paths are relative to the Adehone workspace.
 
@@ -37,7 +37,7 @@ Read \`docs/STYLEGUIDE.md\` before UI work, and the deep-dive documents it lists
 - Measure before claiming an improvement.
 
 ## Seeing the UI
-Prove the change with \`adehone-testing-proof\` (if installed) or the repository's UI validation rules. Do not report how something looks or behaves from reading code.
+Prove the change with \`electron-testing-proof\` (if installed) or the repository's UI validation rules. Do not report how something looks or behaves from reading code.
 `
 
 export const SKILL_FILES = ECC_LICENSE_FILES

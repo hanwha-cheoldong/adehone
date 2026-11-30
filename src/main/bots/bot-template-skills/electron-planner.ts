@@ -1,11 +1,11 @@
 import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
-name: adehone-planner
+name: electron-planner
 description: Planning for Adehone (Electron desktop app, with a mobile app in the same repository) features and bug fixes. Use before editing code for any non-trivial change, and whenever you receive a work item from the product planning bot.
 ---
 
-# Adehone Planner
+# Electron Planner
 
 Plan before editing. The plan is short for a small bug and phased for a large feature.
 

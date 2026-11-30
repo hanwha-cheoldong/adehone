@@ -1,11 +1,11 @@
 import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
-name: adehone-code-review
+name: electron-code-review
 description: Severity-ranked review of Adehone changes for correctness, TypeScript, React, Electron boundaries, and repository rules. Use when reviewing a pull request or your own diff before reporting done.
 ---
 
-# Adehone Code Review
+# Electron Code Review
 
 Report findings; do not rewrite the code unless asked. Repository paths are relative to the Adehone workspace.
 
@@ -28,9 +28,9 @@ Skip style preferences the repository does not require. Zero findings is a valid
 
 **TypeScript:** \`any\`, non-null assertions, or casts that hide a real possibility; external data used without a runtime check (take \`unknown\`, then narrow); weakened compiler or lint settings.
 
-**React:** hook rule and dependency problems, missing cleanup, derived state in effects, mutation, unstable keys, lost keyboard access. Use \`adehone-react-ui\` if installed.
+**React:** hook rule and dependency problems, missing cleanup, derived state in effects, mutation, unstable keys, lost keyboard access. Use \`electron-react-ui\` if installed.
 
-**Electron boundary:** raw or generic IPC bridges, missing sender or input checks, relaxed window, CSP, or permission settings, unvalidated URLs or paths, secrets. Use \`adehone-electron-security\` if installed.
+**Electron boundary:** raw or generic IPC bridges, missing sender or input checks, relaxed window, CSP, or permission settings, unvalidated URLs or paths, secrets. Use \`electron-security\` if installed.
 
 **Repository rules (\`AGENTS.md\` and what it points to):** duplicated logic where reuse was possible; vague file or module names; comments that restate code; missing cross-platform, remote host, mobile, or folder workspace handling; hand-made UI where the style guide has a token or primitive; a low-value test, or no proof at all; an incomplete pull request template, including its performance section.
 

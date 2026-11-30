@@ -1,11 +1,11 @@
 import { ECC_LICENSE_FILES } from './ecc-license'
 
 export const SKILL = `---
-name: adehone-build-resolver
+name: electron-build-resolver
 description: Fix Adehone build, typecheck, lint-blocking, native module, and dev startup failures with minimal changes. Use as soon as a build or typecheck fails, before editing.
 ---
 
-# Adehone Build Error Resolver
+# Electron Build Error Resolver
 
 Fix the cause with the smallest change. No refactoring, renaming, features, or style cleanup. Repository paths are relative to the Adehone workspace.
 
@@ -32,7 +32,7 @@ Stop editing when any of these happens:
 Report the command, the first relevant error, what you tried, what you think the cause is (marked as unconfirmed if so), and the options.
 
 ## 4. Finish
-Rerun the originally failing command, then \`adehone-verification-loop\` if installed, otherwise the gate in \`AGENTS.md\`. A fix checked on one platform says nothing about the others.
+Rerun the originally failing command, then \`electron-verification-loop\` if installed, otherwise the gate in \`AGENTS.md\`. A fix checked on one platform says nothing about the others.
 `
 
 export const SKILL_FILES = ECC_LICENSE_FILES
