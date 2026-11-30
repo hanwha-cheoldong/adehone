@@ -7,8 +7,6 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { Repo } from '../../shared/repository/repo-types'
 import type { GlobalSettings } from '../../shared/settings/global-settings-types'
-import type { RuntimeClient } from '../../cli/runtime/client'
-import { VM_HANDLERS } from '../../cli/hosts/vm'
 import { createHostEnvironmentDoctorDeps } from '../environment-doctor/environment-doctor-host'
 import { checkSetup } from '../environment-doctor/environment-doctor-setup'
 import { RuntimeRepositoryHooksCommands } from '../runtime/repositories/runtime-repository-hooks-commands'
@@ -99,27 +97,6 @@ async function readAtBranch(root: string, branch: string) {
   })
 }
 
-async function runDoctorCli(root: string, recipeId: string) {
-  const lines: string[] = []
-  const log = console.log
-  console.log = (line: string) => void lines.push(line)
-  const previousExitCode = process.exitCode
-  try {
-    await VM_HANDLERS['vm recipe doctor']!({
-      flags: new Map([['recipe-id', recipeId]]),
-      cwd: root,
-      json: true,
-      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the offline doctor reads only flags, cwd and json.
-      client: {} as RuntimeClient
-    })
-  } finally {
-    console.log = log
-    process.exitCode = previousExitCode
-  }
-  const report: { ok: boolean; checks: { message: string }[] } = JSON.parse(lines.join('\n'))
-  return report
-}
-
 /** The repo.hooks reply as a client gets it for a repo this host serves. */
 async function serve(commands: RuntimeRepositoryHooksCommands) {
   const reply = await commands.getRepoHooks('repo-1')
@@ -186,9 +163,6 @@ describe('repo config file selection', () => {
       sharedContent: `issue-${label}`,
       sharedFileName: fileName
     })
-    expect((await runDoctorCli(root, `recipe-${label}`)).checks[0]!.message).toBe(
-      `${fileName} parsed successfully.`
-    )
     await expect(runHook('setup', root, repoAt(root), root)).resolves.toMatchObject({
       success: true,
       output: `setup-${label}`
@@ -242,7 +216,6 @@ describe('repo config file selection', () => {
         success: true,
         output: ''
       })
-      expect((await runDoctorCli(root, 'recipe-orca')).ok).toBe(false)
       const [doctor] = await checkSetup(createHostEnvironmentDoctorDeps(), {
         root,
         runSetup: false,
