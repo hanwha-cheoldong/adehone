@@ -6,6 +6,7 @@ import { GIT_BRANCH_METHODS } from './git-branch-methods'
 import { GIT_DIFF_METHODS } from './git-diff-methods'
 import {
   GitAddToGitignore,
+  GitAbortOperation,
   GitBranchCompare,
   GitBulkPaths,
   GitBulkStage,
@@ -66,8 +67,11 @@ export const GIT_METHODS = [
   defineMethod({
     name: 'git.abortMerge',
     permission: 'workspace',
-    params: WorktreeSelector,
-    handler: async (params, { runtime }) => runtime.abortRuntimeGitMerge(params.worktree)
+    params: GitAbortOperation,
+    handler: async (params, { runtime }) =>
+      runtime.abortRuntimeGitMerge(params.worktree, {
+        expectedRunIdentity: params.expectedRunIdentity
+      })
   }),
   defineMethod({
     name: 'git.completeMerge',
@@ -78,8 +82,11 @@ export const GIT_METHODS = [
   defineMethod({
     name: 'git.abortRebase',
     permission: 'workspace',
-    params: WorktreeSelector,
-    handler: async (params, { runtime }) => runtime.abortRuntimeGitRebase(params.worktree)
+    params: GitAbortOperation,
+    handler: async (params, { runtime }) =>
+      runtime.abortRuntimeGitRebase(params.worktree, {
+        expectedRunIdentity: params.expectedRunIdentity
+      })
   }),
   defineMethod({
     name: 'git.continueRebase',

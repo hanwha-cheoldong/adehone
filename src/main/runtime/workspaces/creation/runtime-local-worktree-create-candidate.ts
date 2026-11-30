@@ -4,6 +4,7 @@ import type { getPRForBranch } from '../../../github/client/lookup/get-pr-for-br
 import {
   computeWorktreePath,
   ensurePathWithinWorkspace,
+  getWorktreeNameGitPlatform,
   sanitizeWorktreeName,
   type getWorktreePathSettings
 } from '../../../ipc/worktrees/paths/worktree-logic'
@@ -68,8 +69,9 @@ export async function resolveRuntimeLocalWorktreeCreateCandidate(args: {
   hostedReviewExecutionContext?: HostedReviewExecutionOptions
   pathClaim: WorktreeCreatePathClaim
 }): Promise<RuntimeLocalWorktreeCreateCandidate> {
-  const sanitizedName = sanitizeWorktreeName(args.request.name)
-  const branchSeed = createBranchNameSeed(args.request)
+  const gitPlatform = getWorktreeNameGitPlatform(args.repo.path, args.localWorktreeGitOptions)
+  const sanitizedName = sanitizeWorktreeName(args.request.name, gitPlatform)
+  const branchSeed = createBranchNameSeed(args.request, gitPlatform)
   let effectiveRequestedName = args.request.name
   let effectiveSanitizedName = sanitizedName
   let branchName = ''

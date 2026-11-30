@@ -9,6 +9,7 @@ import type {
   GitForkSyncResult
 } from '../../../shared/git/remotes/git-fork-sync'
 import type {
+  GitAbortOperationRequest,
   ContinueRebaseAction,
   ContinueRebaseRequest,
   ContinueRebaseResult,
@@ -31,6 +32,7 @@ type WorktreeArgs = { worktreePath: string; connectionId?: string }
 type WorktreePushTargetArgs = WorktreeArgs & { worktreeId?: string; pushTarget?: GitPushTarget }
 type WorktreeFileArgs = WorktreeArgs & { filePath: string }
 type WorktreeFilesArgs = WorktreeArgs & { filePaths: string[] }
+type AbortArgs = WorktreeArgs & GitAbortOperationRequest
 
 export const gitApi = {
   status: (args: {
@@ -89,8 +91,8 @@ export const gitApi = {
   ): Promise<GitHistoryResult> => ipcRenderer.invoke('git:history', args),
   conflictOperation: (args: WorktreeArgs) => ipcRenderer.invoke('git:conflictOperation', args),
   mutationInFlight: (args: WorktreeArgs) => ipcRenderer.invoke('git:mutationInFlight', args),
-  abortMerge: (args: WorktreeArgs): Promise<void> => ipcRenderer.invoke('git:abortMerge', args),
-  abortRebase: (args: WorktreeArgs): Promise<void> => ipcRenderer.invoke('git:abortRebase', args),
+  abortMerge: (args: AbortArgs): Promise<void> => ipcRenderer.invoke('git:abortMerge', args),
+  abortRebase: (args: AbortArgs): Promise<void> => ipcRenderer.invoke('git:abortRebase', args),
   continueRebase: (
     args: WorktreeArgs & { action?: ContinueRebaseAction } & ContinueRebaseRequest
   ): Promise<ContinueRebaseResult> => ipcRenderer.invoke('git:continueRebase', args),
@@ -172,11 +174,13 @@ export const gitApi = {
     commitId: string
     connectionId?: string
   }): Promise<GitCommitActionResult> => ipcRenderer.invoke('git:revert', args),
-  sequencerAbort: (args: {
-    worktreePath: string
-    operation: GitCommitAction
-    connectionId?: string
-  }): Promise<void> => ipcRenderer.invoke('git:sequencerAbort', args),
+  sequencerAbort: (
+    args: {
+      worktreePath: string
+      operation: GitCommitAction
+      connectionId?: string
+    } & GitAbortOperationRequest
+  ): Promise<void> => ipcRenderer.invoke('git:sequencerAbort', args),
   sequencerContinue: (args: {
     worktreePath: string
     operation: GitCommitAction

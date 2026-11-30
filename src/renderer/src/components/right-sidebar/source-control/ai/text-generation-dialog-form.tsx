@@ -23,9 +23,8 @@ import {
   listCommitMessageAgentCapabilities
 } from '../../../../../../shared/source-control/ai/generation/commit-message-agent-spec'
 import type { ResolvedSourceControlAiGenerationParams } from '../../../../../../shared/source-control/ai/source-control-ai-operation-resolution'
-import { COMMIT_MESSAGE_ALLOWED_TYPES } from '../../../../../../shared/source-control/ai/generation/commit-message-generation'
-import { formatLinkedIssueTemplateValue } from '../../../../../../shared/source-control/ai/recipes/source-control-ai-action-variables'
 import type { SourceControlTextActionId } from '../../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
+import { buildTextGenerationVariablePreviews } from './text-generation-variable-previews'
 import type { SourceControlAiWriteTarget } from '../../../../../../shared/source-control/ai/settings/source-control-ai-recipe-save'
 import type { SourceControlRenderSettings } from '../listing/use-worktree-context'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
@@ -39,6 +38,7 @@ import {
 } from './text-generation-params'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
+import { runWithFinally } from '@/lib/run-with-finally'
 
 export type SourceControlTextGenerationSaveTarget = {
   target: SourceControlAiWriteTarget
@@ -128,9 +128,9 @@ export function SourceControlTextGenerationDialogForm({
   const [saveTargetKey, setSaveTargetKey] = useState(defaultSaveTargetKey)
   const commandTemplateId = `source-control-${actionId}-command-template`
   const selectedSaveTarget =
-    saveTargets.find((saveTarget) => {
-      return sourceControlTextGenerationSaveTargetKey(saveTarget.target) === saveTargetKey
-    }) ?? saveTargets[0]
+    saveTargets.find(
+      (item) => sourceControlTextGenerationSaveTargetKey(item.target) === saveTargetKey
+    ) ?? saveTargets[0]
 
   const buildParams = (settings: SourceControlRenderSettings | null) =>
     buildCommitMessageGenerationParams({
@@ -144,14 +144,7 @@ export function SourceControlTextGenerationDialogForm({
   const params = buildParams(settings)
   // Only chips use workspace previews; synthetic planning keeps empty linkedIssue from blocking repo/global recipe saves.
   const variablePreviews = useMemo(() => {
-    const previews: Record<string, string> = {
-      ...(basePromptPreview ? { basePrompt: basePromptPreview } : {}),
-      ...(linkedIssue !== undefined
-        ? { linkedIssue: formatLinkedIssueTemplateValue(linkedIssue) }
-        : {}),
-      ...(actionId === 'commitMessage' ? { allowedTypes: COMMIT_MESSAGE_ALLOWED_TYPES } : {})
-    }
-    return Object.keys(previews).length > 0 ? previews : undefined
+    return buildTextGenerationVariablePreviews(actionId, basePromptPreview, linkedIssue)
   }, [actionId, basePromptPreview, linkedIssue])
   const paramsPlanResult = params ? planSourceControlTextGeneration(actionId, params, t) : null
   const canRunGeneration = Boolean(params && paramsPlanResult?.ok)
@@ -197,28 +190,30 @@ export function SourceControlTextGenerationDialogForm({
         }
         return false
       }
-      const targetKey = sourceControlTextGenerationSaveTargetKey(saveTarget.target)
-      setSavingTargetKey(targetKey)
-      try {
-        await onSaveDefaults(saveTarget.target, params)
-        if (options.showToast) {
-          toast.success(saveTarget.successMessage)
-        }
-        return true
-      } catch (error) {
-        console.error('Failed to save Source Control AI defaults', error)
-        if (options.showErrors) {
-          setGenerationError(
-            translate(
-              'sourceControl.actionSaveFailed',
-              'Could not save this action. Try saving it again in Settings.'
-            )
-          )
-        }
-        return false
-      } finally {
-        setSavingTargetKey(null)
-      }
+      setSavingTargetKey(sourceControlTextGenerationSaveTargetKey(saveTarget.target))
+      return runWithFinally(
+        async () => {
+          try {
+            await onSaveDefaults(saveTarget.target, params)
+            if (options.showToast) {
+              toast.success(saveTarget.successMessage)
+            }
+            return true
+          } catch (error) {
+            console.error('Failed to save Source Control AI defaults', error)
+            if (options.showErrors) {
+              setGenerationError(
+                translate(
+                  'sourceControl.actionSaveFailed',
+                  'Could not save this action. Try saving it again in Settings.'
+                )
+              )
+            }
+            return false
+          }
+        },
+        () => setSavingTargetKey(null)
+      )
     },
     [onSaveDefaults, params, paramsPlanResult, saving]
   )

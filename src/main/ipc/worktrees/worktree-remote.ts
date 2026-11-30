@@ -80,6 +80,7 @@ type CreateWorktreeArgsWithSystemProvenance = CreateWorktreeArgs & {
   cliProvenance?: CliWorkspaceProvenance
 }
 import {
+  getWorktreeNameGitPlatform,
   sanitizeWorktreeName,
   computeWorktreePath,
   computeWorkspaceRootAsync,
@@ -1087,8 +1088,9 @@ async function performLocalWorktreeCreate(
   })
 
   const requestedName = args.name
-  const sanitizedName = sanitizeWorktreeName(args.name)
-  const branchSeed = createBranchNameSeed(args)
+  const gitPlatform = getWorktreeNameGitPlatform(repo.path, localWorktreeGitOptions)
+  const sanitizedName = sanitizeWorktreeName(args.name, gitPlatform)
+  const branchSeed = createBranchNameSeed(args, gitPlatform)
   const displayNameRequest = resolveWorktreeCreateDisplayNameRequest(
     args.displayName,
     args.displayNameKind,

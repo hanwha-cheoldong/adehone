@@ -4,7 +4,19 @@
       "adcHint": "Optional. Adehone uses your gcloud project and the global location. Run gcloud auth application-default login once first.",
       "apiKeySaveFailed": "Adehone couldn't save the key. Try again.",
       "settingsLoadFailed": "Adehone couldn't load your Antigravity sign-in settings. Try again.",
-      "settingsSaveFailed": "Adehone couldn't save your Antigravity sign-in settings. Try again."
+      "settingsSaveFailed": "Adehone couldn't save your Antigravity sign-in settings. Try again.",
+      "switchSessions": {
+        "bodyFresh": "1 Antigravity session is still running on {{previous}}. Adehone doesn't know its conversation, so restarting starts a new one on {{next}}. A busy session stops its current work and restarts now.",
+        "bodyFreshCount_one": "{{count}} of them starts a new conversation, because Adehone doesn't know which one it was in.",
+        "bodyFreshCount_other": "{{count}} of them start new conversations, because Adehone doesn't know which ones they were in.",
+        "body_one": "{{count}} Antigravity session is still running on {{previous}}. Restarting continues the conversation on {{next}}. Busy sessions stop their current work and restart now.",
+        "body_other": "{{count}} Antigravity sessions are still running on {{previous}}. Restarting continues each conversation on {{next}}. Busy sessions stop their current work and restart now.",
+        "freshRestarts_one": "{{count}} starts a new conversation, because Adehone doesn't know which one it was in.",
+        "freshRestarts_other": "{{count}} start new conversations, because Adehone doesn't know which ones they were in.",
+        "reviewBody_one": "{{count}} Antigravity session wasn't moved to {{next}}.",
+        "reviewBody_other": "{{count}} Antigravity sessions weren't moved to {{next}}.",
+        "settingDescription": "Restarting continues each terminal conversation on the new account, or starts a new one when Adehone doesn't know it. Busy sessions stop their current work."
+      }
     },
     "claude": {
       "switchSessions": {
@@ -19,6 +31,7 @@
     },
     "hostSignIn": {
       "errors": {
+        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Adehone on the server, then try again.",
         "ownerSilent": "The device that started this sign-in stopped answering.",
         "superseded": "An account change on this host stopped the sign-in. Start it again."
       }
@@ -36,10 +49,29 @@
     }
   },
   "agentCliUpdate": {
+    "antigravityProduct": "Antigravity CLI",
+    "auggieProduct": "Auggie",
+    "claudeProduct": "Claude Code",
+    "codebuddyProduct": "CodeBuddy Code",
+    "codexProduct": "Codex CLI",
+    "copilotProduct": "GitHub Copilot CLI",
+    "copilotShortProduct": "Copilot CLI",
+    "cursorProduct": "Cursor CLI",
+    "devinProduct": "Devin CLI",
     "failedDescription": "Adehone ran <code>{{command}}</code> on <strong>{{host}}</strong> to update your {{product}} from <strong>{{installedVersion}}</strong> to <strong>{{latestVersion}}</strong>, and it failed.",
     "failedDescriptionNoCommand": "Adehone couldn't update your {{product}} on <strong>{{host}}</strong>.",
+    "gooseProduct": "Goose CLI",
+    "grokProduct": "Grok Build",
     "heading_one": "{{count}} CLI update available",
     "heading_other": "{{count}} CLI updates available",
+    "hermesProduct": "Hermes Agent",
+    "kiloProduct": "Kilo CLI",
+    "kimiProduct": "Kimi Code",
+    "mimoCodeProduct": "MiMo Code",
+    "ompProduct": "OMP",
+    "opencode2Product": "OpenCode 2",
+    "opencodeProduct": "OpenCode",
+    "qwenCodeProduct": "Qwen Code",
     "statusCount_one": "{{count}} CLI update",
     "statusCount_other": "{{count}} CLI updates",
     "toastDone_one": "{{count}} CLI updated",
@@ -145,17 +177,14 @@
         "activitySubagentCount_other": "{{count}} subagents running"
       },
       "NativeChatResumeToast": {
-        "asked": "Adehone asked agents to continue. Queued messages may be sent.",
-        "partial_one": "Resumed {{resumed}} of {{total}} agents. {{count}} needs you.",
-        "partial_other": "Resumed {{resumed}} of {{total}} agents. {{count}} need you.",
-        "resumedOn_one": "Resumed {{count}} agent on {{machine}}.",
-        "resumedOn_other": "Resumed {{count}} agents on {{machine}}.",
-        "resumedRestart_one": "Resumed {{count}} agent after the restart.",
-        "resumedRestart_other": "Resumed {{count}} agents after the restart.",
-        "resumedUpdate_one": "Resumed {{count}} agent after the update.",
-        "resumedUpdate_other": "Resumed {{count}} agents after the update.",
-        "resumingOn_one": "Resuming {{count}} agent on {{machine}}…",
-        "resumingOn_other": "Resuming {{count}} agents on {{machine}}…",
+        "failedSome_one": "Couldn’t resume {{count}} of {{total}}",
+        "failedSome_other": "Couldn’t resume {{count}} of {{total}}",
+        "needYou_one": "{{count}} needs you",
+        "needYou_other": "{{count}} need you",
+        "resumedCount_one": "Resumed {{count}}",
+        "resumedCount_other": "Resumed {{count}}",
+        "resumedMany_one": "Resumed {{count}} agent",
+        "resumedMany_other": "Resumed {{count}} agents",
         "resuming_one": "Resuming {{count}} agent…",
         "resuming_other": "Resuming {{count}} agents…",
         "stoppedOn_one": "{{count}} agent stopped on {{machine}}.",
@@ -163,16 +192,15 @@
         "stoppedRestart_one": "{{count}} agent stopped when Adehone closed.",
         "stoppedRestart_other": "{{count}} agents stopped when Adehone closed.",
         "stoppedUpdate_one": "{{count}} agent stopped when Adehone updated.",
-        "stoppedUpdate_other": "{{count}} agents stopped when Adehone updated.",
-        "willAsk": "Adehone asks agents to continue. Queued messages may be sent."
+        "stoppedUpdate_other": "{{count}} agents stopped when Adehone updated."
       },
       "NewWorkspaceComposerCard": {
         "addRemoteOrcaServer": "Add Remote Adehone Server",
         "addRemoteOrcaServerHint": "Adehone on another computer"
       },
       "PullRequestPage": {
-        "filesViewed_one": "{{viewed}} / {{count}} file viewed",
-        "filesViewed_other": "{{viewed}} / {{count}} files viewed"
+        "statusChecksFailing_one": "{{count}} check failing",
+        "statusChecksFailing_other": "{{count}} checks failing"
       },
       "QuickOpen": {
         "filesFound_one": "{{count}} file found",
@@ -262,10 +290,24 @@
         "setting-description": "Whether agents Adehone starts in this repository's worktrees skip their \"Do you trust this folder?\" prompt and load the project's agent settings and hooks right away."
       },
       "artifacts": {
+        "ArtifactListSelectionBar": {
+          "selected_one": "{{count}} selected",
+          "selected_other": "{{count}} selected"
+        },
+        "ArtifactListTableHeader": {
+          "name": "Name",
+          "size": "Size"
+        },
         "ArtifactPublishButton": {
           "accountTitle": "Adehone account"
         },
         "ArtifactsPage": {
+          "deleteBatchStopped_one": "Could not delete “{{name}}”. {{count}} more was not deleted.",
+          "deleteBatchStopped_other": "Could not delete “{{name}}”. {{count}} more were not deleted.",
+          "deleteManyDescription_one": "{{count}} artifact will no longer be available at its public link.",
+          "deleteManyDescription_other": "{{count}} artifacts will no longer be available at their public links.",
+          "deleted_one": "{{count}} artifact deleted",
+          "deleted_other": "{{count}} artifacts deleted",
           "reconnectHeading": "Sign in to Adehone again",
           "shareSignInCopy": "Use your Adehone account to upload artifacts and manage their public links.",
           "signIn": "Sign in to Adehone",
@@ -291,6 +333,7 @@
           "3d70c185c8": "If Adehone or the execution host was unavailable at the scheduled time, Adehone runs one missed occurrence when it becomes available within this window. Older missed runs are skipped."
         },
         "AutomationRunsDashboard": {
+          "filters": "Filters",
           "historyUnavailable_one": "Run history is unavailable for {{count}} automation. Counts include available history only.",
           "historyUnavailable_other": "Run history is unavailable for {{count}} automations. Counts include available history only.",
           "local": "Local",
@@ -334,8 +377,8 @@
           "updateRequired": "Update the Adehone server on {hosts} to store automations there."
         },
         "externalScope": {
-          "uncheckedHostCount_one": "External automation managers on {{count}} host could not be checked.",
-          "uncheckedHostCount_other": "External automation managers on {{count}} hosts could not be checked."
+          "uncheckedHostCount_one": "Couldn't check {{count}} host",
+          "uncheckedHostCount_other": "Couldn't check {{count}} hosts"
         },
         "extraAgentArgs": {
           "unsupported": "Extra arguments aren't supported for this agent yet."
@@ -460,12 +503,6 @@
           "changedFilesVs_other": "{{count}} changed files vs {{baseRef}}",
           "changedFiles_one": "{{count}} changed file",
           "changedFiles_other": "{{count}} changed files",
-          "clearNotesConfirm_one": "Clear {{count}} note from this worktree?",
-          "clearNotesConfirm_other": "Clear {{count}} notes from this worktree?",
-          "moreNotesInSourceControl_one": "{{count}} more note in Source Control",
-          "moreNotesInSourceControl_other": "{{count}} more notes in Source Control",
-          "showAiNotes_one": "Show {{count}} AI note",
-          "showAiNotes_other": "Show {{count}} AI notes",
           "skippedConflictsExcluded": "{{count}} unresolved conflicts were excluded from this diff view.",
           "skippedConflictsExcluded_one": "{{count}} unresolved conflict was excluded from this diff view.",
           "skippedConflictsExcluded_other": "{{count}} unresolved conflicts were excluded from this diff view."
@@ -907,7 +944,7 @@
             "selectedCount_other": "{{count}} selected"
           },
           "ChecksPanel": {
-            "5eb2163b6b": "Review the prompt before starting an agent. After the prompt is delivered, Adehone resolves the selected host threads and replies to comments it cannot resolve.",
+            "5c1e8f0a7d": "Review the prompt before starting an agent. After the prompt is delivered, Adehone resolves the selected host threads.",
             "review": {
               "auto_retry": "Adehone will retry at {{time}}."
             }
@@ -950,8 +987,6 @@
             "discardFailed_other": "Failed to discard {{count}} files",
             "noteCount_one": "{{count}} note",
             "noteCount_other": "{{count}} notes",
-            "rebaseConflictCount_one": "{{count}} conflict",
-            "rebaseConflictCount_other": "{{count}} conflicts",
             "scopeCommitCount_one": "{{count}} commit",
             "scopeCommitCount_other": "{{count}} commits",
             "scopeFileCount_one": "{{count}} file",
@@ -977,8 +1012,6 @@
                 "pendingChecks_other": "{{count}} checks pending",
                 "pendingCount_one": "{{count}} pending",
                 "pendingCount_other": "{{count}} pending",
-                "sendQueuedCommentsToAi_one": "Send {{count}} queued comment to AI",
-                "sendQueuedCommentsToAi_other": "Send {{count}} queued comments to AI",
                 "unresolvedChecks_one": "{{count}} check unresolved",
                 "unresolvedChecks_other": "{{count}} checks unresolved",
                 "unresolvedCount_one": "{{count}} unresolved",
@@ -1423,6 +1456,13 @@
           "shownPluginCount_other": "{{count}} matching plugins shown, including this one"
         },
         "PluginConsentDialog": {
+          "capability": {
+            "appearanceWrite": "Publish and select desktop application, editor and terminal colors",
+            "automationRead": "Read your automations: their names, prompts, agents, projects, workspaces and schedules",
+            "automationWrite": "Create automations that start agents in your projects on a schedule, even when the plugin is not running, and change or delete them (Adehone asks you first for ones the plugin did not create, and before it changes what one with extra agent settings runs)",
+            "historyRead": "Read the list of your past agent sessions on this computer, from the history files of the coding agents Adehone supports, including running WSL distributions on Windows (not SSH or other machines, Antigravity IDE conversations or subagent transcripts): each session's title, which is often the start of its first message, agent, workspace, branch, times, and message and token counts; never the conversation itself",
+            "workspaceCreate": "Create workspaces (new Git branches and worktrees) in your projects, local and SSH; a project's setup script runs as its settings say"
+          },
           "fullAccessWarning": "Full access: runs as a normal program and can read your files, use your saved logins and SSH keys, use the network, run other programs and control Adehone, including your terminals and agents.",
           "uiWarning": "Runs the publisher's code inside Adehone to draw its view. Adehone shows what it can access and asks before enabling it."
         },
@@ -1539,9 +1579,12 @@
           "empty": "No paired Remote Adehone Servers."
         },
         "RemoteServerUpdateStatus": {
+          "headlessServeHelp": "Remote updates are off: this server runs orca serve without an update supervisor, so it cannot restart itself into a new version. Update Adehone on the server, then restart its service.",
           "legacyHelp": "Remote updates are unavailable for this server. Update Adehone on the server host.",
           "managedOverSshHelp": "This desktop updates this server over SSH. Use Update on its row in Remote Adehone Servers.",
-          "serviceManagerHelp": "Update Adehone on the server host — through its system package manager if it was installed from a .deb or .rpm, otherwise through the service manager that starts it."
+          "nodeServerHelp": "Remote updates are off: this server runs Adehone without its built-in updater, as Adehone’s Node server (orcad) does. Install the newer Adehone release on the server, then restart orca serve.",
+          "systemPackageHelp": "Remote updates are off: Adehone on this server was installed by a system package or another installer that has to update it. Update it the way it was installed, for example with apt or dnf for a .deb or .rpm.",
+          "updaterNotStartedHelp": "Remote updates are off: Adehone on this server has not started its updater. Restart Adehone there and check again, or update it on the server."
         },
         "RepositoryForkSyncSection": {
           "blockedFallback": "Adehone could not fast-forward this fork safely.",
@@ -1794,7 +1837,8 @@
             "card": {
               "envManaged": "Configured via environment variables. Unset the HADEHONE_BITBUCKET_* variables to manage this credential in Adehone.",
               "notConfigured": "Connect a Bitbucket Cloud account with an Atlassian API token or an access token. HADEHONE_BITBUCKET_* environment variables work too and take precedence.",
-              "storedCredential": "Saved in Adehone on this machine. HADEHONE_BITBUCKET_* environment variables take precedence when set."
+              "storedCredential": "Saved in Adehone on this machine. HADEHONE_BITBUCKET_* environment variables take precedence when set.",
+              "storedCredentialRemote": "Saved in Adehone on the selected server. ORCA_BITBUCKET_* environment variables there take precedence when set."
             }
           }
         },
@@ -1869,7 +1913,12 @@
           "loadFailed": "Adehone couldn’t load SSH hosts and unfinished moves. Reopen Settings to try again.",
           "outcome": {
             "failed": "Adehone couldn’t finish this on the server. Try again.",
+            "hostNewer": "Not done: a newer Adehone last ran this host’s server. Update Adehone, then try again.",
+            "policyRefused": "Not done: Adehone won’t activate this build on this host. Check the host and update again, or update Adehone first if a newer Adehone last ran it.",
+            "preflightFailed": "Not done: the new Adehone server failed its startup check on this host, so Adehone left the host as it was.",
+            "recoveryRequired": "Not done: an interrupted update or stop holds this host. Use Recover or Cancel stop if Adehone offers it, then try again.",
             "rollbackStopIncomplete": "Not done: Adehone couldn’t confirm the current server exited, so it did not roll back. Check orcad.log in the server’s install folder under ~/.orca-remote on the host before trying again.",
+            "snapshotSpace": "Not done: this host has no room for the copy Adehone takes before updating. Free space on the host, then try again.",
             "stopIncomplete": "Not done: Adehone couldn’t confirm the current server exited, so it did not start the update. Check orcad.log in the server’s install folder under ~/.orca-remote on the host before trying again.",
             "unverifiable": "Not done: Adehone couldn’t confirm what is running on this server. Try again when the host is reachable.",
             "wslMoveRunning": "Not done: a project is moving onto this server. Adehone updates it once the move finishes."
@@ -2476,8 +2525,9 @@
           "sparsePreviewMore_other": "{{preview}}, +{{count}} more"
         },
         "wslHostRemoval": {
+          "forgotten": "Removed the host from Adehone without stopping its server, which may still be running in the distro: {{value0}}",
           "keptForOthers": "Removed from this Adehone. The host keeps running for {{value0}}.",
-          "pending": "Adehone didn’t remove the host yet: {{value0}} Remove it again to retry, or connect it to keep it."
+          "pending": "Adehone didn’t remove the host yet: {{value0}} Remove it again to retry; if Adehone still can’t stop its server, it removes the host anyway. Or connect it to keep it."
         },
         "wslHostRowStatus": {
           "serverFilesMissing": "This build of Adehone can’t run WSL hosts (server files missing)."
@@ -2962,6 +3012,9 @@
         "hostCannotOpen": "This chat can't be reopened until Adehone is updated.",
         "notLocated": "Adehone can't find where this agent is running, so it can't open it.",
         "notLocatedNamed": "Adehone can't find where {{agent}} is running, so it can't open it.",
+        "pairedServerElsewhere": "{{agent}} runs on a computer paired with {{server}}, not with this one, so Adehone can't open it here.",
+        "pairedServerUnpaired": "{{agent}} runs on a computer this Adehone is no longer paired with, so it can't open it.",
+        "pairedServerUnreachable": "Adehone couldn't reach {{server}} to open {{agent}}.",
         "projectRemoved": "The project was removed from Adehone."
       },
       "agent": {
@@ -3088,13 +3141,6 @@
         "runtimePlatformUpdate": "This Adehone server does not report its operating system. Update the server to launch agents on it.",
         "runtimePlatformWithheld": "The Adehone server has not reported its operating system yet. Reconnect to it and try again."
       },
-      "floating": {
-        "workspace": {
-          "availability": {
-            "web": "The floating workspace runs on your own computer, so it is only available in the Adehone desktop app."
-          }
-        }
-      },
       "folderWorkspacePathStatus": {
         "createError": {
           "description": {
@@ -3188,6 +3234,13 @@
         "invalidInput": "Enter an Adehone access link or bare pairing code.",
         "mobileOnly": "This link grants mobile-only access. Generate a link for another Adehone client."
       },
+      "simulator": {
+        "runtime": {
+          "emulatorRuntimeAttach": {
+            "updateServer": "Couldn't show {{host}}'s simulator here. Update Adehone on {{host}} and try again."
+          }
+        }
+      },
       "workspace": {
         "create": {
           "error": {
@@ -3215,6 +3268,9 @@
       }
     },
     "runtime": {
+      "bitbucket": {
+        "credentialsNeedNewerServer": "Update the remote Adehone server to save Bitbucket credentials there."
+      },
       "githubCheckDetailsTimeout": {
         "timedOut": "Timed out loading check details."
       },
@@ -3759,6 +3815,7 @@
       "remoteShortened": "Shortened. Full answer is on {{computer}}.",
       "remoteStopped": "Stopped here",
       "remoteUnknown": "Delivery unknown",
+      "renameThreadNeedsHostUpdate": "Update Adehone on {{host}} to rename threads.",
       "unavailableBot": "Unavailable bot"
     },
     "host": {
@@ -4849,8 +4906,6 @@
       "antigravityAuth": {
         "apiKeySaved": "Saved in Adehone",
         "askApiKeySaved": "Use the Gemini API key saved in Adehone instead?",
-        "orcasAgy": "Adehone's agy",
-        "orcasAgyVersion": "Adehone's agy · v{{version}}",
         "switchFailed": "Adehone couldn't change how Antigravity signs in. Try again."
       },
       "approval": {
@@ -5147,6 +5202,7 @@
         "orcaSessionIdCopyFailed": "Unable to copy Adehone session ID",
         "orcaSessionIdTooltip": "Adehone's ID for this chat, separate from the agent CLI's own session ID. Agents use it to refer to each other through Adehone."
       },
+      "explicitChatWorkspaceAccess": "Adehone doesn't have permission to open this workspace folder. Check the folder's permissions and try again.",
       "failureWords": {
         "accountSwitchInProgress": "{{agent}}'s setup is changing on this host. Try again after it finishes.",
         "agentCommandFailed": "{{agent}}'s Command in Settings → Agents didn't start {{agent}}: {{detail}}. Change it or reset it.",
@@ -5322,6 +5378,8 @@
         "removed": "Removed"
       },
       "notices": {
+        "accountNotMoved": "Couldn't move this chat to {{to}}: {{reason}}",
+        "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
         "compaction": "Context compacted",
         "contextCleared": "Context cleared",
         "continuedOutside": "Continued outside this chat.",
@@ -5576,14 +5634,31 @@
         "scheduled": "Adehone will continue this chat at {{time}}."
       },
       "workerDock": {
+        "backgroundCommandCount_one": "{{count}} background command",
+        "backgroundCommandCount_other": "{{count}} background commands",
         "clearAllLabel_one": "Clear failed worker",
         "clearAllLabel_other": "Clear all {{count}} failed workers",
+        "commandCount_one": "{{count}} command",
+        "commandCount_other": "{{count}} commands",
+        "elsewhereChip_one": "{{count}} elsewhere",
+        "elsewhereChip_other": "{{count}} elsewhere",
+        "elsewhereMoreSpoken_one": "{{count}} more running in other chats",
+        "elsewhereMoreSpoken_other": "{{count}} more running in other chats",
+        "elsewhereRowStatic_one": "{{chat}}, {{count}} running",
+        "elsewhereRowStatic_other": "{{chat}}, {{count}} running",
+        "elsewhereRow_one": "{{chat}}, {{count}} running, opens chat",
+        "elsewhereRow_other": "{{chat}}, {{count}} running, opens chat",
+        "elsewhereSpoken_one": "{{count}} worker running in other chats",
+        "elsewhereSpoken_other": "{{count}} workers running in other chats",
+        "moreChats_one": "+{{count}} more chat",
+        "moreChats_other": "+{{count}} more chats",
         "newQuestions_one": "{{count}} new worker question waiting on you",
         "newQuestions_other": "{{count}} new worker questions waiting on you",
         "workerCount_one": "{{count}} worker",
         "workerCount_other": "{{count}} workers"
       },
       "workers": {
+        "stopHelperUnconfirmed": "Adehone couldn’t confirm a helper of {{agent}} stopped.",
         "stopUnconfirmed": "Adehone couldn’t confirm the worker stopped."
       },
       "writeNotice": {
@@ -5667,6 +5742,20 @@
         "waitForStart": "Wait for the agent to finish starting.",
         "waitForTurn": "Wait for the agent to finish responding, or stop it.",
         "waitMoment": "Wait a moment."
+      }
+    },
+    "notes": {
+      "sendButton": {
+        "clearPageNotes_one": "Clear {{count}} note from this page?",
+        "clearPageNotes_other": "Clear {{count}} notes from this page?",
+        "sendCommentsToAgent_one": "Send {{count}} comment to an agent",
+        "sendCommentsToAgent_other": "Send {{count}} comments to an agent",
+        "sendComments_one": "Send {{count}} comment",
+        "sendComments_other": "Send {{count}} comments",
+        "sendNotesToAgent_one": "Send {{count}} note to an agent",
+        "sendNotesToAgent_other": "Send {{count}} notes to an agent",
+        "sendNotes_one": "Send {{count}} note",
+        "sendNotes_other": "Send {{count}} notes"
       }
     },
     "onboarding": {
@@ -5937,7 +6026,8 @@
       "workspaceChanged": "The workspace changed while the emulator was starting. Reattach the emulator."
     },
     "opening": {
-      "firstUse": "Choose your first device. Adehone will remember successful selections on this computer."
+      "firstUse": "Choose your first device. Adehone will remember successful selections on this computer.",
+      "firstUseOnServer": "Choose your first device. Adehone will remember successful selections on {{host}}."
     }
   },
   "ephemeralVm": {
@@ -6297,7 +6387,8 @@
       "repairSaveFailed": "Adehone verified the server but could not save the new pairing. Check local settings storage and try again.",
       "selfPairingCode": "This pairing code is for this Adehone itself. Generate the code on the other computer instead.",
       "sshAccessChangePending": "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Adehone Servers > SSH access for paired servers before replacing its pairing or removing it.",
-      "sshAccessLinked": "Unlink this server's SSH access under Settings > Remote Adehone Servers > SSH access for paired servers before replacing its pairing or removing it."
+      "sshAccessLinked": "Unlink this server's SSH access under Settings > Remote Adehone Servers > SSH access for paired servers before replacing its pairing or removing it.",
+      "wslHostDeployment": "Adehone runs this server in a WSL distro for you; its pairing cannot be replaced or removed here. Remove the WSL host in Adehone, or run `orca environment forget --environment <name> --yes` to remove it without contacting its distro."
     }
   },
   "runtimeRpc": {
@@ -6485,9 +6576,9 @@
         "moveAll": "Move all to Adehone"
       },
       "move": {
-        "allLine": "Adehone removes them from {{agents}} settings and keeps a backup.",
+        "allLine": "Adehone moves servers one at a time, stopping if one fails. For each server it reaches, it uses a new or existing entry on this host’s MCP server list and tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Adehone backs up that file.",
         "allTitle": "Move {{count}} servers to Adehone?",
-        "line": "Adehone removes it from {{agents}} settings and keeps a backup.",
+        "line": "Adehone uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Adehone backs up that file.",
         "title": "Move {{name}} to Adehone?"
       },
       "toast": {
@@ -6735,6 +6826,8 @@
         "restartGaveUp_one": "Could not restart the Adehone server in {{distro}} after {{count}} attempt",
         "restartGaveUp_other": "Could not restart the Adehone server in {{distro}} after {{count}} attempts",
         "runningListUnavailable": "Windows didn’t report whether the distro is running.",
+        "runsAsOtherUser": "Runs as {{user}}. To use {{defaultUser}}, remove the host and add it again.",
+        "serverIdentityReset": "It runs a reset or reinstalled server, not the one this desktop paired with. Add the host again to pair with it.",
         "serviceUnconfirmed": "The WSL service did not confirm whether the distro runs."
       }
     },
@@ -6794,6 +6887,9 @@
         "agentCouldNotStart": "{{label}} could not be started. Check the agent command in Settings and try again.",
         "agentFailedToStart": "{{label}} failed to start. Check the agent command in Settings and try again.",
         "agentReportedError": "{{label}} reported an error.",
+        "antigravityInvalidEvents": "Antigravity returned invalid JSON events.",
+        "antigravityInvalidResult": "Antigravity returned an invalid result.",
+        "antigravityNoFinalResult": "Antigravity returned no final result.",
         "chatNameAgentUnsupported": "Choose a supported chat name agent for this action in Settings -> Chat -> Chat names. Supported agents: {{agents}}, or Custom command.",
         "chatNameCustomCommandEmpty": "Custom command is empty. Add one in Settings -> Chat -> Chat names.",
         "cliFailed": "{{label}} CLI command failed with code {{exitCode}}.",
@@ -7116,7 +7212,8 @@
       "unverifiableOne": "Adehone cannot check a terminal right now"
     },
     "orchestrator": {
-      "finishPending": "An earlier move to the {{distro}} host is done there. Adehone finishes it here when it restarts, or now with Check again."
+      "finishPending": "An earlier move to the {{distro}} host is done there. Adehone finishes it here when it restarts, or now with Check again.",
+      "stateLost": "Adehone lost your earlier choice for {{distro}}, so it won't move these projects on its own."
     },
     "preview": {
       "changed": "Moved earlier, then changed here by an older version of Adehone. It is not moved again."

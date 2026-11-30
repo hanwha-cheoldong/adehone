@@ -1,4 +1,13 @@
 {
+  "accounts": {
+    "hostSignIn": {
+      "errors": {
+        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Adehone on the server, then try again.",
+        "ownerSilent": "The device that started this sign-in stopped answering.",
+        "superseded": "An account change on this host stopped the sign-in. Start it again."
+      }
+    }
+  },
   "agentHistory": {
     "interrupted": {
       "count_one": "{{count}} chat was interrupted",
@@ -8,8 +17,7 @@
     },
     "panel": {
       "skipped_one": "{{count}} transcript skipped",
-      "skipped_other": "{{count}} transcripts skipped",
-      "updateHost": "Update Adehone on this host to browse agent session history."
+      "skipped_other": "{{count}} transcripts skipped"
     },
     "sessionHistoryList": {
       "messages_one": "{{count}} message",
@@ -19,12 +27,6 @@
   "agents": {
     "activity": {
       "needsWindow": "Couldn’t update. Open Adehone on {{desktop}}."
-    },
-    "desktops": {
-      "agents_one": "{{count}} agent",
-      "agents_other": "{{count}} agents",
-      "needsYou_one": "{{count}} needs you",
-      "needsYou_other": "{{count}} need you"
     },
     "list": {
       "workers_one": "{{count}} worker",
@@ -36,14 +38,12 @@
       "description": "Get agent alerts even when the app is closed. Delivered through Adehone’s push service and Apple or Google."
     },
     "pairScan": {
-      "cameraPermissionDescription": "Scan the QR code from Adehone on your desktop, or paste the pairing code instead.",
       "invalidQrCode": "Not a valid Adehone QR code",
-      "openDesktopStep": "Open Adehone on your computer",
+      "pointAtCode": "Point at the code in Adehone on your computer",
       "runtimeAccessLink": "This link is for another Adehone app. Scan the code in Settings → Mobile on your computer, or run orca pair --mobile on your server."
     },
     "terminalSettings": {
       "fontsIncluded": "Included with Adehone",
-      "leaveAppDescription": "While you're using a terminal on your phone, Adehone shrinks it to fit your screen. When you close the app or switch away, this controls whether it stays at phone size (so interactive CLI tools don't reflow) or resizes back to your desktop. You can always use Restore on the desktop banner to resize manually.",
       "previewColumns_one": "{{count}} column",
       "previewColumns_other": "{{count}} columns",
       "restoreAfterMinutes_one": "After {{count}} minute",
@@ -157,6 +157,10 @@
   },
   "automations": {
     "mobile": {
+      "catchUpHours_one": "Within {{count}} hour",
+      "catchUpHours_other": "Within {{count}} hours",
+      "catchUpMinutes_one": "Within {{count}} minute",
+      "catchUpMinutes_other": "Within {{count}} minutes",
       "hostUnavailable": "Automations are unavailable on this host. Update Adehone on that host and reconnect."
     },
     "orphanIssues": {
@@ -558,7 +562,6 @@
     },
     "new": {
       "otherAccount": "{{host}} uses its own Adehone account ({{email}}). Its bots post and connect as that account.",
-      "purposeTooLongForHost": "Adehone on {{host}} takes up to 200 characters for what it's for. Shorten it, or update Adehone on {{host}}.",
       "updateDesktopFirst": "Update Adehone on {{host}} first"
     },
     "panel": {
@@ -1179,8 +1182,7 @@
       },
       "signInFailure": {
         "desktopOnly": "Sign in from Adehone on {{host}}."
-      },
-      "updateHost": "Update Adehone on {{host}} to sign in to apps"
+      }
     },
     "upNext": {
       "showMore_one": "Show {{count}} more",
@@ -1189,7 +1191,6 @@
     "webhooks": {
       "hookCount_one": "{{count}} hook",
       "hookCount_other": "{{count}} hooks",
-      "hostNeedsUpdate": "Your Adehone needs an update before {{bot}} can do this.",
       "orphanedNote": "{{bot}}’s Adehone no longer lists this automation, so calls aren’t run.",
       "rotate": {
         "stopCancels_one": "For a leaked key. {{count}} waiting call it let in is cancelled.",
@@ -1205,7 +1206,6 @@
     "loadFailure": {
       "certificateAuthorityInvalid": "Adehone doesn't trust the authority that issued the certificate for {{value0}}.",
       "certificateProceedFailed": "Adehone could not approve this certificate request. Retry the page and try again.",
-      "certificateProceedNeedsHostUpdate": "Update Adehone on this host to accept certificate warnings from your phone.",
       "certificateVerificationFailed": "Adehone couldn't verify the certificate for {{value0}}."
     },
     "stream": {
@@ -1311,6 +1311,7 @@
       "checks_other": "{{count}} checks"
     },
     "mcp": {
+      "needsNewerOrca": "Update Adehone on {{host}} to manage MCP servers here.",
       "status": {
         "tools_one": "{{count}} tool",
         "tools_other": "{{count}} tools"
@@ -1318,13 +1319,14 @@
       "summary": {
         "needsAuth_one": "{{count}} needs sign-in",
         "needsAuth_other": "{{count}} need sign-in"
-      },
-      "unsupported": "Update Adehone on this chat's host to manage MCP servers here."
+      }
     },
     "nativeChatImageViewer": {
       "photosAccessDenied": "Allow Adehone to add photos in Settings"
     },
     "notice": {
+      "accountNotMoved": "Couldn't move this chat to {{to}}: {{reason}}",
+      "accountSwitch": "Finishing this turn on {{from}}. Your next message uses {{to}}.",
       "modelFallback": "Claude switched models: {{from}} → {{to}}."
     },
     "offlineQueue": {
@@ -1375,9 +1377,6 @@
       "stateUnverifiableCount_other": "{{count}} with status unavailable",
       "stateWorkingCount_one": "{{count}} working",
       "stateWorkingCount_other": "{{count}} working"
-    },
-    "textAttachmentPreview": {
-      "hostUpdate": "This host cannot open text attachments yet. Update Adehone on that host, then retry."
     },
     "toolActivity": {
       "count_one": "{{count}} tool call",
@@ -1441,12 +1440,6 @@
     }
   },
   "components": {
-    "agentLaunchNotice": {
-      "updateRequired": "Update Adehone on this host to start an agent from your phone."
-    },
-    "authFailedBannerActions": {
-      "webNote": "Reconnect or remove this host from the Adehone app."
-    },
     "codexResetCredit": {
       "available_one": "{{count}} reset available",
       "available_other": "{{count}} resets available"
@@ -1460,7 +1453,6 @@
       "notes_other": "{{count}} notes",
       "unsentNotes_one": "{{count}} unsent notes",
       "unsentNotes_other": "{{count}} unsent notes",
-      "updateRequired": "Update Adehone on this host",
       "viewedFiles_one": "{{count}} file viewed",
       "viewedFiles_other": "{{count}} files viewed"
     },
@@ -1473,8 +1465,7 @@
       "needsYou_other": "{{count}} need you"
     },
     "jiraConnectPrompt": {
-      "connectHint": "Add your Jira site in Adehone desktop under Settings → Integrations, then check again.",
-      "updateDesktop": "Update Adehone on this host"
+      "connectHint": "Add your Jira site in Adehone desktop under Settings → Integrations, then check again."
     },
     "native-chat": {
       "connectorAsker": {
@@ -1482,8 +1473,8 @@
         "earlierMessages_other": "{{count}} earlier messages in the thread"
       },
       "turnDiff": {
-        "changedFiles_one": "{{count}} changed file",
-        "changedFiles_other": "{{count}} changed files"
+        "changed_one": "Changed {{count}} file",
+        "changed_other": "Changed {{count}} files"
       },
       "workerDock": {
         "taskCount_one": "{{count}} task",
@@ -1493,12 +1484,11 @@
       }
     },
     "protocolBlockScreen": {
-      "desktopTooOldBody": "Adehone on this host is too old for your current Adehone Mobile app. Update Adehone there, then try this host again.",
+      "desktopUpdateFeature": "This phone needs a newer Adehone there. On the computer, open Adehone and check for updates.",
       "getVersion": "Get Adehone {{version}}",
       "mobileTooOldAppStore": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from the App Store, then try this host again.",
       "mobileTooOldGitHubReleases": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from GitHub Releases, then try this host again.",
       "mobileTooOldGooglePlay": "This host needs a newer Adehone Mobile app. Update Adehone Mobile from Google Play, then try this host again.",
-      "updateDesktopTitle": "Update Adehone on this host",
       "updateMobileTitle": "Update Adehone Mobile",
       "workspaceNeedsUpdateAppStore": "This host's mobile workspace needs a newer Adehone Mobile app. Update Adehone Mobile from the App Store, then try this host again.",
       "workspaceNeedsUpdateGitHubReleases": "This host's mobile workspace needs a newer Adehone Mobile app. Update Adehone Mobile from GitHub Releases, then try this host again.",
@@ -1522,12 +1512,20 @@
     }
   },
   "diagnostics": {
+    "connectionDiagnosticsView": {
+      "sendReport": "Send report to Adehone"
+    },
     "troubleshootCommonIssues": {
       "allowNotifications": "Check that system settings allow Adehone notifications and that Focus or Do Not Disturb is off.",
+      "desktopIssue": "Adehone isn’t running on the computer",
       "macosFirewall": "macOS: System Settings → Network → Firewall — allow Adehone.",
       "openDesktop": "Adehone must be open on your desktop to accept connections.",
       "restartDesktop": "Try restarting Adehone — the companion server starts on launch.",
       "windowsFirewall": "Windows: Defender Firewall → Allow app — enable Adehone for Private networks."
+    },
+    "troubleshootView": {
+      "problems_one": "{{count}} problem",
+      "problems_other": "{{count}} problems"
     }
   },
   "dictation": {
@@ -1548,6 +1546,17 @@
     }
   },
   "files": {
+    "fileExplorerRowActions": {
+      "shareHostOutdated": "Update Adehone where this workspace runs to share files"
+    },
+    "fileExplorerUpload": {
+      "clashTitleSeveral_one": "{{count}} file is already in {{folder}}",
+      "clashTitleSeveral_other": "{{count}} files are already in {{folder}}",
+      "lost_one": "{{count}} file wasn't uploaded: the phone let go of it. Pick it again.",
+      "lost_other": "{{count}} files weren't uploaded: the phone let go of them. Pick them again.",
+      "uploaded_one": "Uploaded {{count}} file to {{folder}}",
+      "uploaded_other": "Uploaded {{count}} files to {{folder}}"
+    },
     "pdfPreview": {
       "updateRequired": "Update Adehone Mobile to open PDFs"
     }
@@ -1558,16 +1567,10 @@
       "title": "Adehone {{version}} is available",
       "updateAccessibilityLabel": "Adehone {{version}} is available, tap to update"
     },
-    "automationsTab": {
-      "updateDesktop": "Update Adehone on {{desktop}} to use automations."
-    },
     "bots": {
       "offManyBody": "To turn them on, open Adehone on each computer and go to Settings › Bots › Enable bots.",
       "offOneBody": "To turn them on, open Adehone on {{host}} and go to Settings › Bots › Enable bots.",
       "offServerBody": "To turn them on, open Adehone on {{desktop}} and go to Settings › Bots › Enable bots on {{host}}.",
-      "updateManyBody": "Their version of Adehone can’t show bots on your phone yet.",
-      "updateManyTitle": "Update Adehone on your computers",
-      "updateOneBody": "Its version of Adehone can’t show bots on your phone yet.",
       "waits": {
         "access_one": "access request",
         "access_other": "{{count}} access requests",
@@ -1580,14 +1583,36 @@
       }
     },
     "emptyState": {
-      "description": "Pair with Adehone on your computer to check on your agents, jump into any terminal, and drive work from your phone.",
-      "openDesktopTitle": "Open Adehone desktop"
+      "openSettingsMobile": "Open Adehone on your computer, then Settings → Mobile."
+    },
+    "screen": {
+      "sameNetworkOnly": "Connects on the same Wi-Fi or Tailscale. To connect from anywhere, sign in to Adehone on your computer and pair again."
+    },
+    "usage": {
+      "addAccountsOnComputer": "Add accounts in Adehone on your computer, in Settings → Accounts."
     }
   },
   "host": {
     "edit": {
       "orcaVersion": "Adehone version",
+      "updateStepsDesktop": "On the computer, open Adehone and check for updates.",
       "updateStepsServer": "Update Adehone on the server, then restart it."
+    },
+    "updateNotice": {
+      "title": "Update Adehone on {{host}}",
+      "toast": "Needs a newer Adehone on {{host}}"
+    },
+    "updates": {
+      "alreadyCurrent": "Adehone is up to date",
+      "impactUnknown": "Couldn’t check what’s running there. Agents and terminals Adehone runs itself will stop.",
+      "orca": "Adehone",
+      "restartOrca": "Restart Adehone",
+      "restarting": "Restarting Adehone on {{host}}…",
+      "terminals_one": "{{count}} terminal",
+      "terminals_other": "{{count}} terminals",
+      "updateAnywayCounted": "Terminals are running on this host. They keep running through the update, and their panes reconnect when Adehone’s server restarts.",
+      "updateAnywayUncounted": "Adehone couldn’t count the terminals on this host. The update goes ahead only if no terminal daemon is running there, and any terminals Adehone’s server runs itself will end.",
+      "updateOrca": "Update Adehone"
     }
   },
   "hostMutation": {
@@ -1597,7 +1622,6 @@
     "deleteConfirm": {
       "changes_one": "{{count}} uncommitted change",
       "changes_other": "{{count}} uncommitted changes",
-      "needsUpdate": "Update Adehone on your computer to delete this workspace from your phone.",
       "removeFolderMessage": "Remove \"{{name}}\" from Adehone? The folder on disk is kept."
     },
     "hostBottomBar": {
@@ -1608,6 +1632,9 @@
       "deleteDestroysEnvironment": "This also destroys the environment \"{{environment}}\" that Adehone created for it, with any uncommitted work and running terminals on it.",
       "deleteKeepsEnvironment": "The environment \"{{environment}}\" that Adehone created for it keeps running: its recipe has no destroy step."
     },
+    "serverOwnPairing": {
+      "updateDesktop": "Update Adehone on {{desktop}} to keep {{server}} reachable."
+    },
     "workspaceDetailsSheet": {
       "createdFromCli": "Created from Adehone CLI"
     }
@@ -1616,14 +1643,16 @@
     "agentFileMessage": "Adehone will keep your MCP servers in {{agent}}’s settings file ({{file}}). Your own entries stay as they are.",
     "agentFilesMessage": "Adehone will keep your MCP servers in their settings files. Your own entries stay as they are.",
     "copyToOrca": "Copy to Adehone",
-    "moveMessage": "Adehone removes it from {{agents}} settings and keeps a backup.",
+    "moveMessage": "Adehone uses a new or existing entry on this host’s MCP server list. It tries to remove eligible copies from the settings for {{agents}}. Before removing entries from a settings file, Adehone backs up that file.",
     "moveTitle": "Move {{name}} to Adehone?",
     "moveToOrca": "Move to Adehone"
   },
   "newWorkspace": {
     "createdSetupReview": {
       "hostUnsupported": "Approved. Update Adehone on the workspace host to run setup for an existing workspace."
-    }
+    },
+    "groupProjects_one": "Group · {{count}} project",
+    "groupProjects_other": "Group · {{count}} projects"
   },
   "notifications": {
     "desktopChannel": {
@@ -1632,7 +1661,7 @@
   },
   "onboarding": {
     "onboardingPage": {
-      "notificationsDisclosure": "Delivered through Adehone’s push service after your desktop has been idle for 3 minutes. Change this anytime in Settings."
+      "notificationsLine": "Adehone’s push service tells this phone when an agent finishes or needs you while your computer is idle."
     }
   },
   "pullRequest": {
@@ -1738,8 +1767,11 @@
       "stateWorkingCount_one": "{{value0}} working",
       "stateWorkingCount_other": "{{value0}} working"
     },
-    "diffReviewLoaders": {
-      "desktopUpdateRequired": "Update Adehone on this host to review changes on mobile."
+    "bulkTabClose": {
+      "confirm_one": "Close {{count}} tab",
+      "confirm_other": "Close {{count}} tabs",
+      "titleOthers_one": "Close {{count}} other tab?",
+      "titleOthers_other": "Close {{count}} other tabs?"
     },
     "diffReviewScreenModel": {
       "commitFiles_one": "{{count}} file",
@@ -1778,24 +1810,31 @@
     "linkActionSheet": {
       "openInOrca": "Open in Adehone browser"
     },
-    "prAiTriageLaunch": {
-      "updateRequired": "Update Adehone on this host to start an agent from your phone."
-    },
     "queuedMessageCardRow": {
       "images_one": "{{count}} image",
       "images_other": "{{count}} images"
-    },
-    "quickCommandEditorForm": {
-      "olderHostPromptTooLong": "Too long for this host. Update Adehone on the host to save longer prompts."
     },
     "structuredOpen": {
       "projectRemoved": "The project was removed from Adehone.",
       "unsupported": "{{agent}}'s chat can't be reopened until Adehone is updated.",
       "unsupportedGeneric": "Agent's chat can't be reopened until Adehone is updated."
     },
+    "tabBar": {
+      "needYou_one": "{{count}} needs you",
+      "needYou_other": "{{count}} need you"
+    },
     "tabsSheet": {
+      "closeFinishedTitle_one": "Close {{count}} finished tab?",
+      "closeFinishedTitle_other": "Close {{count}} finished tabs?",
+      "closeFinished_one": "Close {{count}} finished tab",
+      "closeFinished_other": "Close {{count}} finished tabs",
       "panes_one": "{{count}} pane",
       "panes_other": "{{count}} panes"
+    },
+    "terminalChatContinuation": {
+      "terminalChanged": "This terminal changed while Adehone checked it. Try again.",
+      "uncheckable": "Adehone couldn't check what's running in this terminal. Try again.",
+      "unconfirmed": "Adehone couldn't confirm the chat opened. Check your tabs before trying again."
     },
     "useCloseActions": {
       "closeFailedDesktopNotReady": "Couldn't close the tab. Adehone on your computer is still loading. Try again in a moment."
@@ -1850,7 +1889,6 @@
       }
     },
     "browserSettingsScreen": {
-      "askEachTimeDescription": "Choose Adehone browser, phone browser, or copy the link each time.",
       "desktopBrowser": "Adehone browser on desktop"
     },
     "notificationDisplayTest": {
@@ -1875,9 +1913,7 @@
     },
     "changesHeader": {
       "commits_one": "{{count}} commit",
-      "commits_other": "{{count}} commits",
-      "filesNeedDecision_one": "{{count}} file needs a decision before you can finish.",
-      "filesNeedDecision_other": "{{count}} files need a decision before you can finish."
+      "commits_other": "{{count}} commits"
     },
     "commitDetail": {
       "files_one": "{{count}} file",
@@ -1921,9 +1957,6 @@
       "years_one": "{{count}}y",
       "years_other": "{{count}}y"
     },
-    "loaders": {
-      "updateDesktop": "Update Adehone on this host to use Source Control on mobile."
-    },
     "nextStep": {
       "checksFailing_one": "{{count}} check failing",
       "checksFailing_other": "{{count}} checks failing",
@@ -1957,8 +1990,8 @@
       "teams_other": "{{count}} teams"
     },
     "filterSheet": {
-      "projectItems_one": "{{count}} item",
-      "projectItems_other": "{{count}} items"
+      "done": "Done",
+      "title": "Filter & display"
     },
     "githubProjectList": {
       "moreFields_one": "+{{count}} field",
@@ -1967,13 +2000,8 @@
     "githubProjectPickers": {
       "unsupportedLayout": "Adehone doesn't support this GitHub Project layout yet."
     },
-    "itemDetailContent": {
-      "pipelineJobs_one": "{{count}} jobs",
-      "pipelineJobs_other": "{{count}} jobs"
-    },
-    "listSurface": {
-      "updateDesktopMessage": "This mobile Tasks view needs a newer Adehone on this host.",
-      "updateDesktopTitle": "Update Adehone on this host"
+    "jiraConnect": {
+      "serverNeedsUpdate": "This server needs an Adehone update first. Connect Jira in Adehone desktop instead."
     },
     "pickerProjection": {
       "repos_one": "{{count}} repo",
@@ -1988,6 +2016,7 @@
     "projectDetailDrawer": {
       "addRepositoryFromDesktop": "{{repository}} is not added to Adehone. Add this repository from the desktop app, then refresh mobile Tasks.",
       "mergeRepositoryRequirement": "Merge requires this repository in Adehone.",
+      "notInOrca": "Not in Adehone",
       "repositoryNotInOrca": "Repository not in Adehone"
     },
     "providerViewProjection": {
@@ -2024,7 +2053,8 @@
       "minutes_other": "{{count}}m"
     },
     "hostWorkspaceListStates": {
-      "checkHost": "Check that your computer is awake and Adehone is running"
+      "checkHost": "Check that your computer is awake and Adehone is running",
+      "pairAgain": "Pair again from Adehone on your computer."
     }
   }
 }

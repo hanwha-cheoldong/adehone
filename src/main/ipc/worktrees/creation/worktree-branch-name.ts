@@ -30,8 +30,8 @@ export function getConfiguredBranchPrefix(
 }
 
 // The folder sanitizer calls a name of only unknown emoji `workspace`; for a branch it describes nothing.
-function branchSeedName(name: string): string {
-  const sanitized = sanitizeWorktreeBranchName(name)
+function branchSeedName(name: string, gitPlatform?: NodeJS.Platform): string {
+  const sanitized = sanitizeWorktreeBranchName(name, gitPlatform)
   return sanitized === 'workspace' && containsEmoji(name) && !splitBranchWorkType(name).description
     ? ''
     : sanitized
@@ -39,14 +39,15 @@ function branchSeedName(name: string): string {
 
 /** What every collision candidate of one create is built from; call once, so a random value holds. */
 export function createBranchNameSeed(
-  request: BranchTicketSource & { name: string; branchType?: string }
+  request: BranchTicketSource & { name: string; branchType?: string },
+  gitPlatform?: NodeJS.Platform
 ): ConventionalBranchParts {
   return resolveBranchParts(
     {
       // IPC input is renderer data, so the type is read again instead of trusted.
       type: request.branchType ? parseBranchWorkType(request.branchType) : undefined,
       ticket: resolveBranchTicket(request),
-      name: branchSeedName(request.name)
+      name: branchSeedName(request.name, gitPlatform)
     },
     createFallbackBranchDescription
   )
