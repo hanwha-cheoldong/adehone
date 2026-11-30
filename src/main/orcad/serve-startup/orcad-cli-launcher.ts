@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { chmod, mkdir, readFile, readdir, rename, rm } from 'node:fs/promises'
+import { chmod, lstat, mkdir, readFile, readdir, rename, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import {
@@ -42,7 +42,9 @@ export async function prepareOrcadCliLauncher(): Promise<void> {
   for (const name of names) {
     const path = join(binDir, name)
     const current = await readFile(path, 'utf8').catch(() => null)
-    if (current !== script) {
+    // A link must be replaced even when its content matches, or chmod changes its target.
+    const isLink = (await lstat(path).catch(() => null))?.isSymbolicLink() ?? false
+    if (isLink || current !== script) {
       writeFileAtomically(path, script, { mode: 0o700 })
     }
     await chmod(path, 0o700)

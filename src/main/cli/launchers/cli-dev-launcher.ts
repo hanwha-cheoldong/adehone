@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
 import { DEV_COMMAND_NAME, DEV_LAUNCHER_DIR } from '../installation/cli-install-constants'
 import {
@@ -7,6 +7,7 @@ import {
   isAbsoluteForPlatform
 } from '../command-paths/cli-install-path-format'
 import { quotePosixShellDoubleQuotedApostrophe } from '../../../shared/shell/launch/shell-argument-quoting'
+import { durableWriteTempPath, writeFileDurable } from '../../filesystem/durable-file-write'
 
 export async function ensureDevLauncher(args: {
   platform: NodeJS.Platform
@@ -35,18 +36,17 @@ export async function ensureDevLauncher(args: {
     args.platform === 'win32'
       ? buildWindowsDevLauncher(args.execPath, args.cliEntryPath, args.userDataPath)
       : buildUnixCliLauncher(args.execPath, args.cliEntryPath, args.userDataPath)
-  await writeFile(launcherPath, content, {
-    encoding: 'utf8',
-    mode: args.platform === 'win32' ? undefined : 0o755
-  })
+  await replaceDevLauncher(launcherPath, content)
   if (args.commandName === DEV_COMMAND_NAME && args.platform !== 'win32') {
     // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias without claiming the global command.
-    await writeFile(join(dirname(launcherPath), 'orca'), content, {
-      encoding: 'utf8',
-      mode: 0o755
-    })
+    await replaceDevLauncher(join(dirname(launcherPath), 'orca'), content)
   }
   return launcherPath
+}
+
+// Why rename: CLI registration can leave a link to the installed launcher here; writing through it breaks that app's signature.
+function replaceDevLauncher(path: string, content: string): Promise<void> {
+  return writeFileDurable(durableWriteTempPath(path), path, content, 0o755)
 }
 
 export function buildUnixCliLauncher(
