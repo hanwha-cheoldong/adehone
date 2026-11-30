@@ -1,3 +1,4 @@
+import { reportedRepoConfigFileName } from '../../../../../shared/workspace-setup/repo-config-file'
 import React from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
@@ -272,7 +273,13 @@ export function NewWorkspaceComposerAdvancedSection({
           {setupControlsEnabled && setupConfig ? (
             <WorkspaceSetupSection
               setupConfig={setupConfig}
-              copy={selectWorkspaceSetupCopy(setupConfig, getComposerWorkspaceSetupLabels(t))}
+              copy={selectWorkspaceSetupCopy(
+                setupConfig,
+                getComposerWorkspaceSetupLabels(
+                  reportedRepoConfigFileName(setupConfig.configFileName),
+                  t
+                )
+              )}
               requiresExplicitSetupChoice={requiresExplicitSetupChoice}
               revealRequest={setupChoiceRevealRequest}
               onRevealed={onSetupChoiceRevealed}

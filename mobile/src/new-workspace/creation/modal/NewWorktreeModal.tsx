@@ -349,6 +349,7 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
         note={note}
         setupCommand={setupScript.setupCommand}
         setupSource={setupScript.setupSource}
+        setupConfigFileName={setupScript.setupConfigFileName}
         setupRunPolicy={setupScript.setupRunPolicy}
         setupDecisionChoice={setupScript.setupDecisionChoice}
         runSetup={setupScript.runSetup}

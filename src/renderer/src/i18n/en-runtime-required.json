@@ -357,7 +357,6 @@
           "moveOriginalUnverified": "Created on {host}, but the original deletion could not be verified. Check the old host before retrying.",
           "runUsageSummaryTokens_one": "{{cost}} est. · {{tokens}} token",
           "runUsageSummaryTokens_other": "{{cost}} est. · {{tokens}} tokens",
-          "setupSkippedChanged": "Setup didn't run: this run's branch has different adehone.yaml setup commands than the ones approved when the automation was saved. Save the automation again to review the current commands.",
           "tableLastRun": "Last run",
           "tableName": "Name",
           "tableProject": "Project"
@@ -1595,7 +1594,7 @@
         },
         "RepositoryHooksSection": {
           "0cc712b823": "The core configuration file exists in the repo root, but Adehone could not parse the supported hook definitions yet.",
-          "7f78e5eea6": "Local scripts are saved. Adehone is still checking orca.yaml before it can recommend which script source to use.",
+          "7f78e5eea6": "Local scripts are saved. Adehone is still checking adehone.yaml and orca.yaml before it can recommend which script source to use.",
           "9b821fa19d": "# e.g. echo \"Cleaning up $HADEHONE_WORKSPACE_NAME\"",
           "a3fc966677": "# e.g. pnpm install cp \"$HADEHONE_ROOT_PATH/.env\" \"$HADEHONE_WORKTREE_PATH/.env\"",
           "aba825233f": "The file contains configuration keys that this version of Adehone does not recognize. You may need to update Adehone, or check the file for typos.",
@@ -3429,12 +3428,6 @@
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
       "wslMoveInProgress": "This automation's project is moving to its WSL host, so Adehone skipped this run. Runs resume when the move finishes.",
       "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Adehone no longer runs this local copy."
-    },
-    "setupTrust": {
-      "listSkippedTitle": "The last run skipped setup because its branch's adehone.yaml setup commands changed. Review them from the actions menu.",
-      "reviewBody": "A run skipped setup because its branch's <code>adehone.yaml</code> setup commands changed. Approving lets later runs use these commands. Only approve if you trust <repo/>.",
-      "skippedReview": "Setup didn't run: this run's branch has different adehone.yaml setup commands than the ones approved for this automation. Review them to run setup in later runs.",
-      "skippedSinceApproved": "Setup didn't run for this run because its branch's adehone.yaml setup commands changed. They've since been approved, so later runs run them."
     },
     "webhooksOff": "Won’t run: Adehone Cloud doesn’t support webhooks yet",
     "webhooksOffScheduled": "Runs on its schedule only: Adehone Cloud doesn’t support webhooks yet"
@@ -6050,7 +6043,7 @@
       "recipeResultNotJsonObject": "Recipe stdout must be one JSON object.",
       "recipeResultPairingCodeInvalid": "Recipe result pairingCode is not a valid Adehone pairing code.",
       "recipeResultProjectRootNotAbsolute": "Recipe result projectRoot must be an absolute runtime path.",
-      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Adehone stopped it. Check the recipe output, or raise timeoutSeconds in adehone.yaml if it needs longer.",
+      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Adehone stopped it. Check the recipe output, or raise timeoutSeconds in adehone.yaml (orca.yaml if there is no adehone.yaml) if it needs longer.",
       "remoteRepoUnsupported": "Ephemeral VM recipes run on the local desktop host in v1.",
       "repoNotFound": "Repo not found: {{repoId}}",
       "resumeExited": "Resume exited with code {{exitCode}}.",
@@ -7169,10 +7162,6 @@
       "withChildrenTitle_other": "Delete {{name}} and {{count}} child workspaces?"
     },
     "setupTrust": {
-      "alwaysTrustScope": "Always trust runs future <code>adehone.yaml</code> changes in <repo/> without asking.",
-      "branchDiffersBody": "The workspace was created, but its setup didn't run: its branch's <code>adehone.yaml</code> differs from what you approved. Run these for this workspace only if you trust <repo/>.",
-      "changedAgain": "Setup didn't run: this workspace's adehone.yaml changed again since you reviewed it.",
-      "createdBranchSkipped": "Setup didn't run: this workspace's branch has different adehone.yaml setup commands than the ones you approved.",
       "hostUnsupported": "Approved. Update Adehone on the workspace host to run setup for an existing workspace."
     }
   },

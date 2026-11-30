@@ -141,6 +141,8 @@ export function renderYamlScriptPreview(
   return `scripts:${formatScript('setup', hooks?.scripts.setup)}${support.archive ? formatScript('archive', hooks?.scripts.archive) : ''}${issueCommand}`
 }
 
+export const COPIED_REPO_HOOKS_TEMPLATE =
+  'scripts:\n  setup: |\n    pnpm worktree:setup\n  archive: |\n    echo "Cleaning up before archive"'
 export const GROUP_SETUP_HOOKS_TEMPLATE = 'scripts:\n  setup: |\n    echo "Setting up workspace"'
 
 export function groupHookYamlPresentation(archive: boolean): HookYamlPresentation {

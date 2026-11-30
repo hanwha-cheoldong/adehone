@@ -61,6 +61,7 @@ export function NewWorktreeFormSheet(props: {
   note: string
   setupCommand: string | null
   setupSource: string | null
+  setupConfigFileName?: string
   setupRunPolicy: SetupRunPolicy
   setupDecisionChoice: Exclude<WorkspaceCreateSetupDecision, 'inherit'> | null
   runSetup: boolean
@@ -210,6 +211,7 @@ function NewWorktreeFormContent(props: Parameters<typeof NewWorktreeFormSheet>[0
               note={props.note}
               setupCommand={props.setupCommand}
               setupSource={props.setupSource}
+              setupConfigFileName={props.setupConfigFileName}
               setupRunPolicy={props.setupRunPolicy}
               setupDecisionChoice={props.setupDecisionChoice}
               runSetup={props.runSetup}

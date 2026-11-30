@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../../../../shared/workspace-setup/repo-config-file'
 import type { GroupHookCheckResult } from '../../../../shared/project/groups/project-group-hooks'
 import type { OrcaHooks } from '../../../../shared/workspace-setup/orca-yaml-hook-types'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
@@ -22,15 +23,23 @@ export type HookCheckResult = {
   hasHooks: boolean
   hooks: OrcaHooks | null
   mayNeedUpdate: boolean
+  /** The config file the host selected, usable or not. Older hosts omit it. */
+  configFileName?: RepoConfigFileName
   /** A background check refused because the repo's WSL distro is stopped or didn't answer. */
   unavailable?: 'wsl-distro-stopped' | 'wsl-distro-unverifiable'
 }
+
+export type RepoHooksSnapshot = Pick<
+  HookCheckResult,
+  'hasHooks' | 'hooks' | 'mayNeedUpdate' | 'configFileName'
+>
 
 export type IssueCommandReadResult = {
   status?: 'ok' | 'error'
   localContent: string | null
   sharedContent: string | null
   effectiveContent: string | null
+  sharedFileName?: RepoConfigFileName
   localFilePath: string
   source: 'local' | 'shared' | 'none'
   localUntracked?: true

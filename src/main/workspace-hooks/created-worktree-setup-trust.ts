@@ -36,7 +36,10 @@ export function checkCreatedWorktreeSetupTrust(
   }
   const contentHash = hashOrcaHookTrustContent(scriptContent)
   const matches = contentHash === approvedSetupHash || approvedSetupHashes?.includes(contentHash)
-  return matches ? undefined : { contentHash, scriptContent }
+  const configFileName = createdYamlHooks?.configFileName
+  return matches
+    ? undefined
+    : { contentHash, scriptContent, ...(configFileName ? { configFileName } : {}) }
 }
 
 /**

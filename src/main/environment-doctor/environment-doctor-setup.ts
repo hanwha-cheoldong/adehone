@@ -1,5 +1,6 @@
+import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import type { EnvironmentDoctorCheck } from '../../shared/workspace-setup/environment-doctor/environment-doctor-types'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
+import { PREFERRED_REPO_CONFIG_FILE_NAME } from '../../shared/workspace-setup/repo-config-file'
 import {
   check,
   PROBE_TIMEOUT_MS,
@@ -23,13 +24,29 @@ export async function checkSetup(
     readRepoFile: (relativePath: string) => Promise<string | null>
   }
 ): Promise<EnvironmentDoctorCheck[]> {
-  const yaml = await context.readRepoFile('orca.yaml')
-  const script = yaml ? parseOrcaYaml(yaml)?.scripts.setup?.trim() : undefined
+  const selected = await deps.selectRepoConfigFileName(context.root)
+  const fileName = selected ?? PREFERRED_REPO_CONFIG_FILE_NAME
+  const yaml = selected ? await context.readRepoFile(selected) : null
+  const hooks = selected && yaml !== null ? parseRepoConfigFile(yaml, selected) : null
+  if (selected === PREFERRED_REPO_CONFIG_FILE_NAME && !hooks) {
+    return [
+      check(
+        'setup',
+        'setup.script',
+        'fail',
+        yaml === null
+          ? `${selected} could not be read.`
+          : `${selected} has no supported Orca config.`,
+        { remediation: `Fix ${selected}; orca.yaml is not used while it exists.` }
+      )
+    ]
+  }
+  const script = hooks?.scripts.setup?.trim()
   if (!script) {
     return [
       context.impliesInstall
-        ? check('setup', 'setup.script', 'warn', 'orca.yaml has no setup script.', {
-            remediation: 'Add scripts.setup to orca.yaml so new workspaces install dependencies.'
+        ? check('setup', 'setup.script', 'warn', `${fileName} has no setup script.`, {
+            remediation: `Add scripts.setup to ${fileName} so new workspaces install dependencies.`
           })
         : check('setup', 'setup.script', 'pass', 'No setup script is configured.')
     ]
@@ -58,7 +75,7 @@ export async function checkSetup(
         result.timedOut
           ? 'Setup script did not finish in time.'
           : `Setup script exited with code ${result.code ?? 'unknown'}.`,
-        { remediation: withOutputTail('Fix scripts.setup in orca.yaml, then re-run.', result) }
+        { remediation: withOutputTail(`Fix scripts.setup in ${fileName}, then re-run.`, result) }
       )
     ]
   }

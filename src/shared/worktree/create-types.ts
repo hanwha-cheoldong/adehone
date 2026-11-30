@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../workspace-setup/repo-config-file'
 import type { BranchWorkType } from '../git/branches/conventional-branch-name'
 import type { WorktreeCatalogVersion } from './catalog/catalog-version'
 import type { ExecutionHostId } from '../execution-host/execution-host'
@@ -41,7 +42,12 @@ import type {
 export type SetupDecision = 'inherit' | 'run' | 'skip'
 
 /** The created worktree's shared setup commands, when they differ from what the client approved. */
-export type SetupTrustMismatch = { contentHash: string; scriptContent: string }
+export type SetupTrustMismatch = {
+  contentHash: string
+  scriptContent: string
+  /** The file the content was read from. Absent from hosts that only read orca.yaml. */
+  configFileName?: RepoConfigFileName
+}
 
 /** Run a created worktree's setup and default-tab commands the user approved after its create skipped them. */
 export type RunApprovedWorktreeSetupArgs = { worktreeId: string; approvedSetupHash: string }

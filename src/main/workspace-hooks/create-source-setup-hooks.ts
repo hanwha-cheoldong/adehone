@@ -1,6 +1,11 @@
+import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
 import type { Repo } from '../../shared/repository/repo-types'
 import type { OrcaHooks } from '../../shared/workspace-setup/orca-yaml-hook-types'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
+import {
+  REPO_CONFIG_FILE_NAMES,
+  selectRepoConfigFileName
+} from '../../shared/workspace-setup/repo-config-file'
+import { readNamedRepoConfig } from './repo-config-read'
 import { scopeHooksToRepoKind } from '../../shared/folder-workspaces/folder-workspace-hooks'
 import { isFolderRepo } from '../../shared/repository/repo-kind'
 import { resolveWorktreeAddBaseRef } from '../../shared/worktree/base-refs/base-ref'
@@ -44,7 +49,7 @@ export type CreateSourceSetupHooksRuntime = {
 class DeadlinePassed extends Error {}
 
 /**
- * The orca.yaml hooks at the ref a create will check out. Undefined when that ref can't be read in
+ * The repo config hooks at the ref a create will check out. Undefined when that ref can't be read in
  * time; callers then read the project checkout, as before, and the host's created-worktree check stays the backstop.
  */
 export async function readCreateSourceSetupHooks(args: {
@@ -78,7 +83,7 @@ export async function readCreateSourceSetupHooks(args: {
   }
   try {
     const ref = await step(() => resolveCreateSourceRef(args, gated, step))
-    return ref ? await step(() => readOrcaYamlAtRef(args.repo, ref, gated)) : undefined
+    return ref ? await step(() => readRepoConfigAtRef(args.repo, ref, gated)) : undefined
   } catch {
     return undefined
   }
@@ -142,25 +147,42 @@ async function resolveCreateSourceRef(
     : null
 }
 
-async function readOrcaYamlAtRef(
+async function readRepoConfigAtRef(
   repo: Repo,
   ref: string,
   gitOptions: LocalGitExecOptions
-): Promise<{ hooks: OrcaHooks | null } | undefined> {
-  const { stdout: entry } = await gitExecFileAsync(['ls-tree', ref, '--', 'orca.yaml'], {
-    cwd: repo.path,
-    ...gitOptions
-  })
-  if (!entry.trim()) {
+): Promise<{ hooks: OrcaHooks | null }> {
+  const { stdout: listing } = await gitExecFileAsync(
+    ['ls-tree', ref, '--', ...REPO_CONFIG_FILE_NAMES],
+    { cwd: repo.path, ...gitOptions }
+  )
+  // `<mode> <type> <sha>\t<path>` per entry.
+  const modes = new Map(
+    listing
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => [
+        line.slice(line.indexOf('\t') + 1).trimEnd(),
+        line.slice(0, line.indexOf(' '))
+      ])
+  )
+  const fileName = selectRepoConfigFileName((candidate) => modes.has(candidate))
+  if (!fileName) {
     return { hooks: null }
   }
-  // A symlink's blob is its target path; the checkout follows it, so read the checkout instead.
-  if (!entry.startsWith('100')) {
-    return undefined
+  // A symlink's blob is its target path and the checkout follows it. Read that same file from the
+  // project checkout: selecting again there could land on the other name.
+  if (!modes.get(fileName)?.startsWith('100')) {
+    return { hooks: scopeHooksToRepoKind(repo, await readNamedRepoConfig(repo.path, fileName)) }
   }
-  const { stdout } = await gitExecFileAsync(['show', `${ref}:orca.yaml`], {
-    cwd: repo.path,
-    ...gitOptions
-  })
-  return { hooks: scopeHooksToRepoKind(repo, parseOrcaYaml(stdout)) }
+  try {
+    const { stdout } = await gitExecFileAsync(['show', `${ref}:${fileName}`], {
+      cwd: repo.path,
+      ...gitOptions
+    })
+    return { hooks: scopeHooksToRepoKind(repo, parseRepoConfigFile(stdout, fileName)) }
+  } catch {
+    // Same rule as the symlink: the fallback keeps the ref's file name.
+    return { hooks: scopeHooksToRepoKind(repo, await readNamedRepoConfig(repo.path, fileName)) }
+  }
 }

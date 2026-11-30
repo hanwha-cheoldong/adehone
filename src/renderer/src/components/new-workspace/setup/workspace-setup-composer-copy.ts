@@ -2,7 +2,10 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { WorkspaceSetupLabels } from './workspace-setup-section-model'
 
-export function getComposerWorkspaceSetupLabels(t: Translate = translate): WorkspaceSetupLabels {
+export function getComposerWorkspaceSetupLabels(
+  fileName: string,
+  t: Translate = translate
+): WorkspaceSetupLabels {
   return {
     kinds: {
       setup: {
@@ -58,8 +61,10 @@ export function getComposerWorkspaceSetupLabels(t: Translate = translate): Works
       }
     },
     sources: {
-      yaml: t('auto.components.NewWorkspaceComposerCard.23bb365554', 'orca.yaml'),
-      both: t('auto.components.NewWorkspaceComposerCard.326a578923', 'orca.yaml + local'),
+      yaml: t('auto.components.NewWorkspaceComposerCard.23bb365554', '{{fileName}}', { fileName }),
+      both: t('auto.components.NewWorkspaceComposerCard.326a578923', '{{fileName}} + local', {
+        fileName
+      }),
       local: t('auto.components.NewWorkspaceComposerCard.92e34f0311', 'local settings')
     },
     help: t(

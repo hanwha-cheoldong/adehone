@@ -1,3 +1,8 @@
+import {
+  LEGACY_REPO_CONFIG_FILE_NAME,
+  PREFERRED_REPO_CONFIG_FILE_NAME,
+  type RepoConfigFileName
+} from '../../../../../../shared/workspace-setup/repo-config-file'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type {
@@ -47,6 +52,8 @@ type RepositoryHooksSectionProps = {
   hasHooksFile: boolean
   hooksInspectionReady: boolean
   mayNeedUpdate: boolean
+  /** The file the host selected. Older hosts omit it. */
+  configFileName?: RepoConfigFileName
   copiedTemplate: boolean
   forceVisible?: boolean
   onCopyTemplate: () => void
@@ -63,6 +70,7 @@ export function RepositoryHooksSection({
   hasHooksFile,
   hooksInspectionReady,
   mayNeedUpdate,
+  configFileName,
   copiedTemplate,
   forceVisible = false,
   onCopyTemplate,
@@ -80,6 +88,10 @@ export function RepositoryHooksSection({
         ? 'update-available'
         : 'invalid'
       : 'missing'
+  // With no file yet, name the one to create.
+  const sharedFileName =
+    configFileName ??
+    (hasHooksFile ? LEGACY_REPO_CONFIG_FILE_NAME : PREFERRED_REPO_CONFIG_FILE_NAME)
   const {
     hookSettingsDraft,
     updateScriptDraft,
@@ -130,16 +142,16 @@ export function RepositoryHooksSection({
           !showArchive
             ? t(
                 'settings.groupHooks.description',
-                'Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `orca.yaml` scripts are shared with your team.'
+                'Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.'
               )
             : isFolder
               ? t(
                   'components.settings.RepositoryHooksSection.folderDescription',
-                  'Scripts that run in this folder when a workspace is created or removed. Every workspace shares the folder. Local scripts are stored on this machine; `orca.yaml` scripts are shared with your team.'
+                  'Scripts that run in this folder when a workspace is created or removed. Every workspace shares the folder. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.8567127a40',
-                  'Scripts that run when worktrees are created or archived. Local scripts are stored on this machine; `orca.yaml` scripts are shared with your team.'
+                  'Scripts that run when worktrees are created or archived. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.'
                 )
         }
       >
@@ -154,6 +166,8 @@ export function RepositoryHooksSection({
             'command',
             'local',
             'local settings scripts',
+            'adehone.yaml',
+            'adehone.yaml hooks',
             'orca.yaml',
             'orca.yaml hooks',
             'hook'
@@ -163,6 +177,7 @@ export function RepositoryHooksSection({
             key={`${repo.id}:setup`}
             field={localHookFields[0]}
             value={hookSettingsDraft.scripts.setup ?? ''}
+            sharedFileName={sharedFileName}
             hasShared={hasSharedSetupScript}
             sharedScript={sharedSetupScript}
             onChange={(next) => updateScriptDraft('setup', next)}
@@ -258,6 +273,8 @@ export function RepositoryHooksSection({
               'command',
               'local',
               'local settings scripts',
+              'adehone.yaml',
+              'adehone.yaml hooks',
               'orca.yaml',
               'orca.yaml hooks',
               'hook'
@@ -267,6 +284,7 @@ export function RepositoryHooksSection({
               key={`${repo.id}:archive`}
               field={localHookFields[1]}
               value={hookSettingsDraft.scripts.archive ?? ''}
+              sharedFileName={sharedFileName}
               hasShared={hasSharedArchiveScript}
               sharedScript={sharedArchiveScript}
               onChange={(next) => updateScriptDraft('archive', next)}
@@ -287,6 +305,7 @@ export function RepositoryHooksSection({
         {gitRepo && !isFolder ? (
           <RepositoryIssueCommandRow
             repo={gitRepo}
+            sharedFileName={sharedFileName}
             repoHostIdentity={repoHostIdentity}
             forceVisible={forceVisible}
           />
@@ -295,13 +314,14 @@ export function RepositoryHooksSection({
           title={t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced')}
           description={t(
             'auto.components.settings.RepositoryHooksSection.610d90fdbd',
-            'Command source and orca.yaml details.'
+            'Command source and adehone.yaml details.'
           )}
           className="py-4"
           forceVisible={forceVisible}
           keywords={[
             'advanced',
             'command source',
+            'adehone.yaml',
             'orca.yaml',
             'shared',
             'local',
@@ -311,6 +331,7 @@ export function RepositoryHooksSection({
         >
           <RepositoryHookCommandSourceSetting
             setupOnly={!showArchive}
+            sharedFileName={sharedFileName}
             yamlPresentation={yamlPresentation}
             searchQuery={settingsSearchQuery}
             selectedPolicy={selectedCommandSourcePolicy}
@@ -333,10 +354,12 @@ export function RepositoryHooksSection({
 /** The issue command needs a GitHub repo, so only Git projects mount its file inspection. */
 function RepositoryIssueCommandRow({
   repo,
+  sharedFileName,
   repoHostIdentity,
   forceVisible
 }: {
   repo: Repo
+  sharedFileName: RepoConfigFileName
   repoHostIdentity: string
   forceVisible: boolean
 }): React.JSX.Element {
@@ -360,7 +383,7 @@ function RepositoryIssueCommandRow({
       forceVisible={forceVisible}
       keywords={['github issue command', 'issue command', 'workflow', 'agent', 'github']}
     >
-      <RepositoryIssueCommandSetting {...issueCommand} />
+      <RepositoryIssueCommandSetting {...issueCommand} sharedFileName={sharedFileName} />
     </SearchableSetting>
   )
 }

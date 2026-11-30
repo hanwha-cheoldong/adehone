@@ -1,3 +1,4 @@
+import { reportedRepoConfigFileName } from '../../../../src/shared/workspace-setup/repo-config-file'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { Check } from 'lucide-react-native'
 import { radii, spacing, typography } from '../../theme/mobile-theme'
@@ -12,6 +13,8 @@ export type OrcaHookTrustPrompt = {
   repoId: string
   repoName: string
   scriptContent: string
+  /** The file scriptContent came from. Absent from hosts that only read orca.yaml. */
+  configFileName?: string
   contentHash: string
   previouslyApproved: boolean
   /** Same-id repos on several hosts: approvals stay per version and Always trust can't cover them. */
@@ -34,7 +37,7 @@ type Props = {
   onClose: () => void
 }
 
-// Prompt before untrusted repo-owned orca.yaml setup or archive runs; caller retains async persistence and the action.
+// Prompt before untrusted repo-owned shared config setup or archive runs; caller retains async persistence and the action.
 export function OrcaHookTrustDrawer({
   visible,
   prompt,
@@ -71,7 +74,7 @@ export function OrcaHookTrustDrawer({
             <Text style={styles.trustScope}>
               {t(
                 'components.setupHookTrustDrawer.alwaysTrustScope',
-                'Always trust runs future orca.yaml changes in {{repoName}} without asking.',
+                'Always trust runs future shared config changes (adehone.yaml or orca.yaml) in {{repoName}} without asking.',
                 { repoName: prompt.repoName }
               )}
             </Text>
@@ -145,6 +148,7 @@ function hookTrustCopy(
   prompt: OrcaHookTrustPrompt
 ): { title: string; description: string; scriptLabel: string } {
   const repoName = { repoName: prompt.repoName }
+  const file = { fileName: reportedRepoConfigFileName(prompt.configFileName) }
   const changed = prompt.versionOnly && prompt.previouslyApproved
   if (prompt.review === 'created-branch') {
     return {
@@ -154,7 +158,8 @@ function hookTrustCopy(
       ),
       description: t(
         'components.setupHookTrustDrawer.branchDiffersDescription',
-        "The workspace was created, but its setup didn't run: its branch's orca.yaml differs from what you approved. Run it in this workspace only if you trust this repository."
+        "The workspace was created, but its setup didn't run: its branch's {{fileName}} differs from what you approved. Run it in this workspace only if you trust this repository.",
+        file
       ),
       scriptLabel: t('components.setupHookTrustDrawer.branchSetupLabel', "Branch's setup script")
     }
@@ -174,7 +179,8 @@ function hookTrustCopy(
           ),
       description: t(
         'components.setupHookTrustDrawer.archiveDescription',
-        "This repository's orca.yaml runs before the workspace is deleted. Only run it if you trust this repository."
+        "This repository's {{fileName}} runs before the workspace is deleted. Only run it if you trust this repository.",
+        file
       ),
       scriptLabel: changed
         ? t('components.setupHookTrustDrawer.newArchiveScriptLabel', 'New archive script')
@@ -195,7 +201,8 @@ function hookTrustCopy(
         ),
     description: t(
       'components.setupHookTrustDrawer.description',
-      "This repository's orca.yaml runs before the workspace starts. Only run it if you trust this repository."
+      "This repository's {{fileName}} runs before the workspace starts. Only run it if you trust this repository.",
+      file
     ),
     scriptLabel: changed
       ? t('components.setupHookTrustDrawer.newScriptLabel', 'New setup script')

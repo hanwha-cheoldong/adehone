@@ -1,3 +1,7 @@
+import {
+  LEGACY_REPO_CONFIG_FILE_NAME,
+  reportedRepoConfigFileName
+} from '../../../../src/shared/workspace-setup/repo-config-file'
 import { resolveRepoBadgeColor } from '../../../../src/shared/repository/appearance/repo-badge-color'
 import {
   getRepoExecutionHostId,
@@ -46,9 +50,13 @@ export function getRepoBadgeColor(repo: RepoSummary | undefined): string {
   return resolveRepoBadgeColor(repo?.badgeColor)
 }
 
-export function setupSourceLabel(source: string | null | undefined): string {
-  if (source === 'orca.yaml') {
-    return 'orca.yaml'
+export function setupSourceLabel(
+  source: string | null | undefined,
+  configFileName?: string
+): string {
+  // `source` is a wire identifier; the host names the file it read separately.
+  if (source === LEGACY_REPO_CONFIG_FILE_NAME) {
+    return reportedRepoConfigFileName(configFileName)
   }
   if (source === 'legacy') {
     return 'local hooks'

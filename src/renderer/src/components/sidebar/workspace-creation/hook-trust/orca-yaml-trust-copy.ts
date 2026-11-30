@@ -9,7 +9,10 @@ type SkippedSetupReviewCopy = {
 }
 
 /** Copy for a created workspace whose branch has different setup commands than the ones approved. */
-export function getCreatedBranchCopy(t: Translate = translate): SkippedSetupReviewCopy {
+export function getCreatedBranchCopy(
+  fileName: string,
+  t: Translate = translate
+): SkippedSetupReviewCopy {
   return {
     title: t(
       'worktree.setupTrust.branchDiffersTitle',
@@ -17,14 +20,18 @@ export function getCreatedBranchCopy(t: Translate = translate): SkippedSetupRevi
     ),
     description: t(
       'worktree.setupTrust.branchDiffersBody',
-      "The workspace was created, but its setup didn't run: its branch's <code>orca.yaml</code> differs from what you approved. Run these for this workspace only if you trust <repo/>."
+      "The workspace was created, but its setup didn't run: its branch's <code>{{fileName}}</code> differs from what you approved. Run these for this workspace only if you trust <repo/>.",
+      { fileName }
     ),
     heading: t('worktree.setupTrust.branchSetupScript', "Branch's setup script")
   }
 }
 
 /** Copy for an automation whose run skipped setup because its branch's commands changed. */
-export function getAutomationReviewCopy(t: Translate = translate): SkippedSetupReviewCopy {
+export function getAutomationReviewCopy(
+  fileName: string,
+  t: Translate = translate
+): SkippedSetupReviewCopy {
   return {
     title: t(
       'automations.setupTrust.reviewTitle',
@@ -32,7 +39,8 @@ export function getAutomationReviewCopy(t: Translate = translate): SkippedSetupR
     ),
     description: t(
       'automations.setupTrust.reviewBody',
-      "A run skipped setup because its branch's <code>orca.yaml</code> setup commands changed. Approving lets later runs use these commands. Only approve if you trust <repo/>."
+      "A run skipped setup because its branch's <code>{{fileName}}</code> setup commands changed. Approving lets later runs use these commands. Only approve if you trust <repo/>.",
+      { fileName }
     ),
     heading: t('worktree.setupTrust.branchSetupScript', "Branch's setup script")
   }
@@ -101,33 +109,39 @@ export function getTitle(
   }
 }
 
-// Templates embed <code>orca.yaml</code> and a <repo/> slot filled by the component.
+// Templates embed the file the content came from and a <repo/> slot filled by the component.
 export function getDescription(
   kind: ScriptKind,
   previouslyApproved: boolean,
+  fileName: string,
   t: Translate = translate
 ): string {
+  const file = { fileName }
   if (previouslyApproved) {
     switch (kind) {
       case 'setup':
         return t(
           'auto.components.sidebar.OrcaYamlTrustDialog.setupChangedBody',
-          '<code>orca.yaml</code> changed since you last approved. Re-review before it runs when this workspace is created.'
+          '<code>{{fileName}}</code> changed since you last approved. Re-review before it runs when this workspace is created.',
+          file
         )
       case 'archive':
         return t(
           'auto.components.sidebar.OrcaYamlTrustDialog.archiveChangedBody',
-          '<code>orca.yaml</code> changed since you last approved. Re-review before it runs when this workspace is removed.'
+          '<code>{{fileName}}</code> changed since you last approved. Re-review before it runs when this workspace is removed.',
+          file
         )
       case 'issueCommand':
         return t(
           'auto.components.sidebar.OrcaYamlTrustDialog.issueCommandChangedBody',
-          '<code>orca.yaml</code> changed since you last approved. Re-review before it runs when this workspace launches with a linked issue.'
+          '<code>{{fileName}}</code> changed since you last approved. Re-review before it runs when this workspace launches with a linked issue.',
+          file
         )
       case 'vmRecipe':
         return t(
           'auto.components.sidebar.OrcaYamlTrustDialog.vmRecipeChangedBody',
-          '<code>orca.yaml</code> changed since you last approved. Re-review before it runs before provisioning a VM.'
+          '<code>{{fileName}}</code> changed since you last approved. Re-review before it runs before provisioning a VM.',
+          file
         )
     }
   }
@@ -135,22 +149,26 @@ export function getDescription(
     case 'setup':
       return t(
         'auto.components.sidebar.OrcaYamlTrustDialog.setupRunBody',
-        "This repository's <code>orca.yaml</code> runs on your machine when this workspace is created. Only run if you trust <repo/>."
+        "This repository's <code>{{fileName}}</code> runs on your machine when this workspace is created. Only run if you trust <repo/>.",
+        file
       )
     case 'archive':
       return t(
         'auto.components.sidebar.OrcaYamlTrustDialog.archiveRunBody',
-        "This repository's <code>orca.yaml</code> runs on your machine when this workspace is removed. Only run if you trust <repo/>."
+        "This repository's <code>{{fileName}}</code> runs on your machine when this workspace is removed. Only run if you trust <repo/>.",
+        file
       )
     case 'issueCommand':
       return t(
         'auto.components.sidebar.OrcaYamlTrustDialog.issueCommandRunBody',
-        "This repository's <code>orca.yaml</code> runs on your machine when this workspace launches with a linked issue. Only run if you trust <repo/>."
+        "This repository's <code>{{fileName}}</code> runs on your machine when this workspace launches with a linked issue. Only run if you trust <repo/>.",
+        file
       )
     case 'vmRecipe':
       return t(
         'auto.components.sidebar.OrcaYamlTrustDialog.vmRecipeRunBody',
-        "This repository's <code>orca.yaml</code> runs on your machine before provisioning a VM. Only run if you trust <repo/>."
+        "This repository's <code>{{fileName}}</code> runs on your machine before provisioning a VM. Only run if you trust <repo/>.",
+        file
       )
   }
 }

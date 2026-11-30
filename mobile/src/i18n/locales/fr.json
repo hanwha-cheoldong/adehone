@@ -1772,18 +1772,18 @@
       "clearSearch": "Effacer la recherche"
     },
     "setupHookTrustDrawer": {
-      "description": "Le fichier orca.yaml de ce dépôt s'exécute avant le démarrage de l'espace de travail. Ne l'exécutez que si vous faites confiance à ce dépôt.",
+      "description": "Le fichier {{fileName}} de ce dépôt s'exécute avant le démarrage de l'espace de travail. Ne l'exécutez que si vous faites confiance à ce dépôt.",
       "dontRun": "Ne pas exécuter",
       "runArchiveTitle": "Exécuter le script d'archivage de {{repoName}} ?",
       "archiveScriptChangedTitle": "Le script d'archivage de {{repoName}} a changé",
-      "archiveDescription": "Le fichier orca.yaml de ce dépôt s'exécute avant la suppression de l'espace de travail. Ne l'exécutez que si vous faites confiance à ce dépôt.",
+      "archiveDescription": "Le fichier {{fileName}} de ce dépôt s'exécute avant la suppression de l'espace de travail. Ne l'exécutez que si vous faites confiance à ce dépôt.",
       "archiveScriptLabel": "Script d'archivage",
       "newArchiveScriptLabel": "Nouveau script d'archivage",
       "runOnce": "Exécuter une fois",
       "alwaysTrust": "Toujours faire confiance",
-      "alwaysTrustScope": "« Toujours faire confiance » exécute les futures modifications d'orca.yaml dans {{repoName}} sans demander.",
+      "alwaysTrustScope": "« Toujours faire confiance » exécute sans demander les futures modifications de la configuration partagée (adehone.yaml ou orca.yaml) dans {{repoName}}.",
       "branchDiffersTitle": "La branche de cet espace de travail a des commandes de setup différentes",
-      "branchDiffersDescription": "L'espace de travail a été créé, mais son setup n'a pas été exécuté : le fichier orca.yaml de sa branche diffère de ce que vous avez approuvé. Ne l'exécutez dans cet espace de travail que si vous faites confiance à ce dépôt.",
+      "branchDiffersDescription": "L'espace de travail a été créé, mais son setup n'a pas été exécuté : le fichier {{fileName}} de sa branche diffère de ce que vous avez approuvé. Ne l'exécutez dans cet espace de travail que si vous faites confiance à ce dépôt.",
       "branchSetupLabel": "Script de setup de la branche",
       "newScriptLabel": "Nouveau script de setup",
       "runHooks": "Exécuter les hooks",
@@ -2874,7 +2874,7 @@
     },
     "createdSetupReview": {
       "hostUnsupported": "Approuvé. Mettez à jour Adehone sur l'hôte de l'espace de travail pour exécuter le setup d'un espace de travail existant.",
-      "changedAgain": "Le setup n'a pas été exécuté : le fichier orca.yaml de cet espace de travail a de nouveau changé depuis que vous l'avez examiné.",
+      "changedAgain": "Le setup n'a pas été exécuté : le fichier {{fileName}} de cet espace de travail a de nouveau changé depuis que vous l'avez examiné.",
       "runFailed": "Impossible de lancer le setup."
     },
     "groupProjects_one": "Groupe · {{count}} projet",

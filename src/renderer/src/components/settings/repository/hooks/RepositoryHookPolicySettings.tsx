@@ -1,3 +1,4 @@
+import type { RepoConfigFileName } from '../../../../../../shared/workspace-setup/repo-config-file'
 import { ChevronRight } from 'lucide-react'
 import type {
   HookCommandSourcePolicy,
@@ -71,12 +72,15 @@ function getSetupRunPolicyOptions(t: Translate = translate): PolicyOption<SetupR
 }
 
 function getCommandSourcePolicyOptions(
+  fileName: RepoConfigFileName,
   t: Translate = translate
 ): PolicyOption<HookCommandSourcePolicy>[] {
   return [
     {
       policy: 'shared-only',
-      label: t('auto.components.settings.RepositoryHooksSection.d88b6ff88f', 'orca.yaml only'),
+      label: t('auto.components.settings.RepositoryHooksSection.d88b6ff88f', '{{fileName}} only', {
+        fileName
+      }),
       description: t(
         'auto.components.settings.RepositoryHooksSection.29397e8bbc',
         'Run only committed repo commands; ignore local commands.'
@@ -87,7 +91,8 @@ function getCommandSourcePolicyOptions(
       label: t('auto.components.settings.RepositoryHooksSection.83dc78202a', 'Local only'),
       description: t(
         'auto.components.settings.RepositoryHooksSection.0e8b2a520d',
-        'Ignore orca.yaml; run only your local commands.'
+        'Ignore {{fileName}}; run only your local commands.',
+        { fileName }
       )
     },
     {
@@ -95,7 +100,8 @@ function getCommandSourcePolicyOptions(
       label: t('auto.components.settings.RepositoryHooksSection.8d6c56bff8', 'Run both'),
       description: t(
         'auto.components.settings.RepositoryHooksSection.8561b0665f',
-        'orca.yaml first, then your local commands.'
+        '{{fileName}} first, then your local commands.',
+        { fileName }
       )
     }
   ]
@@ -164,9 +170,15 @@ export function RepositorySetupAgentStartupSetting({
   )
 }
 
-function getCommandSourceLabel(policy: HookCommandSourcePolicy, t: Translate = translate): string {
+function getCommandSourceLabel(
+  policy: HookCommandSourcePolicy,
+  fileName: RepoConfigFileName,
+  t: Translate = translate
+): string {
   if (policy === 'shared-only') {
-    return t('auto.components.settings.RepositoryHooksSection.d88b6ff88f', 'orca.yaml only')
+    return t('auto.components.settings.RepositoryHooksSection.d88b6ff88f', '{{fileName}} only', {
+      fileName
+    })
   }
   if (policy === 'local-only') {
     return t('auto.components.settings.RepositoryHooksSection.83dc78202a', 'Local only')
@@ -178,6 +190,7 @@ export function RepositoryHookCommandSourceSetting({
   searchQuery,
   selectedPolicy,
   setupOnly = false,
+  sharedFileName,
   yamlPresentation,
   yamlState,
   yamlHooks,
@@ -190,6 +203,7 @@ export function RepositoryHookCommandSourceSetting({
   searchQuery: string
   selectedPolicy: HookCommandSourcePolicy
   setupOnly?: boolean
+  sharedFileName: RepoConfigFileName
   yamlPresentation?: HookYamlPresentation
   yamlState: string
   yamlHooks: OrcaHooks | null
@@ -206,11 +220,12 @@ export function RepositoryHookCommandSourceSetting({
       title: t('auto.components.settings.RepositoryHooksSection.c9bc1bfd8f', 'Advanced'),
       description: t(
         'auto.components.settings.RepositoryHooksSection.610d90fdbd',
-        'Command source and orca.yaml details.'
+        'Command source and adehone.yaml details.'
       ),
       keywords: [
         t('auto.components.settings.RepositoryHooksSection.c5a55a2d2e', 'advanced'),
         t('auto.components.settings.RepositoryHooksSection.4611b78617', 'command source'),
+        t('settings.repoConfigFile.searchKeyword', 'adehone.yaml'),
         t('auto.components.settings.RepositoryHooksSection.39da2ae12f', 'orca.yaml'),
         t('auto.components.settings.RepositoryHooksSection.d2b3016c20', 'shared'),
         t('auto.components.settings.RepositoryHooksSection.2d03a514db', 'local'),
@@ -218,7 +233,7 @@ export function RepositoryHookCommandSourceSetting({
         t('auto.components.settings.RepositoryHooksSection.fac13f8c1e', 'authoritative')
       ]
     })
-  const options = getCommandSourcePolicyOptions(t)
+  const options = getCommandSourcePolicyOptions(sharedFileName, t)
   return (
     <details
       className="group"
@@ -247,12 +262,13 @@ export function RepositoryHookCommandSourceSetting({
           <span className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.RepositoryHooksSection.bbbd6e0bc4',
-              'Command source & orca.yaml'
+              'Command source & {{fileName}}',
+              { fileName: sharedFileName }
             )}
           </span>
         </div>
         <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground">
-          {getCommandSourceLabel(selectedPolicy, t)}
+          {getCommandSourceLabel(selectedPolicy, sharedFileName, t)}
         </span>
       </summary>
       <div className="space-y-5 pt-4 pl-5.5">
@@ -266,7 +282,8 @@ export function RepositoryHookCommandSourceSetting({
                 i18n={i18n}
                 defaults={t(
                   'auto.components.settings.RepositoryHooksSection.commandSourceDescription',
-                  'When both <yaml>orca.yaml</yaml> and local commands exist, choose which run.'
+                  'When both <yaml>{{fileName}}</yaml> and local commands exist, choose which run.',
+                  { fileName: sharedFileName }
                 )}
                 components={{ yaml: <code className="rounded bg-muted px-1 py-0.5" /> }}
               />
@@ -285,6 +302,7 @@ export function RepositoryHookCommandSourceSetting({
         </div>
         <RepositoryHooksYamlStatus
           setupOnly={setupOnly}
+          sharedFileName={sharedFileName}
           yamlPresentation={yamlPresentation}
           yamlState={yamlState}
           yamlHooks={yamlHooks}

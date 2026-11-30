@@ -186,7 +186,12 @@ export function useMobileTasksWorkspaceSshState(model: WorkspaceSparseActionsMod
       override?: Exclude<SetupDecision, 'inherit'>
     ): Promise<
       | { kind: 'decision'; decision: SetupDecision; runPolicy?: SetupRunPolicy }
-      | { kind: 'prompt'; command: string; source: string | null | undefined }
+      | {
+          kind: 'prompt'
+          command: string
+          source: string | null | undefined
+          configFileName?: string
+        }
     > => {
       if (!client || !tasksSupported) {
         return { kind: 'decision', decision: override ?? 'inherit' }
@@ -203,7 +208,12 @@ export function useMobileTasksWorkspaceSshState(model: WorkspaceSparseActionsMod
       }
       const decision = getDefaultSetupDecision(true, result.setupRunPolicy ?? 'run-by-default')
       if (!decision) {
-        return { kind: 'prompt', command: setupCommand, source: result.source }
+        return {
+          kind: 'prompt',
+          command: setupCommand,
+          source: result.source,
+          configFileName: result.configFileName
+        }
       }
       return { kind: 'decision', decision }
     },

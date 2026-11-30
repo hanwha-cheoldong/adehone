@@ -21,6 +21,7 @@ export function NewWorktreeFormOptions(props: {
   note: string
   setupCommand: string | null
   setupSource: string | null
+  setupConfigFileName?: string
   setupRunPolicy: SetupRunPolicy
   setupDecisionChoice: SetupDecision | null
   runSetup: boolean
@@ -62,6 +63,7 @@ export function NewWorktreeFormOptions(props: {
             <NewWorkspaceSetupScriptField
               command={props.setupCommand}
               source={props.setupSource}
+              configFileName={props.setupConfigFileName}
               runPolicy={props.setupRunPolicy}
               decision={props.setupDecisionChoice}
               runSetup={props.runSetup}

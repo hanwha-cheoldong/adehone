@@ -69,6 +69,7 @@ export async function decideArchiveHookRun(
         repoId: trustRepoId,
         repoName: args.item.repo,
         scriptContent: archiveTrust.scriptContent,
+        configFileName: archiveTrust.configFileName,
         contentHash: archiveTrust.contentHash,
         previouslyApproved: wasOrcaHookPreviouslyApproved(trust, trustRepoId, 'archive'),
         versionOnly: usesVersionedOrcaHookTrust(args.repos, trustRepoId)

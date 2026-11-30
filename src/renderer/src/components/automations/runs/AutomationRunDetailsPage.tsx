@@ -303,6 +303,7 @@ export function AutomationRunDetailsPage({
         {run.setupSkippedReason === 'setup-changed' ? (
           <AutomationRunSetupSkippedNotice
             review={setupReview}
+            skippedContent={run.setupSkippedContent}
             onReview={reviewContent ? () => onReviewSetup(reviewContent) : undefined}
           />
         ) : null}

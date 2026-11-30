@@ -1,3 +1,4 @@
+import { LEGACY_REPO_CONFIG_FILE_NAME } from '../../../../shared/workspace-setup/repo-config-file'
 import type { AppState } from '@/store/types'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import {
@@ -49,7 +50,9 @@ export async function confirmScriptContent(
   isCancelled: () => boolean = NEVER_CANCEL_TRUST_CHECK,
   signal?: AbortSignal,
   skippedSetupReview?: SkippedSetupReview,
-  context: HookTrustContext = 'workspace'
+  context: HookTrustContext = 'workspace',
+  /** The file scriptContent was read from, named in the prompt. */
+  sourceFileName: string = LEGACY_REPO_CONFIG_FILE_NAME
 ): Promise<HookTrustApproval> {
   if (isCancelled() || signal?.aborted) {
     return SKIP
@@ -101,6 +104,7 @@ export async function confirmScriptContent(
       repoName,
       scriptKind,
       scriptContent,
+      sourceFileName,
       contentHash,
       previouslyApproved,
       versionOnly,

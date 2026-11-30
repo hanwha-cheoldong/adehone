@@ -1,7 +1,12 @@
-import { readFileSync, existsSync } from 'node:fs'
-import { access } from 'node:fs/promises'
+import { parseRepoConfigFile } from '../../shared/workspace-setup/orca-yaml'
+import { lstatSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parseOrcaYaml } from '../../shared/workspace-setup/orca-yaml'
+import { access } from 'node:fs/promises'
+import {
+  selectRepoConfigFileName,
+  type RepoConfigFileName
+} from '../../shared/workspace-setup/repo-config-file'
+import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
 import { resolveHookCommandSourcePolicy } from '../../shared/workspace-setup/hooks/hook-command-source-policy'
 import { getEffectiveHooksFromConfig } from './effective-hook-config'
 import { getHookRuntimeTarget, getHookWslContext } from './hook-runtime-target'
@@ -101,27 +106,26 @@ async function getHookShell(): Promise<string> {
   )
 }
 
-// A UNC drive-mount repo's file opens only through its drive path.
-export function orcaYamlPath(repoPath: string): string {
-  return windowsFsPath(join(repoPath, 'orca.yaml'))
-}
-
 export function loadHooks(repoPath: string): OrcaHooks | null {
-  const yamlPath = orcaYamlPath(repoPath)
-  if (!existsSync(yamlPath)) {
+  // A UNC drive-mount repo's file opens only through its drive path.
+  const pathFor = (fileName: RepoConfigFileName): string => windowsFsPath(join(repoPath, fileName))
+  // lstat: a dangling symlink or any error but absence keeps that file selected, never the next.
+  const fileName = selectRepoConfigFileName((candidate) => {
+    try {
+      lstatSync(pathFor(candidate))
+      return true
+    } catch (error) {
+      return !isDefinitiveAbsence(error)
+    }
+  })
+  if (!fileName) {
     return null
   }
-
   try {
-    const content = readFileSync(yamlPath, 'utf-8')
-    return parseOrcaYaml(content)
+    return parseRepoConfigFile(readFileSync(pathFor(fileName), 'utf-8'), fileName)
   } catch {
     return null
   }
-}
-
-export function hasHooksFile(repoPath: string): boolean {
-  return existsSync(orcaYamlPath(repoPath))
 }
 
 export function getEffectiveHooks(
@@ -170,7 +174,7 @@ export function runHook(
   // Failed hooks without an observed exit are unverifiable to the removal gate (#19334).
 ): Promise<{ success: boolean; output: string; exitCode?: number }> {
   const timeoutMs = options.timeoutMs ?? HOOK_TIMEOUT
-  // A caller that already resolved the hooks passes them, so orca.yaml is read once.
+  // A caller that already resolved the hooks passes them, so the config file is read once.
   const hooks = options.hooks ?? getEffectiveHooks(repo, hooksPath)
   const script = hooks?.scripts[hookName]
 
