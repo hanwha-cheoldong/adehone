@@ -5,7 +5,8 @@ import {
   BOTS_CREATE_RUNTIME_CAPABILITY,
   BOTS_MOBILE_RUNTIME_CAPABILITY,
   BOTS_SESSION_LINKS_RUNTIME_CAPABILITY,
-  BOTS_TEMPLATES_RUNTIME_CAPABILITY
+  BOTS_TEMPLATES_RUNTIME_CAPABILITY,
+  BOTS_MASCOTS_RUNTIME_CAPABILITY
 } from '../../../src/shared/bot-runtime-capabilities'
 import { folderWorkspaceKey } from '../../../src/shared/workspace/identity/workspace-scope'
 import { readProbedHostCapabilities } from '../transport/connection/host-status-probe-operations'
@@ -46,6 +47,8 @@ export type HostBotsRead =
       sessionItemLinks?: true
       /** The host makes bots from template packages; older ones take only the five seed-only templates. */
       takesTemplates: boolean
+      /** The host takes the newer mascots (`bots.mascots.v2`). */
+      takesNewMascots?: boolean
       /** Each bot's waits still waiting, by bot id; empty from an older host. */
       waits: BotListWaits
       /** Each bot's Needs you items that aren't stale, by bot id; empty from an older host. */
@@ -121,7 +124,8 @@ export async function readHostBots(
         ? { sessionItemLinks: true as const }
         : {}),
       takesCreate: capabilities.includes(BOTS_CREATE_RUNTIME_CAPABILITY),
-      takesTemplates: capabilities.includes(BOTS_TEMPLATES_RUNTIME_CAPABILITY)
+      takesTemplates: capabilities.includes(BOTS_TEMPLATES_RUNTIME_CAPABILITY),
+      ...(capabilities.includes(BOTS_MASCOTS_RUNTIME_CAPABILITY) ? { takesNewMascots: true } : {})
     }
     if (options?.signal?.aborted) {
       return { kind: 'unreadable' }

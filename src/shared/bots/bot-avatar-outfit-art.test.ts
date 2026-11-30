@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { BOT_MASCOT_IDS } from '../bot-avatar'
-import { BOT_AVATAR_OUTFITS } from './bot-avatar-outfit'
+import { BOT_AVATAR_OUTFITS, botMascotTakesOutfit } from './bot-avatar-outfit'
 
 const OUTFITS = join(__dirname, '../bot-mascots/outfits')
 
@@ -26,6 +26,9 @@ function webpSize(file: string): number[] {
   return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1]
 }
 
+// Added without outfit art; no outfit is ever drawn on them.
+const MASCOTS_WITHOUT_ART: readonly string[] = ['PLN', 'ELC']
+
 function art(file: string): OutfitSheetFile {
   return JSON.parse(readFileSync(join(OUTFITS, file), 'utf8'))
 }
@@ -42,7 +45,7 @@ describe('outfit art', () => {
       if (large.sheet?.length !== 2 || !existsSync(join(OUTFITS, `large/${outfit}.webp`))) {
         missing.push(`${outfit} large sheet`)
       }
-      for (const id of BOT_MASCOT_IDS) {
+      for (const id of BOT_MASCOT_IDS.filter((entry) => !MASCOTS_WITHOUT_ART.includes(entry))) {
         if (small.layers?.[id]?.rect?.length !== 4 || small.layers?.[id]?.at?.length !== 4) {
           missing.push(`${outfit}/${id} small`)
         }
@@ -55,6 +58,14 @@ describe('outfit art', () => {
       }
     }
     expect(missing).toEqual([])
+  })
+
+  it('never dresses a mascot that has no art, nor the other plain icons', () => {
+    const dressable = BOT_MASCOT_IDS.filter(botMascotTakesOutfit)
+    for (const id of [...MASCOTS_WITHOUT_ART, 'AND', 'APL', 'MWB']) {
+      expect(dressable).not.toContain(id)
+    }
+    expect(dressable).toContain('T1')
   })
 
   it('keeps every sprite inside its sheet and clear of its neighbours', () => {

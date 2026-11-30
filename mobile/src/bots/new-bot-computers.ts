@@ -17,6 +17,8 @@ export type NewBotComputer = {
   refusal?: string
   /** It makes bots from template packages; otherwise New bot sends a template's seed only. */
   templatePackages?: boolean
+  /** It, and any desktop relaying to it, takes the newer mascots; otherwise it is sent stand-ins. */
+  takesNewMascots?: boolean
 }
 
 /** Who an update notice for a bot computer names: the paired computer (with its Update), or a server it updates. */
@@ -88,12 +90,17 @@ export function newBotComputers(args: {
   ): NewBotComputer => {
     const listing = listingOf(hostId)
     const templatePackages = listing?.kind === 'listed' && listing.takesTemplates === true
+    // A server is reached through this desktop, which checks the request too.
+    const takesNewMascots = [listing, listingOf(LOCAL_EXECUTION_HOST_ID)].every(
+      (entry) => entry?.kind === 'listed' && entry.takesNewMascots === true
+    )
     return {
       id: hostId,
       hostId,
       label,
       ...(refusal === undefined ? {} : { refusal }),
-      ...(templatePackages ? { templatePackages } : {})
+      ...(templatePackages ? { templatePackages } : {}),
+      ...(takesNewMascots ? { takesNewMascots } : {})
     }
   }
   return [
@@ -158,6 +165,10 @@ export function pairedNewBotComputers(
       return []
     }
     const label = labelOf(computer)
+    const relay = own.get(computer.pairedHostId)
+    const takesNewMascots = [computer, relay].every(
+      (entry) => entry?.answer.kind === 'bots' && entry.answer.takesNewMascots === true
+    )
     const desktop =
       computer.executionHost === LOCAL_EXECUTION_HOST_ID
         ? null
@@ -177,7 +188,8 @@ export function pairedNewBotComputers(
         ...(refusal === undefined ? {} : { refusal }),
         ...(computer.answer.kind === 'bots' && computer.answer.takesTemplates
           ? { templatePackages: true }
-          : {})
+          : {}),
+        ...(takesNewMascots ? { takesNewMascots } : {})
       }
     ]
   })

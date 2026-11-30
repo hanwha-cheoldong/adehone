@@ -52,6 +52,10 @@ export function mobileBotMascotAsset(id: BotMascotId): ImageSourcePropType {
       return require('../../assets/bot-mascots/APL.webp')
     case 'MWB':
       return require('../../assets/bot-mascots/MWB.webp')
+    case 'PLN':
+      return require('../../assets/bot-mascots/PLN.webp')
+    case 'ELC':
+      return require('../../assets/bot-mascots/ELC.webp')
   }
 }
 
@@ -104,5 +108,9 @@ export function mobileBotMascotRimAsset(id: BotMascotId): ImageSourcePropType {
       return require('../../../src/shared/bot-mascots/APL-rim.webp')
     case 'MWB':
       return require('../../../src/shared/bot-mascots/MWB-rim.webp')
+    case 'PLN':
+      return require('../../../src/shared/bot-mascots/PLN-rim.webp')
+    case 'ELC':
+      return require('../../../src/shared/bot-mascots/ELC-rim.webp')
   }
 }

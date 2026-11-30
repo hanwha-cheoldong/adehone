@@ -108,7 +108,8 @@ export function MobileBotCardHostProvider({
               id: hostId,
               hostId,
               label: host.hostLabel,
-              ...(editing.templatePackages ? { templatePackages: true } : {})
+              ...(editing.templatePackages ? { templatePackages: true } : {}),
+              ...(editing.takesNewMascots ? { takesNewMascots: true } : {})
             }
           ]}
           botsOn={() => bots ?? []}

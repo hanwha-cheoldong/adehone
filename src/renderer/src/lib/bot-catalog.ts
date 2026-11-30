@@ -16,6 +16,9 @@ import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { selectBotsEnabled } from './bots-enabled'
+import { botHostHas } from './bot-host-status'
+import { botAvatarForHost } from '../../../shared/bot-avatar'
+import { BOTS_MASCOTS_RUNTIME_CAPABILITY } from '../../../shared/bot-runtime-capabilities'
 import { activateAndRevealFolderWorkspace } from './workspace/activation/worktree-activation'
 import {
   activateStructuredAgentSessionById,
@@ -201,16 +204,24 @@ function botsEnabled(state: AppState): boolean {
   return selectBotsEnabled(state)
 }
 
+function avatarForHost(hostId: ExecutionHostId, avatar: string): string {
+  return botAvatarForHost(avatar, botHostHas(hostId, BOTS_MASCOTS_RUNTIME_CAPABILITY))
+}
+
 /** Makes the bot on `hostId`; it answers stamped with that host, so calls about it go there. */
 export async function createBot(hostId: ExecutionHostId, params: BotCreateParams): Promise<Bot> {
-  const { bot } = await callRuntimeRpc<{ bot: Bot }>(botHostTarget(hostId), 'bots.create', params)
+  const { bot } = await callRuntimeRpc<{ bot: Bot }>(botHostTarget(hostId), 'bots.create', {
+    ...params,
+    ...(params.avatar ? { avatar: avatarForHost(hostId, params.avatar) } : {})
+  })
   await refreshBotHost(hostId)
   return stampBotHost(hostId, bot)
 }
 
 /** Shown at once, so a second change made before the first lands builds on it. */
-export async function updateBot(target: BotRef, updates: BotUpdateParams['updates']): Promise<Bot> {
+export async function updateBot(target: BotRef, asked: BotUpdateParams['updates']): Promise<Bot> {
   const { hostId } = target
+  const updates = asked.avatar ? { ...asked, avatar: avatarForHost(hostId, asked.avatar) } : asked
   publish(
     readHostBots(hostId).map((entry) =>
       entry.id === target.id ? applyBotUpdates(entry, updates) : entry

@@ -7,7 +7,10 @@ import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { PICKABLE_BOT_MASCOT_IDS, type BotMascotId } from '../../../../shared/bot-avatar'
-import type { BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
+import {
+  botMascotTakesOutfit,
+  type BotAvatarOutfit
+} from '../../../../shared/bots/bot-avatar-outfit'
 import { BOT_AVATAR_ACCEPT } from './bot-avatar-intake'
 import { useBotMascotTileLooks, type BotMascotTileLook } from './bot-mascot-look'
 import { BotOutfitBadge, BotPictureLook } from './BotPictureLook'
@@ -98,7 +101,8 @@ export function BotPicturePicker({
   intake: sharedIntake,
   footer,
   generate: sharedFace,
-  onIntakeStart
+  onIntakeStart,
+  mascotIds = PICKABLE_BOT_MASCOT_IDS
 }: {
   value: BotPictureValue
   custom: BotPictureCustom | null
@@ -127,6 +131,8 @@ export function BotPicturePicker({
   generate?: GenerateFace
   /** A picture starts being taken in by this picker's own intake; see useBotAvatarIntakeState's onTake. */
   onIntakeStart?: () => () => void
+  /** The mascots the bot's host takes: a start of PICKABLE_BOT_MASCOT_IDS, so indexes match. */
+  mascotIds?: readonly BotMascotId[]
 }): React.JSX.Element {
   const t = useTranslate()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -165,14 +171,15 @@ export function BotPicturePicker({
   const customInSlot = withGenerate && Boolean(custom?.src) && !custom?.mascot
   const order = pictureFaceOrder(
     custom && !customInSlot ? custom.after : null,
-    withGenerate ? generateSlot : null
+    withGenerate ? generateSlot : null,
+    mascotIds
   )
   const currentKey: PictureFaceKey =
     withGenerate && (onGenerate || (showingCustom && customInSlot))
       ? GENERATE_FACE
       : showingCustom
         ? CUSTOM_FACE
-        : (PICKABLE_BOT_MASCOT_IDS[mascotIndex] ?? PICKABLE_BOT_MASCOT_IDS[0])
+        : (mascotIds[mascotIndex] ?? mascotIds[0])
   const generating = currentKey === GENERATE_FACE
   const lookOf = useBotMascotTileLooks(outfit, 'large')
   // The description field mounts the first time Generate is current, not with every open, and stays
@@ -227,7 +234,11 @@ export function BotPicturePicker({
   const dropping = line.kind === 'drop'
   const outfitsId = useId()
   const [outfitsOpen, setOutfitsOpen] = useState(false)
-  const dressable = Boolean(onOutfitChange) && !generating && pictureTakesLook(value, custom)
+  const lookId =
+    (showingCustom ? custom.mascot : undefined) ?? mascotIds[mascotIndex] ?? mascotIds[0]
+  // Absent, the badge and the outfit grid hide, an open grid included.
+  const changeOutfit = botMascotTakesOutfit(lookId) ? onOutfitChange : undefined
+  const dressable = Boolean(changeOutfit) && !generating && pictureTakesLook(value, custom)
   const select = (key: PictureFaceKey | undefined): void => {
     // Choosing a picture is the newest action, so one still being read is dropped. Browsing onto an
     // empty Generate face chooses nothing, and a picture still being read lands as usual.
@@ -321,7 +332,7 @@ export function BotPicturePicker({
                 ? custom.description
                 : t('bots.new.pictureMascot', 'Mascot {{n}} of {{total}}', {
                     n: mascotIndex + 1,
-                    total: PICKABLE_BOT_MASCOT_IDS.length
+                    total: mascotIds.length
                   })
           }
           badge={
@@ -340,15 +351,11 @@ export function BotPicturePicker({
           {onColorChange || onOutfitChange ? (
             <BotPictureRowFold open={pictureTakesLook(value, custom)}>
               <BotPictureLook
-                id={
-                  (showingCustom ? custom.mascot : undefined) ??
-                  PICKABLE_BOT_MASCOT_IDS[mascotIndex] ??
-                  PICKABLE_BOT_MASCOT_IDS[0]
-                }
+                id={lookId}
                 color={color}
                 onColorChange={onColorChange}
                 outfit={outfit}
-                onOutfitChange={onOutfitChange}
+                onOutfitChange={changeOutfit}
                 outfitsOpen={outfitsOpen}
                 outfitsId={outfitsId}
               />

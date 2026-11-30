@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react-native'
-import { isBotMascotId } from '../../../../../../src/shared/bot-avatar'
+import { botAvatarForHost, isBotMascotId } from '../../../../../../src/shared/bot-avatar'
 import { isBotAgent } from '../../../../../../src/shared/bot-types'
 import {
   botCreateOfferOrigin,
@@ -17,7 +17,10 @@ import {
   proposalCreateParams,
   type BotCreateOffer
 } from '../../../../../../src/shared/bots/bot-proposal'
-import { BOTS_TEMPLATES_RUNTIME_CAPABILITY } from '../../../../../../src/shared/bot-runtime-capabilities'
+import {
+  BOTS_MASCOTS_RUNTIME_CAPABILITY,
+  BOTS_TEMPLATES_RUNTIME_CAPABILITY
+} from '../../../../../../src/shared/bot-runtime-capabilities'
 import { botCreate } from '../../../../bots/bot-sheet-operations'
 import { publishHostBot, useHostBotById, useHostBotsEntry } from '../../../../bots/host-bot-store'
 import { mobileBotAvatarSource } from '../../../../bots/host-bot-row-facts'
@@ -100,6 +103,7 @@ export function MobileBotCreateOfferCard({
   const proposer = useHostBotById(offer.botId)
   const bots = useHostBotsEntry(host?.hostKey ?? null)?.bots ?? NO_BOTS
   const takesTemplates = useRouteCapability(BOTS_TEMPLATES_RUNTIME_CAPABILITY)
+  const takesNewMascots = useRouteCapability(BOTS_MASCOTS_RUNTIME_CAPABILITY)
   const [open, setOpen] = useMobileNativeChatDisclosure(`bot-create-card:${cardId}`, false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -127,7 +131,8 @@ export function MobileBotCreateOfferCard({
       origin: botCreateOfferOrigin(proposal, proposer.name, say, (text) =>
         botTemplateText(text, t)
       ),
-      templatePackages: takesTemplates
+      templatePackages: takesTemplates,
+      takesNewMascots
     })
   const fail = (caught: unknown) =>
     setError(caught instanceof Error ? caught.message : String(caught))
@@ -139,12 +144,16 @@ export function MobileBotCreateOfferCard({
     setBusy(true)
     setError(null)
     answer.clearError()
+    const params = proposalCreateParams(proposal, agent, {
+      templatePackages: takesTemplates,
+      fromOffer
+    })
     // The host makes one bot per card, however many devices press.
     void botCreate
-      .request(
-        client,
-        proposalCreateParams(proposal, agent, { templatePackages: takesTemplates, fromOffer })
-      )
+      .request(client, {
+        ...params,
+        ...(params.avatar ? { avatar: botAvatarForHost(params.avatar, takesNewMascots) } : {})
+      })
       .then((response) => publishHostBot(host.hostKey, botCreate.interpret(response).bot))
       .catch(fail)
       .finally(() => setBusy(false))

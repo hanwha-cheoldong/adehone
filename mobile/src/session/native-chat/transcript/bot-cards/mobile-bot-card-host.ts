@@ -32,6 +32,7 @@ export type MobileBotCardOfferEdit = {
   fromOffer: { botId: string; offerId: string }
   origin: string
   templatePackages: boolean
+  takesNewMascots: boolean
 }
 
 export const MobileBotCardHostContext = createContext<MobileBotCardHost | null>(null)

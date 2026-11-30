@@ -4,6 +4,7 @@ import type { MobileBotAvatarSource } from './host-bot-row-facts'
 import { useBotAvatarUpload } from './bot-avatar-uploads'
 import { mobileBotMascotAsset, mobileBotMascotRimAsset } from './mobile-bot-mascot-assets'
 import {
+  mobileBotDrawnOutfit,
   mobileBotOutfitAsset,
   mobileBotOutfitReplacesPicture,
   OUTFIT_SHEET_COLUMNS,
@@ -53,6 +54,7 @@ export function MobileBotAvatar({
   const color = avatar.color ?? DEFAULT_BOT_AVATAR_COLOR
   // A bundled picture keeps its own pixel size unless told otherwise.
   const layer = { width: size, height: size }
+  const outfit = mobileBotDrawnOutfit(avatar.outfit, avatar.id)
   return (
     <View style={[styles.tile, frame, { backgroundColor: color }]}>
       {isDarkBotAvatarColor(color) ? (
@@ -62,14 +64,14 @@ export function MobileBotAvatar({
           accessibilityIgnoresInvertColors
         />
       ) : null}
-      {avatar.outfit && mobileBotOutfitReplacesPicture(avatar.outfit) ? null : (
+      {outfit && mobileBotOutfitReplacesPicture(outfit) ? null : (
         <Image
           source={mobileBotMascotAsset(avatar.id)}
           style={[StyleSheet.absoluteFill, layer]}
           accessibilityIgnoresInvertColors
         />
       )}
-      {avatar.outfit ? <OutfitLayer outfit={avatar.outfit} id={avatar.id} size={size} /> : null}
+      {outfit ? <OutfitLayer outfit={outfit} id={avatar.id} size={size} /> : null}
     </View>
   )
 }

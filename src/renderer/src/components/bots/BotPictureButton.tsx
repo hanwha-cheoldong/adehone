@@ -5,8 +5,10 @@ import { useBotHostHas } from '@/lib/bot-host-status'
 import {
   BOTS_AVATAR_COLOR_RUNTIME_CAPABILITY,
   BOTS_AVATAR_OUTFIT_RUNTIME_CAPABILITY,
+  BOTS_MASCOTS_RUNTIME_CAPABILITY,
   BOTS_SLACK_ICON_RUNTIME_CAPABILITY
 } from '../../../../shared/bot-runtime-capabilities'
+import { pickableBotMascotIds } from '../../../../shared/bot-avatar'
 import { Pencil } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -38,6 +40,7 @@ export function BotPictureButton({
   const t = useTranslate()
   const colors = useBotHostHas(bot.hostId, BOTS_AVATAR_COLOR_RUNTIME_CAPABILITY)
   const outfits = useBotHostHas(bot.hostId, BOTS_AVATAR_OUTFIT_RUNTIME_CAPABILITY)
+  const mascotIds = pickableBotMascotIds(useBotHostHas(bot.hostId, BOTS_MASCOTS_RUNTIME_CAPABILITY))
   const generating = useBotPictureGenerating(bot)
   const [open, setOpen] = useState(false)
   const [tipOpen, setTipOpen] = useState(false)
@@ -125,6 +128,7 @@ export function BotPictureButton({
           )}
         >
           <BotPicturePicker
+            mascotIds={mascotIds}
             value={picture.value}
             custom={picture.custom}
             onChange={picture.pick}

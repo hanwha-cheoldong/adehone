@@ -8,7 +8,7 @@ export const BOT_TEMPLATES_ADEHONE_CODING: readonly BotTemplate[] = [
     line: 'Plans, builds, proves, and reviews Adehone features and fixes with Electron architecture and security guides.',
     firstChat:
       'Point it at an Adehone workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.',
-    mascot: 'T1',
+    mascot: 'ELC',
     watches: 'Adehone workspaces, tasks, work items, and pull requests you hand it',
     does: 'Plans and implements Electron process, IPC, security, and React UI work, fixes build errors, and reviews changes across desktop platforms, remote hosts, mobile impact, and folder workspaces.',
     reports: 'Here, after verification and when its checks run',

@@ -18,7 +18,17 @@ const OUTFIT_SHEETS: Record<BotAvatarOutfit, () => ImageSourcePropType> = {
 
 /** Mascots per row of an outfit sheet. */
 export const OUTFIT_SHEET_COLUMNS = 5
-export const OUTFIT_SHEET_ROWS = Math.ceil(BOT_MASCOT_IDS.length / OUTFIT_SHEET_COLUMNS)
+export const OUTFIT_SHEET_ROWS = 4
+// Adehone's mascots follow upstream's in BOT_MASCOT_IDS and have no cell.
+const OUTFIT_SHEET_CELLS = OUTFIT_SHEET_COLUMNS * OUTFIT_SHEET_ROWS
+
+/** The outfit the phone can draw on `id`: none for a mascot the sheets leave out. */
+export function mobileBotDrawnOutfit(
+  outfit: BotAvatarOutfit | undefined,
+  id: BotMascotId
+): BotAvatarOutfit | undefined {
+  return BOT_MASCOT_IDS.indexOf(id) < OUTFIT_SHEET_CELLS ? outfit : undefined
+}
 
 /** The reviewer looks down at its page, so its render is the whole mascot, drawn instead of the picture. */
 export function mobileBotOutfitReplacesPicture(outfit: BotAvatarOutfit): boolean {
