@@ -29,13 +29,15 @@ export function shouldSkipWindowsTerminalStep(isWindows: boolean): boolean {
 export type OnboardingStepSkipOptions = {
   skipIntegrations: boolean
   skipWindowsTerminal: boolean
+  skipStarterBots: boolean
 }
 
 export function isSkippedStepIndex(index: number, options: OnboardingStepSkipOptions): boolean {
   const step = STEPS[index]
   return (
     (options.skipIntegrations && step?.id === 'integrations') ||
-    (options.skipWindowsTerminal && step?.id === 'windows_terminal')
+    (options.skipWindowsTerminal && step?.id === 'windows_terminal') ||
+    (options.skipStarterBots && step?.id === 'starter_bots')
   )
 }
 
@@ -49,7 +51,8 @@ export function resolveStepIndex(
   while (isSkippedStepIndex(nextIndex, skipOptions)) {
     const candidate = nextIndex + (direction === 'forward' ? 1 : -1)
     if (candidate < 0 || candidate > lastIndex) {
-      return direction === 'forward' ? lastIndex : 0
+      // The last page can be skipped, so running off the end lands on the one before it.
+      return direction === 'forward' ? resolveStepIndex(lastIndex, skipOptions, 'backward') : 0
     }
     nextIndex = candidate
   }
@@ -96,6 +99,10 @@ export function remapOpenOnboardingLastCompletedStep({
   }
   if (outcome === 'completed' && lastCompletedStep >= 4) {
     return ONBOARDING_FINAL_STEP
+  }
+  // v4 numbering is unchanged; v5 appended the starter bots step.
+  if (flowVersion === 4) {
+    return lastCompletedStep
   }
   // Why: in v3 (four-step, pre-Windows-terminal) step 4 already meant notifications, so resume there.
   if (flowVersion === 3) {

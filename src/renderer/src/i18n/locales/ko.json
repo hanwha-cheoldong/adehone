@@ -20482,12 +20482,14 @@
           "windowsTerminal": "Windows 터미널",
           "notifications": "알림",
           "integrations": "연동",
-          "agentSurface": "채팅 또는 터미널"
+          "agentSurface": "채팅 또는 터미널",
+          "starterBots": "시작 봇"
         },
         "actions": {
           "addFirstProject": "첫 프로젝트 추가",
           "continue": "계속",
-          "openingAddProject": "프로젝트 추가 화면을 여는 중…"
+          "openingAddProject": "프로젝트 추가 화면을 여는 중…",
+          "starterBotsFailed": "시작 봇 설정을 완료하지 못했습니다"
         },
         "agentSurface": {
           "title": "에이전트를 어떻게 사용하시겠어요?",
@@ -20498,6 +20500,10 @@
         },
         "agentTerminal": {
           "subtitle": "Adehone는 모든 CLI 에이전트와 함께 작동합니다. 가장 자주 사용할 에이전트를 선택하세요."
+        },
+        "starterBots": {
+          "title": "시작 봇을 설정하세요",
+          "subtitle": "모바일 제품 기획 봇은 항상 생성됩니다. 필요한 모바일 개발 봇을 추가하세요."
         }
       },
       "skipConfirmation": {
@@ -20592,6 +20598,25 @@
         "userMessage": "불안정한 업로드 테스트 수정",
         "agentMessage": "원인을 찾았습니다. 재시도 타이머가 모킹되지 않았습니다.",
         "cliReady": "{{agent}} CLI 준비 완료."
+      },
+      "starterBots": {
+        "android": {
+          "title": "Android",
+          "description": "Android 앱을 기획하고 만듭니다."
+        },
+        "ios": {
+          "title": "iOS",
+          "description": "iOS 앱을 기획하고 만듭니다."
+        },
+        "mobileWeb": {
+          "title": "모바일 웹",
+          "description": "모바일 웹 앱을 기획하고 만듭니다."
+        },
+        "productPlanning": {
+          "title": "모바일 제품 기획",
+          "description": "Android·iOS·모바일 웹 제품을 기획하고 개발 봇에게 맡길 일감으로 나눕니다."
+        },
+        "minimumOne": "모바일 개발 봇은 1개 이상 선택해야 합니다."
       }
     },
     "native-chat": {
@@ -28617,7 +28642,7 @@
       "mobile-web-dev": {
         "name": "모바일 웹 개발",
         "line": "ECC 웹·브리지 가이드에 따라 반응형 모바일 웹, PWA 및 하이브리드 WebView 기능을 계획·구현·테스트·리뷰합니다.",
-        "firstChat": "모바일 웹 워크스페이스를 지정하거나 제품 기획 봇의 [MWB] 일감을 전달하세요. ECC 기반 워크플로우(플래너, 웹 패턴, 디자인·접근성, TDD 및 Playwright 모바일 E2E, 코드 리뷰, 6단계 검증 루프)와 Android/iOS WebView 브리지 가이드를 따릅니다.",
+        "firstChat": "모바일 웹 워크스페이스를 지정하거나 모바일 제품 기획 봇의 [MWB] 일감을 전달하세요. ECC 기반 워크플로우(플래너, 웹 패턴, 디자인·접근성, TDD 및 Playwright 모바일 E2E, 코드 리뷰, 6단계 검증 루프)와 Android/iOS WebView 브리지 가이드를 따릅니다.",
         "watches": "전달한 모바일 웹 워크스페이스, [MWB] 일감, WebView 브리지 스펙 및 풀 리퀘스트",
         "does": "반응형 100dvh/safe-area UI, WCAG 2.2 AA 접근성, Core Web Vitals/PWA, TDD/Playwright 테스트 및 Android/iOS WebView JS 브리지 클라이언트를 계획하고 구현합니다.",
         "reports": "여기, 평일 오전 9시 및 검증 루프 완료 후",
@@ -28960,7 +28985,7 @@
         "example2": "Drive에 문서로 저장되었습니다."
       },
       "product-planning": {
-        "name": "제품 기획",
+        "name": "모바일 제품 기획",
         "line": "Android·iOS·Mobile Web 전반을 아울러 문제의 '왜'를 검증하고, PRD·공통 계약서를 작성한 뒤 플랫폼별 일감으로 분해합니다.",
         "firstChat": "제품 아이디어, 문서 또는 이니셔티브를 전달하세요. 문제를 검증하고 3플랫폼(Android·iOS·Mobile Web) PRD와 공통 Capability Contract를 작성한 뒤, 각 개발 봇이 검수하고 구현할 수 있는 일감으로 분해합니다.",
         "watches": "제품 아이디어, 문서, Linear 이슈 및 Android·iOS·Mobile Web 개발 봇 검수 피드백",

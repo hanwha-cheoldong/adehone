@@ -104,7 +104,7 @@ export const BOT_TEMPLATES_MOBILE_CODING: readonly BotTemplate[] = [
     name: 'Mobile web development',
     line: 'Plans, builds, tests, and reviews responsive mobile web, PWA, and hybrid WebView features with ECC web & bridge guides.',
     firstChat:
-      'Point it at a mobile web workspace or hand it a [MWB] work item from Product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.',
+      'Point it at a mobile web workspace or hand it a [MWB] work item from Mobile product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.',
     mascot: 'MWB',
     watches:
       'Mobile web workspaces, [MWB] tasks, WebView bridge specs, and pull requests you hand it',

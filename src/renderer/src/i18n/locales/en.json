@@ -21280,12 +21280,14 @@
           "windowsTerminal": "Windows Terminal",
           "notifications": "Notifications",
           "integrations": "Integrations",
-          "agentSurface": "Chat or Terminal"
+          "agentSurface": "Chat or Terminal",
+          "starterBots": "Starter bots"
         },
         "actions": {
           "addFirstProject": "Add your first project",
           "continue": "Continue",
-          "openingAddProject": "Opening Add Project..."
+          "openingAddProject": "Opening Add Project...",
+          "starterBotsFailed": "Could not finish setting up starter bots"
         },
         "agentSurface": {
           "title": "How do you want to work with agents?",
@@ -21296,6 +21298,10 @@
         },
         "agentTerminal": {
           "subtitle": "Adehone works with every CLI agent. Choose the one you'll reach for most."
+        },
+        "starterBots": {
+          "title": "Set up your starter bots",
+          "subtitle": "Your mobile product planning bot is always created. Add the mobile development bots you need."
         }
       },
       "skipConfirmation": {
@@ -21390,6 +21396,25 @@
         "userMessage": "Fix the flaky upload test",
         "agentMessage": "Found it. The retry timer wasn't mocked.",
         "cliReady": "{{agent}} CLI ready."
+      },
+      "starterBots": {
+        "android": {
+          "title": "Android",
+          "description": "Plans and builds Android apps."
+        },
+        "ios": {
+          "title": "iOS",
+          "description": "Plans and builds iOS apps."
+        },
+        "mobileWeb": {
+          "title": "Mobile web",
+          "description": "Plans and builds mobile web apps."
+        },
+        "productPlanning": {
+          "title": "Mobile product planning",
+          "description": "Plans Android, iOS, and mobile web products and slices the work for development bots."
+        },
+        "minimumOne": "Keep at least one mobile development bot selected."
       }
     },
     "jiraIssueAssigneeField": {
@@ -30046,7 +30071,7 @@
         "example2": "Saved to your Drive as a doc."
       },
       "product-planning": {
-        "name": "Product planning",
+        "name": "Mobile product planning",
         "line": "Plans across Android, iOS, and Mobile Web: validates the why, writes PRDs & shared contracts, and slices dev-ready items.",
         "firstChat": "Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev bots to review and build.",
         "watches": "Product ideas, docs, Linear issues, and Android/iOS/Mobile Web bot feedback",
@@ -30263,7 +30288,7 @@
       "mobile-web-dev": {
         "name": "Mobile web development",
         "line": "Plans, builds, tests, and reviews responsive mobile web, PWA, and hybrid WebView features with ECC web & bridge guides.",
-        "firstChat": "Point it at a mobile web workspace or hand it a [MWB] work item from Product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.",
+        "firstChat": "Point it at a mobile web workspace or hand it a [MWB] work item from Mobile product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.",
         "watches": "Mobile web workspaces, [MWB] tasks, WebView bridge specs, and pull requests you hand it",
         "does": "Plans and implements responsive 100dvh/safe-area UI, WCAG 2.2 AA a11y, Core Web Vitals/PWA, TDD/Playwright tests, and Android/iOS WebView JS bridge clients.",
         "reports": "Here, weekdays at 9 AM and after verification-loop checks",
