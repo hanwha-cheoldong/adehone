@@ -1,7 +1,7 @@
 # electron-desktop-architecture-skill attribution
 
 The built-in `adehone-dev` bot template skill `electron-architecture`
-(`src/main/bots/bot-template-skills/adehone-electron-architecture.ts`) adapts parts of
+(`src/main/bots/bot-template-skills/electron-architecture.ts`) adapts parts of
 [electron-desktop-architecture-skill](https://github.com/DeveYou/electron-desktop-architecture-skill)
 (MIT License, Copyright (c) 2026 Electron Desktop Architecture Skill contributors); see `LICENSE-MIT`.
 

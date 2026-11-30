@@ -12,7 +12,7 @@ import {
   type BotPackageApply,
   type BotPackageApplyDeps
 } from './bot-package-apply'
-import { ADEHONE_DEV_AUTOMATIONS_DOC, ADEHONE_DEV_MEMORY_SEED } from './bot-template-adehone-files'
+import { ADEHONE_DEV_AUTOMATIONS_DOC, ADEHONE_DEV_MEMORY_SEED } from './bot-template-electron-files'
 import { ANDROID_DEV_AUTOMATIONS_DOC, ANDROID_DEV_MEMORY_SEED } from './bot-template-android-files'
 import { IOS_DEV_AUTOMATIONS_DOC, IOS_DEV_MEMORY_SEED } from './bot-template-ios-files'
 import {
