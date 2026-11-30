@@ -108,7 +108,7 @@ export const BOT_TEMPLATES_PLANNING: readonly BotTemplate[] = [
   {
     id: 'product-planning',
     category: 'planning',
-    name: 'Product planning',
+    name: 'Mobile product planning',
     line: 'Plans across Android, iOS, and Mobile Web: validates the why, writes PRDs & shared contracts, and slices dev-ready items.',
     firstChat:
       'Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev bots to review and build.',

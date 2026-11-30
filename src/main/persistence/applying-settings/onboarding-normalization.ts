@@ -121,6 +121,10 @@ export function remapLegacyOnboardingLastCompletedStep(
   if (raw.outcome === 'completed' && lastCompletedStep >= 4) {
     return ONBOARDING_FINAL_STEP
   }
+  // v4 numbering is unchanged; v5 appended the starter bots step.
+  if (raw.flowVersion === 4) {
+    return lastCompletedStep
+  }
   // v3 step 4 meant notifications, before the Windows terminal step was inserted.
   if (raw.flowVersion === 3) {
     return Math.min(4, lastCompletedStep)

@@ -10,6 +10,7 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import { AgentStep } from './AgentStep'
+import { OnboardingStarterBots } from './OnboardingStarterBots'
 import { ThemeStep } from './ThemeStep'
 import { NotificationStep } from './NotificationStep'
 import { IntegrationsStep } from './IntegrationsStep'
@@ -43,11 +44,11 @@ export default function OnboardingFlow({
     currentStep.id === 'agent' && flow.agentSurface === 'chat'
       ? stepCopy.agent_chat
       : stepCopy[currentStep.id]
-  const shouldShowSetUpLater = currentStep.id !== 'notifications'
+  const shouldShowSetUpLater = !flow.isFinalStep
   const shouldShowFooterBusy = Boolean(busyLabel)
   const footerPrimaryLabel =
     busyLabel ??
-    (currentStep.id === 'notifications' && !flow.hasSelectedWorkspace
+    (flow.isFinalStep && !flow.hasSelectedWorkspace
       ? t('components.onboarding.flow.actions.addFirstProject', 'Add your first project')
       : t('components.onboarding.flow.actions.continue', 'Continue'))
   const languageOffer = useOnboardingLanguageOffer(onboarding.lastCompletedStep)
@@ -254,6 +255,12 @@ export default function OnboardingFlow({
               )}
               {currentStep.id === 'notifications' && (
                 <NotificationStep settings={flow.settings} updateSettings={flow.updateSettings} />
+              )}
+              {currentStep.id === 'starter_bots' && (
+                <OnboardingStarterBots
+                  kinds={flow.starterBotKinds}
+                  onKindsChange={flow.setStarterBotKinds}
+                />
               )}
               {currentStep.id === 'integrations' && <IntegrationsStep />}
               {currentStep.id === 'windows_terminal' && (

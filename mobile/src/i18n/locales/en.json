@@ -6262,7 +6262,7 @@
         "example2": "Saved to your Drive as a doc."
       },
       "product-planning": {
-        "name": "Product planning",
+        "name": "Mobile product planning",
         "line": "Plans across Android, iOS, and Mobile Web: validates the why, writes PRDs & shared contracts, and slices dev-ready items.",
         "firstChat": "Share a product idea, doc, or initiative. It validates the problem, drafts a 3-platform PRD and shared capability contract (Android, iOS, Mobile Web), and slices work into self-contained briefs for dev bots to review and build.",
         "watches": "Product ideas, docs, Linear issues, and Android/iOS/Mobile Web bot feedback",
@@ -6441,7 +6441,7 @@
       "mobile-web-dev": {
         "name": "Mobile web development",
         "line": "Plans, builds, tests, and reviews responsive mobile web, PWA, and hybrid WebView features with ECC web & bridge guides.",
-        "firstChat": "Point it at a mobile web workspace or hand it a [MWB] work item from Product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.",
+        "firstChat": "Point it at a mobile web workspace or hand it a [MWB] work item from Mobile product planning. It follows structured ECC workflows (planner, web patterns, design/a11y, TDD & Playwright mobile E2E, code review, 6-phase verification loop) plus Android/iOS WebView bridge guides.",
         "watches": "Mobile web workspaces, [MWB] tasks, WebView bridge specs, and pull requests you hand it",
         "does": "Plans and implements responsive 100dvh/safe-area UI, WCAG 2.2 AA a11y, Core Web Vitals/PWA, TDD/Playwright tests, and Android/iOS WebView JS bridge clients.",
         "reports": "Here, weekdays at 9 AM and after verification-loop checks",

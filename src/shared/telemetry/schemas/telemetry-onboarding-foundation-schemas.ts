@@ -21,6 +21,7 @@ export const onboardingValueKindSchema = lazyZodSchema(() =>
     'agent_setup',
     'integrations',
     'windows_terminal',
+    'starter_bots',
     'tour',
     'repo'
   ])

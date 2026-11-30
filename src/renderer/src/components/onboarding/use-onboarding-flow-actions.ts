@@ -20,8 +20,12 @@ import {
   type OnboardingStepSkipOptions,
   type TaskSourcesExitAction
 } from './onboarding-flow-state'
+import { useOnboardingDismiss } from './use-onboarding-dismiss'
+import { useOnboardingStepCompletionTelemetry } from './use-onboarding-step-completion-telemetry'
+import { ensureOnboardingStarterBots } from './onboarding-starter-bots'
+import { MOBILE_BOT_KINDS, type MobileBotKind } from '../../../../shared/bots/mobile-bot-setup'
 
-type CloseWith = (
+export type CloseWith = (
   outcome: 'completed' | 'dismissed',
   lastStepReached: StepNumber,
   completedPath?: 'add_project_modal' | 'workspace',
@@ -29,6 +33,7 @@ type CloseWith = (
 ) => Promise<boolean>
 
 type OnboardingFlowActionsArgs = {
+  isFinalStep: boolean
   busyLabel: string | null
   setBusyLabel: Dispatch<SetStateAction<string | null>>
   setError: Dispatch<SetStateAction<string | null>>
@@ -49,6 +54,7 @@ type OnboardingFlowActionsArgs = {
   stepIndex: number
   setStepIndex: Dispatch<SetStateAction<number>>
   selectedAgent: TuiAgent | null
+  starterBotKinds: readonly MobileBotKind[]
   agentSurface: AgentSurface
   themeLookBaseline: GlobalSettings | null
   setTheme: Dispatch<SetStateAction<GlobalSettings['theme']>>
@@ -57,6 +63,7 @@ type OnboardingFlowActionsArgs = {
 }
 
 export function useOnboardingFlowActions({
+  isFinalStep,
   busyLabel,
   setBusyLabel,
   setError,
@@ -73,6 +80,7 @@ export function useOnboardingFlowActions({
   stepIndex,
   setStepIndex,
   selectedAgent,
+  starterBotKinds,
   agentSurface,
   themeLookBaseline,
   setTheme,
@@ -81,49 +89,28 @@ export function useOnboardingFlowActions({
 }: OnboardingFlowActionsArgs) {
   // Latch synchronously: busyLabel commits too late to stop shortcut autorepeat from skipping a step.
   const nextInFlightRef = useRef(false)
-  const trackCurrentStepCompleted = useCallback(
-    (advancedVia: 'button' | 'keyboard'): void => {
-      // Step 1 spans the Chat/Terminal page and the agent page; only the agent page completes it.
-      if (currentStep.id === 'agent_surface') {
-        return
-      }
-      const durationMs = consumeStepDurationMs()
-      track('onboarding_step_completed', {
-        step: currentStep.stepNumber,
-        value_kind: currentStep.valueKind,
-        duration_ms: durationMs,
-        advanced_via: advancedVia
-      })
-      if (currentStep.id === 'integrations') {
-        trackTaskSourcesSnapshot('continue', durationMs, advancedVia)
-      }
-      if (currentStep.id === 'windows_terminal') {
-        track(
-          'onboarding_windows_terminal_snapshot',
-          buildWindowsTerminalSnapshotPayload({
-            settings,
-            exitAction: 'continue',
-            durationMs,
-            advancedVia
-          })
-        )
-      }
-    },
-    [
-      consumeStepDurationMs,
-      currentStep.id,
-      currentStep.stepNumber,
-      currentStep.valueKind,
-      settings,
-      trackTaskSourcesSnapshot
-    ]
-  )
+  const trackCurrentStepCompleted = useOnboardingStepCompletionTelemetry({
+    currentStep,
+    consumeStepDurationMs,
+    trackTaskSourcesSnapshot,
+    settings
+  })
   const complete = useCallback(
     async (
       workspaceExecutionHostId: Parameters<typeof launchOnboardingCompletionAgent>[2],
       path: 'workspace' | 'add_project_modal',
-      agent?: TuiAgent | null
+      agent?: TuiAgent | null,
+      skipped = false
     ): Promise<boolean> => {
+      const made = await ensureOnboardingStarterBots(
+        skipped ? MOBILE_BOT_KINDS : starterBotKinds,
+        agent ?? selectedAgent,
+        setError
+      )
+      // Why: skipping always leaves; only Continue stays open to retry a failed bot.
+      if (!made && !skipped) {
+        return false
+      }
       const closed = await closeWith('completed', ONBOARDING_FINAL_STEP, path)
       if (closed && !worktreeId && path === 'add_project_modal') {
         openModal('add-repo')
@@ -132,7 +119,7 @@ export function useOnboardingFlowActions({
       }
       return closed
     },
-    [closeWith, openModal, worktreeId]
+    [closeWith, openModal, selectedAgent, setError, starterBotKinds, worktreeId]
   )
 
   const next = useCallback(
@@ -149,7 +136,7 @@ export function useOnboardingFlowActions({
         const result = await persistCurrentStep()
         if (result.ok) {
           trackCurrentStepCompleted(advancedVia)
-          if (currentStep.id === 'notifications') {
+          if (isFinalStep) {
             setBusyLabel(
               worktreeId
                 ? translate('components.onboarding.flow.actions.continue', 'Continue')
@@ -193,9 +180,9 @@ export function useOnboardingFlowActions({
     [
       busyLabel,
       complete,
-      currentStep.id,
       currentStep.stepNumber,
       getNextStepIndex,
+      isFinalStep,
       worktreeId,
       selectedAgent,
       onOnboardingChange,
@@ -208,7 +195,7 @@ export function useOnboardingFlowActions({
   )
 
   const setUpLater = useCallback(async () => {
-    if (nextInFlightRef.current || busyLabel || currentStep.id === 'notifications') {
+    if (nextInFlightRef.current || busyLabel || isFinalStep) {
       return
     }
     nextInFlightRef.current = true
@@ -235,7 +222,10 @@ export function useOnboardingFlowActions({
         updateSettings,
         setError
       })
-      if (!preferencesSaved || !(await complete(workspaceExecutionHostId, 'workspace', agent))) {
+      if (
+        !preferencesSaved ||
+        !(await complete(workspaceExecutionHostId, 'workspace', agent, true))
+      ) {
         return
       }
       track('onboarding_step_skipped', {
@@ -269,6 +259,7 @@ export function useOnboardingFlowActions({
     currentStep.id,
     currentStep.stepNumber,
     currentStep.valueKind,
+    isFinalStep,
     agentSurface,
     selectedAgent,
     settings,
@@ -281,19 +272,16 @@ export function useOnboardingFlowActions({
     worktreeId
   ])
 
-  const dismissOnboarding = useCallback(
-    async (advancedVia: 'button' | 'keyboard' = 'button'): Promise<boolean> => {
-      if (busyLabel) {
-        return false
-      }
-      setError(null)
-      return closeWith('dismissed', currentStep.stepNumber, undefined, {
-        durationMs: consumeStepDurationMs(),
-        advancedVia
-      })
-    },
-    [busyLabel, closeWith, consumeStepDurationMs, currentStep.stepNumber, setError]
-  )
+  const dismissOnboarding = useOnboardingDismiss({
+    inFlightRef: nextInFlightRef,
+    busyLabel,
+    setBusyLabel,
+    setError,
+    stepNumber: currentStep.stepNumber,
+    selectedAgent,
+    consumeStepDurationMs,
+    closeWith
+  })
 
   const back = useCallback(() => {
     setStepIndex((index) => resolveStepIndex(index - 1, skipOptions, 'backward'))

@@ -219,7 +219,7 @@ export function usePersistCurrentStep({
         const choseAgent = defaultTuiAgent !== 'blank'
         const wasAlreadyChosen = onboardingChecklist.choseAgent
         onOnboardingChange(
-          await persistStep(currentStepId === 'agent' ? 1 : ONBOARDING_FINAL_STEP, {
+          await persistStep(currentStepId === 'agent' ? 1 : 5, {
             checklist: { ...onboardingChecklist, choseAgent }
           })
         )
@@ -232,6 +232,10 @@ export function usePersistCurrentStep({
         if (currentStepId === 'notifications') {
           useAppStore.getState().recordFeatureInteraction('notifications')
         }
+        return { ok: true }
+      }
+      if (currentStepId === 'starter_bots') {
+        // Why: the bots are made while completing, and closing records the final step.
         return { ok: true }
       }
       if (currentStepId === 'theme') {
