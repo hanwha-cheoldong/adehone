@@ -34,16 +34,12 @@ export function useOnboardingDismiss({
       const durationMs = consumeStepDurationMs()
       setError(null)
       setBusyLabel(translate('components.onboarding.flow.actions.continue', 'Continue'))
-      try {
-        await ensureOnboardingStarterBots(MOBILE_BOT_KINDS, selectedAgent, setError)
-        return await closeWith('dismissed', stepNumber, undefined, {
-          durationMs,
-          advancedVia
+      return ensureOnboardingStarterBots(MOBILE_BOT_KINDS, selectedAgent, setError)
+        .then(() => closeWith('dismissed', stepNumber, undefined, { durationMs, advancedVia }))
+        .finally(() => {
+          setBusyLabel(null)
+          inFlightRef.current = false
         })
-      } finally {
-        setBusyLabel(null)
-        inFlightRef.current = false
-      }
     },
     [
       inFlightRef,

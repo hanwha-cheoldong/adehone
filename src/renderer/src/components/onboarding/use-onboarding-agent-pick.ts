@@ -1,4 +1,4 @@
-import { useCallback, useRef, type MutableRefObject } from 'react'
+import { useCallback, useLayoutEffect, useRef, type MutableRefObject } from 'react'
 import { track } from '@/diagnostics/telemetry/telemetry'
 import type { AppState } from '@/store/types'
 import { buildAgentPickedPayload } from './agent-picked-payload'
@@ -27,11 +27,13 @@ export function useOnboardingAgentPick({
   // Stable selection handlers need current hydration evidence at click time.
   const pathSourceRef = useRef(pathSource)
   const pathFailureReasonRef = useRef(pathFailureReason)
-  selectedAgentRef.current = selectedAgent
-  detectedAgentIdsRef.current = detectedAgentIds ?? []
-  isDetectingRef.current = isDetectingAgents
-  pathSourceRef.current = pathSource
-  pathFailureReasonRef.current = pathFailureReason
+  useLayoutEffect(() => {
+    selectedAgentRef.current = selectedAgent
+    detectedAgentIdsRef.current = detectedAgentIds ?? []
+    isDetectingRef.current = isDetectingAgents
+    pathSourceRef.current = pathSource
+    pathFailureReasonRef.current = pathFailureReason
+  }, [selectedAgent, detectedAgentIds, isDetectingAgents, pathSource, pathFailureReason])
   const setSelectedAgentInteractive = useCallback(
     (value: TuiAgent | null, fromCollapsedSection = false) => {
       agentInteractedRef.current = true
