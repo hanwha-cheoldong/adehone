@@ -102,7 +102,11 @@ export const BOTS_GOOGLE_PHONE_SIGN_IN_RUNTIME_CAPABILITY = 'bots.google-phone-s
 // steering its running turn. An older host only takes them typed.
 export const BOTS_OFFER_ANSWER_RUNTIME_CAPABILITY = 'bots.offer-answer.v1' as const
 
+// Host accepts the `PLN` and `ELC` mascots; an older one refuses a bots.create or bots.update naming either.
+export const BOTS_MASCOTS_RUNTIME_CAPABILITY = 'bots.mascots.v2' as const
+
 export const BOT_RUNTIME_CAPABILITIES = [
+  BOTS_MASCOTS_RUNTIME_CAPABILITY,
   BOTS_GROUPS_RUNTIME_CAPABILITY,
   BOTS_GROUP_ATTACHMENTS_RUNTIME_CAPABILITY,
   BOTS_MOBILE_RUNTIME_CAPABILITY,

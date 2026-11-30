@@ -3,7 +3,10 @@
 import { encodeBase64Bytes } from '@/lib/base64-bytes'
 import { BOT_AVATAR_SIZE, type BotMascotId } from '../../../../shared/bot-avatar'
 import { DEFAULT_BOT_AVATAR_COLOR } from '../../../../shared/bots/bot-avatar-color'
-import type { BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
+import {
+  botMascotTakesOutfit,
+  type BotAvatarOutfit
+} from '../../../../shared/bots/bot-avatar-outfit'
 import { readBotMascotSvg } from './bot-mascot-look'
 import { getBotOutfitSheetUrl, readBotOutfitArt } from './bot-outfit-art'
 
@@ -25,8 +28,9 @@ async function loadImage(src: string): Promise<HTMLImageElement> {
 export async function drawBotSlackIcon(
   id: BotMascotId,
   color: string | null,
-  outfit: BotAvatarOutfit | null
+  stored: BotAvatarOutfit | null
 ): Promise<string | null> {
+  const outfit = botMascotTakesOutfit(id) ? stored : null
   const art = outfit ? await readBotOutfitArt(outfit) : null
   if (art === undefined) {
     return null

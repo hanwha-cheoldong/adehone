@@ -7,7 +7,11 @@ import {
   DEFAULT_BOT_AVATAR_COLOR,
   isDarkBotAvatarColor
 } from '../../../../shared/bots/bot-avatar-color'
-import { BOT_AVATAR_OUTFITS, type BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
+import {
+  BOT_AVATAR_OUTFITS,
+  botMascotTakesOutfit,
+  type BotAvatarOutfit
+} from '../../../../shared/bots/bot-avatar-outfit'
 import { BOT_MASCOT_URLS } from './bot-mascots'
 import {
   getBotOutfitSheetUrl,
@@ -208,7 +212,7 @@ function wornLayer(
   largeArt: BotOutfitLargeArt | null | undefined,
   size: BotPictureSize
 ): BotOutfitLayer | undefined {
-  const layer = outfit && layers ? layers.layers[id] : undefined
+  const layer = outfit && layers && botMascotTakesOutfit(id) ? layers.layers[id] : undefined
   return size === 'large' && !largeArt?.layers[id] ? undefined : layer
 }
 
@@ -272,7 +276,7 @@ export function useBotMascotLayers(
   outfit: BotAvatarOutfit | null | undefined = null,
   size: BotPictureSize = 'small'
 ): BotMascotLook | null {
-  const worn = id ? (outfit ?? null) : null
+  const worn = id && botMascotTakesOutfit(id) ? (outfit ?? null) : null
   const layers = useBotOutfitLayers(worn)
   const largeArt = useBotOutfitLargeArt(worn, size === 'large')
   const tile = tileColor(color)

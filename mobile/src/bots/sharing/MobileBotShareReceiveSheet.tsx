@@ -49,6 +49,7 @@ export function MobileBotShareReceiveSheet(props: {
   visible: boolean
   /** The route to the chosen computer, where the review is read and the bot is made. */
   client: RpcClient | null
+  takesNewMascots: boolean
   /** The bots on that computer: a link one was made from offers it first, and names stay free. */
   bots: readonly ListedBot[]
   agent: BotAgent
@@ -256,6 +257,7 @@ export function MobileBotShareReceiveSheet(props: {
           permissionsOpen={permissionsOpen}
           setPermissionsOpen={setPermissionsOpen}
           client={client}
+          takesNewMascots={props.takesNewMascots}
           bots={props.bots}
           agent={props.agent}
           pickerRows={props.pickerRows}
@@ -291,6 +293,7 @@ function ReviewSteps(props: {
   permissionsOpen: boolean
   setPermissionsOpen: (open: boolean) => void
   client: RpcClient | null
+  takesNewMascots: boolean
   bots: readonly ListedBot[]
   agent: BotAgent
   pickerRows: readonly ReactElement[]
@@ -321,6 +324,7 @@ function ReviewSteps(props: {
         permissionsOpen={props.permissionsOpen}
         setPermissionsOpen={props.setPermissionsOpen}
         client={props.client}
+        takesNewMascots={props.takesNewMascots}
         bots={props.bots}
         agent={props.agent}
         pickerRows={props.pickerRows}

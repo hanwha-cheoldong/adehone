@@ -7,7 +7,7 @@ import { ImageUp } from 'lucide-react-native'
 import {
   mascotAvatar,
   parseBotAvatar,
-  PICKABLE_BOT_MASCOT_IDS,
+  pickableBotMascotIds,
   type BotMascotId
 } from '../../../src/shared/bot-avatar'
 import {
@@ -55,6 +55,8 @@ export function MobileBotIdentityPage(props: {
   takesColor: boolean
   /** The host keeps what a mascot wears; an older one refuses it, so the outfits hide. */
   takesOutfit: boolean
+  /** The host takes the newer mascots; an older one refuses them, so they hide. */
+  takesNewMascots: boolean
   disabled: boolean
   banner: ReactNode
   onCancel: () => void
@@ -100,6 +102,7 @@ export function MobileBotIdentityPage(props: {
     ...(tint ? { color: tint } : {}),
     ...(worn ? { outfit: worn } : {})
   })
+  const mascotIds = pickableBotMascotIds(props.takesNewMascots)
   const preview: MobileBotAvatarSource = mascot
     ? look(mascot, outfit)
     : photo
@@ -270,12 +273,12 @@ export function MobileBotIdentityPage(props: {
                     size={tile}
                   />
                 ))
-              : PICKABLE_BOT_MASCOT_IDS.map((id, index) => (
+              : mascotIds.map((id, index) => (
                   <Tile
                     key={id}
                     label={t('bots.picture.mascotN', 'Mascot {{n}} of {{total}}', {
                       n: index + 1,
-                      total: PICKABLE_BOT_MASCOT_IDS.length
+                      total: mascotIds.length
                     })}
                     checked={id === mascot}
                     disabled={locked}

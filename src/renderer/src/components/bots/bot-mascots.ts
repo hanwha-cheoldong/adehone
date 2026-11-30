@@ -24,6 +24,8 @@ import T1 from '../../../../shared/bot-mascots/T1.svg?url'
 import AND from '../../../../shared/bot-mascots/AND.svg?url'
 import APL from '../../../../shared/bot-mascots/APL.svg?url'
 import MWB from '../../../../shared/bot-mascots/MWB.svg?url'
+import PLN from '../../../../shared/bot-mascots/PLN.svg?url'
+import ELC from '../../../../shared/bot-mascots/ELC.svg?url'
 
 export const BOT_MASCOT_URLS: Record<BotMascotId, string> = {
   A1,
@@ -48,5 +50,7 @@ export const BOT_MASCOT_URLS: Record<BotMascotId, string> = {
   T1,
   AND,
   APL,
-  MWB
+  MWB,
+  PLN,
+  ELC
 }

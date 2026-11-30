@@ -12,7 +12,7 @@ import { SettingsNote, SettingsSection } from '../settings/settings-screen-frame
 import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
-import { isBotMascotId, mascotAvatar, randomMascotAvatar } from '../../../src/shared/bot-avatar'
+import { mascotAvatar } from '../../../src/shared/bot-avatar'
 import {
   BOT_PURPOSE_MAX_LENGTH,
   proposalCreateParams,
@@ -27,8 +27,8 @@ import { useBotImportSources } from './bot-import-host-reads'
 import { botImportNudge } from '../../../src/shared/bots/bot-import'
 import { BOT_NAME_MAX_LENGTH, type BotAgent } from '../../../src/shared/bot-types'
 import { botCreate } from './bot-sheet-operations'
+import { useNewBotAvatar } from './use-new-bot-avatar'
 import type { ListedBot, PhoneBot } from './host-bots-operations'
-import { mobileBotAvatarSource } from './host-bot-row-facts'
 import type { NewBotComputer } from './new-bot-computers'
 import { groupFieldStylesSheet } from '../components/composer-input/composer-input-styles'
 import {
@@ -36,7 +36,6 @@ import {
   NewBotAgentRow,
   NewBotAgentSheet,
   NewBotComputerSheet,
-  NewBotPicture,
   NewBotImportUpdateNotice,
   NewBotPurposeUpdateNotice,
   isOlderHostPurposeRefusal,
@@ -100,11 +99,6 @@ function NewBotForm(props: NewBotSheetProps) {
   const [purpose, setPurpose] = useState('')
   const [computerId, setComputerId] = useState(props.computerId)
   const [picked, setPicked] = useState<BotAgent | undefined>(seed?.agent)
-  const [avatar, setAvatar] = useState(() =>
-    seed?.proposal.mascot && isBotMascotId(seed.proposal.mascot)
-      ? mascotAvatar(seed.proposal.mascot)
-      : randomMascotAvatar(null)
-  )
   const [creating, setCreating] = useState(false)
   const [error, setError] = useState<string | null>(null)
   // The computer refused a longer purpose because its Orca is older: the update notice, not an error.
@@ -132,6 +126,7 @@ function NewBotForm(props: NewBotSheetProps) {
   }
   const computer = listed ?? (computerId === lastChosen?.id ? lastChosen : undefined)
   const client = listed && listed.refusal === undefined ? props.clientFor(listed.id) : null
+  const picture = useNewBotAvatar(name, seed?.proposal.mascot, computer?.takesNewMascots === true)
   const answer = useNewBotAgentChoices(client)
   const choices = answer?.agents ?? null
   const importRead = useBotImportSources(seed ? null : client)
@@ -167,7 +162,12 @@ function NewBotForm(props: NewBotSheetProps) {
         await botCreate.request(
           client,
           imported
-            ? { name: imported.name, agent, avatar, importFrom: imported.importFrom }
+            ? {
+                name: imported.name,
+                agent,
+                avatar: picture.avatar,
+                importFrom: imported.importFrom
+              }
             : {
                 // A workspace with no note or branch words seeds no purpose: a plain bot, as on the desktop.
                 ...(made.purpose.trim()
@@ -179,7 +179,7 @@ function NewBotForm(props: NewBotSheetProps) {
                       ...(seed?.fromOffer ? { fromOffer: seed.fromOffer } : {})
                     })
                   : { name: trimmed, agent }),
-                avatar,
+                avatar: picture.avatar,
                 ...(seed?.takingOver ? { takingOver: true as const } : {})
               }
         )
@@ -187,7 +187,7 @@ function NewBotForm(props: NewBotSheetProps) {
       setName('')
       setPurpose('')
       setProposal(null)
-      setAvatar(randomMascotAvatar(null))
+      picture.reset()
       props.onCreated(bot, computer)
     } catch (error) {
       triggerError()
@@ -207,12 +207,6 @@ function NewBotForm(props: NewBotSheetProps) {
     setError(null)
     setImporting(false)
   }
-  const pictureView = (
-    <NewBotPicture
-      avatar={mobileBotAvatarSource({ name, avatar })}
-      onShuffle={() => setAvatar(randomMascotAvatar(avatar))}
-    />
-  )
   const pickerRows = [
     ...(choosesComputer
       ? [
@@ -257,7 +251,7 @@ function NewBotForm(props: NewBotSheetProps) {
           setProposal({ value: pick.proposal, origin: pick.origin })
           setName(pick.proposal.name)
           if (pick.proposal.mascot) {
-            setAvatar(mascotAvatar(pick.proposal.mascot))
+            picture.setAvatar(mascotAvatar(pick.proposal.mascot))
           }
         }}
       />
@@ -284,7 +278,7 @@ function NewBotForm(props: NewBotSheetProps) {
         updateNotice={<NewBotImportUpdateNotice computer={computer} />}
         client={client}
         read={importRead}
-        picture={pictureView}
+        picture={picture.view}
         pickerRows={pickerRows}
         pickerNote={pickerNote}
         ready={agentsReady}
@@ -305,6 +299,7 @@ function NewBotForm(props: NewBotSheetProps) {
         <MobileBotShareReceiveSheet
           visible={props.visible && receiving && picking === null}
           client={client}
+          takesNewMascots={picture.takesNewMascots}
           bots={computer ? props.botsOn(computer.id) : []}
           agent={agent}
           pickerRows={pickerRows}
@@ -344,7 +339,7 @@ function NewBotForm(props: NewBotSheetProps) {
             busy: creating
           }}
         />
-        <View style={styles.picture}>{pictureView}</View>
+        <View style={styles.picture}>{picture.view}</View>
         <ListGroup>
           <TextField
             key="name"

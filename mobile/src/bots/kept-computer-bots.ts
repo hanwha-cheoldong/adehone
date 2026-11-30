@@ -45,7 +45,8 @@ const keptAnswerSchema = z.object({
       view: z.unknown().transform(normalizeBotSidebarView),
       enabled: z.boolean(),
       takesCreate: z.boolean(),
-      takesTemplates: z.boolean()
+      takesTemplates: z.boolean(),
+      takesNewMascots: z.boolean().optional()
     }),
     z.object({ kind: z.literal('no-capability') })
   ])
@@ -71,7 +72,8 @@ function serializeComputer(kept: KeptComputerBots): string {
                 view: entry.answer.view,
                 enabled: entry.answer.enabled,
                 takesCreate: entry.answer.takesCreate,
-                takesTemplates: entry.answer.takesTemplates
+                takesTemplates: entry.answer.takesTemplates,
+                takesNewMascots: entry.answer.takesNewMascots
               }
             }
           ]

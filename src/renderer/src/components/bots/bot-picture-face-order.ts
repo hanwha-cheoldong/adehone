@@ -17,9 +17,10 @@ export type GenerateSlot = { before: 'custom'; after: number } | { before: 'masc
 /** `customAfter`: where the custom picture sits (-1: before mascot 1), or null when none shows. */
 export function pictureFaceOrder(
   customAfter: number | null,
-  generate: GenerateSlot | null
+  generate: GenerateSlot | null,
+  offered: readonly BotMascotId[] = PICKABLE_BOT_MASCOT_IDS
 ): PictureFaceKey[] {
-  const mascots: PictureFaceKey[] = [...PICKABLE_BOT_MASCOT_IDS]
+  const mascots: PictureFaceKey[] = [...offered]
   const faces =
     customAfter === null
       ? mascots
