@@ -21588,22 +21588,6 @@
         "noGitLabWorkTitle": "Nenhum trabalho do GitLab",
         "noGitLabWorkDescription": "Nenhum trabalho do GitLab corresponde a este filtro."
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Estrela dada — obrigado!",
-            "githubOpened": "GitHub aberto",
-            "opening": "Abrindo…",
-            "starring": "Dando estrela…",
-            "openGithub": "Abrir GitHub",
-            "starOnGithub": "Dar estrela no GitHub",
-            "onboardingCompleted": "Integração concluída!",
-            "body": "Se você está gostando do Adehone até agora, uma estrela no GitHub ajuda outros desenvolvedores a descobri-lo.",
-            "dismiss": "Descartar",
-            "later": "Mais tarde"
-          }
-        }
-      },
       "worktree": {
         "creation": {
           "WorktreeCreationPanel": {
@@ -22376,6 +22360,10 @@
         "userMessage": "Corrija o teste de upload instável",
         "agentMessage": "Encontrei. O temporizador de nova tentativa não foi simulado.",
         "cliReady": "{{agent}} CLI pronto."
+      },
+      "completionNotice": {
+        "title": "Integração concluída!",
+        "close": "Fechar"
       }
     },
     "jiraUserPicker": {

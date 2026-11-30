@@ -20472,22 +20472,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "Double-tap {{value0}}"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Starred — thank you!",
-            "githubOpened": "GitHub opened",
-            "opening": "Opening…",
-            "starring": "Starring…",
-            "openGithub": "Open GitHub",
-            "starOnGithub": "Star on GitHub",
-            "onboardingCompleted": "Onboarding completed!",
-            "body": "If you’re enjoying Adehone so far, a GitHub star helps other developers discover it.",
-            "dismiss": "Dismiss",
-            "later": "Later"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Copy"
@@ -21420,6 +21404,10 @@
           "description": "Plans Android, iOS, and mobile web products and slices the work for development bots."
         },
         "minimumOne": "Keep at least one mobile development bot selected."
+      },
+      "completionNotice": {
+        "title": "Onboarding completed!",
+        "close": "Close"
       }
     },
     "jiraIssueAssigneeField": {

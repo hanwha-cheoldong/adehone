@@ -20953,22 +20953,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "Дважды нажмите {{value0}}"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Звезда добавлена — спасибо!",
-            "githubOpened": "GitHub открыт",
-            "opening": "Открытие…",
-            "starring": "Добавление звезды…",
-            "openGithub": "Открыть GitHub",
-            "starOnGithub": "Поставить звезду на GitHub",
-            "onboardingCompleted": "Начальная настройка завершена!",
-            "body": "Если вам нравится Adehone, звезда на GitHub поможет другим разработчикам узнать о ней.",
-            "dismiss": "Скрыть",
-            "later": "Позже"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Копировать"
@@ -21904,6 +21888,10 @@
         "userMessage": "Исправь нестабильный тест загрузки",
         "agentMessage": "Нашёл. Таймер повторной попытки не был замокан.",
         "cliReady": "CLI {{agent}} готов."
+      },
+      "completionNotice": {
+        "title": "Начальная настройка завершена!",
+        "close": "Закрыть"
       }
     },
     "jiraIssueAssigneeField": {

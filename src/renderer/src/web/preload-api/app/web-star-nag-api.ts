@@ -5,7 +5,6 @@ export function createWebStarNagApi(): Partial<PreloadApi> {
   return {
     starNag: {
       onShow: () => noopUnsubscribe,
-      onHide: () => noopUnsubscribe,
       dismiss: () => Promise.resolve(),
       later: () => Promise.resolve(),
       complete: () => Promise.resolve(),
@@ -14,8 +13,7 @@ export function createWebStarNagApi(): Partial<PreloadApi> {
       starOrca: () => Promise.resolve(false),
       forceShow: () => Promise.resolve(),
       agentValueMoment: () => Promise.resolve({ status: 'skipped' }),
-      showAgentValueMoment: () => Promise.resolve(),
-      onboardingCompleted: () => Promise.resolve()
+      showAgentValueMoment: () => Promise.resolve()
     }
   }
 }

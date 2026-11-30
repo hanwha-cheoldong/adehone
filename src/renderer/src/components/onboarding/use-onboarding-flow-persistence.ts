@@ -36,6 +36,21 @@ function notifyProgressSaveFailure(): void {
   )
 }
 
+function notifyOnboardingCompleted(): void {
+  toast.success(
+    translate('components.onboarding.completionNotice.title', 'Onboarding completed!'),
+    {
+      id: 'onboarding-completed',
+      duration: Infinity,
+      closeButton: false,
+      cancel: {
+        label: translate('components.onboarding.completionNotice.close', 'Close'),
+        onClick: () => {}
+      }
+    }
+  )
+}
+
 function selectedAgentOrBlank(agent: TuiAgent | null): TuiAgent | 'blank' {
   return agent ?? 'blank'
 }
@@ -136,10 +151,8 @@ export function useCloseWith({ onOnboardingChange, startTimeRef, setError }: Clo
         })
       }
       if (outcome === 'completed') {
-        // Wait until the next commit can unmount onboarding before notifying star nag.
-        window.setTimeout(() => {
-          void window.api.starNag.onboardingCompleted()
-        }, 0)
+        // Why deferred: shown at once, toasts from the follow-up agent launch cover it.
+        window.setTimeout(notifyOnboardingCompleted, 0)
       } else if (outcome === 'dismissed') {
         trackOnboardingDismissed(lastStepReached, dismissedExtras)
       }

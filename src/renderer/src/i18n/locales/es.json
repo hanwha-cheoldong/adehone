@@ -19879,22 +19879,6 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "Doble toque en {{value0}}"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Star enviada — ¡gracias!",
-            "githubOpened": "GitHub abierto",
-            "opening": "Abriendo…",
-            "starring": "Enviando star…",
-            "openGithub": "Abrir GitHub",
-            "starOnGithub": "Dar star en GitHub",
-            "onboardingCompleted": "¡Onboarding completado!",
-            "body": "Si Adehone te está gustando, una star en GitHub ayuda a que otros desarrolladores lo descubran.",
-            "dismiss": "Descartar",
-            "later": "Más tarde"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Copiar"
@@ -23881,6 +23865,10 @@
         "userMessage": "Arregla la prueba de subida inestable",
         "agentMessage": "Lo encontré. El temporizador de reintentos no estaba simulado.",
         "cliReady": "CLI de {{agent}} lista."
+      },
+      "completionNotice": {
+        "title": "¡Onboarding completado!",
+        "close": "Cerrar"
       }
     },
     "jiraUserPicker": {
