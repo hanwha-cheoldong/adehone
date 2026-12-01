@@ -75,7 +75,23 @@ jobs:
           echo "branch=bump/${branch_token}-${VERSION}" >>"$GITHUB_OUTPUT"
           echo "title=${token} ${VERSION}" >>"$GITHUB_OUTPUT"
 
+      # The cask pins both DMG hashes, so a release without the Intel DMG leaves it untouched.
+      - name: Check for the Intel DMG
+        id: intel
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          assets="$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')"
+          if grep -qx 'adehone-macos-x64.dmg' <<<"$assets"; then
+            echo "present=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "::notice::$TAG ships no Intel DMG (arm64 only); skipping the cask bump."
+          fi
+
       - name: Download DMGs and compute sha256
+        if: steps.intel.outputs.present == 'true'
         id: hash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -94,6 +110,7 @@ jobs:
           echo "intel=$intel" >>"$GITHUB_OUTPUT"
 
       - name: Render updated cask file
+        if: steps.intel.outputs.present == 'true'
         env:
           VERSION: ${{ steps.tag.outputs.version }}
           ARM_SHA: ${{ steps.hash.outputs.arm }}
@@ -118,6 +135,7 @@ jobs:
 
       # Use org-installed buf0-bot’s short-lived App token for cross-repo pushes; GITHUB_TOKEN is repo-scoped.
       - name: Generate buf0-bot token
+        if: steps.intel.outputs.present == 'true'
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
@@ -127,6 +145,7 @@ jobs:
           repositories: homebrew-orca
 
       - name: Checkout tap
+        if: steps.intel.outputs.present == 'true'
         uses: actions/checkout@v6
         with:
           repository: hanwha-cheoldong/homebrew-adehone
@@ -134,6 +153,7 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Copy cask into tap and open PR
+        if: steps.intel.outputs.present == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           VERSION: ${{ steps.tag.outputs.version }}

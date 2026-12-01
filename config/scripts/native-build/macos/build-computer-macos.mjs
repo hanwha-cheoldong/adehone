@@ -18,14 +18,14 @@ const entitlementsPath = path.join(
 const bundleId = process.env.ORCA_COMPUTER_MACOS_BUNDLE_ID ?? 'com.hanwha.adehone.computer-use'
 const displayName = 'Adehone Computer Use'
 const signingIdentity = resolveSigningIdentity()
-const universalTriples = ['arm64-apple-macosx', 'x86_64-apple-macosx']
+const targetTriple = 'arm64-apple-macosx'
 
 if (process.platform !== 'darwin') {
   process.exit(0)
 }
 
 assertPackageMatchesDeploymentTarget()
-buildUniversalBinary()
+buildReleaseBinary()
 chmodSync(binaryPath, 0o755)
 createHelperApp()
 
@@ -42,26 +42,30 @@ function assertPackageMatchesDeploymentTarget() {
   }
 }
 
-function buildUniversalBinary() {
-  const builtBinaries = universalTriples.map((triple) => {
-    // SwiftPM 6.4+ swiftbuild default skips the .build/<triple>/release layout lipo reads (#21145)
-    run('swift', [
-      'build',
-      '-c',
-      'release',
-      '--package-path',
-      packagePath,
-      '--triple',
-      triple,
-      '--build-system',
-      'native'
-    ])
-    return path.join(packagePath, '.build', triple, 'release', 'orca-computer-use-macos')
-  })
-  // Replace SwiftPM's .build/release symlink with a real directory so CI caches archive the universal outputs.
+function buildReleaseBinary() {
+  // SwiftPM 6.4+ swiftbuild default skips the .build/<triple>/release layout we copy from (#21145)
+  run('swift', [
+    'build',
+    '-c',
+    'release',
+    '--package-path',
+    packagePath,
+    '--triple',
+    targetTriple,
+    '--build-system',
+    'native'
+  ])
+  const builtBinary = path.join(
+    packagePath,
+    '.build',
+    targetTriple,
+    'release',
+    'orca-computer-use-macos'
+  )
+  // Replace SwiftPM's .build/release symlink with a real directory so CI caches archive the output.
   rmSync(path.dirname(binaryPath), { recursive: true, force: true })
   mkdirSync(path.dirname(binaryPath), { recursive: true })
-  run('lipo', ['-create', ...builtBinaries, '-output', binaryPath])
+  copyFileSync(builtBinary, binaryPath)
   run('strip', ['-x', binaryPath])
 }
 

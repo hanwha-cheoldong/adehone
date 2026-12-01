@@ -4,7 +4,7 @@ import { basename, join, resolve } from 'node:path'
 import { assertMacTerminalHostUuid } from '../../macos/terminal-host-bundle/macos-terminal-host-bundle.cjs'
 import { assertMacExecutableUuid } from './macos-executable-uuid.cjs'
 
-const ARCHITECTURES = [1, 3] // electron-builder: x64, arm64.
+const ARCHITECTURES = [3] // electron-builder: arm64.
 
 export async function buildWithOverlappingNotarization({
   config,
@@ -33,7 +33,7 @@ export async function buildWithOverlappingNotarization({
     resolvePrepared = resolve
     rejectPrepared = reject
   })
-  // The first target can be waiting while the second architecture is still signing.
+  // A target can be waiting while signing has not finished.
   prepared.catch(() => {})
   const waitForNotarization = async () => {
     await prepared
@@ -92,7 +92,7 @@ export async function buildWithOverlappingNotarization({
       }
     })
     if (tasks.size !== ARCHITECTURES.length) {
-      throw new Error('Both macOS architectures must be signed before artifacts can succeed')
+      throw new Error('Every macOS architecture must be signed before artifacts can succeed')
     }
     await waitForNotarization()
     return artifacts
@@ -146,15 +146,7 @@ export async function main(args = process.argv.slice(2)) {
       )
       assertMacTerminalHostUuid(appPath, config.appId)
     },
-    targets: new Map([
-      [
-        Platform.MAC,
-        new Map([
-          [Arch.x64, ['dmg', 'zip']],
-          [Arch.arm64, ['dmg', 'zip']]
-        ])
-      ]
-    ]),
+    targets: new Map([[Platform.MAC, new Map([[Arch.arm64, ['dmg', 'zip']]])]]),
     publish,
     credentials
   })
