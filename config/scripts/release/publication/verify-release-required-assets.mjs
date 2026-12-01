@@ -22,12 +22,8 @@ export function getRequiredReleaseAssetNames(tag) {
     'adehone-windows-setup.exe.blockmap',
     'adehone-windows-setup-arm64.exe',
     'adehone-windows-setup-arm64.exe.blockmap',
-    `Adehone-${version}-mac.zip`,
-    `Adehone-${version}-mac.zip.blockmap`,
     `Adehone-${version}-arm64-mac.zip`,
     `Adehone-${version}-arm64-mac.zip.blockmap`,
-    'adehone-macos-x64.dmg',
-    'adehone-macos-x64.dmg.blockmap',
     'adehone-macos-arm64.dmg',
     'adehone-macos-arm64.dmg.blockmap'
   ]

@@ -1,9 +1,9 @@
 export const SKILL = `---
-name: adehone-electron-architecture
+name: electron-architecture
 description: Electron process structure, preload, and IPC contracts in Adehone. Use when adding or changing anything that crosses main, preload, renderer, utility processes, or a remote host.
 ---
 
-# Adehone Electron Architecture and IPC
+# Electron Architecture and IPC
 
 Repository paths are relative to the Adehone workspace. Read its \`AGENTS.md\` first; follow the structure the code already has, and extend it. Do not introduce a parallel layout or IPC style from this guide.
 

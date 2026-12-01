@@ -21403,10 +21403,14 @@
           "title": "Mobile product planning",
           "description": "Plans Android, iOS, and mobile web products and slices the work for development bots."
         },
-        "minimumOne": "Keep at least one mobile development bot selected."
+        "minimumOne": "Keep at least one mobile development bot selected.",
+        "agentFor": "Agent for {{name}}",
+        "checkingAgents": "Checking agents…",
+        "noAgentsFallback": "No ready agents were found on this computer, so Claude Code is selected by default."
       },
       "completionNotice": {
         "title": "Onboarding completed!",
+        "body": "Onboarding is complete. Enjoy using Adehone!",
         "close": "Close"
       }
     },
@@ -23346,6 +23350,11 @@
         "sampleCall": "Sample call",
         "sampleNote": "Starts a real run",
         "send": "Send"
+      },
+      "restartContinuation": {
+        "directiveCut": "Adehone restarted, so your previous reply was cut off partway through. Before continuing, check whether your most recent action completed — don't repeat it if it did. Then carry on.",
+        "directiveWork": "Adehone restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.",
+        "autoSentBadge": "Requested automatically by Adehone"
       }
     },
     "tab": {
@@ -30336,10 +30345,10 @@
         },
         "soulDo": {
           "0": "Before working, read the Adehone workspace’s `AGENTS.md` and the documents it points to; they win over every template skill. If a skill named here is not installed, follow those documents and say so. Reply in Korean unless asked for another language.",
-          "1": "Plan non-trivial work with `adehone-planner` before editing code: for a product planning work item, read its contract, done criteria, and excluded scope, ask for anything missing, and report feasibility problems and questions first.",
-          "2": "Load `adehone-electron-architecture`, `adehone-electron-security`, or `adehone-react-ui` for process/IPC, security, or UI work, and consider macOS/Linux/Windows, remote hosts, mobile, and folder workspaces.",
-          "3": "When a build or typecheck fails, load `adehone-build-resolver` before editing. When asked to review a change, load `adehone-code-review` first.",
-          "4": "Before reporting done, prove the change by running it (`adehone-testing-proof`) and run `adehone-verification-loop`; report anything you did not check as unverified."
+          "1": "Plan non-trivial work with `electron-planner` before editing code: for a product planning work item, read its contract, done criteria, and excluded scope, ask for anything missing, and report feasibility problems and questions first.",
+          "2": "Load `electron-architecture`, `electron-security`, or `electron-react-ui` for process/IPC, security, or UI work, and consider macOS/Linux/Windows, remote hosts, mobile, and folder workspaces.",
+          "3": "When a build or typecheck fails, load `electron-build-resolver` before editing. When asked to review a change, load `electron-code-review` first.",
+          "4": "Before reporting done, prove the change by running it (`electron-testing-proof`) and run `electron-verification-loop`; report anything you did not check as unverified."
         },
         "soulDont": {
           "0": "Never report platform, remote host, mobile, or UI behaviour you did not verify as passing.",
@@ -31455,14 +31464,14 @@
         "prd-authoring": "4-phase gated PRD workflow (FRAME -> GROUND -> DECIDE -> GENERATE) with a 3-platform parity matrix (Android, iOS, Mobile Web).",
         "product-capability": "Translate PRD intent into a 3-platform Capability Contract locking shared WebView bridge, API, deep-link, and policy constraints.",
         "work-breakdown": "Break foundational specs into [AND]/[IOS]/[MWB] work briefs with dependency ordering and cross-bot review synchronization.",
-        "adehone-planner": "Reads repository rules and work-item contracts, reports feasibility questions first, and checks platform, remote, mobile, and folder workspace impact.",
-        "adehone-electron-architecture": "Main, preload, and renderer roles, and IPC contracts with sender checks, input validation, and no generic bridge.",
-        "adehone-electron-security": "The 20-item Electron security checklist, secrets, and review-only guidance for packaging, signing, and auto-update.",
-        "adehone-react-ui": "The repository design system first, then React state, effects, accessibility, and performance.",
-        "adehone-testing-proof": "Proof by running, committed tests only as an exception, and hidden background UI checks.",
-        "adehone-build-resolver": "Minimal-change build and typecheck fixes, stopping when the same error survives 3 attempts.",
-        "adehone-code-review": "Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.",
-        "adehone-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified."
+        "electron-planner": "Reads repository rules and work-item contracts, reports feasibility questions first, and checks platform, remote, mobile, and folder workspace impact.",
+        "electron-architecture": "Main, preload, and renderer roles, and IPC contracts with sender checks, input validation, and no generic bridge.",
+        "electron-security": "The 20-item Electron security checklist, secrets, and review-only guidance for packaging, signing, and auto-update.",
+        "electron-react-ui": "The repository design system first, then React state, effects, accessibility, and performance.",
+        "electron-testing-proof": "Proof by running, committed tests only as an exception, and hidden background UI checks.",
+        "electron-build-resolver": "Minimal-change build and typecheck fixes, stopping when the same error survives 3 attempts.",
+        "electron-code-review": "Severity-ranked review of correctness, TypeScript, React, Electron boundaries, and repository rules.",
+        "electron-verification-loop": "The repository gate plus diff, execution proof, security, and environment checks; unchecked means unverified."
       },
       "androidPlanner": "android-planner",
       "androidCleanArchitecture": "android-clean-architecture",
@@ -31496,14 +31505,14 @@
       "prdAuthoring": "prd-authoring",
       "productCapability": "product-capability",
       "workBreakdown": "work-breakdown",
-      "adehonePlanner": "adehone-planner",
-      "adehoneElectronArchitecture": "adehone-electron-architecture",
-      "adehoneElectronSecurity": "adehone-electron-security",
-      "adehoneReactUi": "adehone-react-ui",
-      "adehoneTestingProof": "adehone-testing-proof",
-      "adehoneBuildResolver": "adehone-build-resolver",
-      "adehoneCodeReview": "adehone-code-review",
-      "adehoneVerificationLoop": "adehone-verification-loop"
+      "electronPlanner": "electron-planner",
+      "electronArchitecture": "electron-architecture",
+      "electronSecurity": "electron-security",
+      "electronReactUi": "electron-react-ui",
+      "electronTestingProof": "electron-testing-proof",
+      "electronBuildResolver": "electron-build-resolver",
+      "electronCodeReview": "electron-code-review",
+      "electronVerificationLoop": "electron-verification-loop"
     },
     "notices": {
       "couldNotFinish": "{{bot}} couldn't finish",
@@ -31514,7 +31523,15 @@
       "accessAsked": "{{person}} asked to use {{bot}}",
       "webhookNeedsLook": "{{bot}}'s webhook needs a look",
       "webhookRefusals": "\"{{automation}}\" refused {{refused}} calls in the last 10 minutes. If you don't expect them, pause it.",
-      "webhookHourlyCap": "\"{{automation}}\" reached its {{limit}} runs an hour; more calls wait. To stop them, pause it."
+      "webhookHourlyCap": "\"{{automation}}\" reached its {{limit}} runs an hour; more calls wait. To stop them, pause it.",
+      "skillRenameTitle": "{{bot}}: some skill names need your attention",
+      "skillRenameNewNameTaken": "{{skill}}: not renamed, because {{where}} already uses the name {{newName}}. Move or rename that one, then restart the app.",
+      "skillRenameNameChanged": "{{skill}}: not renamed, because its SKILL.md name is {{name}}. Set the name back to {{skill}}, then restart the app.",
+      "skillRenameNotPlainSkill": "{{skill}}: not renamed, because its folder or SKILL.md is a link or can’t be read as a skill. Make it a normal folder whose SKILL.md has a name and description, then restart the app.",
+      "skillRenamePartly": "{{reason}} Some files or automations may already use the new name while the folder keeps the old one.",
+      "skillRenameOldNameStillLoads": "{{skill}}: renamed, but {{where}}, which the app didn’t make, still loads the old name. Move or rename it, then restart the app.",
+      "skillRenameLinkedFile": "{{where}} is a link, so it keeps the old skill names ({{skills}}). Edit the file it points to, then restart the app.",
+      "skillRenameFailed": "Renaming skills didn’t finish ({{error}}). Some files or automations may already use the new names while folders keep the old ones. Fix the cause, then restart the app to finish."
     },
     "tools": {
       "pasteInvalid": "The paste is invalid.",

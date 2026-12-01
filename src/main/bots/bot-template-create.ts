@@ -4,6 +4,7 @@
 import type { Bot } from '../../shared/bot-types'
 import { BOT_OWN_SKILLS_FOLDER } from '../../shared/bots/bot-package'
 import { botTemplate, type BotTemplate } from '../../shared/bots/bot-templates'
+import { currentTemplateSkillName } from '../../shared/bots/electron-dev-skill-renames'
 import type { BotCreateParams } from '../../shared/rpc-contract/bots-params'
 import type { BotController, BotOrigin } from './bot-controller'
 import {
@@ -11,7 +12,7 @@ import {
   type BotPackageApply,
   type BotPackageApplyDeps
 } from './bot-package-apply'
-import { ADEHONE_DEV_AUTOMATIONS_DOC, ADEHONE_DEV_MEMORY_SEED } from './bot-template-adehone-files'
+import { ADEHONE_DEV_AUTOMATIONS_DOC, ADEHONE_DEV_MEMORY_SEED } from './bot-template-electron-files'
 import { ANDROID_DEV_AUTOMATIONS_DOC, ANDROID_DEV_MEMORY_SEED } from './bot-template-android-files'
 import { IOS_DEV_AUTOMATIONS_DOC, IOS_DEV_MEMORY_SEED } from './bot-template-ios-files'
 import {
@@ -59,7 +60,7 @@ export function templatePackage(
   template: BotTemplate,
   keptSkills: readonly string[]
 ): BotPackageApply {
-  const kept = new Set(keptSkills)
+  const kept = new Set(keptSkills.map(currentTemplateSkillName))
   const extraFiles = TEMPLATE_EXTRA_FILES[template.id] ?? []
   return {
     files: [

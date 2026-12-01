@@ -2,7 +2,7 @@
 import {
   ADEHONE_DEV_DO_RULES,
   ADEHONE_DEV_DONT_RULES
-} from '../../../../../shared/bots/adehone-dev-soul-rules'
+} from '../../../../../shared/bots/electron-dev-soul-rules'
 import { botTemplateText } from '../../../../../shared/bots/bot-template-text'
 
 type Translate = (key: string, fallback: string, values?: Record<string, unknown>) => string

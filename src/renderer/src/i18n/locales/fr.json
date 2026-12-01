@@ -23049,6 +23049,11 @@
           "session": "Session"
         },
         "stillFailing": "Échoue toujours après la reconnexion."
+      },
+      "restartContinuation": {
+        "directiveCut": "Adehone a redémarré, votre réponse précédente a donc été interrompue en cours de route. Avant de continuer, vérifiez si votre action la plus récente s'est terminée — ne la répétez pas si c'est le cas. Puis poursuivez.",
+        "directiveWork": "Adehone a redémarré. Reprenez la tâche utilisateur initiale inachevée avec les engagements et autorisations existants. Vérifiez ce qui est terminé ou encore en cours avant de répéter des actions. Récupérez le travail interrompu nécessaire, ne reposez que les questions nécessaires restées sans réponse et continuez jusqu'à achèvement ou blocage réel.",
+        "autoSentBadge": "Demandé automatiquement par Adehone"
       }
     },
     "tab": {
@@ -23617,6 +23622,7 @@
       },
       "completionNotice": {
         "title": "Prise en main terminée !",
+        "body": "L'intégration est terminée. Profitez bien d'Adehone !",
         "close": "Fermer"
       }
     },

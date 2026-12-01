@@ -15,6 +15,7 @@ import {
   botTemplate,
   isLegacyBotTemplateId
 } from './bot-templates'
+import { skillNamesForAnyHost } from './electron-dev-skill-renames'
 import { HANDED_WORKSPACES_MAX, HandedWorkspaceSchema } from './bot-made-for-workspaces'
 
 const line = (max: number) => z.string().trim().min(1).max(max)
@@ -130,7 +131,12 @@ export function proposalCreateParams(
     ...(proposal.worktrees?.length ? { handOff: proposal.worktrees } : {}),
     seed,
     ...(template && target.templatePackages
-      ? { fromTemplate: { id: template.id, skills: [...(target.skills ?? template.skills)] } }
+      ? {
+          fromTemplate: {
+            id: template.id,
+            skills: skillNamesForAnyHost(target.skills ?? template.skills)
+          }
+        }
       : {}),
     ...(template && target.templateNameShown
       ? { templateNameShown: target.templateNameShown }

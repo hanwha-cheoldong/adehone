@@ -21269,6 +21269,7 @@
       },
       "completionNotice": {
         "title": "Kurulum tamamlandı!",
+        "body": "Kurulum tamamlandı. Şimdi Adehone'u keyifle kullanmaya başlayın!",
         "close": "Kapat"
       }
     },
@@ -23207,6 +23208,11 @@
       "explicitChatWslRunAsHost": "{{distro}} dağıtımını ana bilgisayar olarak çalıştır",
       "signIn": {
         "title": "Sohbete başlamak için {{agent}} oturumunuzu açın"
+      },
+      "restartContinuation": {
+        "directiveCut": "Adehone yeniden başlatıldığı için önceki yanıtınız yarıda kesildi. Devam etmeden önce en son işleminizin tamamlanıp tamamlanmadığını kontrol edin — tamamlandıysa tekrarlamayın. Ardından devam edin.",
+        "directiveWork": "Adehone yeniden başlatıldı. Mevcut taahhütler ve yetkilendirmelerle yarım kalan özgün kullanıcı görevine devam edin. İşlemleri tekrarlamadan önce neyin tamamlandığını veya hâlâ çalıştığını kontrol edin. Gereken kesintiye uğramış işleri kurtarın, yalnızca yanıtlanmamış gerekli soruları tekrar sorun ve tamamlanana veya gerçekten engellenene kadar devam edin.",
+        "autoSentBadge": "Adehone tarafından otomatik olarak istendi"
       }
     },
     "tab": {

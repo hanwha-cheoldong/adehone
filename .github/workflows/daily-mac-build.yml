@@ -31,10 +31,38 @@ jobs:
   resolve-develop:
     if: github.repository == 'hanwha-cheoldong/adehone'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 20
     outputs:
       head_sha: ${{ steps.resolve.outputs.head_sha }}
     steps:
+      - name: Wait for weekly merge and version bump workflows
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 15 * 60))
+          workflows=("weekly-merge-to-develop.yml" "adehone-version-bump-on-merge.yml")
+          while (( SECONDS < deadline )); do
+            active=0
+            for wf in "${workflows[@]}"; do
+              for status in in_progress queued; do
+                count="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${wf}/runs?status=${status}&per_page=1" --jq '.total_count // 0' 2>/dev/null || echo 0)"
+                if [[ "$count" -gt 0 ]]; then
+                  active=1
+                  echo "Waiting for ${wf} (${status}) to finish before resolving develop..."
+                fi
+              done
+            done
+            if [[ "$active" -eq 0 ]]; then
+              break
+            fi
+            sleep 30
+          done
+
       - name: Resolve develop
         id: resolve
         shell: bash
@@ -67,7 +95,7 @@ jobs:
       version: ${{ steps.daily.outputs.version }}
       head_sha: ${{ steps.freshness.outputs.head_sha }}
       published: ${{ steps.publish_live.outcome == 'success' && 'true' || 'false' }}
-    # Hosted macos-15 cannot boot the packaged x64 terminal host that afterPack verifies.
+    # macos-15 is arm64, so afterPack can boot the packaged terminal host.
     runs-on: macos-15
     # Allow 150min for install 3×10 + publish 2×45 + ~25 setup/build/verify, so outer timeout cannot strand cleanup mid-retry.
     timeout-minutes: 150
@@ -172,7 +200,7 @@ jobs:
         shell: bash
         run: if [ -f config/scripts/electron-installation/prune-electron-download-cache.mjs ]; then node config/scripts/electron-installation/prune-electron-download-cache.mjs; fi
 
-      # Install x64 and arm64 optional natives for both packaged macOS targets.
+      # Install the arm64 optional natives the macOS package targets.
       - name: Install dependencies
         if: steps.freshness.outputs.should_build == 'true'
         uses: nick-fields/retry@v4
@@ -180,7 +208,7 @@ jobs:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: pnpm install --frozen-lockfile --cpu=current,x64,arm64
+          command: pnpm install --frozen-lockfile --cpu=current,arm64
 
       # Build required out/mobile-web using mobile’s React Native/Expo install.
       - uses: ./.github/actions/install-mobile-dependencies
@@ -306,7 +334,7 @@ jobs:
           timeout_minutes: 45
           max_attempts: 2
           retry_wait_seconds: 30
-          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-arm64 darwin-x64 && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && if { [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ] || [ -f config/scripts/build-mac-notarization-overlap.mjs ]; }; then ORCA_MAC_DAILY=1 node "$(if [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ]; then printf %s config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs; else printf %s config/scripts/build-mac-notarization-overlap.mjs; fi)" --publish always; else ORCA_MAC_DAILY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish always; fi
+          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$(if [ -f config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs ]; then printf %s config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs; else printf %s config/scripts/pinned-node-downloads.mjs; fi)" darwin-arm64 && node "$(if [ -f config/scripts/native-build/node-addons/ensure-native-runtime.mjs ]; then printf %s config/scripts/native-build/node-addons/ensure-native-runtime.mjs; else printf %s config/scripts/ensure-native-runtime.mjs; fi)" --runtime=electron && if { [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ] || [ -f config/scripts/build-mac-notarization-overlap.mjs ]; }; then ORCA_MAC_DAILY=1 node "$(if [ -f config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs ]; then printf %s config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs; else printf %s config/scripts/build-mac-notarization-overlap.mjs; fi)" --publish always; else ORCA_MAC_DAILY=1 pnpm exec electron-builder --config config/electron-builder.config.cjs --mac --publish always; fi
         env:
           # Give the publisher App write access to its configured adehone-daily target.
           GH_TOKEN: ${{ steps.app_token_publish.outputs.token }}

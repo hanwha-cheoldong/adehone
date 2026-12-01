@@ -1,9 +1,9 @@
 export const SKILL = `---
-name: adehone-testing-proof
+name: electron-testing-proof
 description: How to prove an Adehone change works by running it, when a committed test is justified, and how to check the UI without showing windows. Use for any bug fix or feature before saying it works.
 ---
 
-# Adehone Testing and Proof
+# Electron Testing and Proof
 
 Repository paths are relative to the Adehone workspace. Read "Tests are the exception" and "Electron UI Validation" in \`AGENTS.md\`; they win over this skill.
 

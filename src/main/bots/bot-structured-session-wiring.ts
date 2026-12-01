@@ -71,6 +71,8 @@ export function botStructuredSessionWiring(deps: {
   clientName?: (installationId: string) => string | null
   /** Moves saved values an older Orca left behind out of reach; a launch waits for it. */
   scrubToolSecrets?: (bot: Bot) => Promise<void>
+  /** This start's skill rename; a launch waits for it so it never links or reads a half-moved home. */
+  skillRenameSettled?: () => Promise<void>
 }): Required<
   Pick<
     StructuredAgentSessionRuntimeDeps,
@@ -184,6 +186,7 @@ export function botStructuredSessionWiring(deps: {
     prepareSessionLaunch: async (record) => {
       const bot = botOfRecord(record)
       if (bot) {
+        await deps.skillRenameSettled?.()
         await deps.scrubToolSecrets?.(bot)
         await linkBotOwnSkills(botHomeFolder(bot)).catch((error: unknown) => {
           console.warn("[bots] the bot's own skills could not be linked", bot.id, error)

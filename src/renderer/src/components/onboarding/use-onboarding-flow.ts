@@ -26,7 +26,7 @@ import {
 } from './onboarding-flow-state'
 import { useOnboardingFlowActions } from './use-onboarding-flow-actions'
 import { useOnboardingFlowTelemetry } from './use-onboarding-flow-telemetry'
-import { MOBILE_BOT_KINDS, type MobileBotKind } from '../../../../shared/bots/mobile-bot-setup'
+import { useOnboardingStarterBots } from './use-onboarding-starter-bots'
 
 export function useOnboardingFlow(
   onboarding: OnboardingState,
@@ -68,7 +68,6 @@ export function useOnboardingFlow(
       ? settings.defaultTuiAgent
       : null
   )
-  const [starterBotKinds, setStarterBotKinds] = useState<readonly MobileBotKind[]>(MOBILE_BOT_KINDS)
   const { yoloPermissions, yoloPermissionsChosen, setYoloPermissionsInteractive } =
     useOnboardingYoloPermissions(settings)
   const [theme, setTheme] = useState<GlobalSettings['theme']>(settings?.theme ?? 'dark')
@@ -252,6 +251,15 @@ export function useOnboardingFlow(
     setError
   })
 
+  const {
+    starterBotKinds,
+    setStarterBotKinds,
+    starterBotMenu,
+    starterBotAgents,
+    setStarterBotAgent,
+    resolveDefaultStarterBotAgents
+  } = useOnboardingStarterBots({ skipStarterBots, selectedAgent, selectedAgentRef })
+
   const isFinalStep = getNextStepIndex(stepIndex) === stepIndex
   const { next, setUpLater, dismissOnboarding, back, jumpToStep } = useOnboardingFlowActions({
     isFinalStep,
@@ -272,6 +280,9 @@ export function useOnboardingFlow(
     setStepIndex,
     selectedAgent,
     starterBotKinds,
+    starterBotAgents,
+    resolveDefaultStarterBotAgents,
+    starterBotsLoading: starterBotMenu.model.state === 'loading',
     agentSurface,
     themeLookBaseline,
     setTheme,
@@ -295,6 +306,9 @@ export function useOnboardingFlow(
     setSelectedAgent: setSelectedAgentInteractive,
     starterBotKinds,
     setStarterBotKinds,
+    starterBotMenu,
+    starterBotAgents,
+    setStarterBotAgent,
     yoloPermissions,
     setYoloPermissions: setYoloPermissionsInteractive,
     theme,

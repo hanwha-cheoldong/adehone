@@ -196,6 +196,10 @@ it('sends a drawn icon only for the look the bot has now, and the mascot id only
   expect(sent[2]).toMatchObject({ v: 1, kind: 'upload', png: party.toString('base64') })
 
   // Quit after a look's save, before its drawing: the restarted host still leaves the last drawing.
+  // The record saves in the background; a real quit waits for it, so the restart must too.
+  await vi.waitFor(async () =>
+    expect(await readBotSlackIconShown(localBotHomeFilesystem, folder, bot.id)).not.toBeNull()
+  )
   sync = start()
   const restarted = reads
   bot = { ...bot, avatarOutfit: 'reviewer' }

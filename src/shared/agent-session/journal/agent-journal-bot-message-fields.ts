@@ -31,8 +31,15 @@ export type AgentJournalBotMessageFields = {
    *  notice row. `card-answer` is an owner's click on a setup card: the card's receipt is its only
    *  visible part. `took-over` is Orca's turn handing the bot a workspace, drawn from `tookOver`.
    *  `automation-run` is a bot automation's run, drawn from `automationRun` as the automation's row.
+   *  `restart-continuation` is Adehone's own prompt asking an agent to continue after a restart.
    *  Host-written, like `from`. */
-  origin?: 'connector' | 'bot-created' | 'card-answer' | 'took-over' | 'automation-run'
+  origin?:
+    | 'connector'
+    | 'bot-created'
+    | 'card-answer'
+    | 'took-over'
+    | 'automation-run'
+    | 'restart-continuation'
   /** Beside `automation-run`: the run as delivered. Host-written, never sent to the agent. */
   automationRun?: AutomationRunMessage
   /** Beside `took-over`: the workspace and the owner's goal, for the chat's divider. Host-written. */

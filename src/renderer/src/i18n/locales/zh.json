@@ -22057,7 +22057,12 @@
       "htmlView": "HTML 视图",
       "htmlViewCode": "代码",
       "htmlViewPreview": "预览",
-      "htmlViewPreviewWaiting": "此代码块完成后即可预览"
+      "htmlViewPreviewWaiting": "此代码块完成后即可预览",
+      "restartContinuation": {
+        "directiveCut": "Adehone 已重启，因此你上一条回复在中途中断。继续之前，请检查最近一次操作是否已完成——如果已完成请勿重复执行，然后继续进行。",
+        "directiveWork": "Adehone 已重启。请在现有承诺和授权范围内继续完成原本未结束的用户任务。在重复操作前，先检查哪些已完成或仍在运行。恢复所需的中断工作，仅重新询问必要的未回答问题，并持续推进直至完成或确实受阻。",
+        "autoSentBadge": "由 Adehone 自动发送的请求"
+      }
     },
     "tab": {
       "bar": {
@@ -22598,6 +22603,7 @@
       },
       "completionNotice": {
         "title": "入门流程已完成！",
+        "body": "引导设置已完成。现在就尽情使用 Adehone 吧！",
         "close": "关闭"
       }
     },

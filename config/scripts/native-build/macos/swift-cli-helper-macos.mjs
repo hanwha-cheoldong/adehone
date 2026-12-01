@@ -5,7 +5,7 @@ import path from 'node:path'
 
 const repoRoot = path.resolve(import.meta.dirname, '../../../..')
 
-/** Builds a single-file Swift CLI helper from native/<nativeDir>/main.swift (universal unless --single-arch). */
+/** Builds a single-file Swift CLI helper from native/<nativeDir>/main.swift (arm64 unless --single-arch picks the host). */
 export function buildSwiftCliHelper({ nativeDir, executable, argv, minimumMacOSVersion = '11.0' }) {
   if (process.platform !== 'darwin') {
     return
@@ -14,26 +14,21 @@ export function buildSwiftCliHelper({ nativeDir, executable, argv, minimumMacOSV
   const outputPath =
     readArg(argv, '--output') ??
     path.join(repoRoot, 'native', nativeDir, '.build', 'release', executable)
-  const triples = argv.includes('--single-arch')
-    ? [process.arch === 'arm64' ? 'arm64-apple-macosx' : 'x86_64-apple-macosx']
-    : ['arm64-apple-macosx', 'x86_64-apple-macosx']
+  // Distributed apps are arm64 only; --single-arch keeps from-source dev runs on the host.
+  const triple =
+    argv.includes('--single-arch') && process.arch !== 'arm64'
+      ? 'x86_64-apple-macosx'
+      : 'arm64-apple-macosx'
   const workDir = mkdtempSync(path.join(tmpdir(), `${executable}-`))
   try {
-    const builtBinaries = triples.map((triple) => {
-      const output = path.join(workDir, `${executable}-${triple}`)
-      execFileSync(
-        'swiftc',
-        ['-O', sourcePath, '-target', `${triple}${minimumMacOSVersion}`, '-o', output],
-        { stdio: 'inherit' }
-      )
-      return output
-    })
+    const built = path.join(workDir, `${executable}-${triple}`)
+    execFileSync(
+      'swiftc',
+      ['-O', sourcePath, '-target', `${triple}${minimumMacOSVersion}`, '-o', built],
+      { stdio: 'inherit' }
+    )
     mkdirSync(path.dirname(outputPath), { recursive: true })
-    if (builtBinaries.length === 1) {
-      execFileSync('cp', [builtBinaries[0], outputPath])
-    } else {
-      execFileSync('lipo', ['-create', ...builtBinaries, '-output', outputPath])
-    }
+    execFileSync('cp', [built, outputPath])
     chmodSync(outputPath, 0o755)
   } finally {
     rmSync(workDir, { recursive: true, force: true })

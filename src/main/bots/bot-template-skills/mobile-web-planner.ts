@@ -75,4 +75,31 @@ Break large changes into independently deliverable, mergeable phases:
 - Unverified WebView JS bridge contracts or missing standalone-browser fallback
 - Missing mobile viewport/touch/safe-area or network-loss edge cases
 - Unapproved major framework/bundler upgrades or CSP/CORS/cookie relaxations
+
+## Collaboration Protocol (Review, Implementation & Deduplication)
+
+### A. Duplicate Work Item Guard
+Before starting work on an \`[MWB-xx]\` brief, check \`MEMORY.md\` and active items/work:
+- If the same **Work Item ID** and **Contract Version** is already in progress or completed, **do not start duplicate work**. Reply via \`orca orchestration reply\` with the existing status (in progress / completed / PR link).
+- Only re-evaluate or resume if the contract version increased or the planning bot explicitly requested re-review.
+
+### B. Pre-Implementation Review (\`--type question\`)
+When receiving a review request (\`question\`):
+- **Do NOT edit any code, create branches, or open PRs.**
+- Check target repository accessibility, SSOT Capability Contract completeness, DoD clarity, and codebase feasibility.
+- Reply via \`orca orchestration reply --id <msg>\` using this exact format:
+  - **Work Item ID**: \`[MWB-xx]\`
+  - **Contract Version**: \`v<n>\`
+  - **Verdict**: \`PASS\` (가능) or \`BLOCKED\` (막힘)
+  - **Reason & Questions**: (if \`BLOCKED\`, state what is missing/contradictory and specific questions)
+  - **Affected Platforms**: \`Mobile Web\` (plus \`Android\` / \`iOS\` if shared contract is impacted)
+
+### C. Implementation & Completion Report (\`--type handoff\`)
+Proceed with coding only on an implementation \`handoff\`. After completing implementation and \`mobile-web-verification-loop\`, reply via \`orca orchestration reply --id <msg>\` using this exact format (reporting completion does **not** grant merge or deployment authority):
+  - **Work Item ID**: \`[MWB-xx]\`
+  - **Contract Version**: \`v<n>\`
+  - **Outcome**: \`SUCCEEDED\` or \`FAILED\`
+  - **Acceptance Criteria Results**: per-criterion PASS/FAIL with verification evidence
+  - **Checks Not Run**: list any skipped checks and why (or \`None\`)
+  - **PR Link**: URL if opened (or \`None\`)
 `

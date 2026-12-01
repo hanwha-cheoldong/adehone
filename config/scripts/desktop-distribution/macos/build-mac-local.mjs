@@ -68,7 +68,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
   const identity = getLocalBuildIdentity()
   console.log(`[build:mac] local update version ${identity.version}`)
   const extraArgs = process.argv.slice(2)
-  const archArgs = 0 < extraArgs.length ? extraArgs : ['dmg', 'zip', `--${process.arch}`]
+  const archArgs = 0 < extraArgs.length ? extraArgs : ['dmg', 'zip', '--arm64']
   execFileSync(
     'win32' === process.platform ? 'pnpm.cmd' : 'pnpm',
     [
