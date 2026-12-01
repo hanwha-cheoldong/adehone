@@ -197,7 +197,7 @@ const ACCOUNT_METHOD_DEFINITIONS = [
     params: AddClaudeFromConfigDirParams,
     handler: async () => {
       throw new Error(
-        'Update the Orca CLI to add accounts. Importing Claude logins is no longer supported.'
+        'Update the Adehone CLI to add accounts. Importing Claude logins is no longer supported.'
       )
     }
   }),

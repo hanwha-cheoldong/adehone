@@ -96,8 +96,8 @@ export class WebRuntimeConnectionTransport {
   close(options: { notifySubscriptions?: boolean } = {}): void {
     this.intentionallyClosed = true
     this.clearTimers()
-    this.requestRegistry.rejectAll('Remote Orca runtime connection closed.')
-    this.connectionWaiters.rejectAll(new Error('Remote Orca runtime connection closed.'))
+    this.requestRegistry.rejectAll('Remote Adehone runtime connection closed.')
+    this.connectionWaiters.rejectAll(new Error('Remote Adehone runtime connection closed.'))
     this.subscriptionRegistry.close(options.notifySubscriptions ?? true)
     closeWebRuntimeSocket(this, this.lifecycle.crewAttempt === true, (error) => {
       this.setupFailure ??= runtimeEnvironmentSetupFailure(error, 'subscription')

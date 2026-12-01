@@ -201,8 +201,7 @@ export class AcpAgentConnection extends AcpSessionRuntime {
       super.close(new AcpSignInPromptError('The agent asked to sign in in a browser'))
     }
     // A malformed protocol-stream link closes the connection without reporting signed-out status.
-    unreadable = () =>
-      super.close(new AcpConnectionClosedError('The agent printed a sign-in link Orca cannot read'))
+    unreadable = () => super.close(new AcpConnectionClosedError('Sign-in link Adehone cannot read'))
     child.stderr.on('error', (error) => super.close(error))
     managed.onExit((exit) => {
       const expected = lifecycle.closing

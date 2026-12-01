@@ -66,7 +66,7 @@ export class RuntimeSourceFence {
     if (response.ok === false) {
       throw new RuntimeClientError(
         'runtime_source_unverifiable',
-        `Could not confirm that the running Orca is the one that launched this terminal: ${response.error.message}`
+        `Could not confirm that the running Adehone is the one that launched this terminal: ${response.error.message}`
       )
     }
     const sourceId = response.result.hostDescriptor?.installationId

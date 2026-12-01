@@ -86,7 +86,7 @@ export async function sendPeerMail(args: {
           {
             code: 'files_not_sent',
             recipient: to,
-            message: `${server.name}'s Orca needs an update to receive files, so the message went without them.`
+            message: `${server.name}'s Adehone needs an update to receive files, so the message went without them.`
           }
         ]
       : []

@@ -103,7 +103,7 @@ export const AGENT_SESSION_FAILURE_COPY = {
   botToolsNeedStatusHooks:
     "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
   botToolsGatewayOutdated:
-    "{{agent}}'s gateway is still running an older copy of Orca's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
+    "{{agent}}'s gateway is still running an older copy of Adehone's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
   launchPreparationFailed:
     "Orca couldn't prepare {{agent}} to start on the computer running this chat.",
   conversationOpenElsewhere:
@@ -164,7 +164,7 @@ export const AGENT_SESSION_FAILURE_COPY = {
   writeFailed: "Orca couldn't hand this message to the agent, so it was not sent.",
   cancelled: 'This message was withdrawn before the agent started it.',
   chatClosed: 'The chat closed before this message was sent.',
-  hostRestarted: 'Orca restarted before this message was sent.',
+  hostRestarted: 'Adehone restarted before this message was sent.',
   notDelivered: 'This message was not delivered.',
   notDeliveredSendAgain: 'This message was not delivered. Send it again to continue.',
   commandRefused: "This command didn't run.",
@@ -191,7 +191,7 @@ export const AGENT_SESSION_FAILURE_COPY = {
   answerUnconfirmed: 'Your answer was recorded but the agent did not confirm it.',
   hostFault: "Orca ran into a problem, so this didn't go through.",
   hostFaultTryAgain: "Orca ran into a problem, so this didn't go through. Try again.",
-  hostStopped: '{{agent}} never finished starting, so Orca stopped it.',
+  hostStopped: '{{agent}} never finished starting, so Adehone stopped it.',
   providerRateLimited: '{{agent}} is rate-limited and retrying.',
   providerRetrying: '{{agent}} hit a temporary problem and is retrying.',
   providerRetryingQuoted: '{{agent}} is retrying: {{detail}}.',

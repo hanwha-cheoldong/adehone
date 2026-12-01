@@ -373,7 +373,7 @@ describe('Droid managed hooks', () => {
     expect(status).toMatchObject({
       state: 'error',
       configPath: hooksPath,
-      detail: `${hooksPath} kept changing while Orca updated it`
+      detail: `${hooksPath} kept changing while Adehone updated it`
     })
     expect(readJson(hooksPath)).toEqual({
       Stop: [{ hooks: [{ type: 'command', command: `user-rev-${revision}` }] }]

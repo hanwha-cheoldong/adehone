@@ -78,7 +78,7 @@ export function openRemoteRuntimePassthroughSocket(
         end(
           new RemoteRuntimeClientError(
             'remote_runtime_unavailable',
-            'Remote Orca runtime stopped responding; the connection was reset.'
+            'Remote Adehone runtime stopped responding; the connection was reset.'
           )
         ),
       options

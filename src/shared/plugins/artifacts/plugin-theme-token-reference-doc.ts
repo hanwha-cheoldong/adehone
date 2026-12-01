@@ -190,7 +190,7 @@ export function renderPluginThemeTokenReference(): string {
     '',
     '## Frame CSS variables',
     '',
-    "Panel and custom editor frames get these stable variables, set from Orca's active theme and fonts and updated in place when they change. Other tokens are not exposed to frames.",
+    "Panel and custom editor frames get these stable variables, set from Adehone's active theme and fonts and updated in place when they change. Other tokens are not exposed to frames.",
     '',
     '| Variable | Orca token |',
     '| --- | --- |',

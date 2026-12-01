@@ -93,7 +93,7 @@ async function commandServer({ flags, client, cwd }: HandlerContext): Promise<Co
   if (workspaceId === undefined) {
     throw new RuntimeClientError(
       'mcp_server_off',
-      'This folder is in more than one workspace, so Orca can’t tell whether the server is on here.'
+      'This folder is in more than one workspace, so Adehone can’t tell whether the server is on here.'
     )
   }
   const botToken = readInjectedBotToken()

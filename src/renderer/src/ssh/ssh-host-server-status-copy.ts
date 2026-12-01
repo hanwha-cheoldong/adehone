@@ -281,7 +281,7 @@ function unservedLine(
               {
                 count: status.terminals,
                 defaultValue_one:
-                  '{{count}} terminal started by an older version of Orca is still running on this host, and it doesn’t stop on its own. Close it in that version of Orca or end it on the host, then reconnect.'
+                  '{{count}} terminal started by an older version of Adehone is still running on this host, and it doesn’t stop on its own. Close it in that version of Adehone or end it on the host, then reconnect.'
               }
             )
           : t(
