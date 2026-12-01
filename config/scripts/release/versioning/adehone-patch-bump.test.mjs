@@ -113,4 +113,44 @@ describe('adehone patch bump', () => {
       displayChanged: false
     })
   })
+
+  it('uses explicit baseSha over mergeSha^1 for multi-commit rebase-and-merge PRs', () => {
+    const { dir, baseSha } = createTempGitRepo('0.1.5')
+
+    writeFileSync(
+      path.join(dir, 'package.json'),
+      `${JSON.stringify({ name: 'adehone', version: '1.4.214', adehoneVersion: '0.2.0' }, null, 2)}\n`,
+      'utf8'
+    )
+    writeFileSync(
+      path.join(dir, 'src/shared/app-display-version.ts'),
+      "export const ADEHONE_VERSION = '0.2.0'\n",
+      'utf8'
+    )
+    execFileSync('git', ['add', '.'], { cwd: dir })
+    execFileSync('git', ['commit', '-m', 'chore: bump minor to 0.2.0'], { cwd: dir })
+
+    writeFileSync(path.join(dir, 'README.md'), 'follow-up commit\n', 'utf8')
+    execFileSync('git', ['add', 'README.md'], { cwd: dir })
+    execFileSync('git', ['commit', '-m', 'docs: follow-up'], { cwd: dir })
+    const rebasedHeadSha = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: dir,
+      encoding: 'utf8'
+    }).trim()
+
+    // mergeSha^1 has 0.2.0, so without baseSha it would look like no minor change and bump to 0.2.1.
+    // With baseSha (pre-merge develop at 0.1.5), it detects the manual minor bump and keeps 0.2.0.
+    const result = runPatchBump({
+      repoRoot: dir,
+      prNumber: '130',
+      baseSha,
+      mergeSha: rebasedHeadSha
+    })
+    expect(result).toMatchObject({
+      version: '0.2.0',
+      previousVersion: '0.2.0',
+      bumped: false,
+      reason: 'manual-major-minor-bump'
+    })
+  })
 })

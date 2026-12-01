@@ -107,10 +107,10 @@ export function hasBumpMarkerInHistory(repoRoot, prNumber, mergeSha = '') {
     return false
   }
   const marker = formatBumpMarker(prNumber)
-  const args = ['log', '-n', '50', '--fixed-strings', `--grep=${marker}`, '--format=%H']
-  if (typeof mergeSha === 'string' && mergeSha.length > 0) {
-    args.splice(1, 0, `${mergeSha}..HEAD`)
-  }
+  const hasRange = typeof mergeSha === 'string' && mergeSha.length > 0
+  const args = hasRange
+    ? ['log', `${mergeSha}..HEAD`, '--fixed-strings', `--grep=${marker}`, '--format=%H']
+    : ['log', '-n', '50', '--fixed-strings', `--grep=${marker}`, '--format=%H']
   const output = execFileSync('git', args, {
     cwd: repoRoot,
     encoding: 'utf8'

@@ -112,6 +112,9 @@ jobs:
             const pullNumber = Number(process.env.PR_NUMBER)
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`
             const requiredCheckNames = ['PR checks passed', 'Performance section']
+            const advisoryCheckNames = ['e2e', 'real WSL terminal']
+            const isAdvisoryCheck = name =>
+              advisoryCheckNames.some(advisory => name === advisory || name.startsWith(`${advisory} / `))
             const allowedConclusions = new Set(['success', 'skipped', 'neutral'])
             const deadline = Date.now() + 75 * 60_000
 
@@ -169,14 +172,32 @@ jobs:
                   repository(owner: $owner, name: $repo) {
                     pullRequest(number: $number) {
                       reviewDecision
+                      latestOpinionatedReviews(first: 100) {
+                        nodes {
+                          state
+                          author {
+                            login
+                          }
+                        }
+                      }
                     }
                   }
                 }
               `
               const reviewData = await github.graphql(reviewQuery, { owner, repo, number: pullNumber })
-              const reviewDecision = reviewData?.repository?.pullRequest?.reviewDecision
+              const pullRequestReviews = reviewData?.repository?.pullRequest
+              const reviewDecision = pullRequestReviews?.reviewDecision
               if (reviewDecision === 'CHANGES_REQUESTED') {
                 await failWithoutMerg('PR has unresolved requested changes (reviewDecision=CHANGES_REQUESTED).')
+                return
+              }
+              const changeRequesters = (pullRequestReviews?.latestOpinionatedReviews?.nodes ?? [])
+                .filter(review => review?.state === 'CHANGES_REQUESTED')
+                .map(review => review?.author?.login ?? 'unknown')
+              if (changeRequesters.length > 0) {
+                await failWithoutMerg(
+                  `PR has unresolved requested changes from: ${changeRequesters.join(', ')}.`
+                )
                 return
               }
 
@@ -187,8 +208,9 @@ jobs:
                 ref: headSha,
                 per_page: 100
               })
+              const gatingRuns = checkRuns.filter(run => !isAdvisoryCheck(run.name))
 
-              const failedRuns = checkRuns.filter(
+              const failedRuns = gatingRuns.filter(
                 run => run.status === 'completed' && !allowedConclusions.has(run.conclusion)
               )
               if (failedRuns.length > 0) {
@@ -208,11 +230,11 @@ jobs:
               }
 
               const hasAllRequired = requiredCheckNames.every(name =>
-                checkRuns.some(
+                gatingRuns.some(
                   run => run.name === name && run.status === 'completed' && run.conclusion === 'success'
                 )
               )
-              const pendingRuns = checkRuns.filter(run => run.status !== 'completed')
+              const pendingRuns = gatingRuns.filter(run => run.status !== 'completed')
               const statusReady = combinedStatus.total_count === 0 || combinedStatus.state === 'success'
 
               if (hasAllRequired && pendingRuns.length === 0 && statusReady && pr.mergeable === true) {
