@@ -9,6 +9,7 @@ type OnboardingFooterProps = {
   onBack: () => void
   showPrimary: boolean
   primaryBusy: boolean
+  primaryDisabled?: boolean
   primaryLabel: string
   shortcutModifierLabel: string
   onPrimary: () => void
@@ -22,6 +23,7 @@ export function OnboardingFooter({
   onBack,
   showPrimary,
   primaryBusy,
+  primaryDisabled = false,
   primaryLabel,
   shortcutModifierLabel,
   onPrimary
@@ -55,7 +57,7 @@ export function OnboardingFooter({
           <button
             className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
             aria-busy={primaryBusy}
-            disabled={Boolean(busyLabel)}
+            disabled={Boolean(busyLabel) || primaryDisabled}
             onClick={onPrimary}
           >
             {primaryBusy ? <Loader2 className="size-4 animate-spin" /> : null}

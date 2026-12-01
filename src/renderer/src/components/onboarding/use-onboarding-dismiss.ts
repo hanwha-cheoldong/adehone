@@ -1,10 +1,9 @@
 import { useCallback, type Dispatch, type MutableRefObject, type SetStateAction } from 'react'
 import { translate } from '@/i18n/i18n'
-import { ensureOnboardingStarterBots } from './onboarding-starter-bots'
+import { ensureOnboardingStarterBots, type StarterBotAgents } from './onboarding-starter-bots'
 import type { CloseWith } from './use-onboarding-flow-actions'
 import type { StepNumber } from './use-onboarding-flow-types'
 import { MOBILE_BOT_KINDS } from '../../../../shared/bots/mobile-bot-setup'
-import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 
 export function useOnboardingDismiss({
   inFlightRef,
@@ -12,7 +11,7 @@ export function useOnboardingDismiss({
   setBusyLabel,
   setError,
   stepNumber,
-  selectedAgent,
+  resolveDefaultStarterBotAgents,
   consumeStepDurationMs,
   closeWith
 }: {
@@ -21,7 +20,7 @@ export function useOnboardingDismiss({
   setBusyLabel: Dispatch<SetStateAction<string | null>>
   setError: Dispatch<SetStateAction<string | null>>
   stepNumber: StepNumber
-  selectedAgent: TuiAgent | null
+  resolveDefaultStarterBotAgents: () => Promise<StarterBotAgents>
   consumeStepDurationMs: () => number
   closeWith: CloseWith
 }) {
@@ -34,7 +33,8 @@ export function useOnboardingDismiss({
       const durationMs = consumeStepDurationMs()
       setError(null)
       setBusyLabel(translate('components.onboarding.flow.actions.continue', 'Continue'))
-      return ensureOnboardingStarterBots(MOBILE_BOT_KINDS, selectedAgent, setError)
+      return resolveDefaultStarterBotAgents()
+        .then((agents) => ensureOnboardingStarterBots(MOBILE_BOT_KINDS, agents, setError))
         .then(() => closeWith('dismissed', stepNumber, undefined, { durationMs, advancedVia }))
         .finally(() => {
           setBusyLabel(null)
@@ -47,7 +47,7 @@ export function useOnboardingDismiss({
       closeWith,
       consumeStepDurationMs,
       stepNumber,
-      selectedAgent,
+      resolveDefaultStarterBotAgents,
       setBusyLabel,
       setError
     ]

@@ -54,6 +54,7 @@ export default function OnboardingFlow({
   const languageOffer = useOnboardingLanguageOffer(onboarding.lastCompletedStep)
   const [languagePickerOpen, setLanguagePickerOpen] = useState(false)
   const [skipConfirmOpen, setSkipConfirmOpen] = useState(false)
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null)
   const skipConfirmAdvancedViaRef = useRef<'button' | 'keyboard'>('button')
   const { next: flowNext, dismissOnboarding: flowDismissOnboarding } = flow
 
@@ -97,7 +98,13 @@ export default function OnboardingFlow({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape' || skipConfirmOpen || languagePickerOpen) {
+      if (
+        event.key !== 'Escape' ||
+        event.defaultPrevented ||
+        skipConfirmOpen ||
+        languagePickerOpen ||
+        document.querySelector('[data-radix-popper-content-wrapper]') !== null
+      ) {
         return
       }
       event.preventDefault()
@@ -110,6 +117,7 @@ export default function OnboardingFlow({
   return (
     <TooltipProvider skipDelayDuration={0}>
       <div
+        ref={setPortalContainer}
         className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/50 p-4 text-foreground"
         data-onboarding-overlay
         onPointerDown={(event) => {
@@ -260,6 +268,10 @@ export default function OnboardingFlow({
                 <OnboardingStarterBots
                   kinds={flow.starterBotKinds}
                   onKindsChange={flow.setStarterBotKinds}
+                  agents={flow.starterBotAgents}
+                  onAgentChange={flow.setStarterBotAgent}
+                  agentMenu={flow.starterBotMenu}
+                  portalContainer={portalContainer}
                 />
               )}
               {currentStep.id === 'integrations' && <IntegrationsStep />}
@@ -279,6 +291,9 @@ export default function OnboardingFlow({
               onBack={flow.back}
               showPrimary
               primaryBusy={shouldShowFooterBusy}
+              primaryDisabled={
+                currentStep.id === 'starter_bots' && flow.starterBotMenu.model.state === 'loading'
+              }
               primaryLabel={footerPrimaryLabel}
               shortcutModifierLabel={continueShortcutModifierLabel}
               onPrimary={() => void flow.next()}
