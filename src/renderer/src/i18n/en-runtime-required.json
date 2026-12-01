@@ -5426,6 +5426,10 @@
         "resolver": "Answered on {{device}}",
         "unavailable": "Selected answer unavailable"
       },
+      "restartContinuation": {
+        "directiveCut": "Adehone restarted, so your previous reply was cut off partway through. Before continuing, check whether your most recent action completed — don't repeat it if it did. Then carry on.",
+        "directiveWork": "Adehone restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked."
+      },
       "resumeInNewChat": {
         "hostUpdateRequired": "Update Adehone on this host to continue in Chat UI.",
         "terminalChanged": "The terminal running {{agent}} changed before it closed, so Adehone left it open. Try again.",

@@ -23350,6 +23350,11 @@
         "sampleCall": "Sample call",
         "sampleNote": "Starts a real run",
         "send": "Send"
+      },
+      "restartContinuation": {
+        "directiveCut": "Adehone restarted, so your previous reply was cut off partway through. Before continuing, check whether your most recent action completed — don't repeat it if it did. Then carry on.",
+        "directiveWork": "Adehone restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.",
+        "autoSentBadge": "Requested automatically by Adehone"
       }
     },
     "tab": {

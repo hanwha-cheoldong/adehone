@@ -22681,6 +22681,11 @@
           "session": "Sesión"
         },
         "stillFailing": "Sigue fallando tras reconectar."
+      },
+      "restartContinuation": {
+        "directiveCut": "Adehone se reinició, por lo que tu respuesta anterior se cortó a mitad de camino. Antes de continuar, comprueba si tu acción más reciente se completó —no la repitas si ya lo hizo—. Luego sigue adelante.",
+        "directiveWork": "Adehone se reinició. Retoma la tarea original sin terminar del usuario con los compromisos y autorizaciones existentes. Comprueba qué se completó o sigue en ejecución antes de repetir acciones. Recupera el trabajo interrumpido necesario, vuelve a hacer solo las preguntas necesarias sin respuesta y continúa hasta terminar o quedar realmente bloqueado.",
+        "autoSentBadge": "Solicitado automáticamente por Adehone"
       }
     },
     "tab": {

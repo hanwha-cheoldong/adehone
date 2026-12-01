@@ -23208,6 +23208,11 @@
           "session": "Sitzung"
         },
         "stillFailing": "Nach dem erneuten Verbinden weiterhin fehlerhaft."
+      },
+      "restartContinuation": {
+        "directiveCut": "Adehone wurde neu gestartet, daher wurde deine vorherige Antwort mittendrin abgebrochen. Prüfe vor dem Fortfahren, ob deine letzte Aktion abgeschlossen wurde — wiederhole sie nicht, falls ja. Fahre danach fort.",
+        "directiveWork": "Adehone wurde neu gestartet. Nimm die ursprüngliche unvollendete Benutzeraufgabe mit den bestehenden Zusagen und Berechtigungen wieder auf. Prüfe vor dem Wiederholen von Aktionen, was bereits abgeschlossen ist oder noch läuft. Stelle benötigte unterbrochene Arbeit wieder her, stelle nur notwendige unbeantwortete Fragen erneut und fahre fort, bis alles erledigt oder wirklich blockiert ist.",
+        "autoSentBadge": "Automatisch von Adehone angefordert"
       }
     },
     "tab": {
