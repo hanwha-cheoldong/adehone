@@ -1,4 +1,4 @@
-export const ADEHONE_VERSION = '0.1.0'
+export const ADEHONE_VERSION = '0.1.1'
 
 // Why: builds shipped before 3-part SemVer carry the 2-part `0.1` form.
 const ADEHONE_VERSION_FORMS = [ADEHONE_VERSION, '0.1']
