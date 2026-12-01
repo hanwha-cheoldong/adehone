@@ -20612,6 +20612,7 @@
       },
       "completionNotice": {
         "title": "온보딩 완료!",
+        "body": "온보딩이 완료되었습니다. 이제 Adehone을 멋지게 사용해 보세요!",
         "close": "닫기"
       }
     },
