@@ -31,16 +31,30 @@ export function readJournalDomainLifecycle(
 ): JournalSqlLifecycleReadResult {
   const prefix = [target.sessionId, target.epoch] as const
   if (operation.kind === 'latest-prompt') {
-    const row = db
+    let prompt = ''
+    for (const row of db
       .prepare(`SELECT payload_json FROM journal_items
       WHERE session_id=? AND epoch=? AND hidden=0 AND prompt=1
-      ORDER BY sequence DESC,ordinal DESC LIMIT 1`)
-      .get(...prefix)
+      ORDER BY sequence DESC,ordinal DESC`)
+      .iterate(...prefix)) {
+      if (
+        typeof row !== 'object' ||
+        row === null ||
+        !('payload_json' in row) ||
+        typeof row.payload_json !== 'string'
+      ) {
+        continue
+      }
+      const item = readJournalStoredItem(db, prefix, row.payload_json)
+      if (item.body.kind === 'message' && item.body.origin === 'restart-continuation') {
+        continue
+      }
+      prompt = latestStructuredAgentSessionPrompt([item])
+      break
+    }
     return {
       kind: 'latest-prompt',
-      prompt: row
-        ? latestStructuredAgentSessionPrompt([readJournalStoredItem(db, prefix, row.payload_json)])
-        : ''
+      prompt
     }
   }
   if (operation.kind === 'restart-progress') {
