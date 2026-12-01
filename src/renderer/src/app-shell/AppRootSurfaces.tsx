@@ -27,6 +27,8 @@ import { useAppStore } from '../store/index'
 import { shouldMountUpdateCardForStatus } from './root-surfaces/update-notification-visibility'
 import { useLazyModalMounts } from './root-surfaces/use-lazy-modal-mounts'
 import { AppNotificationCards } from './root-surfaces/AppNotificationCards'
+
+const STAR_NAG_VALUE_MOMENT_ENABLED = false
 import {
   usePreloadWorktreeJumpPalette,
   WorktreeJumpPalette
@@ -303,7 +305,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
         <NativeChatResumeToasts />
         <McpStaleTerminalsStartupOffer />
       </OverlayBoundary>
-      <StarNagAgentValueMomentObserver />
+      {STAR_NAG_VALUE_MOMENT_ENABLED ? <StarNagAgentValueMomentObserver /> : null}
       <LanguagePackDiscoveryHost
         onboardingKnown={onboardingGate.onboarding !== null}
         onboardingVisible={onboardingGate.shouldRender}
