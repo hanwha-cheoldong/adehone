@@ -51,5 +51,5 @@ jobs:
           native-runtime: electron
       - name: Authenticated helper owner-loss smoke
         run: pnpm bench:macos-computer-helper-owner-loss --expect reaped --trials 1
-      - name: Swift tests and signed universal helper verification
+      - name: Swift tests and signed helper verification
         run: pnpm verify:computer-native
