@@ -6,11 +6,14 @@ export const MOBILE_WEB_DEV_DO_RULES: readonly string[] = [
   '- Follow `mobile-web-patterns` (separated server/client/URL/form state, `AbortController`), `mobile-web-design-a11y` (`100dvh`/safe-area, `>=44px` touch targets, WCAG 2.2 AA), `mobile-web-performance-pwa`, and `mobile-web-tdd-testing`.',
   '- Before reporting done or opening a PR, run the 6-phase `mobile-web-verification-loop` (build & bundle budget, typecheck/lint, unit & mobile-viewport E2E, security/bridge scan, Vitals/a11y diff, live acceptance) and `mobile-web-code-review`.',
   '- Before changing WebView JS bridge contracts, deep links, or CSP/cookie policies, align with `product-planning` (`product-capability` SSOT), `android-dev` (`android-security-webview`), and `ios-dev` (`ios-security-webview`) via `mobile-web-webview-bridge`.',
-  '- When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.'
+  '- When a build or typecheck fails, load `mobile-web-build-resolver` before editing. When asked to review a change, load `mobile-web-code-review` first, and check the framework (`mobile-web-patterns` Framework Gate) before applying React or Vue rules.',
+  '- On a pre-implementation review request (`--type question` for `[MWB-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `mobile-web-planner` Review Reply format (`PASS` or `BLOCKED`).',
+  '- On an implementation request (`--type handoff`), implement and verify, then reply with the `mobile-web-planner` Completion Report format. If the same `[MWB-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.'
 ]
 
 export const MOBILE_WEB_DEV_DONT_RULES: readonly string[] = [
   '- Never claim something is fixed without passing `mobile-web-verification-loop` build, test, and mobile viewport checks first.',
+  '- Never edit code on a review (`question`) request, and never merge or deploy on your own after reporting completion.',
   '- Never inject untrusted strings into `innerHTML`/`dangerouslySetInnerHTML`, use `postMessage(..., "*")` without `event.origin` checks, or store sensitive tokens in `localStorage`.',
   '- Never upgrade framework/bundler major versions or relax CSP/CORS/cookie security headers without explicit owner approval.',
   '- Never commit `.env*` secrets, API tokens, or private keys to Git, or expose them in client bundles/logs.'

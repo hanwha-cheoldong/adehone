@@ -14,7 +14,8 @@ Turn product intent (PRD, roadmap note, or discussion) into explicit engineering
 - Never invent product truth; mark unresolved decisions explicitly as \`OPEN\`.
 - Separate **user-visible promises** from **implementation details**.
 - Distinguish **fixed policy** (security, compliance, SLA) from **open preference**.
-- Lock down **shared cross-platform contracts** (WebView JS bridge, deep links, API schemas, push payloads) in one place before splitting work to platform bots.
+- Lock down **shared cross-platform contracts** (WebView JS bridge, deep links, API schemas, push payloads) in one place with an explicit \`version [n]\` before splitting work to platform bots.
+- Whenever a shared contract changes, bump its version, notify all affected sibling items across Android, iOS, and Mobile Web, and require re-review (\`--type question\`) + owner re-approval before implementation (\`--type handoff\`).
 - For hybrid WebView work, start the bridge section from \`references/bridge-protocol.md\`, record every difference from it, and resolve its \`OPEN\` items that the feature needs.
 - If a requirement conflicts with existing platform constraints (e.g. iOS WKWebView origin rules, Android permissions/R8, Mobile Web viewport/CSP), call it out directly.
 
