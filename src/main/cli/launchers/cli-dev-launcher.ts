@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { mkdir } from 'node:fs/promises'
+import { lstat, mkdir, readFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
 import { DEV_COMMAND_NAME, DEV_LAUNCHER_DIR } from '../installation/cli-install-constants'
 import {
@@ -47,6 +47,32 @@ export async function ensureDevLauncher(args: {
 // Why rename: CLI registration can leave a link to the installed launcher here; writing through it breaks that app's signature.
 function replaceDevLauncher(path: string, content: string): Promise<void> {
   return writeFileDurable(durableWriteTempPath(path), path, content, 0o755)
+}
+
+// Dev folders vary by profile and checkout, so they are recognized by what the dev writers put in them.
+export async function isDevProfileCommand(commandPath: string): Promise<boolean> {
+  return (
+    (await isGeneratedDevLauncher(commandPath)) ||
+    (await isGeneratedDevLauncher(join(dirname(commandPath), DEV_COMMAND_NAME)))
+  )
+}
+
+async function isGeneratedDevLauncher(path: string): Promise<boolean> {
+  try {
+    // A link proves nothing: dev CLI registration links `orca-dev` into shared folders.
+    if (!(await lstat(path)).isFile()) {
+      return false
+    }
+    const content = await readFile(path, 'utf8')
+    if (content.includes('export ORCA_DEV_CLI_INVOCATION=1')) {
+      return true
+    }
+    const cliPath = extractManagedUnixLauncherTarget(content)
+    // Older packaged launchers share this format but run from app.asar.unpacked.
+    return cliPath !== null && !cliPath.includes('app.asar.unpacked')
+  } catch {
+    return false
+  }
 }
 
 export function buildUnixCliLauncher(
