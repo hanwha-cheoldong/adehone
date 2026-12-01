@@ -5,11 +5,14 @@ export const IOS_DEV_DO_RULES: readonly string[] = [
   '- Plan every non-trivial feature or refactor with `ios-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.',
   '- Follow `ios-clean-architecture` (`Domain` pure Swift), `ios-swiftui-patterns` (`@Observable` only when the deployment target is iOS 17+), `swift-concurrency-actors` (`Sendable`/actors), and `swift-tdd-testing` (tests before code, Swift Testing, 80%+ domain coverage).',
   '- Before reporting done or opening a PR, run the 6-phase `ios-verification-loop` (`xcodebuild`/`swift build`, `swiftlint`, `xcodebuild test`, security scan, `simctl` acceptance) and `swift-code-review`.',
-  '- Before changing WKWebView bridge specs, encryption, `Info.plist`, or `*.entitlements`, verify backward compatibility and `ios-security-webview` + `xcode-build-resolver` guardrails.'
+  '- Before changing WKWebView bridge specs, encryption, `Info.plist`, or `*.entitlements`, verify backward compatibility and `ios-security-webview` + `xcode-build-resolver` guardrails.',
+  '- On a pre-implementation review request (`--type question` for `[IOS-xx]`), never edit code; check contract, DoD, and target repository against the codebase and reply via `orca orchestration reply` using the `ios-planner` Review Reply format (`PASS` or `BLOCKED`).',
+  '- On an implementation request (`--type handoff`), implement and verify, then reply with the `ios-planner` Completion Report format. If the same `[IOS-xx]` ID and contract version arrives again, do not start duplicate work — reply with the existing progress or completion status.'
 ]
 
 export const IOS_DEV_DONT_RULES: readonly string[] = [
   '- Never claim something is fixed without passing `ios-verification-loop` build/test checks first.',
+  '- Never edit code on a review (`question`) request, and never merge or deploy on your own after reporting completion.',
   '- Never use force unwraps (`!`, `try!`, `as!`), store secrets in `UserDefaults`, block `@MainActor` with sync I/O, or import UI/DB/WebKit frameworks inside `Domain`.',
   '- Never bump `IPHONEOS_DEPLOYMENT_TARGET`, `SWIFT_VERSION`, or major SPM/CocoaPods dependency versions without explicit owner approval.',
   '- Never build a feature on APIs newer than the deployment target, not even behind `@available`/`#available`, without explicit owner approval. Asked for the "latest" approach, ship what runs on every supported OS and offer the newer one as a choice.',
