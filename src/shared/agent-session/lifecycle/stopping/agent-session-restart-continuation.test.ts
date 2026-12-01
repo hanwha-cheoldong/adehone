@@ -10,6 +10,7 @@ import {
 import type { AgentJournalRenderItem } from '../../journal/agent-session-journal-types'
 import { latestStructuredAgentSessionPrompt } from '../../requests/structured-agent-session-latest-request'
 import { agentSessionMessagePayload } from '../../requests/structured-agent-session-send-mutation'
+import { nativeChatMessageSenderFields } from '../../../native-chat-message-sender-fields'
 import { restartContinuationBody } from '../../../../main/native-chat/agent-session-wire/recovery/structured-agent-session-restart-continuation-envelope'
 
 const RESTART_STRINGS = [
@@ -72,5 +73,13 @@ describe('restart continuation branding and preview', () => {
     expect(latestStructuredAgentSessionPrompt([prior, userTypedSameText])).toBe(
       AGENT_SESSION_RESTART_CONTINUATION_MESSAGE
     )
+  })
+
+  it('projects restartContinuation only for host-originated messages, never user-typed text', () => {
+    const hostBody = restartContinuationBody({ activity: undefined })
+    expect(nativeChatMessageSenderFields(hostBody, 'user')).toEqual({ restartContinuation: true })
+
+    const userBody = rootUserItem('u4', AGENT_SESSION_RESTART_CONTINUATION_MESSAGE).body
+    expect(nativeChatMessageSenderFields(userBody, 'user')).toEqual({})
   })
 })

@@ -24367,7 +24367,12 @@
         "reviewChanges_other": "Revisar {{count}} mudanças",
         "reviewChanges_many": "Revisar {{count}} mudanças"
       },
-      "tookOver": "Assumiu {{workspace}}"
+      "tookOver": "Assumiu {{workspace}}",
+      "restartContinuation": {
+        "directiveCut": "O Adehone foi reiniciado, então sua resposta anterior foi cortada no meio. Antes de continuar, verifique se sua ação mais recente foi concluída — não a repita se já foi. Depois, prossiga.",
+        "directiveWork": "O Adehone foi reiniciado. Retome a tarefa original não concluída do usuário com os compromissos e autorizações existentes. Verifique o que foi concluído ou ainda está em execução antes de repetir ações. Recupere o trabalho interrompido necessário, refaça apenas as perguntas necessárias sem resposta e continue até concluir ou ficar realmente bloqueado.",
+        "autoSentBadge": "Solicitado automaticamente pelo Adehone"
+      }
     },
     "tab": {
       "bar": {
