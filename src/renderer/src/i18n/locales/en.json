@@ -21403,7 +21403,10 @@
           "title": "Mobile product planning",
           "description": "Plans Android, iOS, and mobile web products and slices the work for development bots."
         },
-        "minimumOne": "Keep at least one mobile development bot selected."
+        "minimumOne": "Keep at least one mobile development bot selected.",
+        "agentFor": "Agent for {{name}}",
+        "checkingAgents": "Checking agents…",
+        "noAgentsFallback": "No ready agents were found on this computer, so Claude Code is selected by default."
       },
       "completionNotice": {
         "title": "Onboarding completed!",

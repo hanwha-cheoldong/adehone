@@ -20605,7 +20605,10 @@
           "title": "모바일 제품 기획",
           "description": "Android·iOS·모바일 웹 제품을 기획하고 개발 봇에게 맡길 일감으로 나눕니다."
         },
-        "minimumOne": "모바일 개발 봇은 1개 이상 선택해야 합니다."
+        "minimumOne": "모바일 개발 봇은 1개 이상 선택해야 합니다.",
+        "agentFor": "{{name}} 봇 에이전트",
+        "checkingAgents": "에이전트 확인 중…",
+        "noAgentsFallback": "이 컴퓨터에서 바로 쓸 수 있는 에이전트가 없어 기본값 Claude Code로 설정됩니다."
       },
       "completionNotice": {
         "title": "온보딩 완료!",

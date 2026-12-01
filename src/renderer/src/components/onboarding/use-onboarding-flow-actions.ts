@@ -1,4 +1,4 @@
-import { useCallback, useRef, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 import { track } from '@/diagnostics/telemetry/telemetry'
@@ -7,23 +7,16 @@ import { useAppStore } from '@/store/index'
 import { getExecutionHostIdForWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner'
 import { launchOnboardingCompletionAgent } from './onboarding-completion-agent-launch'
 import { ONBOARDING_FINAL_STEP } from '../../../../shared/onboarding/onboarding-defaults'
-import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
-import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { buildWindowsTerminalSnapshotPayload } from './windows-terminal-onboarding-telemetry'
-import { persistStep, type PersistCurrentStepResult } from './use-onboarding-flow-persistence'
-import { STEPS, type AgentSurface, type StepNumber } from './use-onboarding-flow-types'
+import { persistStep } from './use-onboarding-flow-persistence'
+import { STEPS, type OnboardingFlowActionsArgs, type StepNumber } from './use-onboarding-flow-types'
 import { captureThemeLookSettings } from './onboarding-theme-look-settings'
-import {
-  prepareSkippedOnboardingPreferences,
-  resolveStepIndex,
-  type OnboardingStepSkipOptions,
-  type TaskSourcesExitAction
-} from './onboarding-flow-state'
+import { prepareSkippedOnboardingPreferences, resolveStepIndex } from './onboarding-flow-state'
 import { useOnboardingDismiss } from './use-onboarding-dismiss'
 import { useOnboardingStepCompletionTelemetry } from './use-onboarding-step-completion-telemetry'
 import { ensureOnboardingStarterBots } from './onboarding-starter-bots'
-import { MOBILE_BOT_KINDS, type MobileBotKind } from '../../../../shared/bots/mobile-bot-setup'
+import { MOBILE_BOT_KINDS } from '../../../../shared/bots/mobile-bot-setup'
 
 export type CloseWith = (
   outcome: 'completed' | 'dismissed',
@@ -31,36 +24,6 @@ export type CloseWith = (
   completedPath?: 'add_project_modal' | 'workspace',
   dismissedExtras?: { advancedVia: 'button' | 'keyboard'; durationMs: number }
 ) => Promise<boolean>
-
-type OnboardingFlowActionsArgs = {
-  isFinalStep: boolean
-  busyLabel: string | null
-  setBusyLabel: Dispatch<SetStateAction<string | null>>
-  setError: Dispatch<SetStateAction<string | null>>
-  currentStep: (typeof STEPS)[number]
-  consumeStepDurationMs: () => number
-  trackTaskSourcesSnapshot: (
-    exitAction: TaskSourcesExitAction,
-    durationMs: number,
-    advancedVia: 'button' | 'keyboard'
-  ) => void
-  settings: GlobalSettings | null
-  persistCurrentStep: () => Promise<PersistCurrentStepResult>
-  selectedWorkspaceId: string | null
-  closeWith: CloseWith
-  openModal: (modal: 'add-repo') => void
-  getNextStepIndex: (index: number) => number
-  onOnboardingChange: (state: OnboardingState) => void
-  stepIndex: number
-  setStepIndex: Dispatch<SetStateAction<number>>
-  selectedAgent: TuiAgent | null
-  starterBotKinds: readonly MobileBotKind[]
-  agentSurface: AgentSurface
-  themeLookBaseline: GlobalSettings | null
-  setTheme: Dispatch<SetStateAction<GlobalSettings['theme']>>
-  updateSettings: (updates: Partial<GlobalSettings>) => Promise<void> | void
-  skipOptions: OnboardingStepSkipOptions
-}
 
 export function useOnboardingFlowActions({
   isFinalStep,
@@ -81,6 +44,9 @@ export function useOnboardingFlowActions({
   setStepIndex,
   selectedAgent,
   starterBotKinds,
+  starterBotAgents,
+  resolveDefaultStarterBotAgents,
+  starterBotsLoading = false,
   agentSurface,
   themeLookBaseline,
   setTheme,
@@ -102,9 +68,10 @@ export function useOnboardingFlowActions({
       agent?: TuiAgent | null,
       skipped = false
     ): Promise<boolean> => {
+      const botsAgents = skipped ? await resolveDefaultStarterBotAgents() : starterBotAgents
       const made = await ensureOnboardingStarterBots(
         skipped ? MOBILE_BOT_KINDS : starterBotKinds,
-        agent ?? selectedAgent,
+        botsAgents,
         setError
       )
       // Why: skipping always leaves; only Continue stays open to retry a failed bot.
@@ -119,12 +86,24 @@ export function useOnboardingFlowActions({
       }
       return closed
     },
-    [closeWith, openModal, selectedAgent, setError, starterBotKinds, worktreeId]
+    [
+      closeWith,
+      openModal,
+      resolveDefaultStarterBotAgents,
+      setError,
+      starterBotAgents,
+      starterBotKinds,
+      worktreeId
+    ]
   )
 
   const next = useCallback(
     async (advancedVia: 'button' | 'keyboard' = 'button') => {
-      if (nextInFlightRef.current || busyLabel) {
+      if (
+        nextInFlightRef.current ||
+        busyLabel ||
+        (currentStep.id === 'starter_bots' && starterBotsLoading)
+      ) {
         return
       }
       nextInFlightRef.current = true
@@ -180,6 +159,7 @@ export function useOnboardingFlowActions({
     [
       busyLabel,
       complete,
+      currentStep.id,
       currentStep.stepNumber,
       getNextStepIndex,
       isFinalStep,
@@ -187,6 +167,7 @@ export function useOnboardingFlowActions({
       selectedAgent,
       onOnboardingChange,
       persistCurrentStep,
+      starterBotsLoading,
       stepIndex,
       trackCurrentStepCompleted,
       setBusyLabel,
@@ -278,7 +259,7 @@ export function useOnboardingFlowActions({
     setBusyLabel,
     setError,
     stepNumber: currentStep.stepNumber,
-    selectedAgent,
+    resolveDefaultStarterBotAgents,
     consumeStepDurationMs,
     closeWith
   })

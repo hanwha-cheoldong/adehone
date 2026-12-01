@@ -22,13 +22,35 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
+import { newBotAgent } from '../../../../shared/bots/bot-agent-choices'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import { isBotAgent } from '../../../../shared/bot-types'
+import type { BotAgent } from '../../../../shared/bot-types'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 
-const PRODUCT_PLANNING_TEMPLATE = 'product-planning'
+export const PRODUCT_PLANNING_TEMPLATE = 'product-planning'
+export type StarterBotTemplateId = typeof PRODUCT_PLANNING_TEMPLATE | MobileBotKind
+export type StarterBotAgents = Record<StarterBotTemplateId, BotAgent>
+
 const STARTER_BOT_ORDER: readonly string[] = [PRODUCT_PLANNING_TEMPLATE, ...MOBILE_BOT_KINDS]
+
+/** Picks the starter bot's initial agent from ready choices, falling back to Claude when none are available. */
+export function resolveStarterBotDefaultAgent(
+  choices: readonly BotAgent[],
+  preferredAgent: TuiAgent | null | undefined,
+  fallbackDefaultAgent?: BotAgent
+): BotAgent {
+  return newBotAgent(choices, preferredAgent ?? fallbackDefaultAgent) ?? 'claude'
+}
+
+export function uniformStarterBotAgents(agent: BotAgent): StarterBotAgents {
+  return {
+    'product-planning': agent,
+    'android-dev': agent,
+    'ios-dev': agent,
+    'mobile-web-dev': agent
+  }
+}
 
 // Why: unplaced bots list newest first, so the starting order has to be saved.
 async function orderStarterBots(
@@ -53,10 +75,9 @@ async function orderStarterBots(
 
 export async function createOnboardingStarterBots(
   kinds: readonly MobileBotKind[],
-  agent: TuiAgent | null
+  agents: StarterBotAgents
 ): Promise<void> {
   const hostId = LOCAL_EXECUTION_HOST_ID
-  const selectedAgent = agent && isBotAgent(agent) ? agent : 'claude'
   await refreshBotHost(hostId)
   let listed = [...readHostBots(hostId)]
   const idsBefore = new Set(listed.map((bot) => bot.id))
@@ -72,19 +93,28 @@ export async function createOnboardingStarterBots(
       translate
     )
     await createBot(hostId, {
-      ...proposalCreateParams(templateProposal(planning, { name }), selectedAgent, {
-        templatePackages: true,
-        templateNameShown: botTemplateWord(planning, 'name', translate)
-      })
+      ...proposalCreateParams(
+        templateProposal(planning, { name }),
+        agents[PRODUCT_PLANNING_TEMPLATE],
+        {
+          templatePackages: true,
+          templateNameShown: botTemplateWord(planning, 'name', translate)
+        }
+      )
     })
   }
 
   if (kinds.length > 0) {
+    const agentSetupByKind: Partial<Record<MobileBotKind, { agent: BotAgent }>> = {}
+    for (const kind of kinds) {
+      agentSetupByKind[kind] = { agent: agents[kind] }
+    }
     await installMobileBots({
       hostId,
       kinds,
       designations: {},
-      agentSetup: { agent: selectedAgent }
+      agentSetup: { agent: agents[PRODUCT_PLANNING_TEMPLATE] },
+      agentSetupByKind
     })
     const outcomes = readMobileBotInstall().outcomes[hostId] ?? {}
     const failed = kinds.find((kind) => outcomes[kind]?.status === 'failed')
@@ -110,14 +140,14 @@ export async function createOnboardingStarterBots(
 
 export async function ensureOnboardingStarterBots(
   kinds: readonly MobileBotKind[],
-  agent: TuiAgent | null,
+  agents: StarterBotAgents,
   setError: (message: string | null) => void
 ): Promise<boolean> {
   if (!readBotsEnabled()) {
     return true
   }
   try {
-    await createOnboardingStarterBots(kinds, agent)
+    await createOnboardingStarterBots(kinds, agents)
     return true
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)

@@ -54,6 +54,7 @@ export type MobileBotInstallRequest = {
   kinds: readonly MobileBotKind[]
   designations: MobileBotDesignations
   agentSetup: BotAgentSetup
+  agentSetupByKind?: Partial<Record<MobileBotKind, BotAgentSetup>>
 }
 
 const INITIAL_STATE: MobileBotInstallState = {
@@ -134,10 +135,11 @@ const failedCreate = (error: unknown): MobileBotOutcome => {
 }
 
 async function createFromTemplate(
-  { hostId, agentSetup }: MobileBotInstallRequest,
+  { hostId, agentSetup, agentSetupByKind }: MobileBotInstallRequest,
   kind: MobileBotKind,
   listed: readonly Bot[]
 ): Promise<MobileBotOutcome> {
+  const setup = agentSetupByKind?.[kind] ?? agentSetup
   const template = botTemplate(kind)
   if (!template) {
     return failedCreate(new Error(kind))
@@ -148,11 +150,11 @@ async function createFromTemplate(
     translate
   )
   const bot = await createBot(hostId, {
-    ...proposalCreateParams(templateProposal(template, { name }), agentSetup.agent, {
+    ...proposalCreateParams(templateProposal(template, { name }), setup.agent, {
       templatePackages: true,
       templateNameShown: botTemplateWord(template, 'name', translate)
     }),
-    ...agentSetup
+    ...setup
   })
   if (bot.templateId !== kind) {
     hostsLackingTemplate.set(lackingTemplateKey(hostId, kind), bot.name)

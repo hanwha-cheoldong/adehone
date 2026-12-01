@@ -1,12 +1,44 @@
+import { useId, useMemo } from 'react'
+import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
+import { useAgentLaunchPickerInventory } from '@/components/agent/use-agent-launch-picker-inventory'
+import { BotAvatar } from '@/components/bots/BotAvatar'
+import { BotTemplateMascot } from '@/components/bots/templates/BotTemplateMascot'
+import {
+  isUnusableMobileBot,
+  useMobileBotInstall
+} from '@/components/feature-wall/setup/mobile-bots/mobile-bot-setup-install'
 import { Checkbox } from '@/components/ui/checkbox'
+import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
+import { useHostBots } from '@/lib/bot-catalog'
+import { cn } from '@/lib/class-names'
+import { isBotAgent, type Bot, type BotAgent } from '../../../../shared/bot-types'
+import { botTemplate } from '../../../../shared/bots/bot-templates'
 import { MOBILE_BOT_KINDS, type MobileBotKind } from '../../../../shared/bots/mobile-bot-setup'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
+import type { BotAgentMenu } from '../bots/use-bot-agent-choices'
+import {
+  PRODUCT_PLANNING_TEMPLATE,
+  type StarterBotAgents,
+  type StarterBotTemplateId
+} from './onboarding-starter-bots'
 
 function botCopy(
-  kind: MobileBotKind,
+  templateId: StarterBotTemplateId,
   t: ReturnType<typeof useTranslate>
 ): { title: string; description: string } {
-  switch (kind) {
+  switch (templateId) {
+    case 'product-planning':
+      return {
+        title: t(
+          'components.onboarding.starterBots.productPlanning.title',
+          'Mobile product planning'
+        ),
+        description: t(
+          'components.onboarding.starterBots.productPlanning.description',
+          'Plans Android, iOS, and mobile web products and slices the work for development bots.'
+        )
+      }
     case 'android-dev':
       return {
         title: t('components.onboarding.starterBots.android.title', 'Android'),
@@ -34,71 +66,223 @@ function botCopy(
   }
 }
 
-function BotRowText({ title, description }: { title: string; description: string }) {
+function StarterBotIcon({
+  templateId,
+  existingBot
+}: {
+  templateId: StarterBotTemplateId
+  existingBot: Bot | undefined
+}): React.JSX.Element | null {
+  if (existingBot) {
+    return (
+      <BotAvatar
+        bot={{ ...existingBot, hostId: LOCAL_EXECUTION_HOST_ID }}
+        className="size-9 shrink-0 rounded-lg"
+      />
+    )
+  }
+  const template = botTemplate(templateId)
+  return template ? (
+    <BotTemplateMascot template={template} className="size-9 shrink-0 rounded-lg" />
+  ) : null
+}
+
+function StarterBotRow({
+  templateId,
+  checked,
+  checkboxDisabled,
+  existingBot,
+  selectedAgent,
+  agentMenu,
+  entries,
+  checkingLabel,
+  portalContainer,
+  onCheckedChange,
+  onAgentChange
+}: {
+  templateId: StarterBotTemplateId
+  checked: boolean
+  checkboxDisabled: boolean
+  existingBot: Bot | undefined
+  selectedAgent: BotAgent
+  agentMenu: BotAgentMenu
+  entries: ReturnType<typeof useAgentLaunchPickerInventory>
+  checkingLabel: string
+  portalContainer?: HTMLElement | null
+  onCheckedChange?: (checked: boolean) => void
+  onAgentChange: (agent: BotAgent) => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const checkboxId = useId()
+  const copy = botCopy(templateId, t)
+  const isLoading = agentMenu.model.state === 'loading'
+  const noAvailableAgents = agentMenu.model.state === 'settled' && agentMenu.choices.length === 0
+  const displayedAgent = existingBot
+    ? existingBot.agent
+    : noAvailableAgents
+      ? 'claude'
+      : selectedAgent
+  const pickerDisabled = Boolean(existingBot) || !checked || isLoading || noAvailableAgents
+
   return (
-    <span>
-      <span className="block text-sm font-medium">{title}</span>
-      <span className="block text-xs text-muted-foreground">{description}</span>
-    </span>
+    <div
+      className={cn(
+        'flex flex-col gap-3 rounded-lg border border-border px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between',
+        templateId === PRODUCT_PLANNING_TEMPLATE || existingBot
+          ? 'bg-accent/50'
+          : checked && 'hover:bg-accent/40'
+      )}
+    >
+      <div className="flex min-w-0 flex-1 items-start gap-3">
+        <Checkbox
+          id={checkboxId}
+          checked={checked}
+          disabled={checkboxDisabled}
+          onCheckedChange={onCheckedChange ? (next) => onCheckedChange(next === true) : undefined}
+          aria-hidden={templateId === PRODUCT_PLANNING_TEMPLATE || undefined}
+          aria-label={templateId === PRODUCT_PLANNING_TEMPLATE ? undefined : copy.title}
+          className="mt-2.5 shrink-0"
+        />
+        <StarterBotIcon templateId={templateId} existingBot={existingBot} />
+        <label
+          htmlFor={checkboxId}
+          className={cn('min-w-0 flex-1', checkboxDisabled ? 'cursor-default' : 'cursor-pointer')}
+        >
+          <span className="block text-sm font-medium text-foreground">{copy.title}</span>
+          <span className="block text-xs text-muted-foreground">{copy.description}</span>
+        </label>
+      </div>
+      <div
+        role="group"
+        aria-label={t('components.onboarding.starterBots.agentFor', 'Agent for {{name}}', {
+          name: copy.title
+        })}
+        className="pl-7 sm:w-48 sm:shrink-0 sm:pl-0"
+      >
+        <AgentLaunchPicker
+          model={agentMenu.model}
+          entries={entries}
+          agent={isLoading && !existingBot ? null : displayedAgent}
+          triggerLabel={isLoading && !existingBot ? checkingLabel : undefined}
+          triggerIcon={
+            isLoading && !existingBot ? <LoadingSpinner className="size-3.5" /> : undefined
+          }
+          portalContainer={portalContainer}
+          setupDisabled
+          disabled={pickerDisabled}
+          onPick={(agent) => {
+            if (isBotAgent(agent)) {
+              onAgentChange(agent)
+            }
+          }}
+        />
+      </div>
+    </div>
   )
 }
 
 export function OnboardingStarterBots({
   kinds,
-  onKindsChange
+  onKindsChange,
+  agents,
+  onAgentChange,
+  agentMenu,
+  portalContainer
 }: {
   kinds: readonly MobileBotKind[]
   onKindsChange: (kinds: readonly MobileBotKind[]) => void
+  agents: StarterBotAgents
+  onAgentChange: (templateId: StarterBotTemplateId, agent: BotAgent) => void
+  agentMenu: BotAgentMenu
+  portalContainer?: HTMLElement | null
 }): React.JSX.Element {
   const t = useTranslate()
+  const hostBots = useHostBots(LOCAL_EXECUTION_HOST_ID)
+  useMobileBotInstall()
+  const observed = useAgentLaunchPickerInventory(undefined, agentMenu.model, false)
+  const entries = useMemo(
+    () =>
+      observed.filter(
+        (entry) =>
+          entry.surfaces.includes('chat') &&
+          isBotAgent(entry.agent) &&
+          agentMenu.choices.includes(entry.agent)
+      ),
+    [observed, agentMenu.choices]
+  )
+
+  const findExistingBot = (templateId: StarterBotTemplateId): Bot | undefined =>
+    hostBots.find(
+      (bot) =>
+        bot.templateId === templateId && !isUnusableMobileBot(LOCAL_EXECUTION_HOST_ID, bot.id)
+    )
+
   const toggle = (kind: MobileBotKind, checked: boolean): void => {
     onKindsChange(
       MOBILE_BOT_KINDS.filter((entry) => (entry === kind ? checked : kinds.includes(entry)))
     )
   }
 
+  const isLoading = agentMenu.model.state === 'loading'
+  const noAvailableAgents = agentMenu.model.state === 'settled' && agentMenu.choices.length === 0
+  const checkingLabel = t('components.onboarding.starterBots.checkingAgents', 'Checking agents…')
+
   return (
     <div className="space-y-2">
-      <div className="flex items-start gap-3 rounded-lg border border-border bg-accent/50 px-4 py-3">
-        <Checkbox checked disabled aria-hidden className="mt-0.5" />
-        <BotRowText
-          title={t(
-            'components.onboarding.starterBots.productPlanning.title',
-            'Mobile product planning'
-          )}
-          description={t(
-            'components.onboarding.starterBots.productPlanning.description',
-            'Plans Android, iOS, and mobile web products and slices the work for development bots.'
-          )}
-        />
-      </div>
+      <StarterBotRow
+        templateId={PRODUCT_PLANNING_TEMPLATE}
+        checked
+        checkboxDisabled
+        existingBot={findExistingBot(PRODUCT_PLANNING_TEMPLATE)}
+        selectedAgent={agents[PRODUCT_PLANNING_TEMPLATE]}
+        agentMenu={agentMenu}
+        entries={entries}
+        checkingLabel={checkingLabel}
+        portalContainer={portalContainer}
+        onAgentChange={(agent) => onAgentChange(PRODUCT_PLANNING_TEMPLATE, agent)}
+      />
       {MOBILE_BOT_KINDS.map((kind) => {
-        const copy = botCopy(kind, t)
-        const checked = kinds.includes(kind)
+        const existingBot = findExistingBot(kind)
+        const checked = existingBot ? true : kinds.includes(kind)
         // At least one development bot stays picked, whichever way onboarding is finished.
         const isLastPicked = checked && kinds.length === 1
         return (
-          <label
+          <StarterBotRow
             key={kind}
-            className="flex cursor-pointer items-start gap-3 rounded-lg border border-border px-4 py-3 transition-colors hover:bg-accent has-[:disabled]:cursor-default"
-          >
-            <Checkbox
-              checked={checked}
-              disabled={isLastPicked}
-              onCheckedChange={(next) => toggle(kind, next === true)}
-              className="mt-0.5"
-              aria-label={copy.title}
-            />
-            <BotRowText title={copy.title} description={copy.description} />
-          </label>
+            templateId={kind}
+            checked={checked}
+            checkboxDisabled={Boolean(existingBot) || isLastPicked}
+            existingBot={existingBot}
+            selectedAgent={agents[kind]}
+            agentMenu={agentMenu}
+            entries={entries}
+            checkingLabel={checkingLabel}
+            portalContainer={portalContainer}
+            onCheckedChange={(next) => toggle(kind, next)}
+            onAgentChange={(agent) => onAgentChange(kind, agent)}
+          />
         )
       })}
-      <p className="pt-1 text-xs text-muted-foreground">
-        {t(
-          'components.onboarding.starterBots.minimumOne',
-          'Keep at least one mobile development bot selected.'
-        )}
-      </p>
+      {isLoading ? (
+        <p role="status" className="flex items-center gap-1.5 pt-1 text-xs text-muted-foreground">
+          <LoadingSpinner className="size-3.5" />
+          {checkingLabel}
+        </p>
+      ) : noAvailableAgents ? (
+        <p role="status" className="pt-1 text-xs text-muted-foreground">
+          {t(
+            'components.onboarding.starterBots.noAgentsFallback',
+            'No ready agents were found on this computer, so Claude Code is selected by default.'
+          )}
+        </p>
+      ) : (
+        <p className="pt-1 text-xs text-muted-foreground">
+          {t(
+            'components.onboarding.starterBots.minimumOne',
+            'Keep at least one mobile development bot selected.'
+          )}
+        </p>
+      )}
     </div>
   )
 }
