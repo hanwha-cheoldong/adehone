@@ -101,7 +101,7 @@ export async function adoptSessionToolCaller(
     if (await publishedBotSession(env)) {
       throw new RuntimeClientError(
         'session_tool_caller_missing',
-        "This bot's tool ran without its Orca identity (its chat closed, or Orca's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
+        "This bot's tool ran without its Adehone identity (its chat closed, or Adehone's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
       )
     }
     return
@@ -116,14 +116,14 @@ export async function adoptSessionToolCaller(
   const answer = await trade(token).catch((error: unknown) => {
     throw new RuntimeClientError(
       'session_tool_caller_unavailable',
-      `Orca could not confirm which chat ran this command, so it ran nothing: ${error instanceof Error ? error.message : String(error)}`
+      `Adehone could not confirm which chat ran this command, so it ran nothing: ${error instanceof Error ? error.message : String(error)}`
     )
   })
   const caller = isRecord(answer) && isRecord(answer.env) ? answer.env : null
   if (!caller) {
     throw new RuntimeClientError(
       'session_tool_caller_ended',
-      "This command's chat process has ended in Orca (the chat closed or restarted, or Orca did), so it ran nothing. Run it again from the chat."
+      "This command's chat process has ended in Adehone (the chat closed or restarted, or Adehone did), so it ran nothing. Run it again from the chat."
     )
   }
   for (const key of CALLER_IDENTITY_ENV) {

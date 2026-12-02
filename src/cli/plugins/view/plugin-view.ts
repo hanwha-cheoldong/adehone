@@ -135,7 +135,7 @@ async function shoot(
   if (params.acts && !reply.actions) {
     throw new RuntimeClientError(
       'runtime_unsupported',
-      'This Orca does not run shot --act (it captured without acting); update Orca, then run it again.'
+      'This Adehone does not run shot --act (it captured without acting); update Adehone, then run it again.'
     )
   }
   const path = outFor(reply.panelId)

@@ -139,7 +139,7 @@ export function refuseRemovedOrcaReconnect(
   return changes.get(server) === 'removed' && delivered.peek(sessionId)?.has(server)
     ? {
         status: 'failed',
-        message: 'Orca removed this server. Your next message restarts the chat without it.'
+        message: 'Adehone removed this server. Your next message restarts the chat without it.'
       }
     : null
 }

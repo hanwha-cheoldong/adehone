@@ -292,7 +292,7 @@ export class HttpBridge {
     const answered = new Promise<JSONRPCMessage>((resolve, reject) => {
       this.replies.set(id, { upstream, resolve, reject })
       timer = setTimeout(
-        () => reject(new Error('The server didn’t answer after Orca restarted.')),
+        () => reject(new Error('The server didn’t answer after Adehone restarted.')),
         HANDSHAKE_TIMEOUT_MS
       )
     })

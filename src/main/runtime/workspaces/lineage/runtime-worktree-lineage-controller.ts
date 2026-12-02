@@ -149,7 +149,7 @@ export class RuntimeWorktreeLineageController {
       parent.type === 'folder' ? { id: parent.workspaceKey } : parent.worktree
     )
     if (!ref) {
-      return { reason: "Orca couldn't confirm this workspace's identity." }
+      return { reason: "Adehone couldn't confirm this workspace's identity." }
     }
     if (!isCrossStoreInferredSource(capture.source)) {
       return { reason: "Orca couldn't tell which workspace this command runs in." }

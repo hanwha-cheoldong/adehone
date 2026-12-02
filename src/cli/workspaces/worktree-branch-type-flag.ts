@@ -39,7 +39,7 @@ export async function assertBranchTypeSupported(client: RuntimeClient): Promise<
   if (!status.result.capabilities?.includes(WORKTREE_CREATE_BRANCH_TYPE_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca host cannot apply --type. Update Orca on the execution host, or omit --type.'
+      'This Adehone host cannot apply --type. Update Adehone on the execution host, or omit --type.'
     )
   }
 }

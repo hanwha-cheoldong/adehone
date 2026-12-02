@@ -182,7 +182,7 @@ export async function activateInstalledOrcad(
         notActivated(
           'orcad_update_terminal_census_unavailable',
           'The terminal count went stale before the current server could be stopped, so nothing ' +
-            'was stopped. Orca will try the update again.'
+            'was stopped. Adehone will try the update again.'
         ),
       stop: () => {
         beginMutating()
@@ -196,7 +196,7 @@ export async function activateInstalledOrcad(
     if (fenced.stopped) {
       return notActivated(
         'orcad_outgoing_stop_incomplete',
-        `${fenced.stopped.reason} No snapshot was taken and the candidate was not started. Orca ` +
+        `${fenced.stopped.reason} No snapshot was taken and the candidate was not started. Adehone ` +
           'requires matching runtime readiness before signaling an incumbent and confirmed exit ' +
           'before snapshotting.'
       )

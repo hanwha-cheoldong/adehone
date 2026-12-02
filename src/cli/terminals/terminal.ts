@@ -116,7 +116,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
     if (screen && result.result.terminal.source === undefined) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Orca on the host, or drop --screen to read accumulated output deliberately.'
+        'This Adehone host does not support --screen reads, so it answered with accumulated output instead of the rendered screen. Update Adehone on the host, or drop --screen to read accumulated output deliberately.'
       )
     }
     printResult(result, json, formatTerminalRead)
@@ -199,7 +199,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Orca host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Orca on the execution host.'
+          'This Adehone host does not support --shell, and would silently create a terminal running its default shell instead. No terminal was created; update Adehone on the execution host.'
         )
       }
     }

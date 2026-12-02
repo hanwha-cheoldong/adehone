@@ -101,7 +101,7 @@ export function takeProviderRelayFrontPin(chatKey: string): string | null {
 }
 
 const FRONT_MOVED_DETAIL =
-  "Orca's background service restarted while this chat was starting, so nothing ran. Send again."
+  "Adehone's background service restarted while this chat was starting, so nothing ran. Send again."
 const FRONT_UNUSED_DETAIL =
   "Orca couldn't start this chat under its background service, so nothing ran. Send again."
 

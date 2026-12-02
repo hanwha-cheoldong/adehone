@@ -10,7 +10,7 @@
 - `manifestVersion` (2, required, since 1.4.245): Manifest format. Use 2 for new plugins.
 - `execution` ("data" | "declarative" | "sandboxed-ui" | "trusted-worker", required, since 1.4.245): Most authority the plugin needs, least first: `data` (themes, syntaxes, translations), `declarative` (commands, shortcuts, recipes), `sandboxed-ui` (panels), `trusted-worker` (`main`, events and hooks). Contributions beyond it fail validation.
 - `id` (string, required, since 1.4.160): Plugin id, kebab-case. The install identity is `<publisher>.<id>`, where Orca derives the publisher from the repository owner. The reserved names `constructor` and `prototype` are refused.
-- `publisher` (string, since 1.4.160): Deprecated: leave it out. Orca derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs `engines.orca` of at least `>=1.4.246`, because older Orca requires it; if you keep it for older Orca, it must equal the repository owner. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Orca's official catalog.
+- `publisher` (string, since 1.4.160): Deprecated: leave it out. Adehone derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs `engines.orca` of at least `>=1.4.246`, because older Adehone requires it; if you keep it for older Adehone, it must equal the repository owner. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Adehone's official catalog.
 - `name` (string, required, since 1.4.160): Display name.
 - `version` (string, required, since 1.4.160): Plugin version, semver.
 - `description` (string, since 1.4.160): One or two sentences shown in the plugin list.
@@ -22,7 +22,7 @@
 - `homepage` (string, since 1.4.245): Project homepage, https only.
 - `icon` (string, since 1.4.160): Square image shown beside the plugin name. PNG, WEBP, static, at least 128×128, square, at most 256 KB.
 - `engines` (object, required, since 1.4.160): Host versions this plugin supports. Older hosts refuse to load it.
-- `engines.orca` (string, required, since 1.4.160): Oldest Orca release this plugin runs on, as `>=x.y.z`. Raise it to the newest "Since" of any field you use; a format 2 manifest needs at least `>=1.4.245`, because older Orca cannot read format 2.
+- `engines.orca` (string, required, since 1.4.160): Oldest Adehone release this plugin runs on, as `>=x.y.z`. Raise it to the newest "Since" of any field you use; a format 2 manifest needs at least `>=1.4.245`, because older Adehone cannot read format 2.
 - `main` (string, since 1.4.160): Node entry run in an out-of-process plugin worker: a `.js`/`.mjs` module, or a `.ts`/`.mts` module that Orca transpiles when it loads (needs `engines.orca` `>=1.4.246`). Requires the `trusted-worker` execution profile, and is required by it, by `contributes.events`, by `contributes.hooks` and by any command without an `action`.
 - `capabilities` (Capability[], since 1.4.160): Host APIs the plugin asks the user to grant. At most 32.
 - `cover` (object, since 1.4.245): Wide image at the top of the plugin page.
@@ -84,7 +84,7 @@ An event subscription. Requires `main`, the `trusted-worker` execution profile a
 A hook Orca runs through the worker before (or after) it acts. Requires `main` and the `trusted-worker` execution profile.
 
 - `event` ("terminal.send" | "workspace.create.before" | "workspace.create.after" | "agent.launch.before" | "agent.prompt.before" | "agent.tool.before" | "agent.tool.after" | "editor.save.before", required, since 1.4.248): Hook the worker handles with `orca.hooks.on`.
-- `onError` ("pass" | "deny", since 1.4.248): What Orca does when this plugin's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the plugin, so a guard fails closed. Ignored for hooks that only observe.
+- `onError` ("pass" | "deny", since 1.4.248): What Adehone does when this plugin's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the plugin, so a guard fails closed. Ignored for hooks that only observe.
 
 ## LanguagePackContribution
 

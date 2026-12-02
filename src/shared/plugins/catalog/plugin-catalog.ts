@@ -55,7 +55,7 @@ export const pluginCatalogEntrySchema = lazyZodSchema(() =>
         .catch(undefined)
         .meta(
           pluginFieldDoc(
-            "GitHub's numeric id of the repository owner, recorded the first time the plugin was listed. Names can be renamed or re-registered; this id cannot. Informational: Orca does not read it yet, and older Orca ignores it.",
+            "GitHub's numeric id of the repository owner, recorded the first time the plugin was listed. Names can be renamed or re-registered; this id cannot. Informational: Adehone does not read it yet, and older Adehone ignores it.",
             PLUGIN_DERIVED_PUBLISHER_SINCE,
             [1_234_567]
           )
@@ -83,7 +83,7 @@ export const pluginCatalogEntrySchema = lazyZodSchema(() =>
         .refine((releases) => releases.length > 0, 'needs at least one release this Orca can read')
         .meta({
           ...pluginFieldDoc(
-            `Installable releases, newest first. Orca installs the first one whose \`minimumOrca\` it meets, so keep older releases listed when you raise \`engines.orca\`. At most ${PLUGIN_CATALOG_RELEASE_LIMIT}.`,
+            `Installable releases, newest first. Adehone installs the first one whose \`minimumOrca\` it meets, so keep older releases listed when you raise \`engines.orca\`. At most ${PLUGIN_CATALOG_RELEASE_LIMIT}.`,
             NEXT
           ),
           minItems: 1,
@@ -98,7 +98,7 @@ const catalogVersionSchema = lazyZodSchema(() =>
     .literal(PLUGIN_CATALOG_VERSION)
     .meta(
       pluginFieldDoc(
-        'Catalog format. Raised only for a change older Orca cannot ignore; a newer Orca reads this one.',
+        'Catalog format. Raised only for a change older Adehone cannot ignore; a newer Adehone reads this one.',
         NEXT
       )
     )
@@ -165,7 +165,7 @@ export function pluginCatalogVersionError(raw: unknown): string | null {
   return typeof version === 'number' &&
     Number.isInteger(version) &&
     version > PLUGIN_CATALOG_VERSION
-    ? `uses catalog format ${version}; update Orca to browse this catalog`
+    ? `uses catalog format ${version}; update Adehone to browse this catalog`
     : null
 }
 

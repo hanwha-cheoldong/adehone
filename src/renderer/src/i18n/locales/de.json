@@ -1928,7 +1928,7 @@
         "notSignedIn": "Nicht angemeldet · {{computers}}",
         "yourAccount": "dein Konto · {{computers}}",
         "signedOut": "Von Adehone abgemeldet",
-        "signInChanged": "Orca-Anmeldung geändert",
+        "signInChanged": "Adehone-Anmeldung geändert",
         "updateNeeded": "Aktualisiere Adehone auf {{host}}, um seine Bots hier zu verwalten",
         "offline": "{{host}} nicht erreichbar"
       },
@@ -3340,7 +3340,7 @@
           "registeredInDistroAt": "In {{distro}} unter {{path}} registriert.",
           "registrationUnavailable": "Die CLI-Registrierung ist in diesem Build nicht verfügbar.",
           "unreadableSymlink": "{{path}} kann nicht gelesen werden. Registriere erneut, um das Problem zu beheben.",
-          "windowsLauncherMissing": "Der Windows-Orca-CLI-Launcher fehlt.",
+          "windowsLauncherMissing": "Der Windows-Adehone-CLI-Launcher fehlt.",
           "windowsPathCheckFailed": "Der Adehone-Launcher ist vorhanden, aber Adehone konnte deinen Windows-Benutzer-PATH nicht prüfen.",
           "windowsPathTimedOut": "Der Windows-PATH-Befehl hat nach {{ms}} ms das Zeitlimit überschritten.",
           "wslCommandTimedOut": "Der WSL-Befehl hat nach {{ms}} ms das Zeitlimit überschritten.",
@@ -13559,7 +13559,7 @@
           "restarting": "Wird neu gestartet…",
           "updated": "Aktualisiert",
           "failed": "Aktualisierung fehlgeschlagen",
-          "nodeServerHelp": "Remote-Updates sind aus: Dieser Server führt Adehone ohne eingebauten Updater aus, wie es der Node-Server von Adehone (orcad) tut. Installiere die neuere Orca-Version auf dem Server und starte dann orca serve neu.",
+          "nodeServerHelp": "Remote-Updates sind aus: Dieser Server führt Adehone ohne eingebauten Updater aus, wie es der Node-Server von Adehone (orcad) tut. Installiere die neuere Adehone-Version auf dem Server und starte dann orca serve neu.",
           "updaterNotStartedHelp": "Remote-Updates sind aus: Adehone auf diesem Server hat seinen Updater nicht gestartet. Starte Adehone dort neu und prüfe erneut, oder aktualisiere es auf dem Server.",
           "headlessServeHelp": "Remote-Updates sind aus: Dieser Server führt orca serve ohne Update-Supervisor aus und kann sich daher nicht selbst in einer neuen Version neu starten. Aktualisiere Adehone auf dem Server und starte dann den Dienst neu.",
           "systemPackageHelp": "Remote-Updates sind aus: Adehone wurde auf diesem Server über ein Systempaket oder einen anderen Installer installiert, der es auch aktualisieren muss. Aktualisiere es auf demselben Weg, zum Beispiel mit apt oder dnf bei einem .deb- oder .rpm-Paket.",
@@ -21072,7 +21072,7 @@
         "resolveConflictNeedsNewerHost": "Zum Lösen von Konflikten wird eine neuere Adehone-Version auf diesem Host benötigt. Aktualisiere Adehone auf diesem Host."
       },
       "bitbucket": {
-        "credentialsNeedNewerServer": "Aktualisiere den entfernten Orca-Server, um Bitbucket-Zugangsdaten dort zu speichern."
+        "credentialsNeedNewerServer": "Aktualisiere den entfernten Adehone-Server, um Bitbucket-Zugangsdaten dort zu speichern."
       }
     },
     "ssh": {
@@ -27871,7 +27871,7 @@
     },
     "connectors": {
       "addNamed": "{{name}} hinzufügen",
-      "signInChanged": "Die Orca-Anmeldung dieses Computers hat sich geändert. Melde dich erneut an, um die Verbindung wiederherzustellen.",
+      "signInChanged": "Die Adehone-Anmeldung dieses Computers hat sich geändert. Melde dich erneut an, um die Verbindung wiederherzustellen.",
       "addAnotherWorkspace": "Weiteren Arbeitsbereich hinzufügen",
       "addGitHubAccess": "Repositorys oder Organisationen hinzufügen",
       "addAnotherOrg": "Weitere Organisation hinzufügen",
@@ -27917,7 +27917,7 @@
       "mentionChatElsewhere": "Der Chat „{{chat}}“ von {{name}} läuft jetzt auf einem anderen Computer und kann keine Nachrichten aus diesem Chat annehmen.",
       "mentionChatNotItsChat": "Dieser Chat gehört nicht zu {{name}}.",
       "mentionChatOlderHost": "Adehone auf {{host}} kann noch nicht an einen bestimmten Chat senden.",
-      "mentionChatOlderHostHere": "Diese Orca-Version kann noch nicht an einen bestimmten Chat senden.",
+      "mentionChatOlderHostHere": "Diese Adehone-Version kann noch nicht an einen bestimmten Chat senden.",
       "mentionChatSelf": "Der Chat „{{chat}}“ von {{name}} ist dieser Chat und kann daher keine Nachrichten daraus annehmen.",
       "mentionChatsLoadFailed": "Chats konnten nicht geladen werden",
       "mentionChatsLoadFailedOn": "Chats konnten nicht geladen werden: {{host}} ist nicht verbunden",
@@ -27943,7 +27943,7 @@
       "description": "Der Home-Chat von {{name}} beginnt neu mit {{agent}}. Die aktuelle Unterhaltung bleibt im Verlauf.",
       "kept": "Bleibt erhalten: Seele, Gedächtnis, Automatisierungen, Konnektoren",
       "notKept": "Bleibt nicht erhalten: die aktuelle Unterhaltung",
-      "threads": "Slack-Threads mit einem bestehenden Orca-Chat behalten den Agenten dieses Chats",
+      "threads": "Slack-Threads mit einem bestehenden Adehone-Chat behalten den Agenten dieses Chats",
       "action": "Zu {{agent}} wechseln"
     },
     "avatar": {
@@ -28015,7 +28015,7 @@
         "description": "Dein Linear-Konto in jedem Arbeitsbereich, damit Linear weiß, dass deine Anfragen von dir stammen.",
         "linkedAs": "Verknüpft als {{name}}",
         "unlink": "Verknüpfung aufheben",
-        "linkHelp": "Um dein Linear-Konto zu verknüpfen oder es von einem anderen Orca-Konto hierher zu verschieben, verbinde Linear über die Konnektoren eines Bots.",
+        "linkHelp": "Um dein Linear-Konto zu verknüpfen oder es von einem anderen Adehone-Konto hierher zu verschieben, verbinde Linear über die Konnektoren eines Bots.",
         "descriptionOnHost": "Der Linear-Benutzer, als der die Bots von {{host}} handeln und dem sie gehören. {{host}} behält seine Anmeldung.",
         "reconnect": "Erneut verbinden",
         "linkFromApp": "Verknüpfe Linear über Adehone auf einem Computer, der mit {{host}} gekoppelt ist."
@@ -28023,13 +28023,13 @@
       "errors": {
         "off": "Linear kommt bald.",
         "notLinked": "Verbinde Linear über die Konnektoren eines Bots, um dein Konto zu verknüpfen.",
-        "alreadyLinked": "Dieses Orca-Konto ist in diesem Arbeitsbereich mit einem anderen Linear-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › Linear auf.",
+        "alreadyLinked": "Dieses Adehone-Konto ist in diesem Arbeitsbereich mit einem anderen Linear-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › Linear auf.",
         "notAMember": "Nur Vollmitglieder des Linear-Arbeitsbereichs können dort Personen auswählen.",
         "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es dann erneut.",
         "unavailable": "Linear hat nicht geantwortet. Versuche es erneut.",
         "signedOut": "Melde dich bei Adehone Cloud an, um Linear zu verbinden.",
         "unreachable": "Adehone Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
-        "wrongAccount": "Diese Anmeldung wurde von einem anderen Orca-Konto gestartet. Verbinde Linear erneut von diesem aus.",
+        "wrongAccount": "Diese Anmeldung wurde von einem anderen Adehone-Konto gestartet. Verbinde Linear erneut von diesem aus.",
         "replaced": "Der Verbindungsversuch mit Linear wurde nicht abgeschlossen. Möglicherweise hat ihn ein neuerer Versuch mit Linear oder GitHub ersetzt. Starte die Einrichtung erneut."
       },
       "howToAsk": "Erwähne <code>@Orca {{handle}}</code> in einem Issue oder füge das Label <code>bot:{{handle}}</code> hinzu.",
@@ -28063,8 +28063,8 @@
       "connection": {
         "description": "{{repos}} · angemeldet als @{{login}}",
         "unlinked": "Melde dich bei GitHub an, um dein GitHub-Konto zu verknüpfen.",
-        "notInstalled": "Angemeldet als @{{login}}. Installiere die Orca-App in den Repositorys, in denen der Bot arbeiten darf.",
-        "removeNote": "Über diese GitHub-Verbindung kann niemand dem Bot mehr Anfragen stellen. Die zugehörige Zugriffsliste wird geleert. Die Orca-App bleibt installiert.",
+        "notInstalled": "Angemeldet als @{{login}}. Installiere die Adehone-App in den Repositorys, in denen der Bot arbeiten darf.",
+        "removeNote": "Über diese GitHub-Verbindung kann niemand dem Bot mehr Anfragen stellen. Die zugehörige Zugriffsliste wird geleert. Die Adehone-App bleibt installiert.",
         "removeConfirm": "Entfernen",
         "finishSetup": "Einrichtung abschließen",
         "orgDescription": "{{repos}} · angemeldet als @{{login}}",
@@ -28115,7 +28115,7 @@
         "otherComputer": "Ein Bot auf einem anderen Computer",
         "title": "GitHub",
         "description": "Dein GitHub-Konto, damit deine Bots wissen, welche Kommentare von dir stammen.",
-        "linked": "Mit diesem Orca-Konto verknüpft",
+        "linked": "Mit diesem Adehone-Konto verknüpft",
         "unlink": "Verknüpfung aufheben",
         "unlinked": "Füge GitHub über die Konnektoren eines Bots hinzu, um dein Konto zu verknüpfen.",
         "descriptionOnHost": "Der GitHub-Benutzer, als der die Bots von {{host}} arbeiten und dem sie gehören.",
@@ -28124,7 +28124,7 @@
         "linkedAs": "Verknüpft als {{login}}",
         "reconnect": "Erneut verbinden",
         "linkFromApp": "Verknüpfe GitHub über Adehone auf einem Computer, der mit {{host}} gekoppelt ist.",
-        "linkedOnHost": "Mit dem Orca-Konto von {{host}} verknüpft"
+        "linkedOnHost": "Mit dem Adehone-Konto von {{host}} verknüpft"
       },
       "errors": {
         "off": "GitHub kommt bald.",
@@ -28132,8 +28132,8 @@
         "unavailable": "GitHub hat nicht geantwortet. Versuche es erneut.",
         "signedOut": "Melde dich bei Adehone Cloud an, um GitHub zu verbinden.",
         "unreachable": "Adehone Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
-        "wrongAccount": "Diese Anmeldung wurde von einem anderen Orca-Konto gestartet. Melde dich von diesem aus erneut bei GitHub an.",
-        "alreadyLinked": "Dieses Orca-Konto ist mit einem anderen GitHub-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › GitHub auf.",
+        "wrongAccount": "Diese Anmeldung wurde von einem anderen Adehone-Konto gestartet. Melde dich von diesem aus erneut bei GitHub an.",
+        "alreadyLinked": "Dieses Adehone-Konto ist mit einem anderen GitHub-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › GitHub auf.",
         "replaced": "Der Verbindungsversuch mit GitHub wurde nicht abgeschlossen. Möglicherweise hat ihn ein neuerer Versuch mit Linear oder GitHub ersetzt. Starte die Einrichtung erneut."
       },
       "howToAsk": "Erwähne <code>{{mention}} {{handle}} …</code> in einem Issue oder Pull Request.",
@@ -28141,8 +28141,8 @@
       "connect": {
         "button": "GitHub verbinden",
         "waiting": "Schließe die Anmeldung bei GitHub in deinem Browser ab…",
-        "requested": "Ein Inhaber der Organisation wurde gebeten, die Orca-App freizugeben.",
-        "notInstalled": "Die Orca-App ist noch in keinem deiner Repositorys installiert.",
+        "requested": "Ein Inhaber der Organisation wurde gebeten, die Adehone-App freizugeben.",
+        "notInstalled": "Die Adehone-App ist noch in keinem deiner Repositorys installiert.",
         "connected": "GitHub verbunden.",
         "pickRepositories": "Melde dich an und wähle, in welchen Repositorys {{name}} arbeiten darf.",
         "readsOnly": "Adehone liest nur deinen GitHub-Benutzernamen und deine ID."
@@ -28305,7 +28305,7 @@
       "stateNotConnected": "Nicht verbunden",
       "needsSetup": "Einrichtung erforderlich",
       "publisher": "von Adehone",
-      "official": "Offizielle Orca-Vorlage",
+      "official": "Offizielle Adehone-Vorlage",
       "useTemplate": "Vorlage verwenden…",
       "inItsChat": "in seinem Chat",
       "firstChat": "Was er zuerst tut",
@@ -28425,7 +28425,7 @@
         "updateOrca": "Adehone aktualisieren"
       },
       "parts": {
-        "olderHost": "{{host}} braucht ein Orca-Update, um Skills und Zeitpläne hinzuzufügen",
+        "olderHost": "{{host}} braucht ein Adehone-Update, um Skills und Zeitpläne hinzuzufügen",
         "skillsKept_one": "{{kept}}/{{count}} Skill",
         "skillsKept_other": "{{kept}}/{{count}} Skills",
         "skills_one": "{{count}} Skill",
@@ -29179,7 +29179,7 @@
         "anotherWay": "Anders einrichten"
       },
       "postAs": {
-        "orcaUser": "Orca-Nutzer",
+        "orcaUser": "Adehone-Nutzer",
         "thisComputer": "Dieser Computer",
         "caption": "In den Slack-Threads dieses Bots",
         "approve": "In Slack genehmigen",
@@ -29425,7 +29425,7 @@
       "heading": "Zugriffsanfragen",
       "decline": "Ablehnen",
       "full": "Entferne jemanden, bevor du {{person}} hinzufügst.",
-      "notOwner": "Diese Anfrage gilt für ein anderes Orca-Konto. Melde dich als Eigentümer des Bots an, um sie zu prüfen.",
+      "notOwner": "Diese Anfrage gilt für ein anderes Adehone-Konto. Melde dich als Eigentümer des Bots an, um sie zu prüfen.",
       "expired": "Diese Anfrage wurde bereits geöffnet oder ist abgelaufen. Öffne die Einstellungen des Bots, um zu sehen, was noch aussteht.",
       "failed": "Diese Anfrage konnte nicht geöffnet werden. Prüfe deine Verbindung und versuche es erneut.",
       "notHere": "Diese Anfrage gilt für einen Bot auf einem anderen Computer. Öffne den Link auf dem Computer, auf dem er läuft.",
@@ -29833,7 +29833,7 @@
         "title": "Anmelden, um Google zu verbinden",
         "note": "Dein Browser öffnet die Google-Anmeldung. Deine Google-Anmeldung bleibt auf diesem Computer.",
         "warning": "Google zeigt eine Warnung an, weil diese App dir gehört und ganz neu ist. Wähle „Erweitert“, dann „Zu Adehone wechseln“ und setze auf dem nächsten Bildschirm bei jedem Kästchen ein Häkchen.",
-        "noteOnHost": "Der Orca-Browser für {{host}} öffnet die Google-Anmeldung. Deine Google-Anmeldung bleibt auf {{host}}."
+        "noteOnHost": "Der Adehone-Browser für {{host}} öffnet die Google-Anmeldung. Deine Google-Anmeldung bleibt auf {{host}}."
       },
       "connected": {
         "heading": "Google verbunden",
@@ -30212,16 +30212,16 @@
     "host": {
       "errors": {
         "signedOut": "Melde {{host}} bei Adehone Cloud an, um {{service}} zu verbinden.",
-        "accountChanged": "Die Orca-Anmeldung von {{host}} hat sich geändert. Beginne noch einmal.",
-        "accountChangedHere": "Die Orca-Anmeldung dieses Computers hat sich geändert. Beginne noch einmal.",
-        "notRouted": "Die Seite von {{service}} muss im Orca-Browser für {{host}} geöffnet werden. Verbinde {{host}} erneut und beginne dann noch einmal."
+        "accountChanged": "Die Adehone-Anmeldung von {{host}} hat sich geändert. Beginne noch einmal.",
+        "accountChangedHere": "Die Adehone-Anmeldung dieses Computers hat sich geändert. Beginne noch einmal.",
+        "notRouted": "Die Seite von {{service}} muss im Adehone-Browser für {{host}} geöffnet werden. Verbinde {{host}} erneut und beginne dann noch einmal."
       },
       "thisComputer": "diesem Computer",
       "pageUnrouted": "{{host}} ist nicht erreichbar, um diese Seite in seinem Browser zu öffnen. Verbinde {{host}} erneut und versuche es dann noch einmal.",
       "botWorkspaceUnavailable": "Der Arbeitsbereich dieses Agenten ist hier gerade nicht verfügbar. Deshalb kann die Seite darin nicht geöffnet werden.",
       "signIn": {
-        "waitingFirst": "Melde dich im Orca-Browser für {{host}} mit dem Orca-Konto an, das {{host}} verwenden soll. Prüfe, ob die Seite {{code}} anzeigt.",
-        "waiting": "Bestätige im Orca-Browser für {{host}}. Prüfe, ob die Seite {{code}} anzeigt.",
+        "waitingFirst": "Melde dich im Adehone-Browser für {{host}} mit dem Adehone-Konto an, das {{host}} verwenden soll. Prüfe, ob die Seite {{code}} anzeigt.",
+        "waiting": "Bestätige im Adehone-Browser für {{host}}. Prüfe, ob die Seite {{code}} anzeigt.",
         "copied": "Link kopiert.",
         "copyLink": "Link kopieren",
         "cancel": "Abbrechen",
@@ -30238,21 +30238,21 @@
         "notReaching": "Slack, Linear und GitHub erreichen {{name}} nicht.",
         "updateNeeded": "Aktualisiere Adehone auf {{host}}, um die Konnektoren von {{name}} von hier aus einzurichten.",
         "unreachable": "{{host}} kann Adehone Cloud nicht erreichen.",
-        "cantSave": "{{host}} kann keine Orca-Anmeldung speichern: {{reason}}",
+        "cantSave": "{{host}} kann keine Adehone-Anmeldung speichern: {{reason}}",
         "cantSaveNext": "Entsperre auf {{host}} den Schlüsselbund oder richte einen ein. Starte Adehone dort neu und melde den Host hier an.",
-        "lapsed": "Die Orca-Anmeldung von {{host}} für {{email}} hat sich geändert.",
-        "lapsedNoEmail": "Die Orca-Anmeldung von {{host}} hat sich geändert.",
+        "lapsed": "Die Adehone-Anmeldung von {{host}} für {{email}} hat sich geändert.",
+        "lapsedNoEmail": "Die Adehone-Anmeldung von {{host}} hat sich geändert.",
         "signedOut": "{{host}} ist bei Adehone abgemeldet.",
         "linksBelong": "Die Konnektoren von {{name}} gehören zum Konto {{email}}.",
         "signedOutFirst": "{{host}} ist bei Adehone abgemeldet, daher kann {{name}} Slack, Linear oder GitHub noch nicht nutzen.",
-        "linksBelongElsewhere": "Die Konnektoren von {{name}} gehören zu einem anderen Orca-Konto."
+        "linksBelongElsewhere": "Die Konnektoren von {{name}} gehören zu einem anderen Adehone-Konto."
       }
     },
     "cloudSignIn": {
       "automationScheduledOnly": "Läuft nur nach Zeitplan: Seine Ereignisse sind pausiert, solange du bei Adehone abgemeldet bist",
       "automationPaused": "Pausiert, solange bei Adehone abgemeldet",
       "botOff": "Bei Adehone abgemeldet · Slack, Ereignisse, Teilen aus",
-      "accessRequests": "Zugriffsanfragen erfordern eine Orca-Anmeldung.",
+      "accessRequests": "Zugriffsanfragen erfordern eine Adehone-Anmeldung.",
       "signIn": "Anmelden",
       "slack": "Slack wird über Adehone Cloud verbunden. Melde dich bei Adehone an, um fortzufahren.",
       "github": "GitHub wird über Adehone Cloud verbunden. Melde dich bei Adehone an, um fortzufahren.",
@@ -30263,8 +30263,8 @@
       "toldBot": "Ich bin jetzt bei Adehone Cloud angemeldet.",
       "signedIn": "Bei Adehone angemeldet",
       "continue": "Weiter",
-      "webhooksChat": "Webhooks erfordern eine Orca-Cloud-Anmeldung. Ich erstelle den Webhook, sobald du angemeldet bist.",
-      "eventsChat": "{{source}}-Ereignisse erfordern eine Orca-Cloud-Anmeldung. Ich speichere diese Regel, sobald du angemeldet bist.",
+      "webhooksChat": "Webhooks erfordern eine Adehone-Cloud-Anmeldung. Ich erstelle den Webhook, sobald du angemeldet bist.",
+      "eventsChat": "{{source}}-Ereignisse erfordern eine Adehone-Cloud-Anmeldung. Ich speichere diese Regel, sobald du angemeldet bist.",
       "webhooksHostChat": "Für Webhooks muss {{host}} bei Adehone Cloud angemeldet sein. Ich erstelle ihn, sobald das der Fall ist.",
       "eventsHostChat": "Für {{source}}-Ereignisse muss {{host}} bei Adehone Cloud angemeldet sein. Ich speichere diese Regel, sobald das der Fall ist.",
       "webhooksNotReaching": "Adehone Cloud erreicht {{name}} nicht. Deshalb lassen sich noch keine Webhooks erstellen."
@@ -30465,7 +30465,7 @@
       "appAdded": "Die Google-App deines Teams wurde hinzugefügt",
       "disconnect": {
         "title": "Verbindung zu {{email}} trennen?",
-        "revokeNote": "Bots nutzen dieses Konto hier nicht mehr, und Google widerruft Orcas Zugriff überall, wo er erlaubt war.",
+        "revokeNote": "Bots nutzen dieses Konto hier nicht mehr, und Google widerruft Adehones Zugriff überall, wo er erlaubt war.",
         "removeNote": "Bots nutzen dieses Konto hier nicht mehr. Die Bot-Einstellungen bleiben erhalten. Über „Google verbinden“ aktivierst du die Nutzung des Kontos wieder.",
         "confirm": "Verbindung trennen",
         "remove": "Von diesem Computer entfernen",

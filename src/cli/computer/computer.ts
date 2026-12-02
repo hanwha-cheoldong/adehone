@@ -112,7 +112,7 @@ export const COMPUTER_HANDLERS: Record<string, CommandHandler> = {
     ) {
       throw new RuntimeClientError(
         'unsupported_capability',
-        'This Orca runtime cannot read one element subtree; update Orca, or run get-app-state without --element-index'
+        'This Adehone runtime cannot read one element subtree; update Adehone, or run get-app-state without --element-index'
       )
     }
     if (query !== undefined || maxElements !== undefined) {

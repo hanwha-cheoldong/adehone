@@ -95,7 +95,7 @@ export async function executeDesktopBrowserBridgeRequest(
     if (signal?.aborted) {
       throw new BridgeRefusal(
         DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_CODE,
-        'The Orca desktop stopped sharing its browser before this command ran.'
+        'The Adehone desktop stopped sharing its browser before this command ran.'
       )
     }
     deps.markWorkspaceDriven(workspaceId)

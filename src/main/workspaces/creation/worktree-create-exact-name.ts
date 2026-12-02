@@ -16,7 +16,7 @@ export function exactNameBranchConflict(
 ): 'local' | 'remote' | null {
   if (kind === 'unknown') {
     throw new WorktreeCreateExactNameTakenError(
-      `Orca couldn't confirm branch "${branchName}" is free. Nothing was created.`
+      `Adehone couldn't confirm branch "${branchName}" is free. Nothing was created.`
     )
   }
   return kind

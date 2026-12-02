@@ -150,7 +150,7 @@ async function stageReplyFiles(
     if (!slot.result.upload) {
       throw new RuntimeClientError(
         'cloud_lacks_direct_files',
-        "Orca Cloud didn't say where to send the file; nothing was posted. Update Orca and try again."
+        "Orca Cloud didn't say where to send the file; nothing was posted. Update Adehone and try again."
       )
     }
     await uploadFile(slot.result.upload.url, file)

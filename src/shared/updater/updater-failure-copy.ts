@@ -1,23 +1,24 @@
 // One English table for updater failures: main builds the English `message`, the renderer translates by code.
 export const UPDATER_FAILURE_COPY = {
   automaticInstallTerminalBusy:
-    'Some terminals would end on restart. Orca will try again on a later update check.',
-  macStagingTimeout: 'macOS is still preparing the update. If this persists, quit and reopen Orca.',
+    'Some terminals would end on restart. Adehone will try again on a later update check.',
+  macStagingTimeout:
+    'macOS is still preparing the update. If this persists, quit and reopen Adehone.',
   automaticInstallCheckpointFailed:
-    'Orca could not save the current window before restarting. Try installing the update again.',
+    'Adehone could not save the current window before restarting. Try installing the update again.',
   releaseNotReady: "A newer release isn't available for this device yet. Check again later.",
   updateServerUnreachable: "Couldn't reach the update server. Try again in a few minutes.",
   channelUnsupportedPlatform: '{{channel}} builds are produced only for macOS and Windows.',
   unsignedDevChannel:
-    "{{channel}} builds are unsigned, and this signed build only installs updates signed by Orca's publisher. Download the installer from the release page and run it once — updates work normally from there, including back to Stable.",
+    "{{channel}} builds are unsigned, and this signed build only installs updates signed by Adehone's publisher. Download the installer from the release page and run it once — updates work normally from there, including back to Stable.",
   linuxPackageMissing:
     'The downloaded package is no longer in the update cache. Download the update again, or get it from the official release page.',
   linuxPackageNotRegular:
     'The downloaded package is no longer a valid file in the update cache. Download the update again, or get it from the official release page.',
   linuxPackageHashMismatch:
-    'The downloaded package no longer matches the verified release, so Orca will not hand it to a package manager. Download the update again, or get it from the official release page.',
+    'The downloaded package no longer matches the verified release, so Adehone will not hand it to a package manager. Download the update again, or get it from the official release page.',
   linuxPackageReadFailed:
-    'Orca could not read the downloaded package. Download the update again, or get it from the official release page.',
+    'Adehone could not read the downloaded package. Download the update again, or get it from the official release page.',
   linuxPackageNoSudo:
     'No sudo command was found in the system directories, so Orca cannot build a safe install command. Show the package and install it with your package manager.',
   linuxPackageNoPackageManager:
@@ -25,14 +26,14 @@ export const UPDATER_FAILURE_COPY = {
   linuxPackageInvalidPath:
     'The downloaded package is not at a usable path, so Orca cannot build a safe install command. Show the package and install it with your package manager.',
   linuxPackageMarkerUnusable:
-    'Orca could not verify the installed Linux package format, so it will not install this update automatically. Download the update from the official release page and install it manually.',
+    'Adehone could not verify the installed Linux package format, so it will not install this update automatically. Download the update from the official release page and install it manually.',
   linuxPackageExternallyManaged:
-    'This copy of Orca is managed by your system package manager, so Orca cannot install updates itself. Update Orca through your distribution instead.',
-  linuxPackageManualInstall: 'Quit Orca before running the system package install command.',
+    'This copy of Adehone is managed by your system package manager, so Adehone cannot install updates itself. Update Adehone through your distribution instead.',
+  linuxPackageManualInstall: 'Quit Adehone before running the system package install command.',
   linuxPackageMetadataUnusable:
-    'The downloaded package metadata could not be verified. Quit Orca before downloading and installing the update from the official release page.',
+    'The downloaded package metadata could not be verified. Quit Adehone before downloading and installing the update from the official release page.',
   unknownReleaseChannel: 'Unknown release channel "{{channel}}".',
-  teamUpdatePolicy: 'Your team manages Orca updates.',
+  teamUpdatePolicy: 'Your team manages Adehone updates.',
   invalidReleaseTag: '"{{tag}}" is not a valid release tag.',
   releaseRepoNotFound: 'No releases repository found at {{repo}}.',
   releaseListFailed: 'Could not list {{channel}} builds (HTTP {{status}}).',
