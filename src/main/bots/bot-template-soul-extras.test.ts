@@ -1,4 +1,9 @@
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import type { Bot } from '../../shared/bot-types'
+import { localBotHomeFilesystem, writeBotHome } from './bot-home'
 import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 
@@ -32,5 +37,54 @@ describe('bot template owner-question relay rules', () => {
     )
     expect(WORK_BREAKDOWN_SKILL).toContain('소유자 확인 중')
     expect(WORK_BREAKDOWN_SKILL).toContain('orca orchestration reply --id <msg>')
+  })
+
+  it('writes the updated SOUL.md to disk when creating a new bot home from a template', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'orca-bot-relay-home-'))
+    const makeBot = (id: string, name: string): Bot => ({
+      id,
+      name,
+      hostId: 'local',
+      folder: id,
+      folderWorkspaceId: 'fw-1',
+      agent: 'claude',
+      avatar: null,
+      paused: false,
+      permissionMode: 'ask',
+      notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
+      members: [],
+      slack: null,
+      chatSessionId: null,
+      linear: null,
+      github: null,
+      createdAt: 1,
+      updatedAt: 1
+    })
+
+    try {
+      const devDir = join(root, 'dev-bot')
+      await writeBotHome(
+        localBotHomeFilesystem,
+        devDir,
+        makeBot('dev-1', 'Dev Bot'),
+        templateProposalSoul('Dev Bot', { purpose: 'Dev purpose' }, 'adehone-dev')
+      )
+      const devSoul = await readFile(join(devDir, 'SOUL.md'), 'utf8')
+      expect(devSoul).toContain('orca orchestration send --to "bot:제품 기획" --type question')
+      expect(devSoul).toContain('needs-you')
+
+      const ppDir = join(root, 'pp-bot')
+      await writeBotHome(
+        localBotHomeFilesystem,
+        ppDir,
+        makeBot('pp-1', '제품 기획'),
+        templateProposalSoul('제품 기획', { purpose: 'Plan purpose' }, 'product-planning')
+      )
+      const ppSoul = await readFile(join(ppDir, 'SOUL.md'), 'utf8')
+      expect(ppSoul).toContain('소유자 확인 중')
+      expect(ppSoul).toContain('orca orchestration reply --id <msg>')
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
   })
 })
