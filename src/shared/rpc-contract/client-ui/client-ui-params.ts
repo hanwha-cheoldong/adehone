@@ -24,7 +24,7 @@ import { ClientUiWorkspaceFilterFields } from './client-ui-workspace-filter-fiel
 import { TaskResumeState } from './task-resume-state-params'
 import { WorkspaceCleanup } from '../workspace-cleanup/workspace-cleanup-ui-params'
 import { omitUndefinedValues, tolerateUnknownValues } from './ui-update-value-tolerance-params'
-import { MobileBotSetupSchema } from '../../bots/mobile-bot-setup'
+import { mobileClientUiParams } from './client-ui-mobile-params'
 
 export const NullableString = lazyZodSchema(() => z.string().nullable())
 
@@ -227,6 +227,7 @@ export const UiUpdateFields = lazyZodSchema(() =>
               kimi: z.string().optional(),
               minimax: z.string().optional(),
               grok: z.string().optional(),
+              antigravity: z.string().optional(),
               cursor: z.string().optional(),
               zcode: z.string().optional(),
               muse: z.string().optional()
@@ -282,10 +283,8 @@ export const UiUpdateFields = lazyZodSchema(() =>
       setupGuideSidebarDismissed: z.boolean().optional(),
       setupGuideBrowserMilestoneMigrated: z.boolean().optional(),
       setupGuideBrowserMilestoneLegacyComplete: z.boolean().optional(),
-      mobileBotSetup: MobileBotSetupSchema.optional(),
+      ...mobileClientUiParams(),
       browserImportHintHidden: z.boolean().optional(),
-      mobileEmulatorTabIntroDismissed: z.boolean().optional(),
-      mobileEmulatorAgentSetupDismissed: z.boolean().optional(),
       projectOrderManualDefaultNoticeDismissed: z.boolean().optional(),
       usagePercentageDisplayChangeNoticeDismissed: z.boolean().optional(),
       statusBarCompactChangeNoticeDismissed: z.boolean().optional(),
@@ -295,6 +294,7 @@ export const UiUpdateFields = lazyZodSchema(() =>
       codexSharedSettingsNoticeSeen: z.boolean().optional(),
       worktreeCardsUpdateNoticeSeen: z.boolean().optional(),
       worktreeCardsIntroNoticeSeen: z.boolean().optional(),
+      defaultBranchHiddenNoticeSeen: z.boolean().optional(),
       speechModelUpdateNoticeSeen: z.boolean().optional(),
       claudeDiffPanelNoticeSeen: z.boolean().optional(),
       claudeAccountSignInNoticeSeen: z.boolean().optional(),

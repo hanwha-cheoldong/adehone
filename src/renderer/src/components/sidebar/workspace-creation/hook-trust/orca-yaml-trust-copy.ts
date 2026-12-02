@@ -109,14 +109,28 @@ export function getTitle(
   }
 }
 
-// Templates embed the file the content came from and a <repo/> slot filled by the component.
+// Templates embed the file the content came from, a <repo/> slot and a <folder/> slot filled by the component.
 export function getDescription(
   kind: ScriptKind,
   previouslyApproved: boolean,
   fileName: string,
-  t: Translate = translate
+  t: Translate = translate,
+  sharedFolder = false
 ): string {
   const file = { fileName }
+  if (kind === 'archive' && sharedFolder) {
+    return previouslyApproved
+      ? t(
+          'auto.components.sidebar.OrcaYamlTrustDialog.archiveSharedFolderChangedBody',
+          '<code>{{fileName}}</code> changed since you last approved. Every workspace in this project shares the folder <folder/>, and the archive script runs there when this workspace is removed.',
+          file
+        )
+      : t(
+          'auto.components.sidebar.OrcaYamlTrustDialog.archiveSharedFolderRunBody',
+          "Every workspace in this project shares the folder <folder/>. This project's <code>{{fileName}}</code> archive script runs there when this workspace is removed. Only run if you trust <repo/>.",
+          file
+        )
+  }
   if (previouslyApproved) {
     switch (kind) {
       case 'setup':
