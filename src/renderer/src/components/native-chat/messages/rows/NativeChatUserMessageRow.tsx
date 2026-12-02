@@ -1,7 +1,7 @@
 import { NativeChatSetupButton } from '../../host-access/NativeChatSetupButton'
 import { NativeChatTranscriptSignInNotice } from '../../host-access/NativeChatSignInRow'
 import { NativeChatUserBubble } from './NativeChatUserBubble'
-import { Goal } from 'lucide-react'
+import { Goal, RotateCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { AUTOMATION_RESULT_NOTE_COPY } from '../../../../../../shared/bots/bot-automation-result-note'
@@ -12,10 +12,12 @@ import type { NativeChatDeliveryNotice } from './NativeChatMessageRow'
 import { NativeChatRewindAction } from '../actions/NativeChatRewindAction'
 import type { NativeChatRewindSurface } from '../actions/use-native-chat-rewind-host'
 import { NativeChatUserMessageBody } from './NativeChatUserMessageBody'
+import { agentSessionRestartDirectiveText } from './agent-session-restart-directive-text'
 import { NativeChatCopyButton } from '../actions/NativeChatCopyButton'
 import { NativeChatMessageTimestamp } from './NativeChatMessageTimestamp'
 import { useFoldedIntoBotRequest } from '../../bot-request-folded-mail'
 import { NativeChatAgentMessageCard } from './NativeChatAgentMessageCard'
+import { NativeChatAgentMessageSenders } from '../agent-senders/NativeChatAgentMessageSenders'
 import { NativeChatConnectorAskerTag } from '../../NativeChatConnectorAskerTag'
 import { NativeChatTypedByTag } from '../../NativeChatTypedByTag'
 import {
@@ -100,6 +102,10 @@ export function NativeChatUserMessageRow({
   const folded = useFoldedIntoBotRequest(from)
   // A Slack message draws its markup; copy keeps `markdown`, its readable form.
   const drawn = message.drawnMarkdown
+  const translatedDirective = message.restartContinuation
+    ? agentSessionRestartDirectiveText(markdown, t)
+    : undefined
+  const displayMarkdown = translatedDirective ?? markdown
   if (folded) {
     return <div ref={rowRef} hidden />
   }
@@ -107,14 +113,24 @@ export function NativeChatUserMessageRow({
     <div
       ref={rowRef}
       // Read by the context menu: only rows showing the hover copy or rewind offer them there.
-      data-native-chat-message-id={markdown ? message.id : undefined}
+      data-native-chat-message-id={displayMarkdown ? message.id : undefined}
       data-native-chat-rewind-item={rewind && !sending ? message.id : undefined}
       data-native-chat-slack-posted={slackPost?.state === 'posted' ? message.id : undefined}
       className={cn('group relative flex flex-col gap-0.5', from ? 'items-start' : 'items-end')}
     >
       {!from && message.asker ? <NativeChatConnectorAskerTag asker={message.asker} /> : null}
-      {!from && !message.asker && (message.typedByOther || slackPost?.state === 'posted') ? (
-        <div className="flex min-w-0 max-w-full justify-end gap-1.5">
+      {!from &&
+      !message.asker &&
+      (message.itemOwner || message.typedByOther || slackPost?.state === 'posted') ? (
+        <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5">
+          {message.itemOwner ? (
+            <NativeChatAgentMessageSenders
+              itemOwner={message.itemOwner}
+              chatWorktreeId={runtimeContext?.worktreeId ?? null}
+              target={runtimeContext?.target}
+              queued
+            />
+          ) : null}
           {message.typedByOther ? <NativeChatTypedByTag typist={message.typedByOther} /> : null}
           {slackPost?.state === 'posted' ? (
             <NativeChatSlackMirrorTag nameless={message.typedByOther !== undefined} />
@@ -128,13 +144,13 @@ export function NativeChatUserMessageRow({
         <NativeChatAgentMessageCard
           message={message}
           from={from}
-          textAttachmentContent={structuredAttachments ? markdown : undefined}
+          textAttachmentContent={structuredAttachments ? displayMarkdown : undefined}
           runtimeContext={runtimeContext}
           onRefolded={onRefolded}
         />
       ) : (
         <NativeChatUserBubble>
-          {markdown ? (
+          {displayMarkdown ? (
             <>
               <NativeChatImageAttachments
                 blocks={prose}
@@ -143,7 +159,7 @@ export function NativeChatUserMessageRow({
               />
               <NativeChatUserMessageBody
                 messageId={message.id}
-                markdown={markdown}
+                markdown={displayMarkdown}
                 drawnMarkdown={drawn}
                 structuredAttachments={structuredAttachments}
                 runtimeContext={runtimeContext}
@@ -159,6 +175,17 @@ export function NativeChatUserMessageRow({
           )}
         </NativeChatUserBubble>
       )}
+      {message.restartContinuation ? (
+        <div className="flex items-center gap-1 text-xs text-chat-foreground-faint">
+          <RotateCw className="size-3" aria-hidden />
+          <span>
+            {t(
+              'components.native-chat.restartContinuation.autoSentBadge',
+              'Requested automatically by Adehone'
+            )}
+          </span>
+        </div>
+      ) : null}
       {message.sentAs === 'goal' ? (
         <div className="flex items-center gap-1 text-xs text-chat-foreground-faint">
           <Goal className="size-3" aria-hidden />
@@ -181,7 +208,7 @@ export function NativeChatUserMessageRow({
       ) : null}
       {!from ? (
         <UserMessageMeta
-          markdown={markdown}
+          markdown={displayMarkdown}
           timestamp={message.timestamp}
           sending={sending}
           {...(rewind ? { rewind: { itemId: message.id, surface: rewind } } : {})}

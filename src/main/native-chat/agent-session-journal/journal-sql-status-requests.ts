@@ -72,7 +72,14 @@ export function readJournalSqlRequestStatus(
   if (!hasRequest) {
     return { hasRequest: false, latestPrompt: '', latestRequest: null }
   }
-  const prompt = selects({ kind: 'prompt' })[Symbol.iterator]().next().value?.item
+  let prompt: JournalStatusItem['item'] | undefined
+  for (const { item } of selects({ kind: 'users' })) {
+    if (item.body.kind === 'message' && item.body.origin === 'restart-continuation') {
+      continue
+    }
+    prompt = item
+    break
+  }
   const floor = selects({ kind: 'clear' })[Symbol.iterator]().next().value?.item.sequence ?? 0
   const bodyOf = (id: string) => {
     const item = state.displayed(id)

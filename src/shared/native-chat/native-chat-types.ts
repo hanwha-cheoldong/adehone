@@ -32,6 +32,7 @@ import type {
   AutomationRunNotStartedRow
 } from '../agent-journal-orca-card-items'
 import type { AutomationRunMessage } from '../automations/automation-run-message'
+import type { BotItemOwner } from '../bots/bot-item-owner'
 import type { WaitEnding } from '../automation-once'
 import type { BotAutomationFacts } from '../bots/bot-automation-rows'
 import type { AgentMessageSource } from '../agent-session/journal/agent-session-message-source'
@@ -165,6 +166,9 @@ export type NativeChatSubagentEntry = {
   startedAt?: number
   /** Epoch ms the entry latched terminal. */
   settledAt?: number
+  /** Time its earlier runs worked (a follow-up wakes a finished child): its duration then covers
+   *  every run, as its tokens do. */
+  earlierRunsMs?: number
   /** The child's role (Claude's `subagent_type`), when it has one. */
   agentType?: string
   model?: string
@@ -282,9 +286,13 @@ export type NativeChatMessage = AgentJournalProducerLinkage & {
   asker?: ConnectorMessageAsker
   /** On a person's message typed by someone other than the host's owner, on their paired computer. */
   typedByOther?: OtherPersonTypist
+  /** Owning bot preserved when an item-mail card was edited before sending. */
+  itemOwner?: BotItemOwner
   /** What the chat draws in place of its text, which stays the readable form copy and titles use:
    *  a Slack message's markup as Slack shows it (see `slackMarkupShownText`). Display only. */
   drawnMarkdown?: string
+  /** On a user-role message Adehone sent automatically to continue after a restart. */
+  restartContinuation?: true
   /** On Orca's own turn to a bot it just created: a notice row, never the person's bubble. On an
    *  owner's card answer: nothing, since the card shows its receipt. On Orca's turn handing the bot a
    *  workspace: a divider, and the owner's goal as their words. */
