@@ -1,7 +1,6 @@
 export type RelayPlatform =
   | 'linux-x64'
   | 'linux-arm64'
-  | 'darwin-x64'
   | 'darwin-arm64'
   | 'win32-x64'
   | 'win32-arm64'
@@ -31,7 +30,7 @@ export function parseUnameToRelayPlatform(os: string, arch: string): RelayPlatfo
     relayArch = 'arm64'
   }
 
-  if (!relayOs || !relayArch) {
+  if (!relayOs || !relayArch || (relayOs === 'darwin' && relayArch === 'x64')) {
     return null
   }
   return `${relayOs}-${relayArch}` as RelayPlatform
@@ -69,15 +68,6 @@ const PLATFORM_INFO: Record<RelayPlatform, RemoteHostPlatform> = {
     relayPlatform: 'linux-arm64',
     os: 'linux',
     arch: 'arm64',
-    pathFlavor: 'posix',
-    commandDialect: 'posix',
-    pathSeparator: '/',
-    pathDelimiter: ':'
-  },
-  'darwin-x64': {
-    relayPlatform: 'darwin-x64',
-    os: 'darwin',
-    arch: 'x64',
     pathFlavor: 'posix',
     commandDialect: 'posix',
     pathSeparator: '/',
