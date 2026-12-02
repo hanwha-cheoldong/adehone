@@ -271,6 +271,7 @@ function shellQuote(value: string): string {
 
 function stripUnsafeRetryAdvice(message: string, requestId: string): string {
   return message
+    .replace(' Restart Adehone and try again.', '')
     .replace(' Restart Orca and try again.', '')
     .replace(' Retry the command.', '')
     .replace(` Orchestration mutation request ID: ${requestId}.`, '')

@@ -3,6 +3,7 @@ import type { RuntimeStatus } from '../../shared/remote-runtime/session-graph/ru
 import { getOptionalStringFlag, getPresentStringFlag } from '../arguments/flags'
 import type { RuntimeClient } from '../runtime/client'
 import { RuntimeClientError } from '../runtime/connection/types'
+import { normalizeBrowserPageReference } from '../tab-reference/copied-tab-reference'
 import { assertLocalCwdWorktreeSelector } from '../hosts/local-environment-selector'
 import { quoteCliCommandArgument } from '../arguments/shell-command-quote'
 import { hasStructuredSessionMarker } from '../../shared/agent-launch/environment/structured-session-marker'
@@ -43,7 +44,7 @@ async function getEnforceableExpectUrl(
   if (!status.result.capabilities?.includes(BROWSER_EXPECT_URL_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca runtime cannot check --expect-url yet. Update Orca on it or drop the flag.'
+      'This Adehone runtime cannot check --expect-url yet. Update Adehone on it or drop the flag.'
     )
   }
   return expectUrl
@@ -94,10 +95,11 @@ async function getBrowserPageTarget(
   cwd: string,
   client: RuntimeClient
 ): Promise<BrowserCliTarget> {
-  const page = getOptionalStringFlag(flags, 'page')
-  if (!page) {
+  const pageFlag = getOptionalStringFlag(flags, 'page')
+  if (!pageFlag) {
     return { worktree: await getScopedBrowserWorktreeSelector(flags, cwd, client) }
   }
+  const page = normalizeBrowserPageReference(pageFlag)
 
   const explicitWorktree = getOptionalStringFlag(flags, 'worktree')
   if (!explicitWorktree || explicitWorktree === 'all') {

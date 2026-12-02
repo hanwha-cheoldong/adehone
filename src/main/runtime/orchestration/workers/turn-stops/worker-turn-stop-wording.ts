@@ -3,6 +3,7 @@ import { replaceDispatchCapabilities } from '../../terminal-authority/views/work
 import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
 import { describeCoordinatorAnswer, describeHelperHold } from './worker-approval-text'
 import type { WorkerTurnStop, WorkerTurnStopReason } from './worker-turn-stop-report'
+import type { UsageLimitFacts } from './chat-worker-usage-limit-read'
 
 // One screenful: enough to show the agent's last words or error banner without flooding the inbox.
 const LAST_OUTPUT_MAX_CHARS = 2_000
@@ -60,11 +61,32 @@ export function redactFailure(text: string): string {
 
 /** Times are UTC: the coordinator may read them on another machine's clock. */
 function describeUsageLimitNextStep(
-  limit: { resetsAt?: number; continuesAt?: number; continues?: boolean } | undefined,
+  limit: UsageLimitFacts | undefined,
   context: StopContext
 ): string[] {
   const at = (ms: number) => new Date(ms).toISOString()
   const move = `stop the worker with your Orca CLI's \`orchestration worker-stop --dispatch ${context.dispatchId}\` and retry the task on another agent with \`orchestration worker-start --task ${context.taskId} --retry-of ${context.dispatchId} --agent <other>\``
+  if (limit?.stalledSince !== undefined) {
+    const expected =
+      limit.promisedAt !== undefined
+        ? `Orca planned to continue it by ${at(limit.promisedAt)}`
+        : 'Orca planned to continue it once its account had room'
+    const once = (more: boolean) =>
+      more
+        ? 'if it is still stopped 15 minutes after that, Orca tells you once more.'
+        : 'Orca sends no further reminder.'
+    const now = limit.cancelled
+      ? 'A person cancelled its automatic continue, so Orca will not continue it and sends no further reminder.'
+      : limit.continuesAt !== undefined
+        ? `It now plans to continue it at ${at(limit.continuesAt)}; ${once(limit.remindAt !== undefined)}`
+        : limit.unconfirmed
+          ? 'Orca could not confirm a later continue for it, and sends no further reminder.'
+          : 'It has not been able to, and sends no further reminder while this limit holds.'
+    return [
+      `It stopped on its usage limit at ${at(limit.stalledSince)}. ${expected}, but it is still stopped. ${now}`,
+      `Stop and retry it on another agent, or wait. To retry, ${move}.`
+    ]
+  }
   if (limit?.continues) {
     const when =
       limit.continuesAt !== undefined
@@ -72,7 +94,7 @@ function describeUsageLimitNextStep(
         : `once its account has room again (${limit.resetsAt !== undefined ? `the limit reported a reset at ${at(limit.resetsAt)}` : 'the agent gave no reset time'})`
     const check = limit.continuesAt !== undefined ? `after ${at(limit.continuesAt)}` : 'later'
     return [
-      `Orca continues this worker by itself ${when}. If it is still stopped ${check}, ${move}.`
+      `Adehone continues this worker by itself ${when}. If it is still stopped ${check}, ${move}.`
     ]
   }
   const reset =
@@ -87,10 +109,13 @@ function describeUsageLimitNextStep(
 export function describeStop(stop: WorkerTurnStop, context: StopContext): string {
   if (stop.requestError) {
     const { text, detail, kind } = stop.requestError
+    const stalled = stop.requestError.usageLimit?.stalledSince !== undefined
     const chat = stop.from.startsWith(ORCA_SESSION_ADDRESS_PREFIX)
     return [
-      `Worker ${stop.from} hit an error while running task ${context.task}.`,
-      `Error: ${text}`,
+      stalled
+        ? `Worker ${stop.from} is still stopped on its usage limit, on task ${context.task}.`
+        : `Worker ${stop.from} hit an error while running task ${context.task}.`,
+      `${stalled ? 'Its last error' : 'Error'}: ${text}`,
       ...(detail ? [`Details from the agent: ${detail}`] : []),
       ...(chat ? ['The task is still assigned to this chat, which keeps its history.'] : []),
       ...(kind === 'usageLimitReached'
@@ -125,7 +150,7 @@ export function describeStop(stop: WorkerTurnStop, context: StopContext): string
             : stop.startEvidence?.mailNotice
               ? `Your worker's mailbox notice may not have been submitted; check it. Orca typed a notice of new mail into worker ${stop.from} on task ${task} and pressed Enter, but never saw its turn start: the notice may still be waiting in its prompt.`
               : stop.startEvidence?.continuePrompt
-                ? `Your worker's continue prompt may not have been submitted; check it. Orca resumed worker ${stop.from} on task ${task} after a restart and typed its continue prompt, but did not press Enter: the prompt may still be waiting.`
+                ? `Your worker's continue prompt may not have been submitted; check it. Adehone resumed worker ${stop.from} on task ${task} after a restart and typed its continue prompt, but did not press Enter: the prompt may still be waiting.`
                 : `Your worker's brief may not have been submitted; check it. Orca typed task ${task} into worker ${stop.from}, but never saw its turn start: the brief may still be waiting in its prompt.`
           : stop.reason === 'needs-input'
             ? stop.approval
@@ -194,21 +219,21 @@ function describeNextStep(
     ]
   }
   if (stop.settled === 'failed') {
-    // A Task Orca put back to ready starts afresh; --retry-of takes only a failed or blocked one.
+    // A Task Orca put back to ready starts afresh; --retry-of also takes a local attempt's, keeping its retry chain.
     const start = `orchestration worker-start --task ${taskId}${taskReady ? '' : ` --retry-of ${dispatchId}`}`
     if (stop.reason === 'never-ready') {
       return [
-        `Its Dispatch is closed as failed. A retry (your Orca CLI's \`${start}\`, with the same placement and agent) starts a new agent, which helps when this one launch hung. If its screen below shows a sign-in, trust or other prompt, or this machine is overloaded, the retry stops at the same place, so tell the user instead.`,
+        `Its Dispatch is closed as failed. A retry (your Adehone CLI's \`${start}\`, with the same placement and agent) starts a new agent, which helps when this one launch hung. If its screen below shows a sign-in, trust or other prompt, or this machine is overloaded, the retry stops at the same place, so tell the user instead.`,
         `Its terminal is left open so you can look; close it with \`orchestration worker-release --dispatch ${dispatchId}\`.`
       ]
     }
     return [
-      `Its Dispatch is closed as failed. Start it again with your Orca CLI's \`${start}\` and the same placement and agent, or tell the user.`
+      `Its Dispatch is closed as failed. Start it again with your Adehone CLI's \`${start}\` and the same placement and agent, or tell the user.`
     ]
   }
   if (stop.restartsOnMail) {
     return [
-      `The Dispatch is still open and its chat keeps its history. A message restarts it: your Orca CLI's \`orchestration send --to dispatch:${dispatchId} --subject "<topic>" --body "<guidance>"\`. Or stop the worker, then retry it or tell the user.`
+      `The Dispatch is still open and its chat keeps its history. A message restarts it: your Adehone CLI's \`orchestration send --to dispatch:${dispatchId} --subject "<topic>" --body "<guidance>"\`. Or stop the worker, then retry it or tell the user.`
     ]
   }
   if (stop.reason === 'start-blocked') {

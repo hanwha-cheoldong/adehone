@@ -19,7 +19,7 @@ export function formatOffered(offered: NonNullable<BotReplyResult['offered']>): 
   }
   return [
     offered.queued
-      ? `Sent with ${offered.choices} buttons; Orca Cloud will post it to ${place}.${offered.unconfirmed ? " Orca couldn't confirm it posted; read the thread before sending it again." : ''}`
+      ? `Sent with ${offered.choices} buttons; Orca Cloud will post it to ${place}.${offered.unconfirmed ? " Adehone couldn't confirm it posted; read the thread before sending it again." : ''}`
       : `Posted to ${place} with ${offered.choices} buttons.`,
     // The agent waits on this, so it should know what a press looks like when it comes.
     "A press comes back to you as that person's next message in this thread, with the button's label as its text.",
@@ -49,7 +49,7 @@ export function formatAttached(attached: NonNullable<BotReplyResult['attached']>
   const status = !attached.queued
     ? `${what} posted to ${place}.`
     : attached.unconfirmed
-      ? `${queued} Orca couldn't confirm they posted; read the thread before sending them again.`
+      ? `${queued} Adehone couldn't confirm they posted; read the thread before sending them again.`
       : queued
   return [status, ...(attached.notices ?? [])].join('\n')
 }

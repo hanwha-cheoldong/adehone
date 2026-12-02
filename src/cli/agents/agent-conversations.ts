@@ -8,6 +8,7 @@ import { printResult } from '../output/command-result-output'
 import { RuntimeClientError } from '../runtime/connection/types'
 import type { RuntimeClient } from '../runtime/client'
 import { getOptionalWorktreeSelector } from '../workspace-selection/workspace-selector'
+import { chatSessionForTabId } from '../tab-reference/copied-tab-reference'
 import {
   annotateOmittedHostScope,
   formatListingHostScope,
@@ -58,7 +59,7 @@ export const AGENT_CONVERSATION_HANDLERS: Record<string, CommandHandler> = {
   },
   'agent show': async ({ flags, client, json }) => {
     const result = await callAgentMethod<AgentShowResult>(client, 'agent.show', {
-      id: getRequiredStringFlag(flags, 'id')
+      id: resolveAgentId(getRequiredStringFlag(flags, 'id'))
     })
     printResult(result, json, formatAgentShow)
   },
@@ -71,11 +72,15 @@ export const AGENT_CONVERSATION_HANDLERS: Record<string, CommandHandler> = {
       )
     }
     const result = await callAgentMethod<AgentReadResult>(client, 'agent.read', {
-      id: getRequiredStringFlag(flags, 'id'),
+      id: resolveAgentId(getRequiredStringFlag(flags, 'id')),
       ...(limit !== undefined ? { limit } : {})
     })
     printResult(result, json, formatAgentRead)
   }
+}
+
+function resolveAgentId(id: string): string {
+  return chatSessionForTabId(id) ?? id
 }
 
 async function callAgentMethod<TResult>(client: RuntimeClient, method: string, params: unknown) {
@@ -86,14 +91,14 @@ async function callAgentMethod<TResult>(client: RuntimeClient, method: string, p
     if (error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca host has no agent commands yet. Update Orca on that host to use agent commands.'
+        'This Adehone host has no agent commands yet. Update Adehone on that host to use agent commands.'
       )
     }
     // Chat reads answer with bare wire codes; say what they mean.
     if ([error.code, error.message].includes('structured_agent_session_unsupported')) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        "This Orca host can't read that chat from the CLI. Update Orca on that host, or check that it has chats turned on."
+        "This Adehone host can't read that chat from the CLI. Update Adehone on that host, or check that it has chats turned on."
       )
     }
     if (isUnattachedAgentSessionReadRefusal(error)) {

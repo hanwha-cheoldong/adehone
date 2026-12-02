@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { AlertCircle, CheckCircle2, Loader2, RotateCcw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
-import { formatShortTimeAgo } from '@/lib/time-format/short-time-ago'
+import { formatShortTimeAgo } from '../../../../../shared/time-format/short-time-ago'
 import type { ResumeFailureAction } from '../failures/native-chat-resume-failure-guidance'
 import {
   resumeToastShowsDetails,
@@ -111,18 +111,18 @@ function stoppedHeadline(view: ResumeToastView, t: Translate, machineName?: stri
   return view.interruptedByUpdate
     ? t(
         'auto.components.NativeChatResumeToast.stoppedUpdate',
-        '{{count}} agents stopped when Orca updated.',
+        '{{count}} agents stopped when Adehone updated.',
         {
           count: counts.total,
-          defaultValue_one: '{{count}} agent stopped when Orca updated.'
+          defaultValue_one: '{{count}} agent stopped when Adehone updated.'
         }
       )
     : t(
         'auto.components.NativeChatResumeToast.stoppedRestart',
-        '{{count}} agents stopped when Orca closed.',
+        '{{count}} agents stopped when Adehone closed.',
         {
           count: counts.total,
-          defaultValue_one: '{{count}} agent stopped when Orca closed.'
+          defaultValue_one: '{{count}} agent stopped when Adehone closed.'
         }
       )
 }

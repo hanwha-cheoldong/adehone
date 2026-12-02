@@ -46,7 +46,7 @@ export function attachLegacyTerminalPromptRecovery(error: unknown): unknown {
     'The legacy host cannot prove whether the prompt was delivered',
     [
       INSPECT_STEP,
-      'Update Orca on the execution host before future prompt sends that need durable retry.'
+      'Update Adehone on the execution host before future prompt sends that need durable retry.'
     ]
   )
 }

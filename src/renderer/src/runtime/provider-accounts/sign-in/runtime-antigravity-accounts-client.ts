@@ -15,7 +15,8 @@ import {
   ANTIGRAVITY_CHAT_AUTH_CONFIG_RUNTIME_CAPABILITY,
   ANTIGRAVITY_CHAT_AUTH_DETECT_RUNTIME_CAPABILITY,
   ANTIGRAVITY_CHAT_KEY_AND_ADC_AUTH_RUNTIME_CAPABILITY,
-  ANTIGRAVITY_CHAT_SIGN_IN_RUNTIME_CAPABILITY
+  ANTIGRAVITY_CHAT_SIGN_IN_RUNTIME_CAPABILITY,
+  ANTIGRAVITY_LOGIN_CHANGES_RUNTIME_CAPABILITY
 } from '../../../../../shared/remote-runtime/protocol/account-runtime-capabilities'
 import type { RuntimeRpcSuccess } from '../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type {
@@ -44,7 +45,7 @@ export async function callAntigravityAccounts(
     await assertRuntimeEnvironmentCapability(
       owner.environmentId,
       ANTIGRAVITY_ACCOUNTS_RUNTIME_CAPABILITY,
-      'This execution host does not support native Antigravity Accounts yet. Update Orca on that host.'
+      'This execution host does not support native Antigravity Accounts yet. Update Adehone on that host.'
     )
   }
   return callRuntimeRpc(
@@ -68,7 +69,7 @@ export async function selectAntigravityAccount(
     await assertRuntimeEnvironmentCapability(
       owner.environmentId,
       ANTIGRAVITY_ACCOUNTS_RUNTIME_CAPABILITY,
-      'This execution host does not support native Antigravity Accounts yet. Update Orca on that host.'
+      'This execution host does not support native Antigravity Accounts yet. Update Adehone on that host.'
     )
   }
   const terminals =
@@ -96,7 +97,7 @@ async function assertChatSignInHost(owner: RuntimeClientTarget): Promise<void> {
     await assertRuntimeEnvironmentCapability(
       owner.environmentId,
       ANTIGRAVITY_CHAT_SIGN_IN_RUNTIME_CAPABILITY,
-      'This execution host does not support Antigravity chat sign-in yet. Update Orca on that host.'
+      'This execution host does not support Antigravity chat sign-in yet. Update Adehone on that host.'
     )
   }
 }
@@ -134,6 +135,25 @@ export async function subscribeAntigravityChatSignIn(
   })
 }
 
+/** The host's count of changes to agy's stored login, then each new count. An older host has no
+ *  such stream: it answers once with a count that never moves, so its rows read once per open. */
+export async function subscribeAntigravityLoginChanges(
+  owner: RuntimeClientTarget,
+  handlers: RuntimeRpcSubscriptionHandlers
+): Promise<{ unsubscribe: () => void }> {
+  if (
+    owner.kind === 'environment' &&
+    !(await runtimeEnvironmentSupportsCapability(
+      owner.environmentId,
+      ANTIGRAVITY_LOGIN_CHANGES_RUNTIME_CAPABILITY
+    ))
+  ) {
+    handlers.onEvent({ loginRevision: 0 })
+    return { unsubscribe: () => {} }
+  }
+  return subscribeRuntimeRpc(owner, 'accounts.antigravityLoginSubscribe', null, handlers)
+}
+
 export async function callAntigravityChatAuthConfig(
   owner: RuntimeClientTarget,
   config?: AntigravityChatAuthConfig
@@ -142,7 +162,7 @@ export async function callAntigravityChatAuthConfig(
     await assertRuntimeEnvironmentCapability(
       owner.environmentId,
       ANTIGRAVITY_CHAT_AUTH_CONFIG_RUNTIME_CAPABILITY,
-      'Update Orca on this host to configure Gemini Enterprise for Antigravity chats.'
+      'Update Adehone on this host to configure Gemini Enterprise for Antigravity chats.'
     )
   }
   return callRuntimeRpc(
@@ -162,7 +182,7 @@ export async function callAntigravityChatApiKey(
     await assertRuntimeEnvironmentCapability(
       owner.environmentId,
       ANTIGRAVITY_CHAT_KEY_AND_ADC_AUTH_RUNTIME_CAPABILITY,
-      'Update Orca on this host to sign Antigravity chats in with a Gemini API key.'
+      'Update Adehone on this host to sign Antigravity chats in with a Gemini API key.'
     )
   }
   return action.kind === 'save'

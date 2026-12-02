@@ -180,7 +180,7 @@ export const ORCHESTRATION_WORKER_TERMINAL_HANDLERS: Record<string, CommandHandl
     if (requiresCurrentListSemantics && !result.result.page) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'The connected Orca runtime did not prove support for the requested worker-list flags, so no inventory was printed. Update the connected Orca runtime and retry.'
+        'The connected Adehone runtime did not prove support for the requested worker-list flags, so no inventory was printed. Update the connected Adehone runtime and retry.'
       )
     }
     if (!flags.has('full')) {
@@ -205,7 +205,9 @@ export const ORCHESTRATION_WORKER_TERMINAL_HANDLERS: Record<string, CommandHandl
                 // A turn its own background tasks hold open reads as that wait, not as work.
                 const stage = projection?.stage.backgroundWait
                   ? 'waiting-on-background-task'
-                  : (projection?.stage.activity ?? worker.dispatchStatus)
+                  : projection?.stage.modelWait
+                    ? 'stalled-on-model'
+                    : (projection?.stage.activity ?? worker.dispatchStatus)
                 const liveness = projection?.liveness.verdict
                 const attention = projection?.attention?.categories.join(',') || 'none'
                 const details = projection

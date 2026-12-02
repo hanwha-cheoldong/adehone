@@ -49,7 +49,7 @@ export class CliCommandInspection extends CliInstallLocation {
               supported: true,
               state: 'stale',
               currentTarget: managedTarget,
-              detail: `${commandPath} contains an older Orca launcher.`
+              detail: `${commandPath} contains an older Adehone launcher.`
             })
           }
         }
@@ -100,7 +100,7 @@ export class CliCommandInspection extends CliInstallLocation {
         detail: isInstalled
           ? `Registered at ${commandPath}.`
           : isManagedStaleTarget
-            ? `${commandPath} points to an older Orca launcher.`
+            ? `${commandPath} points to an older Adehone launcher.`
             : `${commandPath} points to a non-Orca launcher.`
       })
     } catch (error) {

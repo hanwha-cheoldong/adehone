@@ -42,22 +42,22 @@ function getBatchDeleteDescription(
   if (scope === 'folder') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeBatchFolder',
-      'Remove <target>{{count}} workspaces</target> from Orca. Project folders on disk will not be deleted.',
+      'Remove <target>{{count}} workspaces</target> from Adehone. Project folders on disk will not be deleted.',
       {
         count,
         defaultValue_one:
-          'Remove <target>{{count}} workspace</target> from Orca. Project folders on disk will not be deleted.'
+          'Remove <target>{{count}} workspace</target> from Adehone. Project folders on disk will not be deleted.'
       }
     )
   }
   if (scope === 'mixed') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeBatchMixed',
-      'Remove <target>{{count}} workspaces</target> from Orca. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Orca workspace entry.',
+      'Remove <target>{{count}} workspaces</target> from Adehone. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Adehone workspace entry.',
       {
         count,
         defaultValue_one:
-          'Remove <target>{{count}} workspace</target> from Orca. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Orca workspace entry.'
+          'Remove <target>{{count}} workspace</target> from Adehone. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Adehone workspace entry.'
       }
     )
   }
@@ -128,22 +128,22 @@ export function getDeleteWorktreeLineageDialogDescription(
   if (scope === 'folder') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeWithChildrenFolder',
-      'Remove <target/> and <descendants>{{count}} child workspaces</descendants> from Orca. Project folders on disk will not be deleted.',
+      'Remove <target/> and <descendants>{{count}} child workspaces</descendants> from Adehone. Project folders on disk will not be deleted.',
       {
         count,
         defaultValue_one:
-          'Remove <target/> and <descendants>{{count}} child workspace</descendants> from Orca. Project folders on disk will not be deleted.'
+          'Remove <target/> and <descendants>{{count}} child workspace</descendants> from Adehone. Project folders on disk will not be deleted.'
       }
     )
   }
   if (scope === 'mixed') {
     return t(
       'auto.components.sidebar.DeleteWorktreeDialog.removeWithChildrenMixed',
-      'Remove <target/> and <descendants>{{count}} child workspaces</descendants> from Orca. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Orca workspace entry.',
+      'Remove <target/> and <descendants>{{count}} child workspaces</descendants> from Adehone. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Adehone workspace entry.',
       {
         count,
         defaultValue_one:
-          'Remove <target/> and <descendants>{{count}} child workspace</descendants> from Orca. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Orca workspace entry.'
+          'Remove <target/> and <descendants>{{count}} child workspace</descendants> from Adehone. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Adehone workspace entry.'
       }
     )
   }

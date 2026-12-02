@@ -65,6 +65,8 @@ export type ChatMailAdmitFacts =
       fenced: boolean
       refusal: string | null
       behindPrompt: boolean
+      /** A turn is running, read in the same snapshot; absent where the reader doesn't say. */
+      turnRunning?: boolean
       /** Agent mail is held behind the chat's failed last turn (see `failed-turn`). */
       failedTurn?: { usageLimit?: UsageLimitHold }
     }
@@ -119,7 +121,7 @@ export function describeMailboxDeliveryHold(
         return `Queued. Re-run ${hold.agentName} in that terminal; the message is waiting.`
       }
       return hold.failed
-        ? `Queued. Orca couldn't resume ${hold.agentName} in ${hold.workspaceName ?? 'its workspace'} because the agent didn't reconnect; open its tab to try again. The message is waiting.`
+        ? `Queued. Adehone couldn't resume ${hold.agentName} in ${hold.workspaceName ?? 'its workspace'} because the agent didn't reconnect; open its tab to try again. The message is waiting.`
         : `Queued. Open ${hold.openTab ? 'its tab' : (hold.workspaceName ?? 'its workspace')} to resume ${hold.agentName}; the message is waiting.`
     case 'prompt':
       return `Queued. ${recipient} is at a prompt that needs a person; delivery is held while it stays open.`
@@ -168,21 +170,21 @@ function describeFailedTurnHold(recipient: string, limit: UsageLimitHold | undef
   }
   if (limit.state === 'scheduled') {
     const at = formatUsageLimitResetClock(limit.continueAt ?? limit.resetsAt)
-    return `Queued. ${recipient} stopped at its usage limit; Orca continues it at ${at}, then delivers this.`
+    return `Queued. ${recipient} stopped at its usage limit; Adehone continues it at ${at}, then delivers this.`
   }
   if (limit.state === 'none') {
-    return `Queued. ${recipient} stopped at its usage limit and Orca has no reset time to promise; delivery waits until the chat continues.`
+    return `Queued. ${recipient} stopped at its usage limit and Adehone has no reset time to promise; delivery waits until the chat continues.`
   }
   if (limit.state === 'off' && limit.off === 'asleep') {
-    return `Queued. ${recipient} stopped at its usage limit while its workspace sleeps; Orca can continue it once the workspace wakes, then delivers this.`
+    return `Queued. ${recipient} stopped at its usage limit while its workspace sleeps; Adehone can continue it once the workspace wakes, then delivers this.`
   }
   if (limit.state === 'off' && limit.off !== 'setting') {
-    return `Queued. ${recipient} stopped at its usage limit and Orca has not scheduled a continue for it; delivery waits until the chat continues.`
+    return `Queued. ${recipient} stopped at its usage limit and Adehone has not scheduled a continue for it; delivery waits until the chat continues.`
   }
   const why = {
     off: 'automatic continue is off in Settings',
     cancelled: 'automatic continue was cancelled for this chat',
     failed: 'automatic continue gave up on this chat'
   }[limit.state]
-  return `Queued. ${recipient} stopped at its usage limit and Orca will not continue it on its own (${why}); delivery waits until a person continues the chat.`
+  return `Queued. ${recipient} stopped at its usage limit and Adehone will not continue it on its own (${why}); delivery waits until a person continues the chat.`
 }

@@ -26,6 +26,7 @@ import {
   chooseWorkerFollowUpPlacement,
   type WorkerFollowUpDelivery
 } from '../worker/follow-up/worker-follow-up-choice'
+import { assertInterruptDispatchSupported } from './worker-turn-interrupt'
 
 export type WorkerFollowUpPlan =
   | { kind: 'steer'; dispatchId: string }
@@ -50,8 +51,12 @@ export type FollowUpContext = Pick<
 export function planWorkerFollowUp(
   db: OrchestrationDb,
   dispatchId: string,
-  type: MessageType
+  params: { type?: MessageType; interrupt?: boolean } | MessageType
 ): WorkerFollowUpPlan | undefined {
+  const type = typeof params === 'string' ? params : (params.type ?? 'status')
+  if (typeof params !== 'string' && params.interrupt) {
+    assertInterruptDispatchSupported(db, dispatchId)
+  }
   return planSemanticWorkerFollowUp(
     dispatchId,
     db.getDispatchContextById(dispatchId),
@@ -259,7 +264,7 @@ function afterShellRelease(error: unknown, dispatchId: string): unknown {
   // Refusals that claim no effects end with a "No ... effects were applied." sentence; that sentence is what goes.
   return new OrchestrationError(
     error.code,
-    `${error.message.replace(/\s*No [^.]*effects were applied\.$/, '')} The follow-up did not start, but Orca had already asked to close the shell Dispatch ${dispatchId}'s finished agent left behind.`,
+    `${error.message.replace(/\s*No [^.]*effects were applied\.$/, '')} The follow-up did not start, but Adehone had already asked to close the shell Dispatch ${dispatchId}'s finished agent left behind.`,
     { ...data, effectsApplied: true }
   )
 }

@@ -929,7 +929,8 @@
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordAuthor": "Autor",
         "gitBlameKeywordCommit": "Commit",
-        "gitBlameToggleDescription": "Autor und Alter der Zeile am Cursor anzeigen. Klicke darauf, um den Commit zu öffnen."
+        "gitBlameToggleDescription": "Autor und Alter der Zeile am Cursor anzeigen. Klicke darauf, um den Commit zu öffnen.",
+        "antigravityToggleDescription": "Standardmäßig deaktiviert. Von Antigravity nicht offiziell unterstützt; Aktivierung nach eigenem Ermessen."
       },
       "menuBarIcon": {
         "description": "Eine Adehone-Verknüpfung und eine Aktivitätsanzeige in der macOS-Menüleiste anzeigen.",
@@ -1155,14 +1156,17 @@
         "edit": "Bearbeiten",
         "copy": "Passwort kopieren",
         "delete": "Löschen…",
-        "neverHeading": "Für {{count}} Websites nie gespeichert",
+        "neverHeading_one": "Für {{count}} Website nie gespeichert",
+        "neverHeading_other": "Für {{count}} Websites nie gespeichert",
         "removeNever": "Entfernen",
         "importFailed": "Passwörter konnten nicht importiert werden",
         "importDuplicates": "{{count}} bereits gespeichert",
         "importConflicts": "{{count}} beibehalten, weil ein anderes Passwort gespeichert ist",
-        "importInvalid": "{{count}} nicht lesbare Zeilen",
+        "importInvalid_one": "{{count}} nicht lesbare Zeile",
+        "importInvalid_other": "{{count}} nicht lesbare Zeilen",
         "importUndecryptable": "{{count}} vom Browser geschützt; exportiere stattdessen eine CSV-Datei daraus",
-        "imported": "{{count}} Passwörter importiert",
+        "imported_one": "{{count}} Passwort importiert",
+        "imported_other": "{{count}} Passwörter importiert",
         "deleteAllConfirmDescription": "Alle gespeicherten Passwörter, Notizen und Websites, für die nie gespeichert wird, im Profil {{profile}} werden dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
         "deletedAll": "Passwortdaten gelöscht",
         "form": {
@@ -1258,7 +1262,6 @@
       "defaultOpensAsChat": "Chat",
       "defaultOpensAsCli": "CLI",
       "save": "Speichern",
-      "clearDefault": "Standardagent-Auswahl aufheben",
       "autoUnsupported": "„Genehmigen lassen“ erfordert eine neuere Adehone-Version auf diesem Host.",
       "permissionsDescription": "Legt fest, wie viel Agenten ohne Rückfrage tun dürfen. Agenten mit benutzerdefinierten Startargumenten behalten diese bei.",
       "permissionsAutoDescription": "<agents>Unterstützte Agenten</agents> genehmigen sichere Aktionen selbstständig.",
@@ -1333,7 +1336,6 @@
       "agentActions": "Aktionen für {{agent}}",
       "showAgentDetails": "Details zu {{agent}} anzeigen",
       "hideAgentDetails": "Details zu {{agent}} ausblenden",
-      "defaultAutoBadge": "Standard · Auto",
       "newAgentsTitle": "Neue Agenten",
       "defaultSurfaceServerDescription": "Der Standard für Agenten, die {{host}} selbst startet, etwa über seine CLI oder Orchestrierungs-Worker. Agenten, die du von diesem Computer aus öffnest, folgen der Auswahl für „Dieser Computer“."
     },
@@ -1427,7 +1429,8 @@
           "custom": "benutzerdefiniert",
           "indentation": "Einrückung",
           "long_lines": "lange Zeilen",
-          "about": "über"
+          "about": "über",
+          "aboutTitle": "Info"
         }
       },
       "cli": {
@@ -1474,7 +1477,7 @@
         "title": "Tabs"
       },
       "about": {
-        "title": "Info",
+        "title": "Adehone-Updates",
         "version": "Adehone {{version}}"
       },
       "inlineBlameTitle": "Inline-Git-Blame",
@@ -1875,12 +1878,16 @@
       "connectorOnlyYou": "Nur du",
       "memorySource": "Von {{source}}",
       "tidyUp": {
-        "readChats": "Gelesene Chats: {{count}}",
+        "readChats_one": "{{count}} Chat gelesen",
+        "readChats_other": "{{count}} Chats gelesen",
         "took": "dauerte {{value}} min",
-        "merged": "Zusammengeführte wiederholte Zeilen: {{count}}",
+        "merged_one": "{{count}} wiederholte Zeile zusammengeführt",
+        "merged_other": "{{count}} wiederholte Zeilen zusammengeführt",
         "replaced": "Als ersetzt markiert: {{fact}}",
-        "filed": "In memory/{{topic}}.md abgelegte Zeilen: {{count}}",
-        "moved": "Nach memory/archive.md verschobene alte Zeilen: {{count}}",
+        "filed_one": "{{count}} Zeile in memory/{{topic}}.md abgelegt",
+        "filed_other": "{{count}} Zeilen in memory/{{topic}}.md abgelegt",
+        "moved_one": "{{count}} alte Zeile nach memory/archive.md verschoben",
+        "moved_other": "{{count}} alte Zeilen nach memory/archive.md verschoben",
         "reviewTitleNight": "Aufräumen der letzten Nacht",
         "reviewTitle": "Letztes Aufräumen",
         "learned": "Aus Chats gelernt",
@@ -1906,7 +1913,8 @@
         "every": "Wie oft",
         "everyDescriptionAwake": "Schläft dieser Computer zu dieser Zeit, läuft es, sobald er wach ist. Nur nach Nächten mit neuen Chats. Jedes Aufräumen nutzt deinen {{agent}}-Tarif wie ein kurzer Chat.",
         "lastTidied": "Zuletzt aufgeräumt",
-        "changes": "Änderungen: {{count}}",
+        "changes_one": "{{count}} Änderung",
+        "changes_other": "{{count}} Änderungen",
         "review": "Prüfen",
         "never": "Noch nicht. Das erste Aufräumen erfolgt nach einer Nacht mit neuen Chats.",
         "whileRunning": "Adehone muss auf diesem Computer laufen.",
@@ -1920,7 +1928,7 @@
         "notSignedIn": "Nicht angemeldet · {{computers}}",
         "yourAccount": "dein Konto · {{computers}}",
         "signedOut": "Von Adehone abgemeldet",
-        "signInChanged": "Orca-Anmeldung geändert",
+        "signInChanged": "Adehone-Anmeldung geändert",
         "updateNeeded": "Aktualisiere Adehone auf {{host}}, um seine Bots hier zu verwalten",
         "offline": "{{host}} nicht erreichbar"
       },
@@ -2085,7 +2093,6 @@
     "automaticUpdates": {
       "title": "Automatische Updates",
       "description": "Bei unterstützten Desktop-Installationen lädt Adehone verfügbare Updates bei der regulären Prüfung herunter und startet zur Installation automatisch neu.",
-      "info": "Über automatische Updates",
       "saveFailed": "Die Einstellung für automatische Updates konnte nicht gespeichert werden."
     },
     "cloudConsole": {
@@ -2117,20 +2124,10 @@
     },
     "updateDelay": {
       "1b4d825e0e": "Update-Verzögerung",
-      "ab7e864374": "Info zur Update-Verzögerung",
-      "ee1d96f74a": "Verzögerung einmal überspringen",
       "teamManaged": "Vom Team festgelegt",
       "description": "Nach Veröffentlichung einer Version wartet Adehone so viele Tage, bevor es sie anbietet.",
       "none": "Keine",
-      "availableSoon": "Für dich verfügbar {{relative}}",
-      "availableOn": "Für dich verfügbar am {{date}} ({{relative}})",
-      "clearedTitle": "Adehone {{version}} ist verfügbar",
-      "heldTitle": "Adehone {{version}} wird später angeboten",
-      "released": "Veröffentlicht am {{released}}",
-      "progress": "Zeit bis Adehone {{version}} verfügbar ist",
       "skipDelayOnceHint": "Jetzt nach dieser Version suchen. Die Verzögerungseinstellung bleibt unverändert.",
-      "upToDateWithHeld": "Du bist auf dem aktuellen Stand. Eine neuere Version wird bis {{date}} zurückgehalten.",
-      "heldReleaseReady": "Eine neuere Version ist verfügbar. Suche nach Updates, um sie zu erhalten.",
       "keywordDelay": "Verzögerung",
       "keywordCooldown": "Wartezeit",
       "keywordSecurity": "Sicherheit"
@@ -2282,13 +2279,73 @@
         "add": "Server für dieses Repo hinzufügen",
         "files": "Aus den Dateien dieses Repos",
         "open": "{{file}} öffnen"
-      },
-      "unreadable": "Gespeicherte Anmeldung oder Schlüssel lässt sich auf diesem Computer nicht öffnen"
+      }
     },
-    "repoConfigFile": {
-      "fallback": "Ohne adehone.yaml wird orca.yaml verwendet.",
-      "noFallback": "Solange adehone.yaml vorhanden ist, wird orca.yaml nicht verwendet.",
-      "searchKeyword": "adehone.yaml"
+    "about": {
+      "servers": {
+        "readyCount": "{{value0}} bereit",
+        "updateAll": "Alle aktualisieren",
+        "title": "Server",
+        "otherCount": "{{value0}} weitere",
+        "confirmOne": "{{name}} neu starten?",
+        "confirmMany": "{{count}} Server neu starten?",
+        "liveMayDrop": "Aktive Sitzungen können abbrechen.",
+        "sessionsMayDrop": "Sitzungen können abbrechen",
+        "restartCount": "{{count}} neu starten?",
+        "restartOne": "Neu starten?",
+        "updateOne": "{{name}} aktualisieren",
+        "retryOne": "{{name}} erneut versuchen",
+        "updatingCount": "{{value0}} in Aktualisierung",
+        "failedCount": "{{value0}} fehlgeschlagen",
+        "failed": "Fehlgeschlagen",
+        "retryAll": "Alle wiederholen",
+        "manualHelp": "Manuelles Update für {{name}}",
+        "updateAllNarrow": "Alle",
+        "retryAllNarrow": "Wiederholen"
+      },
+      "status": {
+        "browserBlockGuidance": "Beende den Browser-Prozess (PID {{pids}}) und versuche es erneut. Sein Server läuft weiter.",
+        "browserBlockGuidanceMany": "Beende die Browser-Prozesse (PIDs {{pids}}) und versuche es erneut. Ihre Server laufen weiter.",
+        "blocked": "Blockiert",
+        "heldNarrow": "{{version}} ab {{date}}",
+        "notes": "Notizen",
+        "checking": "Wird geprüft…",
+        "upToDate": "Aktuell",
+        "heldUntil": "{{version}} zurückgestellt bis {{date}}",
+        "available": "{{version}} verfügbar",
+        "latestForMac": "Neueste für diesen Mac",
+        "ready": "{{version}} bereit",
+        "installing": "{{version}} wird installiert…",
+        "installOnQuit": "Zum Installieren beenden",
+        "installBlocked": "Installation blockiert",
+        "updateFailed": "Update fehlgeschlagen",
+        "checkFailed": "Prüfung fehlgeschlagen",
+        "failed": "Fehler",
+        "hideDetails": "Details ausblenden",
+        "showDetails": "Details anzeigen",
+        "hide": "Ausblenden",
+        "details": "Details",
+        "copyDetails": "Details kopieren",
+        "copied": "Kopiert",
+        "copyFailed": "Details konnten nicht kopiert werden.",
+        "downloadingPercent": "Lädt {{percent}}"
+      },
+      "action": {
+        "checkHeldNow": "Jetzt nach {{version}} suchen. Deine Verzögerungseinstellung bleibt gleich.",
+        "check": "Prüfen",
+        "update": "Update",
+        "retry": "Wiederholen",
+        "skipDelay": "Verzögerung überspringen",
+        "restart": "Neu starten",
+        "checkForUpdates": "Nach Updates suchen"
+      },
+      "channel": {
+        "unknownVersion": "Adehone {{version}} ist kein Release-Build, daher lässt sich der Kanal hier nicht ändern.",
+        "running": "Läuft",
+        "title": "Kanal",
+        "switch": "Wechseln",
+        "unvetted": "Ungeprüfte Versionen funktionieren möglicherweise nicht; Downgrades sind erlaubt."
+      }
     }
   },
   "menu": {
@@ -3283,7 +3340,7 @@
           "registeredInDistroAt": "In {{distro}} unter {{path}} registriert.",
           "registrationUnavailable": "Die CLI-Registrierung ist in diesem Build nicht verfügbar.",
           "unreadableSymlink": "{{path}} kann nicht gelesen werden. Registriere erneut, um das Problem zu beheben.",
-          "windowsLauncherMissing": "Der Windows-Orca-CLI-Launcher fehlt.",
+          "windowsLauncherMissing": "Der Windows-Adehone-CLI-Launcher fehlt.",
           "windowsPathCheckFailed": "Der Adehone-Launcher ist vorhanden, aber Adehone konnte deinen Windows-Benutzer-PATH nicht prüfen.",
           "windowsPathTimedOut": "Der Windows-PATH-Befehl hat nach {{ms}} ms das Zeitlimit überschritten.",
           "wslCommandTimedOut": "Der WSL-Befehl hat nach {{ms}} ms das Zeitlimit überschritten.",
@@ -3359,6 +3416,7 @@
           "grokAuthUnreadable": "Grok-Authentifizierungsdatei kann nicht gelesen werden",
           "grokBillingConfigMissing": "Die Grok-Abrechnungsantwort enthielt keine Konfiguration",
           "grokBillingUsageMissing": "Die Grok-Abrechnungsantwort enthielt keine Credit-Nutzung",
+          "grokBuild2UsageUnsupported": "Grok-Nutzung ist für Anmeldungen über Grok Build 2.0 noch nicht verfügbar",
           "grokNotSignedIn": "Nicht bei Grok angemeldet — führe grok login aus",
           "grokSignInExpired": "Grok-Anmeldung abgelaufen — führe grok auf dem Computer aus, auf dem Adehone läuft, und melde dich an, falls du dazu aufgefordert wirst. Eine Chatnachricht ist nicht nötig.",
           "grokUsageFailedHttp": "Grok-Nutzungsanfrage fehlgeschlagen (HTTP {{status}})",
@@ -4688,7 +4746,6 @@
         "f58b5c57a6": "Neu:",
         "ec8fe71cfc": "Aktualisieren",
         "44324ef542": "Versionshinweise",
-        "fdd4a364fa": "Sitzungen werden nicht unterbrochen.",
         "05ad78a6d1": "Adehone v{{value0}} ist bereit.",
         "318d3b4bc7": "Aktualisierung ausblenden",
         "9abc59f814": "Aktualisierung verfügbar",
@@ -4736,7 +4793,7 @@
           "statusDownloaded": "Aktualisierung zur Installation bereit",
           "statusError": "Aktualisierungsfehler"
         },
-        "b3b02a9d84": "Erneut versuchen"
+        "2d6c3703a9": "Deine Terminalsitzungen und die meisten Chats werden durch das Update nicht unterbrochen."
       },
       "WorktreeJumpPalette": {
         "ac037cfac2": "Navigieren",
@@ -5732,7 +5789,9 @@
           "TabGroupPanel": {
             "814fb04c43": "Editor wird geladen…",
             "9acaf92093": "Bereichsaktionen",
-            "closePaneColumn": "Geteilten Bereich schließen"
+            "closePaneColumn": "Geteilten Bereich schließen",
+            "addCommand": "Befehl hinzufügen…",
+            "addCommandOnHost": "Befehl auf {{value0}} hinzufügen…"
           },
           "AiVaultSessionDropLayer": {
             "dropOntoTerminalPane": "Auf einem Terminal-Bereich ablegen, um diese Sitzung fortzusetzen.",
@@ -5855,19 +5914,10 @@
             "omniboxPlaceholderWithHistory": "Offene Tabs, Verlauf, Dateien, URLs und Agenten suchen…"
           },
           "TabBarQuickCommandsButton": {
-            "a2c7a33831": "Befehl",
             "20bbd75896": "Keine Befehle",
-            "b82e237a4b": "Weitere Schnellbefehle",
-            "85482c57bc": "Schnellbefehl ausführen",
-            "b775303755": "Schnellbefehl ausführen: {{value0}}",
             "196593b6a9": "{{value0}} entfernen",
             "15529ede69": "{{value0}} bearbeiten",
-            "1d411fb6a5": "Schnellbefehl für dieses Repo speichern",
-            "8f1e971966": "Schnellbefehl hinzufügen",
             "3220e2da27": "Dieser Schnellbefehl wird aus der Liste gespeicherter Befehle entfernt.",
-            "37e1bb90ce": "Ausführen: {{value0}}",
-            "77ac113df0": "{{value0}} starten: {{value1}}",
-            "7b1c9d6ae1": "Ausführen",
             "be8f0ff166": "Löschen",
             "f3a8c2d1e7": "Schnellbefehle suchen…",
             "b4e7f9a2c1": "Keine passenden Befehle",
@@ -5875,7 +5925,13 @@
             "53b17a4b1b": "Kopieren fehlgeschlagen",
             "a9a564b7e7": "{{value0}} kopieren",
             "69a1441a21": "Nichts zu kopieren",
-            "192a4616a5": "Aktionen für Schnellbefehle"
+            "192a4616a5": "Aktionen für Schnellbefehle",
+            "b82e237a4b": "Weitere Schnellbefehle",
+            "85482c57bc": "Schnellbefehl ausführen",
+            "b775303755": "Schnellbefehl ausführen: {{value0}}",
+            "37e1bb90ce": "Ausführen: {{value0}}",
+            "77ac113df0": "{{value0}} starten: {{value1}}",
+            "7b1c9d6ae1": "Ausführen"
           },
           "shell": {
             "icons": {
@@ -5935,10 +5991,6 @@
           },
           "TerminalTabLeadingIcon": {
             "7ab2964bea": "Ungelesene Abschlussmeldung eines Agenten"
-          },
-          "TabBarQuickCommandAddActions": {
-            "45a2f36d51": "Befehl",
-            "b856c833ae": "Befehl auf {{value0}}"
           },
           "TabBarQuickCommandHostLoadStatus": {
             "82e294f3ca": "Host nicht verfügbar",
@@ -6011,7 +6063,6 @@
             "946d9f94d0": "Abbrechen",
             "67c4ecda49": "Erzwingt das Beenden dieses Terminals. Alle ungespeicherten Änderungen im Bereich gehen verloren. Dies kann nicht rückgängig gemacht werden.",
             "92924a14e3": "Arbeitsbereiche bereinigen",
-            "27a74f91f0": "Derzeit ist nichts aktiv",
             "298f4be7f2": "CPU",
             "2aa2de6cb9": "Name",
             "e7cf14ec78": "Terminal-Sitzungen sind nicht verfügbar. Die Liste ist möglicherweise veraltet.",
@@ -6041,12 +6092,7 @@
             "0f9e50eb07": "Sonstige",
             "d406915b78": "Renderer",
             "81cd37af99": "Hauptprozess",
-            "fa6d36758d": "Sitzung {{value0}} zwangsweise beenden",
-            "e9a5d3c2b1f0": "{{value0}} zwangsweise beenden?",
-            "endOrphanTerminals_one": "{{count}} verwaistes Terminal beenden",
-            "endOrphanTerminals_other": "{{count}} verwaiste Terminals beenden",
-            "orphanCount_one": "{{count}} verwaistes Terminal",
-            "orphanCount_other": "{{count}} verwaiste Terminals"
+            "e9a5d3c2b1f0": "{{value0}} zwangsweise beenden?"
           },
           "SshStatusSegment": {
             "3ad70e0365": "Remote-Hosts verwalten…",
@@ -6127,7 +6173,8 @@
             "staleCodexSessions_one": "{{count}} Codex-Sitzung verwendet noch das alte Konto.",
             "staleCodexSessions_other": "{{count}} Codex-Sitzungen verwenden noch das alte Konto.",
             "windowWeeks": "{{value0}} Wo.",
-            "museUsageMenu": "Muse-Nutzung"
+            "museUsageMenu": "Muse-Nutzung",
+            "antigravityUsageMenu": "Antigravity-Nutzung"
           },
           "StatusBarUsageEmptyCta": {
             "828c764a79": "Konto verbinden",
@@ -6143,23 +6190,16 @@
           "SkillUpdateStatusSegment": {
             "runningLabel": "Skills werden aktualisiert",
             "runningOne": "{{value0}} wird aktualisiert…",
-            "runningAria": "Skills werden aktualisiert. Zum Öffnen der Details klicken.",
             "successLabel": "Skills aktualisiert",
-            "successAria": "Skills wurden aktualisiert. Zum Öffnen der Details klicken.",
-            "attentionAria": "Einige Skill-Updates wurden übersprungen. Zum Öffnen der Details klicken.",
-            "attentionLabel": "Skills erfordern Aufmerksamkeit",
             "attentionTooltip": "Einige Skill-Updates wurden übersprungen — für Details klicken",
             "runningSkills_one": "{{count}} Skill wird aktualisiert…",
             "runningSkills_other": "{{count}} Skills werden aktualisiert…"
           },
           "UpdateStatusSegment": {
-            "5cd13105a3": "Update fehlgeschlagen. Zum Ausklappen klicken.",
             "2201df6987": "Update fehlgeschlagen — für Details klicken",
             "8533c12c3c": "Aktualisierung fehlgeschlagen",
-            "962404f68e": "Update ist zur Installation bereit. Zum Ausklappen klicken.",
             "248ee5d8ef": "Adehone v{{value0}} wird heruntergeladen… {{value1}}%",
             "57a29c3b0e": "Update bereit",
-            "fd1d3b3a1d": "Update wird heruntergeladen, {{value0}} Prozent. Zum Ausklappen klicken.",
             "9d13213a56": "Adehone v{{value0}} ist zur Installation bereit"
           },
           "WorkspaceSpaceCompactPanel": {
@@ -6169,7 +6209,6 @@
             "c361440dc0": "Beta",
             "8ff597593d": "Speicherplatz",
             "0582df6d2e": "Scannen",
-            "f5e1a84d79": "Aktualisieren",
             "2af2174d6d": "Abbrechen",
             "5691353a21": "Wird gestoppt",
             "0583c806ac": "Die Speicherplatzbelegung der Arbeitsbereiche wurde nicht ermittelt.",
@@ -6464,29 +6503,15 @@
             "server_replaced_explanation": "Adehone verbindet sich als ein anderer SSH-Benutzer mit dem Host oder dessen Server wurde neu installiert. Öffne unter Einstellungen › Entfernte Adehone-Server das Menü ⋯ dieses Servers und wähle „Vergessen…“. Verbinde dann den SSH-Host, um ihn mit seinem aktuellen Server zu koppeln."
           },
           "NativeChatResumeStatusSegment": {
-            "tooltip": "Unterbrochene Agenten öffnen, die fortgesetzt werden können",
-            "failedTooltip": "Chats, die Adehone nach dem Neustart nicht fortsetzen konnte. Für Details klicken.",
-            "checkTooltip": "Chats, die Adehone nach dem Neustart nicht fortsetzen konnte oder deren Fortsetzung nicht bestätigt werden konnte. Für Details klicken.",
-            "resumingTooltip": "Unterbrochene Agenten werden wiederhergestellt und zum Fortfahren aufgefordert…",
             "resumingProgressLabel": "Agenten werden fortgesetzt: {{value0}}/{{value1}}",
-            "resumingProgressAria": "Agenten werden fortgesetzt, {{value0}} von {{value1}} abgeschlossen. Zum Öffnen der Details klicken.",
-            "resumedTooltip": "Chats, die Adehone nach dem Neustart fortgesetzt hat. Zum Anzeigen klicken.",
             "chatsFailedLabel_one": "{{count}} Agent konnte nicht fortgesetzt werden",
             "chatsFailedLabel_other": "{{count}} Agenten konnten nicht fortgesetzt werden",
-            "chatsFailedAria_one": "{{count}} Agent konnte nicht fortgesetzt werden. Für Details klicken.",
-            "chatsFailedAria_other": "{{count}} Agenten konnten nicht fortgesetzt werden. Für Details klicken.",
             "resumedLabelCount_one": "{{count}} Agent fortgesetzt",
             "resumedLabelCount_other": "{{count}} Agenten fortgesetzt",
-            "resumedAriaCount_one": "{{count}} Agent fortgesetzt. Zum Anzeigen klicken.",
-            "resumedAriaCount_other": "{{count}} Agenten fortgesetzt. Zum Anzeigen klicken.",
-            "checkLabelCount_one": "{{count}} Agent zu prüfen",
-            "checkLabelCount_other": "{{count}} Agenten zu prüfen",
-            "checkAriaCount_one": "{{count}} Agent nach dem Fortsetzen zu prüfen. Für Details klicken.",
-            "checkAriaCount_other": "{{count}} Agenten nach dem Fortsetzen zu prüfen. Für Details klicken.",
             "labelCount_one": "{{count}} Agent zum Fortsetzen",
             "labelCount_other": "{{count}} Agenten zum Fortsetzen",
-            "ariaLabelCount_one": "{{count}} Agent kann fortgesetzt werden",
-            "ariaLabelCount_other": "{{count}} Agenten können fortgesetzt werden"
+            "checkLabelCount_one": "{{count}} Agent zu prüfen",
+            "checkLabelCount_other": "{{count}} Agenten zu prüfen"
           },
           "StatusBarUsageChangeNotices": {
             "compactTitle": "Nutzungsanzeige ist jetzt kompakt",
@@ -6579,6 +6604,10 @@
           "UsageDisplayToggle": {
             "showRemaining": "Verbleibende Nutzung anzeigen",
             "showUsed": "Verbrauchte Nutzung anzeigen"
+          },
+          "AntigravityUsageNoticeRow": {
+            "aboutAria": "Über die Antigravity-Nutzung",
+            "whyOptIn": "Die Nutzungsprüfung ist standardmäßig deaktiviert. Antigravity funktioniert in Orca auch ohne diese Option normal."
           }
         }
       },
@@ -7414,13 +7443,16 @@
             "ref": {
               "suggestion": {
                 "toast": {
-                  "670864ab52": "Lokaler Branch {{value0}} wird aktuell gehalten",
                   "84c62e4d7f": "{{value0}} konnte nicht aktiviert werden",
                   "442552c656": "Einstellungen öffnen und erneut versuchen.",
-                  "34a03a6565": "{{value0}} aktuell halten",
-                  "4a18052018": "Lokaler Branch {{value0}} liegt hinter {{value1}}",
-                  "staleLocalBranch_one": "Der neue Worktree ist aktuell, aber der lokale Branch {{branch}} liegt {{count}} Commit zurück. KI-Diffs vergleichen daher möglicherweise mit einem veralteten Verlauf. Adehone kann ihn automatisch aktuell halten. Dies lässt sich jederzeit unter <settings>Einstellungen › {{setting}}</settings> ändern",
-                  "staleLocalBranch_other": "Der neue Worktree ist aktuell, aber der lokale Branch {{branch}} liegt {{count}} Commits zurück. KI-Diffs vergleichen daher möglicherweise mit einem veralteten Verlauf. Adehone kann ihn automatisch aktuell halten. Dies lässt sich jederzeit unter <settings>Einstellungen › {{setting}}</settings> ändern"
+                  "dismiss": "Schließen",
+                  "confirmedTitle": "Auto-Sync ist aktiviert",
+                  "confirmedBody": "Adehone aktualisiert {{branch}}, wenn du einen Workspace erstellst. <settings>Einstellungen</settings>",
+                  "promptTitle": "{{branch}} aktuell halten?",
+                  "promptBody_one": "Lokaler Branch {{branch}} liegt <count>{{count}} Commit zurück</count>. Adehone kann ihn synchronisieren, damit KI-Diffs genau bleiben.",
+                  "promptBody_other": "Lokaler Branch {{branch}} liegt <count>{{count}} Commits zurück</count>. Adehone kann ihn synchronisieren, damit KI-Diffs genau bleiben.",
+                  "notNow": "Nicht jetzt",
+                  "keepUpToDate": "Aktuell halten"
                 }
               }
             }
@@ -7656,6 +7688,8 @@
           "vmRecipeChangedBody": "<code>{{fileName}}</code> wurde seit der letzten Genehmigung geändert. Vor der Ausführung vor der VM-Bereitstellung erneut prüfen.",
           "setupRunBody": "Die <code>{{fileName}}</code> dieses Repositorys wird beim Erstellen dieses Arbeitsbereichs auf deinem Rechner ausgeführt. Nur ausführen, wenn du <repo/> vertraust.",
           "archiveRunBody": "Die <code>{{fileName}}</code> dieses Repositorys wird beim Entfernen dieses Arbeitsbereichs auf deinem Rechner ausgeführt. Nur ausführen, wenn du <repo/> vertraust.",
+          "archiveSharedFolderRunBody": "Alle Arbeitsbereiche dieses Projekts teilen sich den Ordner <folder/>. Das Archiv-Skript aus der <code>{{fileName}}</code> dieses Projekts wird dort ausgeführt, wenn dieser Arbeitsbereich entfernt wird. Nur ausführen, wenn du <repo/> vertraust.",
+          "archiveSharedFolderChangedBody": "<code>{{fileName}}</code> wurde seit der letzten Genehmigung geändert. Alle Arbeitsbereiche dieses Projekts teilen sich den Ordner <folder/>, und das Archiv-Skript wird dort ausgeführt, wenn dieser Arbeitsbereich entfernt wird.",
           "issueCommandRunBody": "Die <code>{{fileName}}</code> dieses Repositorys wird beim Start dieses Arbeitsbereichs mit einem verknüpften Issue auf deinem Rechner ausgeführt. Nur ausführen, wenn du <repo/> vertraust.",
           "vmRecipeRunBody": "Die <code>{{fileName}}</code> dieses Repositorys wird vor der VM-Bereitstellung auf deinem Rechner ausgeführt. Nur ausführen, wenn du <repo/> vertraust.",
           "newSetupScript": "Neues Einrichtungsskript",
@@ -7705,7 +7739,9 @@
           "inputLabel": "Filter oder Pfad",
           "fileHint": "Dateien können nicht als Projekt geöffnet werden",
           "invalidPathRepeatedSeparators": "Ungültiger Pfad: wiederholte Trennzeichen",
-          "invalidPathControlCharacters": "Ungültiger Pfad: Steuerzeichen sind nicht erlaubt"
+          "invalidPathControlCharacters": "Ungültiger Pfad: Steuerzeichen sind nicht erlaubt",
+          "parentFolder": "Übergeordneter Ordner",
+          "homeFolder": "Home-Ordner"
         },
         "SleepTwinWorkspaceDialog": {
           "title": "Arbeitsbereich in Ruhezustand versetzen",
@@ -8738,11 +8774,6 @@
         "RepoScanUnavailableIndicator": {
           "title": "Worktree-Suche für {{value0}} fehlgeschlagen",
           "retry": "Suche wiederholen",
-          "retained": "Vorhandene Worktrees bleiben erhalten, bis eine Suche erfolgreich ist. Zum Wiederholen auf das Warnsymbol klicken.",
-          "xcodeLicense": "Die Apple-Entwicklerwerkzeuge erfordern die Annahme der Lizenz, bevor Git ausgeführt werden kann.",
-          "developerTools": "Die Apple-Entwicklerwerkzeuge für die Befehlszeile fehlen oder sind nicht verfügbar.",
-          "architectureMismatch": "Eine zu Git gehörende ausführbare Datei konnte nicht ausgeführt werden, da ihre CPU-Architektur mit diesem Ausführungshost inkompatibel ist. Git und zugehörige Werkzeuge für die Architektur des Hosts installieren.",
-          "copyDiagnostics": "Diagnosedaten kopieren",
           "wslStoppedTitle": "WSL-Distribution {{value0}} ist gestoppt",
           "wslUnverifiableTitle": "Konnte nicht bestätigen, dass die WSL-Distribution {{value0}} läuft",
           "wslRetained": "Angezeigt werden die Worktrees, die Adehone bereits kannte. Sie werden aktualisiert, sobald Adehone die Distribution laufen sieht.",
@@ -9208,8 +9239,6 @@
           "0d9e293a02": "Aktualisieren",
           "c9b33eb5c0": "Wird aktualisiert…",
           "13647f9f80": "PATH der Shell erneut einlesen und installierte Agenten erneut ermitteln",
-          "24e032fa34": "Standard",
-          "5f986a9b92": "Als Standard festlegen",
           "cfb3f35775": "Argumente",
           "6f99bf5dd0": "Keine Standardargumente",
           "8fbe1f37c1": "Umgebung",
@@ -9344,7 +9373,8 @@
           "b4e9d3f2a1c5": "{{value0}} Cookies aus {{value1}} in {{value2}} importiert.",
           "c5a273a809": "Aus {{value0}}",
           "80bffd32bf": "Cookies importieren",
-          "bd7d68f138": "Aus Datei…"
+          "bd7d68f138": "Aus Datei…",
+          "removeProfile": "Profil entfernen"
         },
         "BrowserUseComputerUseNotice": {
           "79209b37b9": "Falls der Cookie-Import nicht geeignet ist, kann Computer Use lokale Apps steuern und gegebenenfalls bestehende angemeldete Browser-Sitzungen nutzen. Den Adehone Computer Use-Skill installieren; unter macOS sind zusätzlich Datenschutzberechtigungen erforderlich.",
@@ -9691,22 +9721,10 @@
           "5cb5475664": "Vor dem Schließen angehefteter Tabs nachfragen"
         },
         "GeneralUpdateSettingsSection": {
-          "8a52ca1d02": "Versionshinweise",
           "02dc082e70": "Der Update-Download konnte nicht gestartet werden.",
           "ceb579abaf": "Nach App-Updates suchen und eine neuere Adehone-Version installieren.",
-          "bd79d412f0": "Suche nach Updates fehlgeschlagen. {{value0}}",
-          "b9ad70c30d": "Update-Fehler. {{value0}}",
-          "f40d88390d": "Die neueste Version ist installiert.",
-          "31fd7150cf": "Nach Updates wird gesucht…",
-          "d69a09b672": "Beim Start wird automatisch nach Updates gesucht.",
           "6d27bd46e3": "Nach Updates suchen",
-          "downloadUpdate": "Update herunterladen",
-          "restartToUpdate": "Zum Aktualisieren neu starten",
-          "versionAvailable": "Version {{version}} ist verfügbar.",
-          "externallyManagedVersionAvailable": "Version {{version}} ist verfügbar. Aktualisiere Adehone über die Paketverwaltung deines Systems. Adehone kann diese Version nicht selbst installieren.",
-          "versionReadyToInstall": "Version {{version}} ist bereit zur Installation.",
-          "versionInstalling": "Version {{version}} wird installiert.",
-          "downloadingVersion": "Version {{version}} wird heruntergeladen ({{percent}} %)…"
+          "externallyManagedVersionAvailable": "Version {{version}} ist verfügbar. Aktualisiere Adehone über die Paketverwaltung deines Systems. Adehone kann diese Version nicht selbst installieren."
         },
         "GeneralWorkspaceSettingsSection": {
           "3d538a98f7": "Apps auswählen, die im Menü „Öffnen in“ eines Arbeitsbereichs verfügbar sind.",
@@ -10451,9 +10469,6 @@
           "repair": "Erneut koppeln…",
           "serverAccessRevoked": "Zugriff widerrufen",
           "pairedTwice": "Derselbe Server wie {{value0}}, zweimal gekoppelt. Einen Eintrag entfernen, damit seine Projekte bearbeitet werden können.",
-          "removeDefaultServerDescription": "Dieser Server ist der Standard-Host für neue Projekte. Vor dem Entfernen unter „Neue Projekte öffnen auf“ einen anderen auswählen. Bestehende Host-Sitzungen bleiben unverändert.",
-          "connectedNewProjectsHint": "Mit {{value0}} verbunden. Um dort standardmäßig neue Projekte zu erstellen, diesen Host unter „Neue Projekte öffnen auf“ auswählen.",
-          "removeDefaultServerBlocked": "Dieser Server ist der Standard-Host für neue Projekte. Vor dem Entfernen unter „Neue Projekte öffnen auf“ einen anderen auswählen.",
           "serverReplaced": "{{value0}} ist nicht der Adehone-Server, mit dem dieser Computer gekoppelt wurde: Adehone verbindet sich als ein anderer SSH-Benutzer mit dem Host oder dessen Server wurde neu installiert. Öffne hier das Menü ⋯ und wähle „Vergessen…“. Verbinde dann den SSH-Host, um ihn mit seinem aktuellen Server zu koppeln.",
           "6f303a89a3": "Server wechseln",
           "4ae8a4a381": "Server entfernen"
@@ -11483,7 +11498,11 @@
             "c29089716e": "Kimi-Nutzung",
             "96e32c1118": "MiniMax-Nutzung",
             "e8d2710689": "Muse-Nutzung",
-            "aff6e6afdf": "IDE-Schriftart"
+            "aff6e6afdf": "IDE-Schriftart",
+            "ba1f9d39a6": "Antigravity-Nutzung",
+            "antigravityUsageDescription": "Antigravity-Nutzung in der Statusleiste anzeigen (standardmäßig aus, optional).",
+            "antigravityKeyword": "antigravity",
+            "51b0ccd6a2": "google"
           }
         },
         "auto": {
@@ -13125,9 +13144,7 @@
         "providerAccountScope": {
           "remoteServer": "Entfernter Server: {{value0}}",
           "remoteServerRateLimit": "Das API-Kontingent für {{value0}} wird über die CLI auf diesem entfernten Server abgerufen. Um das Kontingent eines anderen Hosts anzuzeigen, diesen im Menü „Host“ oben in den Einstellungen auswählen.",
-          "localRateLimit": "Das API-Kontingent für {{value0}} wird über die CLI auf diesem Desktop-Client abgerufen. Um das Kontingent eines Servers anzuzeigen, diesen im Menü „Host“ oben in den Einstellungen auswählen.",
-          "remoteServerCredentialsNewProjects": "Zugangsdaten und Kontoprüfungen für diesen Anbieter werden von diesem entfernten Server verwaltet. Für einen anderen Host die Option Einstellungen > Entfernte Adehone-Server > Neue Projekte öffnen auf ändern.",
-          "localCredentialsNewProjects": "Zugangsdaten und Kontoprüfungen für diesen Anbieter werden von diesem Desktop-Client verwaltet. Für einen Server die Option Einstellungen > Entfernte Adehone-Server > Neue Projekte öffnen auf ändern."
+          "localRateLimit": "Das API-Kontingent für {{value0}} wird über die CLI auf diesem Desktop-Client abgerufen. Um das Kontingent eines Servers anzuzeigen, diesen im Menü „Host“ oben in den Einstellungen auswählen."
         },
         "settingOwnership": {
           "clientDefault": "Client-Standard",
@@ -13503,15 +13520,12 @@
         },
         "GeneralRemoteServerUpdates": {
           "serverCount": "{{value0}} gekoppelte Server",
-          "availableCount": "{{value0}} zur Aktualisierung bereit",
           "currentCount": "{{value0}} auf dem neuesten Stand",
           "manualCount": "{{value0}} manuell",
           "offlineCount": "{{value0}} offline",
           "description": "Gekoppelte Adehone-Server über diesen Client prüfen und aktualisieren.",
-          "updating": "Server werden aktualisiert…",
           "serverCountOne": "1 gekoppelter Server",
           "fdd271abf0": "Entfernte Adehone-Server",
-          "e4e5937469": "Nach Updates suchen",
           "newerCount": "{{value0}} neuer als diese App"
         },
         "RemoteServerUpdateDialog": {
@@ -13530,7 +13544,8 @@
           "liveTabs": "{{value0}} aktive Tabs",
           "livePaneOne": "1 aktiver Bereich",
           "livePanes": "{{value0}} aktive Bereiche",
-          "dca6780b3a": "Entfernte Adehone-Server aktualisieren"
+          "dca6780b3a": "Entfernte Adehone-Server aktualisieren",
+          "refreshFailed": "Gekoppelte Server konnten nicht geprüft werden."
         },
         "RemoteServerUpdateStatus": {
           "checking": "Wird geprüft…",
@@ -13544,13 +13559,12 @@
           "restarting": "Wird neu gestartet…",
           "updated": "Aktualisiert",
           "failed": "Aktualisierung fehlgeschlagen",
-          "nodeServerHelp": "Remote-Updates sind aus: Dieser Server führt Adehone ohne eingebauten Updater aus, wie es der Node-Server von Adehone (orcad) tut. Installiere die neuere Orca-Version auf dem Server und starte dann orca serve neu.",
+          "nodeServerHelp": "Remote-Updates sind aus: Dieser Server führt Adehone ohne eingebauten Updater aus, wie es der Node-Server von Adehone (orcad) tut. Installiere die neuere Adehone-Version auf dem Server und starte dann orca serve neu.",
           "updaterNotStartedHelp": "Remote-Updates sind aus: Adehone auf diesem Server hat seinen Updater nicht gestartet. Starte Adehone dort neu und prüfe erneut, oder aktualisiere es auf dem Server.",
           "headlessServeHelp": "Remote-Updates sind aus: Dieser Server führt orca serve ohne Update-Supervisor aus und kann sich daher nicht selbst in einer neuen Version neu starten. Aktualisiere Adehone auf dem Server und starte dann den Dienst neu.",
           "systemPackageHelp": "Remote-Updates sind aus: Adehone wurde auf diesem Server über ein Systempaket oder einen anderen Installer installiert, der es auch aktualisieren muss. Aktualisiere es auf demselben Weg, zum Beispiel mit apt oder dnf bei einem .deb- oder .rpm-Paket.",
           "devBuildHelp": "Remote-Updates sind aus: Dieser Server führt einen Entwicklungs-Build aus. Aktualisiere ihn über seinen Quellcode-Checkout.",
-          "legacyHelp": "Remote-Updates sind für diesen Server nicht verfügbar. Adehone auf dem Server-Host aktualisieren.",
-          "managedOverSshHelp": "Dieser Desktop aktualisiert diesen Server über SSH. In dessen Zeile unter „Entfernte Adehone-Server“ auf „Aktualisieren“ klicken."
+          "legacyHelp": "Remote-Updates sind für diesen Server nicht verfügbar. Adehone auf dem Server-Host aktualisieren."
         },
         "BrowserLinkRoutingSetting": {
           "description": "http(s)-Links aus ganz Adehone im integrierten Browser von Adehone öffnen. Anmeldeseiten und {{shortcut}} verwenden immer den Systembrowser.",
@@ -13895,34 +13909,18 @@
         },
         "ReleaseChannelSection": {
           "switchFailed": "Wechsel zu dieser Version fehlgeschlagen.",
-          "title": "Update-Kanal",
-          "description": "Update-Kanal wechseln oder eine veröffentlichte Version auswählen, auch eine ältere. Ungeprüfte Versionen funktionieren möglicherweise nicht.",
-          "devOnly": "Nur für die Entwicklung",
-          "adhocWarning": "Versionen für Windows sind nicht signiert. Die Verantwortlichen können die Pflege einstellen. Halte eine stabile Version bereit.",
           "loadingBuilds": "Versionen werden geladen…",
           "noBuilds": "Keine Versionen gefunden",
           "refresh": "Versionsliste aktualisieren",
-          "cacheHint": "Die Versionsliste bleibt 5 Minuten im Cache. Aktualisiere sie, um nach neuen Versionen zu suchen.",
-          "switchTo": "Version wechseln",
-          "alreadyRunning": "Diese Version läuft bereits.",
           "willSwitch": "{{value0}} → {{value1}}",
           "webUnavailable": "Ein Versionswechsel ist nur in der Desktop-App möglich.",
-          "devChannelUnsupportedAria": "{{value0}} (nur {{value1}})",
-          "devChannelUnsupported": "Versionen aus dem Kanal „{{value0}}“ sind nur für {{value1}} verfügbar. Unter Linux sind „{{stable}}“ und „{{rc}}“ verfügbar.",
           "downloadInstaller": "Installationsprogramm herunterladen",
           "manualInstallHint": "Windows-Versionen aus dem Kanal „{{value0}}“ sind nicht signiert. Der integrierte Updater kann sie nicht über eine signierte Version installieren. Führe das heruntergeladene Installationsprogramm einmal aus. Windows warnt dabei vor einem unbekannten Herausgeber. Danach kannst du hier die Version wechseln, auch zurück zum Kanal „{{stable}}“.",
           "stableLabel": "Stabil",
-          "stableDescription": "Stabile Versionen für den allgemeinen Einsatz.",
           "rcLabel": "RC",
-          "rcDescription": "Release-Kandidaten vor der Veröffentlichung einer stabilen Version.",
           "hourlyLabel": "Stündlich",
-          "hourlyDescription": "Wird stündlich aus main gebaut.",
-          "dailyLabel": "Täglich",
-          "dailyDescription": "Wird einmal täglich aus main gebaut.",
           "adhocLabel": "Ad hoc",
-          "adhocDescription": "Einmalige Versionen aus einem Branch, um Änderungen vor dem Merge auszuprobieren.",
-          "devChannelPlatforms": "macOS und Windows",
-          "scheduledWarning": "Diese Versionen werden ohne vorgeschaltete Tests veröffentlicht. Versionen für Windows sind nicht signiert. Halte eine stabile Version bereit."
+          "devChannelPlatforms": "macOS und Windows"
         },
         "VoiceMicrophoneSetting": {
           "systemDefault": "Systemstandard",
@@ -14315,13 +14313,12 @@
             "stopIncomplete": "Nicht abgeschlossen: Adehone konnte nicht bestätigen, dass der aktuelle Server beendet wurde, und hat das Update daher nicht gestartet. Vor einem erneuten Versuch orcad.log im Installationsordner des Servers unter ~/.orca-remote auf dem Host prüfen.",
             "rollbackStopIncomplete": "Nicht abgeschlossen: Adehone konnte nicht bestätigen, dass der aktuelle Server beendet wurde, und hat daher nicht zurückgesetzt. Vor einem erneuten Versuch orcad.log im Installationsordner des Servers unter ~/.orca-remote auf dem Host prüfen.",
             "failed": "Adehone konnte diesen Vorgang auf dem Server nicht abschließen. Erneut versuchen.",
-            "defaultServer": "Nicht abgeschlossen: Dieser Server ist der Standard-Host für neue Projekte. Vor dem Stoppen unter „Neue Projekte öffnen auf“ einen anderen Host auswählen.",
             "wslMoveRunning": "Nicht abgeschlossen: Ein Projekt wird auf diesen Server verschoben. Adehone aktualisiert ihn, sobald der Vorgang abgeschlossen ist.",
             "recoveryRequired": "Nicht abgeschlossen: Ein unterbrochenes Update oder ein unterbrochener Stopp blockiert diesen Host. „Wiederherstellen“ oder „Stoppen abbrechen“ verwenden, falls Adehone dies anbietet, und dann erneut versuchen.",
             "snapshotSpace": "Nicht abgeschlossen: Auf diesem Host ist kein Platz für die Kopie, die Adehone vor dem Update anlegt. Speicherplatz auf dem Host freigeben und dann erneut versuchen.",
-            "policyRefused": "Nicht abgeschlossen: Adehone aktiviert diesen Build auf diesem Host nicht. Den Host prüfen und erneut aktualisieren oder zuerst Adehone aktualisieren, falls zuletzt eine neuere Orca-Version ihn ausgeführt hat.",
-            "hostNewer": "Nicht abgeschlossen: Der Server dieses Hosts wurde zuletzt von einer neueren Orca-Version ausgeführt. Adehone aktualisieren und dann erneut versuchen.",
-            "preflightFailed": "Nicht abgeschlossen: Der neue Orca-Server hat seine Startprüfung auf diesem Host nicht bestanden. Adehone hat den Host daher unverändert gelassen."
+            "policyRefused": "Nicht abgeschlossen: Adehone aktiviert diesen Build auf diesem Host nicht. Den Host prüfen und erneut aktualisieren oder zuerst Adehone aktualisieren, falls zuletzt eine neuere Adehone-Version ihn ausgeführt hat.",
+            "hostNewer": "Nicht abgeschlossen: Der Server dieses Hosts wurde zuletzt von einer neueren Adehone-Version ausgeführt. Adehone aktualisieren und dann erneut versuchen.",
+            "preflightFailed": "Nicht abgeschlossen: Der neue Adehone-Server hat seine Startprüfung auf diesem Host nicht bestanden. Adehone hat den Host daher unverändert gelassen."
           },
           "reassurance": "Läuft auf jedem Host, erreichbar über die eigene SSH-Verbindung. Code und Dateien bleiben an ihrem Ort. Nur die Liste der Projekte, Tabs und Terminals von Adehone wird auf den Host verschoben."
         },
@@ -14515,7 +14512,8 @@
           "cancel": "Abbrechen",
           "confirm": "Neu starten",
           "terminalsUnknown": "Adehone konnte nicht feststellen, ob auf diesem Host Terminals laufen, und hat den Adehone-Server daher nicht neu gestartet.",
-          "terminalsRunning": "Auf diesem Host laufen noch {{count}} Terminals. Diese schließen und anschließend den Adehone-Server neu starten."
+          "terminalsRunning_one": "Auf diesem Host läuft noch {{count}} Terminal. Dieses schließen und anschließend den Adehone-Server neu starten.",
+          "terminalsRunning_other": "Auf diesem Host laufen noch {{count}} Terminals. Diese schließen und anschließend den Adehone-Server neu starten."
         },
         "RuntimeRepairDialog": {
           "title": "{{name}} erneut koppeln",
@@ -14567,7 +14565,8 @@
           "clear": "Auswahl aufheben",
           "removeSelected": "{{count}} entfernen",
           "restoreRemovedCount": "Entfernte Hosts wiederherstellen ({{count}})…",
-          "hostCount": "{{count}} Hosts",
+          "hostCount_one": "{{count}} Host",
+          "hostCount_other": "{{count}} Hosts",
           "selectMatching": "Alle {{count}} Treffer auswählen",
           "testSelected": "Testen",
           "clearFilter": "Filter zurücksetzen",
@@ -14623,19 +14622,14 @@
           "sshTunnelChip": "SSH-Tunnel",
           "sshDialogTitle": "{{name}} über SSH verbinden",
           "sshDialogDescription": "Diese Option verwenden, wenn der Server nicht direkt erreichbar ist. Adehone öffnet einen Tunnel über einen SSH-Host.",
-          "defaultHostLabel": "Neue Projekte öffnen auf",
           "thisComputer": "Dieser Computer",
-          "defaultHostHelp": "Bestehende Projekte bleiben an ihrem bisherigen Speicherort.",
-          "defaultHostWebHelp": "Dieser Browser öffnet neue Projekte auf dem ausgewählten Server.",
           "updateAll": "Alle aktualisieren",
           "updatesCount_other": "{{count}} Aktualisierungen verfügbar",
-          "shareRowHint": "Einem anderen Adehone die Verbindung hierher ermöglichen.",
           "manageShare": "Verwalten",
           "share": "Teilen",
           "serversCaption": "Server",
           "updatesCount_one": "{{count}} Aktualisierungen verfügbar",
           "addServer": "Server hinzufügen",
-          "moreWaysToAdd": "Weitere Möglichkeiten zum Hinzufügen eines Servers",
           "pasteAccessLink": "Zugriffslink einfügen",
           "checkForUpdates": "Nach Updates suchen",
           "movePaused": "Verschieben pausiert",
@@ -14648,9 +14642,7 @@
           "loopbackTip": "Eine 127.0.0.1-Adresse funktioniert nur über einen SSH-Tunnel.",
           "lastSeen": "Zuletzt gesehen {{when}}",
           "retry": "Erneut versuchen",
-          "pasteAccessLinkHelp": "Mit Adehone koppeln, das bereits auf einem anderen Rechner läuft.",
           "cloudVm": "Cloud-VM",
-          "cloudVmHelp": "Wird für jeden Arbeitsbereich aus einem Umgebungsrezept erstellt.",
           "addDescriptionShort": "Den Zugriffslink aus „Diesen Computer freigeben“ auf dem anderen Rechner einfügen.",
           "installHostPlaceholder": "Einen SSH-Host ohne Adehone auswählen",
           "oneActiveLink": "1 aktiver Link",
@@ -14659,11 +14651,9 @@
           "shownAs": "Anderen als {{name}} angezeigt",
           "editName": "Bearbeiten",
           "close": "Schließen",
-          "noSavedServers": "Keine gespeicherten Server",
           "hideError": "Fehler ausblenden",
           "showError": "Fehler anzeigen",
           "neverConnected": "Noch nie verbunden",
-          "defaultHostEmptyLine": "Neue Projekte werden auf diesem Computer geöffnet, bis ein Server hinzugefügt wird.",
           "installNamePlaceholder": "Wie der SSH-Host",
           "setUpDone": "Adehone ist auf {{name}} eingerichtet.",
           "settingUpInBackground": "Adehone wird im Hintergrund auf {{name}} eingerichtet. Sobald die Einrichtung abgeschlossen ist, erscheint der Server in der Liste.",
@@ -15220,7 +15210,7 @@
             "reset": "Zeit bis zum Zurücksetzen, z. B. 3h 15m",
             "resetAt": "Uhrzeit des Zurücksetzens, z. B. 20:50",
             "optional": "entfällt, wenn ein Platzhalter darin leer ist",
-            "namedUsagePools": "benannte Nutzungskontingente, z. B. Cursor-Tarifkontingente"
+            "namedUsagePools": "benannte Nutzungspools, z. B. Antigravity- und Cursor-Tarifpools"
           }
         },
         "RepositoryRemoveProjectSection": {
@@ -15259,7 +15249,8 @@
             "selectedCount_one": "{{count}} ausgewählt",
             "selectedCount_other": "{{count}} ausgewählt",
             "stageCount": "Vormerken ({{count}})",
-            "unstageCount": "Vormerkung aufheben ({{count}})"
+            "unstageCount": "Vormerkung aufheben ({{count}})",
+            "clearSelection": "Auswahl aufheben"
           },
           "ChecksPanel": {
             "2ef90c9819": "Ein KI-Agent für die fehlgeschlagenen Checks wurde gestartet.",
@@ -16401,8 +16392,8 @@
               },
               "content": {
                 "status": {
-                  "3f425c239c": "Keine Änderungen auf diesem Branch",
-                  "640f6fdb36": "Dieser Arbeitsbereich ist unverändert und dieser Branch enthält keine zusätzlichen Änderungen gegenüber {{value0}}",
+                  "3f425c239c": "Keine Änderungen",
+                  "640f6fdb36": "Nichts voraus gegenüber {{value0}}",
                   "8deb86bbec": "Basis",
                   "978eba351e": "Suchtext ist zu lang",
                   "0bce43409f": "Einen kürzeren Dateifilter verwenden.",
@@ -17885,7 +17876,9 @@
                 "e7a0d1897e": "Startbildschirm",
                 "6bd8dff42a": "Drehen",
                 "81b3571a07": "Verbinden",
-                "868c0f2938": "In Bearbeitung…"
+                "868c0f2938": "In Bearbeitung…",
+                "statusConnected": "Verbunden",
+                "statusNotConnected": "Nicht verbunden"
               }
             },
             "screen": {
@@ -18076,7 +18069,6 @@
           "resolveConflictGuidance": "Vor dem erneuten Öffnen den Konflikt in Git lösen oder eine Seite wiederherstellen."
         },
         "EditorPanelHeader": {
-          "fb8331694e": "Vorschau seitlich öffnen",
           "4157f3cbf3": "Markdown-Vorschau öffnen",
           "269ce4842b": "Relativen Pfad kopieren",
           "7c08a1f990": "Pfad kopieren",
@@ -18828,6 +18820,11 @@
           "tooLarge": "{{value0}} ist zu groß, um in {{value1}} geöffnet zu werden ({{value2}}; das Limit ist {{value3}}).",
           "unsupported": "{{value0}} kann diese Datei an ihrem Speicherort nicht lesen. Aktualisiere den Adehone-Server, auf dem sie liegt, oder wechsle zu „Quelle“.",
           "readFailed": "{{value0}} konnte für {{value1}} nicht gelesen werden. {{value2}}"
+        },
+        "MarkdownImageCarousel": {
+          "label": "Bildkarussell",
+          "roledescription": "Karussell",
+          "unavailable": "Bild nicht verfügbar"
         }
       },
       "diff": {
@@ -21000,7 +20997,15 @@
         "ownershipUnknownShort": "Noch nicht bereit.",
         "notAttachedShort": "Keine Verbindung.",
         "dispatchRejectedShort": "Der Agent hat abgelehnt.",
-        "unsupportedShort": "Adehone kann ihn nicht fortsetzen."
+        "unsupportedShort": "Adehone kann ihn nicht fortsetzen.",
+        "mayStillRunShort": "Sein Agent läuft möglicherweise noch.",
+        "notSignedInShort": "Nicht angemeldet.",
+        "notInstalledShort": "Der Agent ist nicht installiert.",
+        "conversationGoneShort": "Die gespeicherte Unterhaltung ist weg.",
+        "otherAccountShort": "Die Unterhaltung liegt in einem anderen Konto.",
+        "folderGoneShort": "Der Ordner ist weg.",
+        "startFailedShort": "Der Agent ist nicht gestartet.",
+        "commandNotRunnableShort": "Sein Befehl in den Einstellungen hat den Agent nicht gestartet."
       }
     },
     "i18n": {
@@ -21067,7 +21072,7 @@
         "resolveConflictNeedsNewerHost": "Zum Lösen von Konflikten wird eine neuere Adehone-Version auf diesem Host benötigt. Aktualisiere Adehone auf diesem Host."
       },
       "bitbucket": {
-        "credentialsNeedNewerServer": "Aktualisiere den entfernten Orca-Server, um Bitbucket-Zugangsdaten dort zu speichern."
+        "credentialsNeedNewerServer": "Aktualisiere den entfernten Adehone-Server, um Bitbucket-Zugangsdaten dort zu speichern."
       }
     },
     "ssh": {
@@ -21245,6 +21250,8 @@
       },
       "agentSurface": {
         "chat": {
+          "shortLabel": "Chat",
+          "shortDescription": "Formatierte Nachrichten und Diffs",
           "label": "Chat-Oberfläche",
           "description": "Agenten antworten in einem Chat mit formatierten Nachrichten und Diffs.",
           "recommended": "Empfohlen",
@@ -21252,6 +21259,7 @@
           "noneDetected": "Keiner deiner erkannten Agenten funktioniert in der Chat-Oberfläche."
         },
         "terminal": {
+          "shortDescription": "Die eigene CLI jedes Agenten",
           "label": "Terminal",
           "description": "Die eigene CLI jedes Agenten, genau so, wie sie ausgeliefert wird. Funktioniert mit jedem CLI-Agenten."
         },
@@ -21582,7 +21590,11 @@
         "accountNotMoved": "Dieser Chat konnte nicht zu {{to}} wechseln: {{reason}}",
         "modelFallback": "Claude hat das Modell gewechselt: {{from}} → {{to}}.",
         "forkedFrom": "Abgezweigt von",
-        "forkedFromUnknown": "Abgezweigt von einem anderen Chat"
+        "forkedFromUnknown": "Abgezweigt von einem anderen Chat",
+        "antigravityOutdated": "Ihre Antigravity CLI ist älter als 1.5.15. Ein Hintergrund-Subagent kann beendet werden, wenn dieser Chat inaktiv wird, und ein beendeter Hintergrundbefehl wird möglicherweise erst nach Ihrer nächsten Nachricht angezeigt. Führen Sie \"agy update\" aus und starten Sie dann einen neuen Chat.",
+        "antigravityUpdated": "Antigravity CLI wurde aktualisiert. Starten Sie einen neuen Chat, um die neue Version zu verwenden.",
+        "orcaStopReboot": "{{machine}} wurde während dieser Antwort neu gestartet.",
+        "orcaStopRebootUnnamed": "Der entfernte Server wurde während dieser Antwort neu gestartet."
       },
       "composer": {
         "send": "Senden",
@@ -21916,12 +21928,7 @@
         "stateUnverifiableCount": "{{value0}} mit nicht verfügbarem Status",
         "stateWaitingCount": "{{value0}} wartend",
         "stateWorkingCount": "{{value0}} in Bearbeitung",
-        "openAgent": "{{value0}} öffnen",
-        "needsAttention_one": "{{count}} benötigt Aufmerksamkeit",
-        "needsAttention_other": "{{count}} benötigen Aufmerksamkeit",
-        "workerBadge": "Worker",
-        "subagentBadge": "Unteragent",
-        "nameInMessage": "{{name}} zur Nachricht hinzufügen"
+        "openAgent": "{{value0}} öffnen"
       },
       "jumpToLatest": "Zur neuesten Nachricht springen",
       "newRowsAnnouncement": "Während der Abwesenheit sind neue Nachrichten eingegangen",
@@ -22708,7 +22715,8 @@
       "offerCard": {
         "notNow": "Jetzt nicht",
         "dismiss": "Ausblenden",
-        "notSent": "Das konnte nicht an den Bot gesendet werden. Erneut versuchen."
+        "notSent": "Das konnte nicht an den Bot gesendet werden. Erneut versuchen.",
+        "maybeSent": "Nicht bestätigt, dass der Bot das erhalten hat, aber er hat es vielleicht schon."
       },
       "tidyUp": {
         "tidiedMemory": "Gedächtnis aufgeräumt",
@@ -22966,7 +22974,7 @@
         "staysDefault": "{{email}} bleibt der Standard"
       },
       "workerDock": {
-        "commandOutputPending": "Die Befehlsausgabe ist noch nicht verfügbar.",
+        "commandOutputPending": "Noch keine Ausgabe.",
         "notNow": "Nicht jetzt",
         "retry": "Erneut versuchen",
         "dismiss": "Ausblenden",
@@ -23030,18 +23038,12 @@
         "clearFailedWorkers": "Fehlgeschlagene Worker entfernen",
         "mixedCount": "{{workers}} · {{commands}}",
         "mixedCountSpoken": "{{workers}}, {{commands}}",
-        "elsewhereChip_one": "{{count}} anderswo",
-        "elsewhereChip_other": "{{count}} anderswo",
+        "elsewhereRow_one": "{{chat}}, {{count}} Worker läuft, öffnet den Chat",
+        "elsewhereRowStatic_one": "{{chat}}, {{count}} Worker läuft",
+        "elsewhereRow_other": "{{chat}}, {{count}} Worker laufen, öffnet den Chat",
+        "elsewhereRowStatic_other": "{{chat}}, {{count}} Worker laufen",
         "elsewhereSpoken_one": "{{count}} Worker läuft in anderen Chats",
         "elsewhereSpoken_other": "{{count}} Worker laufen in anderen Chats",
-        "elsewhereMoreSpoken_one": "{{count}} weiterer läuft in anderen Chats",
-        "elsewhereMoreSpoken_other": "{{count}} weitere laufen in anderen Chats",
-        "elsewhereRow_one": "{{chat}}, {{count}} laufend, öffnet den Chat",
-        "elsewhereRowStatic_one": "{{chat}}, {{count}} laufend",
-        "elsewhereRow_other": "{{chat}}, {{count}} laufend, öffnet den Chat",
-        "elsewhereRowStatic_other": "{{chat}}, {{count}} laufend",
-        "moreChats_one": "+{{count}} weiterer Chat",
-        "moreChats_other": "+{{count}} weitere Chats",
         "otherChats": "Andere Chats",
         "untitledChat": "Unbenannter Chat"
       },
@@ -23119,22 +23121,12 @@
         "statusCanContinueAtAuto": "Du kannst um {{time}} fortfahren. Adehone setzt diesen Chat um {{autoTime}} fort.",
         "statusCanContinueAtNoAuto": "Du kannst um {{time}} fortfahren. Adehone setzt diesen Chat nicht automatisch fort.",
         "statusCanContinueAt": "Du kannst um {{time}} fortfahren.",
-        "resetUnknown": "Zeitpunkt des Zurücksetzens unbekannt",
-        "continuesAt": "Weiter um {{time}}",
-        "autoContinuesAt": "Automatisch weiter um {{time}}",
         "srSummary": "{{sentence}} {{status}}",
         "accountOutOfQuota": "{{account}} hat bis {{time}} kein Kontingent",
         "statusAccountOutOfQuota": "{{account}} hat bis {{time}} kein Kontingent.",
         "unnamedAccountOutOfQuota": "Dieses Konto hat bis {{time}} kein Kontingent",
         "statusUnnamedAccountOutOfQuota": "Dieses Konto hat bis {{time}} kein Kontingent.",
-        "canContinueAt": "Weiter möglich um {{time}}",
-        "titleWeeklyReached": "Wöchentliches Limit von {{agent}} erreicht",
-        "titleExtraUsageReached": "Limit für zusätzliche Nutzung von {{agent}} erreicht",
-        "titleUsageReached": "Nutzungslimit von {{agent}} erreicht",
-        "statusHasUsageAuto": "{{agent}} hat wieder Kontingent. Adehone setzt diesen Chat um {{time}} fort.",
         "statusHasUsage": "{{agent}} hat wieder Kontingent.",
-        "titleHasUsage": "{{agent}} hat wieder Kontingent",
-        "statusCanContinueNowAuto": "{{agent}} kann jetzt fortfahren. Adehone setzt diesen Chat um {{time}} fort.",
         "statusCanContinueNow": "{{agent}} kann jetzt fortfahren.",
         "titleCanContinueNow": "{{agent}} kann jetzt fortfahren",
         "turnOnAutoContinue": "Beim Zurücksetzen automatisch fortsetzen"
@@ -23184,7 +23176,6 @@
         "close": "Schließen",
         "loading": "Wird geladen…",
         "notRunning": "Verbindung beim Senden der nächsten Nachricht",
-        "unsupported": "Adehone auf dem Host dieses Chats aktualisieren, um sie hier zu verwalten",
         "readFailed": "Laden fehlgeschlagen",
         "retry": "Erneut versuchen",
         "empty": "Für diesen Chat nicht eingerichtet",
@@ -23690,7 +23681,10 @@
           "bottom": "unten",
           "scrollback": "scrollback",
           "snap": "einrasten",
-          "position": "position"
+          "position": "position",
+          "bold": "fett",
+          "bright": "hell",
+          "ansi": "ansi"
         },
         "claudeCodeThemeSync": {
           "description": "Claude Code auf diesem Computer verwendet deine Terminalfarben und folgt Designänderungen live, auch außerhalb von Adehone. Beim Ausschalten wird dein vorheriges Claude-Code-Design wiederhergestellt. Wählst du in Claude Code ein Design, endet die Synchronisierung.",
@@ -24219,12 +24213,8 @@
           "updateFailed": "Die Einstellung konnte auf {{host}} nicht aktualisiert werden.",
           "recommended": "Empfohlen",
           "unsupported": "Aktualisiere Adehone auf {{host}}, um diese Einstellung dort zu verwenden.",
-          "confirmTitle": "Agentenverlauf aus gelöschten Arbeitsbereichen löschen?",
-          "confirmDescription": "Adehone löscht Adehone-, Claude-Code- und Codex-Chats aus Arbeitsbereichen, die nicht mehr existieren, auch aus solchen, die vor heute gelöscht wurden. Chats aus Arbeitsbereichen, die du noch hast, bleiben erhalten. Gelöschte Chats lassen sich nicht wiederherstellen.",
           "cancel": "Abbrechen",
           "turnOn": "Aktivieren",
-          "title": "Agentenverlauf beim Löschen eines Arbeitsbereichs löschen",
-          "description": "Adehone-, Claude-Code- und Codex-Chats aus gelöschten Arbeitsbereichen werden automatisch entfernt, um Speicherplatz freizugeben. Sie lassen sich nicht wiederherstellen.",
           "codexHistoryBadge": "Codex-Verlauf: {{size}}",
           "codexHistoryBadgeAtLeast": "Codex-Verlauf: {{size}}+",
           "codexHistoryTooltip": "Speicherplatz, den Codex auf {{host}} für seinen eigenen Chatverlauf verwendet, einschließlich Chats aus Arbeitsbereichen, die du noch hast.",
@@ -24233,7 +24223,19 @@
           "transcripts": "Transkripte",
           "diskSpace": "Speicherplatz",
           "cleanup": "Bereinigung",
-          "chatHistory": "Chatverlauf löschen"
+          "chatHistory": "Chatverlauf löschen",
+          "orcaConfirmTitle": "Orca-Chats aus gelöschten Arbeitsbereichen löschen?",
+          "orcaConfirmDescription": "Orca löscht seine Chats aus Arbeitsbereichen, die nicht mehr existieren, auch aus solchen, die vor heute gelöscht wurden. Chats aus Arbeitsbereichen, die du noch hast, bleiben erhalten. Gelöschte Chats lassen sich nicht wiederherstellen.",
+          "cliConfirmTitle": "Claude-Code- und Codex-Verlauf aus gelöschten Arbeitsbereichen löschen?",
+          "cliConfirmDescription": "Orca löscht Claude-Code- und Codex-Chats aus Arbeitsbereichen, die nicht mehr existieren, auch aus solchen, die vor heute gelöscht wurden. Chats aus Arbeitsbereichen, die du noch hast, bleiben erhalten. Gelöschte Chats lassen sich nicht wiederherstellen.",
+          "cliTitle": "Claude-Code- und Codex-Verlauf beim Löschen eines Arbeitsbereichs löschen",
+          "cliDescription": "Claude-Code- und Codex-Transkripte aus gelöschten Arbeitsbereichen werden automatisch entfernt, um Speicherplatz freizugeben. Sie lassen sich nicht wiederherstellen.",
+          "orcaTitle": "Orca-Chats beim Löschen eines Arbeitsbereichs löschen",
+          "orcaDescription": "Orca-Chats aus gelöschten Arbeitsbereichen werden automatisch entfernt, um Speicherplatz freizugeben. Sie lassen sich nicht wiederherstellen.",
+          "legacyTitle": "Agentenverlauf beim Löschen eines Arbeitsbereichs löschen",
+          "legacyDescription": "Orca-, Claude-Code- und Codex-Chats aus gelöschten Arbeitsbereichen werden automatisch entfernt, um Speicherplatz freizugeben. Sie lassen sich nicht wiederherstellen.",
+          "legacyConfirmTitle": "Agentenverlauf aus gelöschten Arbeitsbereichen löschen?",
+          "legacyConfirmDescription": "Orca löscht Orca-, Claude-Code- und Codex-Chats aus Arbeitsbereichen, die nicht mehr existieren, auch aus solchen, die vor heute gelöscht wurden. Chats aus Arbeitsbereichen, die du noch hast, bleiben erhalten. Gelöschte Chats lassen sich nicht wiederherstellen."
         }
       },
       "notifications": {
@@ -24260,6 +24262,15 @@
       },
       "git": {
         "branchPrefixHostGitUsername": "Git-Benutzername auf {{host}}"
+      },
+      "TerminalRendering": {
+        "boldBrightTitle": "Fetter Text in hellen Farben",
+        "boldBrightDescription": "Fetten Text in der hellen Variante der acht ANSI-Grundfarben darstellen. Deaktiviere dies, um die normalen Farben beizubehalten."
+      },
+      "terminalThemes": {
+        "serverDescription": "Terminal-Designs, die {{host}} für Smartphones und Headless-Terminals verwendet.",
+        "serverLoadFailed": "Terminal-Designs konnten nicht von {{host}} geladen werden.",
+        "retry": "Erneut versuchen"
       }
     },
     "agentChildRow": {
@@ -24402,41 +24413,10 @@
       "stepCheck": "Überprüfen"
     },
     "orchestrationCrew": {
-      "mentionAll": "Alle erwähnen",
-      "mentionAgent": "{{name}} erwähnen:",
-      "mentionInMessage": "In Nachricht erwähnen",
-      "mentionRejected": "Das Terminal hat den Agentenverweis nicht angenommen. Versuche es erneut.",
-      "title": "Orchestrierung",
-      "sendingUnavailable": "Senden nicht verfügbar",
-      "workers_one": "{{count}} Worker",
-      "workers_other": "{{count}} Worker",
-      "managedBy": "Verwaltet von",
-      "managing": "Leitet",
-      "talkingWith": "Im Gespräch mit",
-      "collapse": "Orchestrierungs-Panel einklappen",
-      "show": "Orchestrierung anzeigen: {{counts}}",
-      "summary": "Orchestrierung: {{counts}}",
-      "needsYou_one": "{{count}} braucht dich",
-      "needsYou_other": "{{count}} brauchen dich",
-      "waitingPrefix": "Wartet auf dich · ",
-      "noTask": "Keine gemeinsame Aufgabe",
-      "open": "{{name}} öffnen",
-      "more": "Mehr für {{name}}",
-      "openChat": "Chat öffnen",
-      "copiedAddress": "Adresse von {{name}} kopiert",
-      "copyAddress": "Adresse kopieren",
-      "showDetails": "Aufgabe und Antwort von {{name}} anzeigen",
-      "task": "Aufgabe",
       "openFailed": "{{name}}: {{detail}}",
       "terminalExited": "Dieses Terminal wurde beendet.",
       "openOnHost": "Öffne diesen Agenten auf {{host}}.",
-      "cannotLocate": "Dieser Host kann diesen Agenten nicht finden. Versuche es erneut.",
-      "reply": "Antwort",
-      "noReply": "Noch keine Antwort",
-      "taskFailed": "Fehlgeschlagen",
-      "youPreview": "Du: {{preview}}",
-      "composerUnavailable": "Das Nachrichtenfeld kann gerade keine Erwähnung annehmen",
-      "mentionTip": "{{name}} erwähnen"
+      "cannotLocate": "Dieser Host kann diesen Agenten nicht finden. Versuche es erneut."
     },
     "linearWorkspacePicker": {
       "search": "Linear-Arbeitsbereiche suchen",
@@ -25738,6 +25718,15 @@
       "currentLogin": "Aktuelle agy-Anmeldung",
       "currentNotSaved": "Aktuelle agy-Anmeldung · nicht gespeichert",
       "noEmailNotSaved": "agy hat keine E-Mail-Adresse gemeldet · nicht gespeichert",
+      "adcAuth": "AGY_ADC_AUTH ist gesetzt, daher verwenden agy und Chats gcloud · entfernen Sie es, um ein Google-Konto zu verwenden",
+      "adcAuthTerminal": "AGY_ADC_AUTH ist gesetzt, daher verwendet agy im Terminal gcloud · entfernen Sie es, um ein Google-Konto zu verwenden",
+      "adcTitle": "gcloud-Anmeldedaten",
+      "environment": "Umgebung",
+      "googleLogin": "Google-Anmeldung",
+      "expired": "Abgelaufen",
+      "expiredUnused": "Abgelaufen am {{date}} · nicht gespeichert",
+      "expiredOn": "Abgelaufen am {{date}}",
+      "signInAgain": "Erneut anmelden",
       "saveShort": "Speichern",
       "chatTitle": "Antigravity-Chat",
       "terminalTitle": "agy im Terminal",
@@ -25787,6 +25776,10 @@
         "unsavedLogin": "agy (frühere Anmeldung)",
         "freshRestarts_one": "{{count}} beginnt ein neues Gespräch, weil Adehone nicht weiß, in welchem sie war.",
         "freshRestarts_other": "{{count}} beginnen neue Gespräche, weil Adehone nicht weiß, in welchen sie waren."
+      },
+      "usageMeter": {
+        "title": "Antigravity-Nutzung anzeigen",
+        "description": "Von Antigravity nicht offiziell unterstützt. Aktivierung nach eigenem Ermessen."
       }
     },
     "claude": {
@@ -26298,9 +26291,7 @@
       "serverGuidance": "Den Server über das Terminal oder den Dienst stoppen, mit dem er gestartet wurde, und erneut versuchen. Verbundene Geräte werden getrennt.",
       "mixedGuidance": "Alle anderen Adehone-Fenster schließen und den Server über das Terminal oder den Dienst stoppen, mit dem er gestartet wurde. Verbundene Geräte werden getrennt. Anschließend erneut versuchen.",
       "instanceGuidance": "Andere Adehone-Instanzen beenden und erneut versuchen. Das heruntergeladene Update bleibt bereit.",
-      "waitingAriaLabel": "Das Update wartet auf andere Adehone-Instanzen. Zum Aufklappen klicken.",
-      "preparingLabel": "Update wird vorbereitet",
-      "preparingAriaLabel": "Das Update wird vorbereitet. Zum Aufklappen klicken."
+      "preparingLabel": "Update wird vorbereitet"
     },
     "wslMoveInstallHeld": "Ein Projekt wird auf seinen WSL-Host verschoben. Das Update nach Abschluss des Verschiebens installieren.",
     "wslMoveUndoInstallHeld": "Ein Projekt wird von seinem WSL-Host zurückgeholt. Das Update danach installieren.",
@@ -26716,21 +26707,14 @@
       "pid": "PID",
       "idCopied": "Adehone-Sitzungs-ID kopiert",
       "copyFailed": "Adehone-Sitzungs-ID konnte nicht kopiert werden",
-      "detailsNamed": "Details zu {{terminal}}",
       "goToTerminal": "Zum Terminal wechseln",
       "copyId": "Adehone-Sitzungs-ID kopieren",
       "refreshBeforeEnd": "Beenden ist erst nach dem Aktualisieren der PTYs verfügbar.",
       "endUnsupported": "Beenden ist für dieses Terminal nicht verfügbar. Sein Host unterstützt die erforderlichen Sicherheitsprüfungen nicht. Das Terminal über seinen Tab oder auf seinem Host schließen.",
       "checkingTabs": "Tabs werden geprüft…",
-      "lastProcess": "Zuletzt beobachteter Prozess: {{process}}",
       "ending": "Wird beendet…",
       "unassigned": "Nicht zugewiesen",
-      "thisComputer": "Dieser Computer",
-      "localOwnedCount_one": "{{count}} Adehone-PTY auf diesem Computer",
-      "localOwnedCount_other": "{{count}} Adehone-PTYs auf diesem Computer",
-      "withoutTab": "{{count}} ohne Tab",
       "observedTime": "Zuletzt beobachtet: {{time}}",
-      "failed": "Nicht überprüfbar: Lokale Terminals konnten nicht aktualisiert werden. Die zuletzt beobachteten Terminals werden angezeigt.",
       "retry": "Erneut versuchen",
       "loading": "Terminals werden geladen…",
       "noLocalOrcaPtys": "Keine lokalen Adehone-PTYs",
@@ -26740,11 +26724,7 @@
       "endHint": "Dieses Terminal und seine untergeordneten Prozesse beenden.",
       "claimed": "Dieses Terminal ist jetzt einem Agenten zugeordnet. Vor einem erneuten Versuch aktualisieren.",
       "attached": "Ein Client ist jetzt mit diesem Terminal verbunden. Vor einem erneuten Versuch aktualisieren.",
-      "unverifiableEnd": "Nicht überprüfbar: Der Host konnte das Ergebnis nicht bestätigen. Das Terminal läuft möglicherweise noch.",
-      "selectAll": "Alle Terminals auswählen",
-      "selectAllShort": "Alle auswählen",
-      "endSelected": "Ausgewählte beenden ({{count}})",
-      "selectNamed": "{{terminal}} auswählen"
+      "unverifiableEnd": "Nicht überprüfbar: Der Host konnte das Ergebnis nicht bestätigen. Das Terminal läuft möglicherweise noch."
     },
     "resources": "Ressourcen",
     "ptys": "PTYs",
@@ -26753,8 +26733,6 @@
     "countUnavailable": "Terminal-Anzahl nicht verfügbar",
     "openToObserve": "Ressourcen öffnen, um Terminal-Sitzungen zu beobachten.",
     "refresh": "Aktualisieren",
-    "restartLocal": "Lokalen Daemon neu starten",
-    "killAllLocal": "Alle lokalen Sitzungen beenden",
     "killFailed": "Das Terminal konnte nicht beendet werden. Die zuletzt beobachteten Sitzungen bleiben erhalten.",
     "owner": {
       "orca": "Adehone",
@@ -26818,7 +26796,8 @@
   },
   "browserTab": {
     "agentDriving": "Ein Agent verwendet diese Seite",
-    "controlledByHost": "Gesteuert von {{host}}"
+    "controlledByHost": "Gesteuert von {{host}}",
+    "pendingPrompt": "Seite wartet auf eine Antwort"
   },
   "nativeChat": {
     "linkedMessageMissing": "Diese Nachricht wurde nicht gefunden.",
@@ -27390,7 +27369,13 @@
       "botsOffByTeam": "Bots sind vom Team ausgeschaltet, daher hat Adehone diese Ausführung übersprungen.",
       "botMissing": "Der Bot, als der diese Automatisierung läuft, existiert nicht mehr.",
       "botFolderMissing": "Der Ordner des Bots ist nicht mehr verfügbar.",
-      "botPaused": "{{bot}} ist pausiert, daher hat Adehone diesen Lauf übersprungen."
+      "botPaused": "{{bot}} ist pausiert, daher hat Adehone diesen Lauf übersprungen.",
+      "earlierRunQueued": "Ein früherer geplanter Lauf wartete noch auf seinen Start, daher hat Adehone diesen übersprungen.",
+      "precheckDidNotExit": "Die Vorprüfung wurde nicht innerhalb von {{seconds}} s beendet.",
+      "newWorkspaceDidNotStart": "Der neue Arbeitsbereich und sein Agent sind nicht innerhalb von {{seconds}} s gestartet.",
+      "chatDidNotTakeRun": "Der Chat des Agenten hat diesen Lauf nicht innerhalb von {{seconds}} s angenommen.",
+      "terminalDidNotStart": "Das Terminal des Agenten ist nicht innerhalb von {{seconds}} s gestartet.",
+      "runCancelled": "Abgebrochen, bevor Adehone das Ende dieses Laufs gesehen hat."
     },
     "extraAgentArgs": {
       "errors": {
@@ -27488,12 +27473,16 @@
         "slackChannel": "{{count}} Slack-Kanälen",
         "githubRepo": "{{count}} Repositorys",
         "linearTeam": "{{count}} Linear-Teams",
-        "people": "{{count}} Personen"
+        "people": "{{count}} Personen",
+        "linearProject_one": "einem Linear-Projekt",
+        "linearProject_other": "{{count}} Linear-Projekten"
       },
       "newDraft": "Richte eine Automatisierung ein, die ausgeführt wird, wenn ",
       "addDraft": "Ändere die Automatisierung „{{name}}“ so, dass sie auch ausgeführt wird, wenn ",
       "editDraft": "Ändere die Automatisierung „{{name}}“: ",
-      "nextRun": "Läuft bei Ereignissen"
+      "nextRun": "Läuft bei Ereignissen",
+      "except": "außer von {{people}}",
+      "project": "im Projekt {{projects}}"
     },
     "wontFire": "Wird nicht ausgeführt: benötigt den Connector {{connectors}}",
     "eventsWontFire": "Läuft nur nach Zeitplan: benötigt den Connector {{connectors}}",
@@ -27882,7 +27871,7 @@
     },
     "connectors": {
       "addNamed": "{{name}} hinzufügen",
-      "signInChanged": "Die Orca-Anmeldung dieses Computers hat sich geändert. Melde dich erneut an, um die Verbindung wiederherzustellen.",
+      "signInChanged": "Die Adehone-Anmeldung dieses Computers hat sich geändert. Melde dich erneut an, um die Verbindung wiederherzustellen.",
       "addAnotherWorkspace": "Weiteren Arbeitsbereich hinzufügen",
       "addGitHubAccess": "Repositorys oder Organisationen hinzufügen",
       "addAnotherOrg": "Weitere Organisation hinzufügen",
@@ -27928,7 +27917,7 @@
       "mentionChatElsewhere": "Der Chat „{{chat}}“ von {{name}} läuft jetzt auf einem anderen Computer und kann keine Nachrichten aus diesem Chat annehmen.",
       "mentionChatNotItsChat": "Dieser Chat gehört nicht zu {{name}}.",
       "mentionChatOlderHost": "Adehone auf {{host}} kann noch nicht an einen bestimmten Chat senden.",
-      "mentionChatOlderHostHere": "Diese Orca-Version kann noch nicht an einen bestimmten Chat senden.",
+      "mentionChatOlderHostHere": "Diese Adehone-Version kann noch nicht an einen bestimmten Chat senden.",
       "mentionChatSelf": "Der Chat „{{chat}}“ von {{name}} ist dieser Chat und kann daher keine Nachrichten daraus annehmen.",
       "mentionChatsLoadFailed": "Chats konnten nicht geladen werden",
       "mentionChatsLoadFailedOn": "Chats konnten nicht geladen werden: {{host}} ist nicht verbunden",
@@ -27954,7 +27943,7 @@
       "description": "Der Home-Chat von {{name}} beginnt neu mit {{agent}}. Die aktuelle Unterhaltung bleibt im Verlauf.",
       "kept": "Bleibt erhalten: Seele, Gedächtnis, Automatisierungen, Konnektoren",
       "notKept": "Bleibt nicht erhalten: die aktuelle Unterhaltung",
-      "threads": "Slack-Threads mit einem bestehenden Orca-Chat behalten den Agenten dieses Chats",
+      "threads": "Slack-Threads mit einem bestehenden Adehone-Chat behalten den Agenten dieses Chats",
       "action": "Zu {{agent}} wechseln"
     },
     "avatar": {
@@ -28026,7 +28015,7 @@
         "description": "Dein Linear-Konto in jedem Arbeitsbereich, damit Linear weiß, dass deine Anfragen von dir stammen.",
         "linkedAs": "Verknüpft als {{name}}",
         "unlink": "Verknüpfung aufheben",
-        "linkHelp": "Um dein Linear-Konto zu verknüpfen oder es von einem anderen Orca-Konto hierher zu verschieben, verbinde Linear über die Konnektoren eines Bots.",
+        "linkHelp": "Um dein Linear-Konto zu verknüpfen oder es von einem anderen Adehone-Konto hierher zu verschieben, verbinde Linear über die Konnektoren eines Bots.",
         "descriptionOnHost": "Der Linear-Benutzer, als der die Bots von {{host}} handeln und dem sie gehören. {{host}} behält seine Anmeldung.",
         "reconnect": "Erneut verbinden",
         "linkFromApp": "Verknüpfe Linear über Adehone auf einem Computer, der mit {{host}} gekoppelt ist."
@@ -28034,13 +28023,13 @@
       "errors": {
         "off": "Linear kommt bald.",
         "notLinked": "Verbinde Linear über die Konnektoren eines Bots, um dein Konto zu verknüpfen.",
-        "alreadyLinked": "Dieses Orca-Konto ist in diesem Arbeitsbereich mit einem anderen Linear-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › Linear auf.",
+        "alreadyLinked": "Dieses Adehone-Konto ist in diesem Arbeitsbereich mit einem anderen Linear-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › Linear auf.",
         "notAMember": "Nur Vollmitglieder des Linear-Arbeitsbereichs können dort Personen auswählen.",
         "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es dann erneut.",
         "unavailable": "Linear hat nicht geantwortet. Versuche es erneut.",
         "signedOut": "Melde dich bei Adehone Cloud an, um Linear zu verbinden.",
         "unreachable": "Adehone Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
-        "wrongAccount": "Diese Anmeldung wurde von einem anderen Orca-Konto gestartet. Verbinde Linear erneut von diesem aus.",
+        "wrongAccount": "Diese Anmeldung wurde von einem anderen Adehone-Konto gestartet. Verbinde Linear erneut von diesem aus.",
         "replaced": "Der Verbindungsversuch mit Linear wurde nicht abgeschlossen. Möglicherweise hat ihn ein neuerer Versuch mit Linear oder GitHub ersetzt. Starte die Einrichtung erneut."
       },
       "howToAsk": "Erwähne <code>@Orca {{handle}}</code> in einem Issue oder füge das Label <code>bot:{{handle}}</code> hinzu.",
@@ -28074,8 +28063,8 @@
       "connection": {
         "description": "{{repos}} · angemeldet als @{{login}}",
         "unlinked": "Melde dich bei GitHub an, um dein GitHub-Konto zu verknüpfen.",
-        "notInstalled": "Angemeldet als @{{login}}. Installiere die Orca-App in den Repositorys, in denen der Bot arbeiten darf.",
-        "removeNote": "Über diese GitHub-Verbindung kann niemand dem Bot mehr Anfragen stellen. Die zugehörige Zugriffsliste wird geleert. Die Orca-App bleibt installiert.",
+        "notInstalled": "Angemeldet als @{{login}}. Installiere die Adehone-App in den Repositorys, in denen der Bot arbeiten darf.",
+        "removeNote": "Über diese GitHub-Verbindung kann niemand dem Bot mehr Anfragen stellen. Die zugehörige Zugriffsliste wird geleert. Die Adehone-App bleibt installiert.",
         "removeConfirm": "Entfernen",
         "finishSetup": "Einrichtung abschließen",
         "orgDescription": "{{repos}} · angemeldet als @{{login}}",
@@ -28126,7 +28115,7 @@
         "otherComputer": "Ein Bot auf einem anderen Computer",
         "title": "GitHub",
         "description": "Dein GitHub-Konto, damit deine Bots wissen, welche Kommentare von dir stammen.",
-        "linked": "Mit diesem Orca-Konto verknüpft",
+        "linked": "Mit diesem Adehone-Konto verknüpft",
         "unlink": "Verknüpfung aufheben",
         "unlinked": "Füge GitHub über die Konnektoren eines Bots hinzu, um dein Konto zu verknüpfen.",
         "descriptionOnHost": "Der GitHub-Benutzer, als der die Bots von {{host}} arbeiten und dem sie gehören.",
@@ -28135,7 +28124,7 @@
         "linkedAs": "Verknüpft als {{login}}",
         "reconnect": "Erneut verbinden",
         "linkFromApp": "Verknüpfe GitHub über Adehone auf einem Computer, der mit {{host}} gekoppelt ist.",
-        "linkedOnHost": "Mit dem Orca-Konto von {{host}} verknüpft"
+        "linkedOnHost": "Mit dem Adehone-Konto von {{host}} verknüpft"
       },
       "errors": {
         "off": "GitHub kommt bald.",
@@ -28143,8 +28132,8 @@
         "unavailable": "GitHub hat nicht geantwortet. Versuche es erneut.",
         "signedOut": "Melde dich bei Adehone Cloud an, um GitHub zu verbinden.",
         "unreachable": "Adehone Cloud war nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
-        "wrongAccount": "Diese Anmeldung wurde von einem anderen Orca-Konto gestartet. Melde dich von diesem aus erneut bei GitHub an.",
-        "alreadyLinked": "Dieses Orca-Konto ist mit einem anderen GitHub-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › GitHub auf.",
+        "wrongAccount": "Diese Anmeldung wurde von einem anderen Adehone-Konto gestartet. Melde dich von diesem aus erneut bei GitHub an.",
+        "alreadyLinked": "Dieses Adehone-Konto ist mit einem anderen GitHub-Benutzer verknüpft. Hebe die Verknüpfung zuerst unter Einstellungen › Bots › GitHub auf.",
         "replaced": "Der Verbindungsversuch mit GitHub wurde nicht abgeschlossen. Möglicherweise hat ihn ein neuerer Versuch mit Linear oder GitHub ersetzt. Starte die Einrichtung erneut."
       },
       "howToAsk": "Erwähne <code>{{mention}} {{handle}} …</code> in einem Issue oder Pull Request.",
@@ -28152,8 +28141,8 @@
       "connect": {
         "button": "GitHub verbinden",
         "waiting": "Schließe die Anmeldung bei GitHub in deinem Browser ab…",
-        "requested": "Ein Inhaber der Organisation wurde gebeten, die Orca-App freizugeben.",
-        "notInstalled": "Die Orca-App ist noch in keinem deiner Repositorys installiert.",
+        "requested": "Ein Inhaber der Organisation wurde gebeten, die Adehone-App freizugeben.",
+        "notInstalled": "Die Adehone-App ist noch in keinem deiner Repositorys installiert.",
         "connected": "GitHub verbunden.",
         "pickRepositories": "Melde dich an und wähle, in welchen Repositorys {{name}} arbeiten darf.",
         "readsOnly": "Adehone liest nur deinen GitHub-Benutzernamen und deine ID."
@@ -28233,7 +28222,9 @@
       "updateHost": "Aktualisiere Adehone auf {{host}}, um dich bei Apps anzumelden",
       "updateServer": "Aktualisiere Adehone auf dem Server, um dich bei Apps anzumelden",
       "updateHostShort": "Adehone auf {{host}} aktualisieren",
-      "updateServerShort": "Adehone auf dem Server aktualisieren"
+      "updateServerShort": "Adehone auf dem Server aktualisieren",
+      "keyMissing": "Gespeicherter Schlüssel fehlt",
+      "enterKey": "Schlüssel eingeben"
     },
     "handToBot": {
       "cantMove": "{{name}} kann von hier aus nicht unter {{bot}} verschoben werden.",
@@ -28314,7 +28305,7 @@
       "stateNotConnected": "Nicht verbunden",
       "needsSetup": "Einrichtung erforderlich",
       "publisher": "von Adehone",
-      "official": "Offizielle Orca-Vorlage",
+      "official": "Offizielle Adehone-Vorlage",
       "useTemplate": "Vorlage verwenden…",
       "inItsChat": "in seinem Chat",
       "firstChat": "Was er zuerst tut",
@@ -28434,7 +28425,7 @@
         "updateOrca": "Adehone aktualisieren"
       },
       "parts": {
-        "olderHost": "{{host}} braucht ein Orca-Update, um Skills und Zeitpläne hinzuzufügen",
+        "olderHost": "{{host}} braucht ein Adehone-Update, um Skills und Zeitpläne hinzuzufügen",
         "skillsKept_one": "{{kept}}/{{count}} Skill",
         "skillsKept_other": "{{kept}}/{{count}} Skills",
         "skills_one": "{{count}} Skill",
@@ -28716,7 +28707,15 @@
         "snoozedBare": "· Zurückgestellt",
         "unsnoozed": "· Zurückstellung aufgehoben",
         "snoozeEnded": "Zurückstellung vorzeitig beendet",
-        "waitingOn": "Wartet auf"
+        "waitingOn": "Wartet auf",
+        "setWait": "hat Warten {{name}} gesetzt",
+        "waitWokeOn": "Warten {{name}} wurde geweckt: {{event}}",
+        "waitWoke": "Warten {{name}} wurde geweckt",
+        "waitWokeAtDeadline": "Warten {{name}} wurde zur Frist geweckt",
+        "waitExpired": "Warten {{name}} ist abgelaufen, ohne zu wecken",
+        "waitCancelled": "Warten {{name}} wurde abgebrochen",
+        "openChat": "Chat öffnen",
+        "onPr": "auf PR #{{number}}"
       },
       "cancel": {
         "confirmMany": "{{count}} abbrechen",
@@ -28760,7 +28759,11 @@
           "linked": "{{chat}} hat {{link}} mit {{items}} verknüpft"
         },
         "anotherChat": "Ein anderer Chat",
-        "anotherAgent": "Ein anderer Agent"
+        "anotherAgent": "Ein anderer Agent",
+        "forBotLead": "Für",
+        "forBot": "Für {{name}}",
+        "itemUpdate": "Eintrag-Update",
+        "itemUpdateForBot": "Eintrag-Update, für {{name}}"
       },
       "chatFallback": "Chat",
       "comment": {
@@ -28816,7 +28819,7 @@
         "serverPr": "PR für Serverarbeit noch nicht sichtbar",
         "automation": "Automatisierung",
         "automationOn": "Weckt den Agenten für dieses Element",
-        "automationEnded": "Beendet"
+        "watchingPr": "Beobachtet PR #{{number}}"
       },
       "menu": {
         "waiting": "Wartet…"
@@ -28883,6 +28886,7 @@
         "changeAnswer": "{{question}}: {{answer}}. Antwort ändern",
         "heldImagesLimit": "Deine Antworten gehen als ein Kommentar, der höchstens {{max}} Bilder aufnimmt. Sende zuerst die bisher gehaltenen Antworten oder entferne einige.",
         "heldSkillsLimit": "Deine Antworten gehen als ein Kommentar, der höchstens {{max}} Skills aufnimmt. Sende zuerst die bisher gehaltenen Antworten oder entferne einige.",
+        "heldTextLimit": "Deine Antworten gehen als ein Kommentar, der höchstens {{max}} Zeichen aufnimmt. Kürze eine Antwort und versuche es erneut.",
         "suggested": "Vorgeschlagen"
       },
       "readMoreClosedFailed": "Weitere geschlossene Einträge konnten nicht gelesen werden",
@@ -28973,7 +28977,6 @@
       "search": "Chats und Worker durchsuchen",
       "empty": "Nebenchats, Slack- und Linear-Threads sowie Automatisierungsläufe erscheinen hier, jeweils mit den Workern, die sie starten.",
       "searchRetry": "Erneut versuchen",
-      "showEightMoreWorkers": "8 weitere Worker anzeigen",
       "showMoreWorkers_one": "{{count}} weiteren Worker anzeigen",
       "showMoreWorkers_other": "{{count}} weitere Worker anzeigen",
       "runningCount": "{{count}} laufend",
@@ -29049,7 +29052,7 @@
       "newBot": "Neuer Bot",
       "startFromScratch": "Ohne Vorlage starten",
       "emptyCardTitle": "Dein KI-Teammitglied",
-      "emptyTemplates": "Vorlagen",
+      "emptySkip": "Überspringen",
       "expand": "Bots ausklappen",
       "collapse": "Bots einklappen",
       "summary": "{{action}}, Bots insgesamt: {{total}}, Hilfe nötig: {{attention}}, ungelesen: {{unread}}, in Arbeit: {{working}}",
@@ -29064,7 +29067,8 @@
       "generic": "Etwas ist schiefgelaufen. Versuche es erneut.",
       "avatarHomeUnreadable": "Das gespeicherte Bild konnte nicht gelesen werden. Wähle es erneut aus.",
       "folderNotOwned": "Der Ordner dieses Bots konnte nicht überprüft werden.",
-      "avatarInvalid": "Dieses Bild konnte nicht verwendet werden. Wähle ein PNG- oder JPG-Bild."
+      "avatarInvalid": "Dieses Bild konnte nicht verwendet werden. Wähle ein PNG- oder JPG-Bild.",
+      "avatarTooBusy": "Dieses Bild ist zu detailreich zum Senden. Versuche es mit einem einfacheren."
     },
     "slack": {
       "setup": {
@@ -29151,6 +29155,7 @@
         "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es dann erneut.",
         "slackUnavailable": "Slack hat nicht geantwortet. Versuche es erneut.",
         "slackRefused": "Slack hat die Einrichtung der App abgelehnt.",
+        "slackRefusedReason": "Slack hat die Einrichtung der App abgelehnt: {{reason}}",
         "unknownBot": "Adehone Cloud kennt diesen Bot noch nicht. Versuche es in einer Minute erneut.",
         "wrongWorkspace": "Die Slack-App dieses Bots befindet sich in einem anderen Workspace. Entferne sie zuerst aus Slack.",
         "notInstalled": "Füge diesen Bot zuerst zu Slack hinzu.",
@@ -29174,7 +29179,7 @@
         "anotherWay": "Anders einrichten"
       },
       "postAs": {
-        "orcaUser": "Orca-Nutzer",
+        "orcaUser": "Adehone-Nutzer",
         "thisComputer": "Dieser Computer",
         "caption": "In den Slack-Threads dieses Bots",
         "approve": "In Slack genehmigen",
@@ -29420,7 +29425,7 @@
       "heading": "Zugriffsanfragen",
       "decline": "Ablehnen",
       "full": "Entferne jemanden, bevor du {{person}} hinzufügst.",
-      "notOwner": "Diese Anfrage gilt für ein anderes Orca-Konto. Melde dich als Eigentümer des Bots an, um sie zu prüfen.",
+      "notOwner": "Diese Anfrage gilt für ein anderes Adehone-Konto. Melde dich als Eigentümer des Bots an, um sie zu prüfen.",
       "expired": "Diese Anfrage wurde bereits geöffnet oder ist abgelaufen. Öffne die Einstellungen des Bots, um zu sehen, was noch aussteht.",
       "failed": "Diese Anfrage konnte nicht geöffnet werden. Prüfe deine Verbindung und versuche es erneut.",
       "notHere": "Diese Anfrage gilt für einen Bot auf einem anderen Computer. Öffne den Link auf dem Computer, auf dem er läuft.",
@@ -29828,7 +29833,7 @@
         "title": "Anmelden, um Google zu verbinden",
         "note": "Dein Browser öffnet die Google-Anmeldung. Deine Google-Anmeldung bleibt auf diesem Computer.",
         "warning": "Google zeigt eine Warnung an, weil diese App dir gehört und ganz neu ist. Wähle „Erweitert“, dann „Zu Adehone wechseln“ und setze auf dem nächsten Bildschirm bei jedem Kästchen ein Häkchen.",
-        "noteOnHost": "Der Orca-Browser für {{host}} öffnet die Google-Anmeldung. Deine Google-Anmeldung bleibt auf {{host}}."
+        "noteOnHost": "Der Adehone-Browser für {{host}} öffnet die Google-Anmeldung. Deine Google-Anmeldung bleibt auf {{host}}."
       },
       "connected": {
         "heading": "Google verbunden",
@@ -30207,16 +30212,16 @@
     "host": {
       "errors": {
         "signedOut": "Melde {{host}} bei Adehone Cloud an, um {{service}} zu verbinden.",
-        "accountChanged": "Die Orca-Anmeldung von {{host}} hat sich geändert. Beginne noch einmal.",
-        "accountChangedHere": "Die Orca-Anmeldung dieses Computers hat sich geändert. Beginne noch einmal.",
-        "notRouted": "Die Seite von {{service}} muss im Orca-Browser für {{host}} geöffnet werden. Verbinde {{host}} erneut und beginne dann noch einmal."
+        "accountChanged": "Die Adehone-Anmeldung von {{host}} hat sich geändert. Beginne noch einmal.",
+        "accountChangedHere": "Die Adehone-Anmeldung dieses Computers hat sich geändert. Beginne noch einmal.",
+        "notRouted": "Die Seite von {{service}} muss im Adehone-Browser für {{host}} geöffnet werden. Verbinde {{host}} erneut und beginne dann noch einmal."
       },
       "thisComputer": "diesem Computer",
       "pageUnrouted": "{{host}} ist nicht erreichbar, um diese Seite in seinem Browser zu öffnen. Verbinde {{host}} erneut und versuche es dann noch einmal.",
       "botWorkspaceUnavailable": "Der Arbeitsbereich dieses Agenten ist hier gerade nicht verfügbar. Deshalb kann die Seite darin nicht geöffnet werden.",
       "signIn": {
-        "waitingFirst": "Melde dich im Orca-Browser für {{host}} mit dem Orca-Konto an, das {{host}} verwenden soll. Prüfe, ob die Seite {{code}} anzeigt.",
-        "waiting": "Bestätige im Orca-Browser für {{host}}. Prüfe, ob die Seite {{code}} anzeigt.",
+        "waitingFirst": "Melde dich im Adehone-Browser für {{host}} mit dem Adehone-Konto an, das {{host}} verwenden soll. Prüfe, ob die Seite {{code}} anzeigt.",
+        "waiting": "Bestätige im Adehone-Browser für {{host}}. Prüfe, ob die Seite {{code}} anzeigt.",
         "copied": "Link kopiert.",
         "copyLink": "Link kopieren",
         "cancel": "Abbrechen",
@@ -30233,21 +30238,21 @@
         "notReaching": "Slack, Linear und GitHub erreichen {{name}} nicht.",
         "updateNeeded": "Aktualisiere Adehone auf {{host}}, um die Konnektoren von {{name}} von hier aus einzurichten.",
         "unreachable": "{{host}} kann Adehone Cloud nicht erreichen.",
-        "cantSave": "{{host}} kann keine Orca-Anmeldung speichern: {{reason}}",
+        "cantSave": "{{host}} kann keine Adehone-Anmeldung speichern: {{reason}}",
         "cantSaveNext": "Entsperre auf {{host}} den Schlüsselbund oder richte einen ein. Starte Adehone dort neu und melde den Host hier an.",
-        "lapsed": "Die Orca-Anmeldung von {{host}} für {{email}} hat sich geändert.",
-        "lapsedNoEmail": "Die Orca-Anmeldung von {{host}} hat sich geändert.",
+        "lapsed": "Die Adehone-Anmeldung von {{host}} für {{email}} hat sich geändert.",
+        "lapsedNoEmail": "Die Adehone-Anmeldung von {{host}} hat sich geändert.",
         "signedOut": "{{host}} ist bei Adehone abgemeldet.",
         "linksBelong": "Die Konnektoren von {{name}} gehören zum Konto {{email}}.",
         "signedOutFirst": "{{host}} ist bei Adehone abgemeldet, daher kann {{name}} Slack, Linear oder GitHub noch nicht nutzen.",
-        "linksBelongElsewhere": "Die Konnektoren von {{name}} gehören zu einem anderen Orca-Konto."
+        "linksBelongElsewhere": "Die Konnektoren von {{name}} gehören zu einem anderen Adehone-Konto."
       }
     },
     "cloudSignIn": {
       "automationScheduledOnly": "Läuft nur nach Zeitplan: Seine Ereignisse sind pausiert, solange du bei Adehone abgemeldet bist",
       "automationPaused": "Pausiert, solange bei Adehone abgemeldet",
       "botOff": "Bei Adehone abgemeldet · Slack, Ereignisse, Teilen aus",
-      "accessRequests": "Zugriffsanfragen erfordern eine Orca-Anmeldung.",
+      "accessRequests": "Zugriffsanfragen erfordern eine Adehone-Anmeldung.",
       "signIn": "Anmelden",
       "slack": "Slack wird über Adehone Cloud verbunden. Melde dich bei Adehone an, um fortzufahren.",
       "github": "GitHub wird über Adehone Cloud verbunden. Melde dich bei Adehone an, um fortzufahren.",
@@ -30258,8 +30263,8 @@
       "toldBot": "Ich bin jetzt bei Adehone Cloud angemeldet.",
       "signedIn": "Bei Adehone angemeldet",
       "continue": "Weiter",
-      "webhooksChat": "Webhooks erfordern eine Orca-Cloud-Anmeldung. Ich erstelle den Webhook, sobald du angemeldet bist.",
-      "eventsChat": "{{source}}-Ereignisse erfordern eine Orca-Cloud-Anmeldung. Ich speichere diese Regel, sobald du angemeldet bist.",
+      "webhooksChat": "Webhooks erfordern eine Adehone-Cloud-Anmeldung. Ich erstelle den Webhook, sobald du angemeldet bist.",
+      "eventsChat": "{{source}}-Ereignisse erfordern eine Adehone-Cloud-Anmeldung. Ich speichere diese Regel, sobald du angemeldet bist.",
       "webhooksHostChat": "Für Webhooks muss {{host}} bei Adehone Cloud angemeldet sein. Ich erstelle ihn, sobald das der Fall ist.",
       "eventsHostChat": "Für {{source}}-Ereignisse muss {{host}} bei Adehone Cloud angemeldet sein. Ich speichere diese Regel, sobald das der Fall ist.",
       "webhooksNotReaching": "Adehone Cloud erreicht {{name}} nicht. Deshalb lassen sich noch keine Webhooks erstellen."
@@ -30460,7 +30465,7 @@
       "appAdded": "Die Google-App deines Teams wurde hinzugefügt",
       "disconnect": {
         "title": "Verbindung zu {{email}} trennen?",
-        "revokeNote": "Bots nutzen dieses Konto hier nicht mehr, und Google widerruft Orcas Zugriff überall, wo er erlaubt war.",
+        "revokeNote": "Bots nutzen dieses Konto hier nicht mehr, und Google widerruft Adehones Zugriff überall, wo er erlaubt war.",
         "removeNote": "Bots nutzen dieses Konto hier nicht mehr. Die Bot-Einstellungen bleiben erhalten. Über „Google verbinden“ aktivierst du die Nutzung des Kontos wieder.",
         "confirm": "Verbindung trennen",
         "remove": "Von diesem Computer entfernen",
@@ -31015,17 +31020,11 @@
     "copyCommand": "Kopieren",
     "manualHint": "In einem Terminal ausführen:",
     "noOutput": "Der Befehl hat nichts ausgegeben.",
-    "heading_one": "{{count}} CLI-Update verfügbar",
-    "heading_other": "{{count}} CLI-Updates verfügbar",
     "updateAll": "Alle aktualisieren",
     "thisComputer": "Dieser Computer",
     "statusUpdating": "CLIs werden aktualisiert",
-    "statusUpdatingTooltip": "Updates der Agenten-CLIs laufen",
-    "statusFailed": "CLI-Update fehlgeschlagen",
-    "statusFailedTooltip": "Öffnen, um zu sehen, was schiefgelaufen ist",
     "statusCount_one": "{{count}} CLI-Update",
     "statusCount_other": "{{count}} CLI-Updates",
-    "statusTooltip": "Neuere Versionen der Agenten-CLIs sind verfügbar",
     "failedButton": "Update fehlgeschlagen",
     "failedChip": "Update fehlgeschlagen",
     "failedChipLabel": "Update fehlgeschlagen: Fehler anzeigen",
@@ -31048,7 +31047,10 @@
     "toastFailedCount_one": "{{count}} Update fehlgeschlagen",
     "toastFailedCount_other": "{{count}} Updates fehlgeschlagen",
     "toastClose": "Schließen",
-    "queued": "In der Warteschlange"
+    "queued": "In der Warteschlange",
+    "unreadAfterUpdate": "Orca konnte nach dem Update die Version von {{location}} nicht lesen.",
+    "readsVersion": "Orca verwendet {{agent}} {{version}} aus {{location}}.",
+    "readsBehindLatest": "Orca verwendet {{agent}} {{version}} aus {{location}}; die neueste Version ist {{latest}}."
   },
   "backgroundWorkerPaused": {
     "title": "Einige Hintergrundarbeiten wurden nach wiederholten Abstürzen pausiert",
@@ -31177,5 +31179,25 @@
     "itemNeedsYou": "Braucht dich",
     "accessContextExpires": "Zugriffsanfrage · {{source}} · Läuft ab in {{left}}",
     "toDo": "Offen"
+  },
+  "antigravity": {
+    "usage": {
+      "toast": {
+        "enabledTitle": "Antigravity-Nutzung aktiviert",
+        "enabledDescription": "Jederzeit über das Nutzungsmenü deaktivierbar.",
+        "disabledTitle": "Antigravity-Nutzung deaktiviert",
+        "disabledDescription": "Antigravity funktioniert in Orca weiterhin normal."
+      },
+      "disclaimer": {
+        "title": "Antigravity-Nutzung auf diesem Gerät anzeigen?",
+        "body": "Das Abfragen der Antigravity-Nutzung aus externen Apps wird nicht offiziell unterstützt und ist daher standardmäßig deaktiviert. Wenn Sie dies aktivieren, wird die Auswahl auf diesem Gerät gespeichert und das hier angemeldete agy-Konto abgefragt; Remote-Hosts behalten ihre eigene Einstellung.",
+        "reassure": "Antigravity funktioniert in Orca auch ohne diese Option normal.",
+        "cancel": "Abbrechen",
+        "confirm": "Aktivieren"
+      },
+      "submenuNote": "Nicht offiziell unterstützt. Nach eigenem Ermessen aktiviert.",
+      "turnOff": "Nutzung ausschalten",
+      "turnOnAction": "Aktivieren…"
+    }
   }
 }

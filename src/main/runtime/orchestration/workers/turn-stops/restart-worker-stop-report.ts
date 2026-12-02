@@ -27,6 +27,10 @@ export type RestartWorkerStopReportDeps = {
   reportUnconfirmedStart: (dispatchId: string) => Promise<void>
   /** Re-arms the notice of a recorded background wait from its turn end; others are left alone. */
   armBackgroundWait?: (dispatchId: string) => void
+  /** No timer outlives a restart: a held chat worker's stall deadline is armed again. */
+  armUsageLimitStall?: (dispatchId: string) => void
+  /** The open Dispatches could not be listed for that: they are listed and armed again later. */
+  armUsageLimitStallsLater?: () => void
   /** A terminal worker resuming after the restart reports for itself once it runs again. */
   resuming?: (dispatchId: string) => boolean
   /** Opens a chat so its status is read from its journal; null when this host runs no chats. */
@@ -44,12 +48,12 @@ export type RestartWorkerStopReportDeps = {
 }
 
 const CUT_BY: Record<StructuredAgentSessionRestartCut['cause'], string> = {
-  crash: 'Orca crashed during its turn',
-  quit: 'Orca quit during its turn',
-  update: 'Orca restarted to update during its turn'
+  crash: 'Adehone crashed during its turn',
+  quit: 'Adehone quit during its turn',
+  update: 'Adehone restarted to update during its turn'
 }
 
-function openDispatchIds(db: OrchestrationDb): string[] {
+export function openDispatchIds(db: OrchestrationDb): string[] {
   return db.db
     .prepare("SELECT id FROM dispatch_contexts WHERE status IN ('pending', 'dispatched')")
     .all()
@@ -145,7 +149,7 @@ export function reportDismissedCutWorkers(
       observeCutWorkerGone(deps, { kind: 'local', dispatch: worker.dispatch }, sessionId, cut, {
         from: worker.from,
         cause: cut.continuationUnconfirmed
-          ? `${CUT_BY[cut.cause]}; Orca asked its agent to continue but never saw it start, and its restart offer was dismissed`
+          ? `${CUT_BY[cut.cause]}; Adehone asked its agent to continue but never saw it start, and its restart offer was dismissed`
           : `${CUT_BY[cut.cause]}, and its restart offer was dismissed`,
         lastOutput: deps.lastOutput(sessionId)
       })
@@ -172,6 +176,13 @@ export async function reportWorkerStopsAcrossRestart(
         )
       })
     )
+  }
+  // Armed first, each on its own, so no later read failing here strands a held worker's reminder.
+  try {
+    openDispatchIds(db).forEach((dispatchId) => deps.armUsageLimitStall?.(dispatchId))
+  } catch (error) {
+    deps.armUsageLimitStallsLater?.()
+    throw error
   }
   // Fenced before the offers are read: a continuation that starts during the read supersedes its cut.
   const seen = new Map(
@@ -236,7 +247,11 @@ export async function reportWorkerStopsAcrossRestart(
     deps.armBackgroundWait?.(dispatchId)
     const session = db.getDispatchContextById(dispatchId)?.assignee_orca_session_id
     if (!session || (awaitingDecision && !awaitingDecision.has(session))) {
-      visit(dispatchId, () => void reconsiderWorkerRest(db, dispatchId, deps.reportDeps))
+      visit(dispatchId, () => {
+        // An escalation that goes out only now promises a continue too.
+        reconsiderWorkerRest(db, dispatchId, deps.reportDeps)
+        deps.armUsageLimitStall?.(dispatchId)
+      })
     }
   }
   await Promise.all(visits.values())

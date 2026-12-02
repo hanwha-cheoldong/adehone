@@ -124,7 +124,7 @@ async function restartAfterReclaim(
     if (wake.outcome !== 'started' && wake.outcome !== 'serving') {
       return wake.outcome === 'recovery-refused'
         ? wake.reason
-        : `The lock was cleared, but this host’s Orca server did not start (${wake.outcome}); reconnect to start it.`
+        : `The lock was cleared, but this host’s Adehone server did not start (${wake.outcome}); reconnect to start it.`
     }
     await followLaunchedServerPort(userDataPath, environmentId)
     return null

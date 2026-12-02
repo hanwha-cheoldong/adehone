@@ -33,6 +33,17 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     id: AGENT_ID_FLAG_HELP,
     limit: '--limit <n>            Newest entries to return (default 20, at most 100)'
   },
+  'agent send': {
+    id: AGENT_ID_FLAG_HELP,
+    text: '--text <text>          The message to send',
+    now: '--now                  Steer the running turn instead of queueing behind it',
+    'retry-request':
+      '--retry-request <id>   Replay the send with this request ID; never sends twice'
+  },
+  'agent wait': {
+    'request-id': '--request-id <id>      The request ID `orca agent send` printed',
+    timeout: '--timeout <seconds>    How long to wait (default 60, at most 600)'
+  },
   'extension reload': {
     'extension-id':
       '--extension-id <id>   Installed unpacked extension ID; also accepted positionally',
@@ -86,7 +97,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'plugin create': {
     template: '--template <name>      Template to scaffold from (see Usage)',
-    publisher: '--publisher <name>     Repository owner; only for Orca older than 1.4.246',
+    publisher: '--publisher <name>     Repository owner; only for Adehone older than 1.4.246',
     id: '--id <id>              Plugin id (default: the folder name)',
     name: '--name <display name>  Plugin name shown in Orca'
   },

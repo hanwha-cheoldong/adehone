@@ -18,6 +18,7 @@ export function reportChatWorkerProviderDeath(
       return
     }
     for (const { dispatch, from } of chatWorkerDispatches(death.sessionId, db)) {
+      deps.usageLimitStall?.release(dispatch.id)
       if (isWorkerStartOrStopUndecided(db.getWorkerDispatch(dispatch.id)?.state)) {
         continue
       }
@@ -58,6 +59,7 @@ export function reportChatWorkerClosedByUser(
       return
     }
     for (const { dispatch, from } of chatWorkerDispatches(closed.sessionId, db)) {
+      deps.usageLimitStall?.release(dispatch.id)
       observeWorkerEnd(
         db,
         runtimeId,
@@ -65,11 +67,11 @@ export function reportChatWorkerClosedByUser(
         {
           fence: `${closed.sessionId}:${closed.fence}`,
           from,
-          error: "The worker's chat was closed in Orca",
+          error: "The worker's chat was closed in Adehone",
           options: { workerProcessExited: true, terminationReason: 'operator_close' },
           // A worker-stop in flight settles its own stop once its close returns.
           processExited: false,
-          gone: { reason: 'lost', cause: 'it was closed in Orca', lastOutput: undefined }
+          gone: { reason: 'lost', cause: 'it was closed in Adehone', lastOutput: undefined }
         },
         deps
       )
