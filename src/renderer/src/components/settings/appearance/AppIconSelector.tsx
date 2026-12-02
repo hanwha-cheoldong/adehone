@@ -16,7 +16,7 @@ import {
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
-import { APP_ICON_URLS } from './app-icon-urls'
+import { useBuiltInAppIconUrls } from './app-icon-urls'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 
 const BUILT_IN_APP_ICON_IDS: readonly AppIconId[] = APP_ICON_OPTIONS.map((option) => option.id)
@@ -129,7 +129,8 @@ export function AppIconSelector({ value, onChange }: AppIconSelectorProps): Reac
   const builtInSelection = normalized === CUSTOM_APP_ICON_ID ? DEFAULT_APP_ICON_ID : normalized
   const showsCustom = normalized === CUSTOM_APP_ICON_ID && customPreviewUrl !== null
   const selected = showsCustom ? CUSTOM_APP_ICON_ID : builtInSelection
-  const selectedUrl = showsCustom ? customPreviewUrl : APP_ICON_URLS[builtInSelection]
+  const appIconUrls = useBuiltInAppIconUrls()
+  const selectedUrl = showsCustom ? customPreviewUrl : appIconUrls[builtInSelection]
 
   const importCustomIcon = async (): Promise<void> => {
     try {
