@@ -105,13 +105,16 @@ export function normalizeTagToVersion(tag: string): string {
 }
 
 /** Timestamp versions prevent electron-updater treating successive builds as identical (1.4.160-hourly.202607281400). */
-const HOURLY_VERSION = /^\d+\.\d+\.\d+-hourly\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
+const HOURLY_VERSION =
+  /^(?:\d+\.\d+\.\d+-)?\d+\.\d+\.\d+-hourly\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
 
 /** Minute-stamped daily versions also permit unique forced recuts later the same day. */
-const DAILY_VERSION = /^\d+\.\d+\.\d+-daily\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
+const DAILY_VERSION =
+  /^(?:\d+\.\d+\.\d+-)?\d+\.\d+\.\d+-daily\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/
 
 /** Use second-resolution adhoc stamps: concurrent branch dispatches lack hourly/daily serialization and can collide within a minute. */
-const ADHOC_VERSION = /^\d+\.\d+\.\d+-adhoc\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/
+const ADHOC_VERSION =
+  /^(?:\d+\.\d+\.\d+-)?\d+\.\d+\.\d+-adhoc\.(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/
 
 /** Anchor the whole version so garbage prefixes cannot parse as valid build stamps. */
 function parseStampedVersion(version: string, pattern: RegExp): Date | null {
