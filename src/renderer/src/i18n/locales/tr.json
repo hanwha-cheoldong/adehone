@@ -4735,8 +4735,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Güncellemek için Yeniden Başlat",
-        "6714206e5a": "Adehone v{{value0}} indirildi. Hazır olduğunuzda yeniden başlatın.",
-        "93794ea932": "Adehone v{{value0}} indiriliyor.",
+        "6714206e5a": "{{brand}} {{value0}} indirildi. Hazır olduğunuzda yeniden başlatın.",
+        "93794ea932": "{{brand}} {{value0}} indiriliyor.",
         "8acbdd3961": "Durum çubuğuna küçült",
         "17412483da": "Kuruluma Hazır",
         "47126bcf57": "Elle İndir",
@@ -4746,7 +4746,7 @@
         "f58b5c57a6": "Yeni:",
         "ec8fe71cfc": "Güncelle",
         "44324ef542": "Sürüm notları",
-        "05ad78a6d1": "Adehone v{{value0}} hazır.",
+        "05ad78a6d1": "{{brand}} {{value0}} hazır.",
         "318d3b4bc7": "Güncellemeyi kapat",
         "9abc59f814": "Güncelleme Mevcut",
         "aad383aecc": "Sürüm notları",
@@ -6198,9 +6198,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Güncelleme başarısız oldu, ayrıntıları görmek için tıklayın",
             "8533c12c3c": "Güncelleme başarısız oldu",
-            "248ee5d8ef": "Adehone v{{value0}} indiriliyor… %{{value1}}",
+            "248ee5d8ef": "{{brand}} {{value0}} indiriliyor… %{{value1}}",
             "57a29c3b0e": "Güncelleme hazır",
-            "9d13213a56": "Adehone v{{value0}} kuruluma hazır"
+            "9d13213a56": "{{brand}} {{value0}} kuruluma hazır"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Güncellendi",
@@ -14617,8 +14617,8 @@
           "disconnecting": "Bağlantı kesiliyor…",
           "needsUpdate": "Güncelleme gerekli",
           "unreachable": "Erişilemiyor",
-          "version": "v{{version}}",
-          "updateAvailable": "v{{version}} mevcut",
+          "version": "{{version}}",
+          "updateAvailable": "{{version}} mevcut",
           "throughSsh": "{{host}} üzerinden → port {{port}}",
           "manualUpdate": "Sunucunun çalıştığı ana makinedeki Adehone'yı güncelleyin",
           "defaultChip": "Varsayılan",
@@ -14661,7 +14661,7 @@
           "setUp": "Kur",
           "overYourSsh": "SSH bağlantınız üzerinden",
           "installViaSsh": "SSH üzerinden yükle",
-          "newerThanApp": "Bu uygulamadan daha yeni (v{{version}})",
+          "newerThanApp": "Bu uygulamadan daha yeni ({{version}})",
           "manageShare": "Yönet",
           "share": "Paylaş",
           "serversCaption": "Sunucular"
@@ -25383,7 +25383,7 @@
       "description": "Bu bilgisayarda ve eşlenmiş herhangi bir Adehone sunucusunda ajanlarınızın söylediği ve yaptığı her şeyi arayın.",
       "searchDescription": "Bu bilgisayar ve eşlenmiş sunucular için oturum aramasını açın veya arama verilerini temizleyin.",
       "indexComputers": "Oturumların içinde ara",
-      "serverVersion": "Adehone v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "rowSwitchLabel": "{{host}} üzerindeki oturumları ara",
       "serverOffline": "Çevrimdışı",
       "serverTooOld": "Daha yeni bir Adehone sürümü gerekiyor.",
@@ -26330,17 +26330,17 @@
       "macStagingTimeout": "macOS hâlâ güncellemeyi hazırlıyor. Bu durum sürerse Adehone’dan çıkıp uygulamayı yeniden açın."
     },
     "automatic": {
-      "downloading": "Adehone {{version}} indiriliyor…",
-      "installing": "Adehone {{version}} kuruluyor…",
+      "downloading": "{{brand}} {{version}} indiriliyor…",
+      "installing": "{{brand}} {{version}} kuruluyor…",
       "restarting": "Adehone otomatik olarak yeniden başlayacak."
     },
     "emergencyRequired": {
-      "title": "Adehone {{version}} gerekli",
-      "summary": "Adehone {{version}} gerekli. Güncellemek için yeniden başlatın."
+      "title": "{{brand}} {{version}} gerekli",
+      "summary": "{{brand}} {{version}} gerekli. Güncellemek için yeniden başlatın."
     },
     "teamRequired": {
-      "summary": "Ekibiniz Adehone {{version}} sürümünü gerektiriyor. Güncellemek için yeniden başlatın.",
-      "title": "Ekibiniz Adehone {{version}} sürümünü gerektiriyor",
+      "summary": "Ekibiniz {{brand}} {{version}} sürümünü gerektiriyor. Güncellemek için yeniden başlatın.",
+      "title": "Ekibiniz {{brand}} {{version}} sürümünü gerektiriyor",
       "restartNow": "Şimdi yeniden başlat",
       "countdown": "Geri sayım bittikten sonra Adehone oturumlarınızı kaydedip yeniden başlatacak. Etkin ajanlar yeniden başlatmayı geciktirebilir.",
       "waiting": "Adehone yeniden başlatmadan önce etkin ajanları bekliyor.",
@@ -31157,7 +31157,7 @@
   },
   "macosUpdateRequirement": {
     "title": "Adehone güncellemeleri artık macOS {{macos}} gerektiriyor",
-    "description": "Adehone {{version}}, macOS {{macos}} veya sonraki bir sürümü gerektirir. Bu sürüm çalışmaya devam eder ancak bu Mac’te yeni güncellemeleri almaz.",
+    "description": "{{brand}} {{version}}, macOS {{macos}} veya sonraki bir sürümü gerektirir. Bu sürüm çalışmaya devam eder ancak bu Mac’te yeni güncellemeleri almaz.",
     "checking": "Bu Mac’in yükseltilip yükseltilemeyeceği kontrol ediliyor…",
     "upgradeDescription": "Mac’iniz yükseltilebilir. En son Adehone sürümünü almak için macOS’u güncelleyin.",
     "unsupportedDescription": "Apple bu Mac’te macOS {{macos}} sürümünü desteklemiyor.",
@@ -31173,7 +31173,7 @@
     "updateAction": "macOS nasıl güncellenir",
     "discussionAction": "Tartışmaya katıl",
     "checkAction": "Uyumluluğu kontrol et",
-    "settingsStatus": "Adehone {{version}}, macOS {{macos}} veya sonraki bir sürümü gerektirir. Bu, Mac’iniz için en son sürümdür."
+    "settingsStatus": "{{brand}} {{version}}, macOS {{macos}} veya sonraki bir sürümü gerektirir. Bu, Mac’iniz için en son sürümdür."
   },
   "gitGraph": {
     "copyHash": "Commit karmasını kopyala",

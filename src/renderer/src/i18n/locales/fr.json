@@ -4408,8 +4408,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Redémarrer pour mettre à jour",
-        "6714206e5a": "Adehone v{{value0}} est téléchargée. Redémarrez quand vous êtes prêt.",
-        "93794ea932": "Adehone v{{value0}} est en cours de téléchargement.",
+        "6714206e5a": "{{brand}} {{value0}} est téléchargée. Redémarrez quand vous êtes prêt.",
+        "93794ea932": "{{brand}} {{value0}} est en cours de téléchargement.",
         "8acbdd3961": "Réduire dans la barre d'état",
         "17412483da": "Prêt à installer",
         "47126bcf57": "Télécharger manuellement",
@@ -4419,7 +4419,7 @@
         "f58b5c57a6": "Nouveau :",
         "ec8fe71cfc": "Mettre à jour",
         "44324ef542": "Notes de version",
-        "05ad78a6d1": "Adehone v{{value0}} est prête.",
+        "05ad78a6d1": "{{brand}} {{value0}} est prête.",
         "318d3b4bc7": "Ignorer la mise à jour",
         "9abc59f814": "Mise à jour disponible",
         "aad383aecc": "Notes de version",
@@ -5889,9 +5889,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Échec de la mise à jour — cliquez pour voir les détails",
             "8533c12c3c": "Échec de la mise à jour",
-            "248ee5d8ef": "Téléchargement d'Adehone v{{value0}}… {{value1}} %",
+            "248ee5d8ef": "Téléchargement d'{{brand}} {{value0}}… {{value1}} %",
             "57a29c3b0e": "Mise à jour prête",
-            "9d13213a56": "Adehone v{{value0}} prête à installer"
+            "9d13213a56": "{{brand}} {{value0}} prête à installer"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Mis à jour",
@@ -14470,8 +14470,8 @@
           "disconnecting": "Déconnexion…",
           "needsUpdate": "Mise à jour requise",
           "unreachable": "Injoignable",
-          "version": "v{{version}}",
-          "updateAvailable": "v{{version}} disponible",
+          "version": "{{version}}",
+          "updateAvailable": "{{version}} disponible",
           "throughSsh": "Via {{host}} → port {{port}}",
           "manualUpdate": "Mettez à jour Adehone sur l’hôte du serveur",
           "defaultChip": "Par défaut",
@@ -14517,7 +14517,7 @@
           "setUpOnSshHost": "Configurer Adehone sur un hôte SSH",
           "setUp": "Configurer",
           "overYourSsh": "Via votre connexion SSH",
-          "newerThanApp": "Plus récent que cette application (v{{version}})",
+          "newerThanApp": "Plus récent que cette application ({{version}})",
           "installViaSsh": "Installer via SSH"
         },
         "networkAddress": {
@@ -25735,7 +25735,7 @@
       "searchDescription": "Activez la recherche de session pour cet ordinateur et les serveurs associés, ou effacez les données de recherche.",
       "indexComputers": "Rechercher dans les sessions",
       "computersConsent": "Chaque ordinateur conserve son propre index consultable des conversations des agents. Les clients appairés authentifiés peuvent recevoir des résultats de recherche.",
-      "serverVersion": "Orque v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "rowSwitchLabel": "Sessions de recherche le {{host}}",
       "serverOffline": "Hors ligne",
       "serverTooOld": "Nécessite une version plus récente d’Adehone.",
@@ -26916,17 +26916,17 @@
       "macStagingTimeout": "macOS prépare toujours la mise à jour. Si cela persiste, quittez Adehone et rouvrez-le."
     },
     "automatic": {
-      "downloading": "Téléchargement d'Adehone {{version}}…",
-      "installing": "Installation d'Adehone {{version}}…",
+      "downloading": "Téléchargement d'{{brand}} {{version}}…",
+      "installing": "Installation d'{{brand}} {{version}}…",
       "restarting": "Adehone va redémarrer automatiquement."
     },
     "emergencyRequired": {
-      "title": "Adehone {{version}} est requis",
-      "summary": "Adehone {{version}} est requis. Redémarrez pour mettre à jour."
+      "title": "{{brand}} {{version}} est requis",
+      "summary": "{{brand}} {{version}} est requis. Redémarrez pour mettre à jour."
     },
     "teamRequired": {
-      "summary": "Votre équipe exige Adehone {{version}}. Redémarrez pour mettre à jour.",
-      "title": "Votre équipe exige Adehone {{version}}",
+      "summary": "Votre équipe exige {{brand}} {{version}}. Redémarrez pour mettre à jour.",
+      "title": "Votre équipe exige {{brand}} {{version}}",
       "restartNow": "Redémarrer maintenant",
       "countdown": "Adehone enregistrera vos sessions et redémarrera à la fin du compte à rebours. Les agents actifs peuvent retarder le redémarrage.",
       "waiting": "Adehone attend la fin des agents actifs avant de redémarrer.",
@@ -28330,7 +28330,7 @@
   },
   "macosUpdateRequirement": {
     "title": "Les mises à jour d’Adehone nécessitent désormais macOS {{macos}}",
-    "description": "Adehone {{version}} nécessite macOS {{macos}} ou une version ultérieure. Cette version continue de fonctionner, mais ne recevra plus de mises à jour sur ce Mac.",
+    "description": "{{brand}} {{version}} nécessite macOS {{macos}} ou une version ultérieure. Cette version continue de fonctionner, mais ne recevra plus de mises à jour sur ce Mac.",
     "checking": "Vérification de la possibilité de mettre ce Mac à niveau…",
     "upgradeDescription": "Ce Mac peut être mis à niveau. Mettez macOS à jour pour obtenir la dernière version d’Adehone.",
     "unsupportedDescription": "Apple ne prend pas en charge macOS {{macos}} sur ce Mac.",
@@ -28346,7 +28346,7 @@
     "updateAction": "Comment mettre macOS à jour",
     "discussionAction": "Participer à la discussion",
     "checkAction": "Vérifier la compatibilité",
-    "settingsStatus": "Adehone {{version}} nécessite macOS {{macos}} ou une version ultérieure. Il s’agit de la dernière version pour ce Mac."
+    "settingsStatus": "{{brand}} {{version}} nécessite macOS {{macos}} ou une version ultérieure. Il s’agit de la dernière version pour ce Mac."
   },
   "gitGraph": {
     "copyHash": "Copier le hash du commit",

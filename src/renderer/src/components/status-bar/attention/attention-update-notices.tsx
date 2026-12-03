@@ -2,6 +2,7 @@ import type React from 'react'
 import { AlertCircle, CheckCircle2, Clock3, Download, Loader2, RefreshCw } from 'lucide-react'
 import type { Translate } from '@/i18n/use-translate'
 import type { AppState } from '@/store/types'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
 import type { SkillUpdateRun } from '../../skills/freshness/skill-update-run-store'
 import { updatedSkillsLabel } from '../../skills/freshness/skill-plan-op-copy'
@@ -35,6 +36,7 @@ export function appUpdateNotice(
   const name = t('statusBar.attention.orca', 'Orca')
   if (status.state === 'downloading') {
     const pct = Math.max(0, Math.min(100, Math.round(status.percent)))
+    const target = formatTargetDisplayVersion(status.version)
     return {
       id: 'app',
       name,
@@ -42,8 +44,8 @@ export function appUpdateNotice(
       status: `${pct}%`,
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.248ee5d8ef',
-        'Orca v{{value0}} downloading… {{value1}}%',
-        { value0: status.version, value1: pct }
+        '{{brand}} {{value0}} downloading… {{value1}}%',
+        { brand: target.brand, value0: target.version, value1: pct }
       ),
       attention: false,
       count: 1
@@ -85,6 +87,7 @@ export function appUpdateNotice(
   const readyVersion =
     status.state === 'downloaded' || status.installOnQuit ? status.version : linuxRecovery?.version
   if (readyVersion !== undefined) {
+    const target = formatTargetDisplayVersion(readyVersion)
     return {
       id: 'app',
       name,
@@ -92,8 +95,8 @@ export function appUpdateNotice(
       status: t('auto.components.status.bar.UpdateStatusSegment.57a29c3b0e', 'Update ready'),
       tooltip: t(
         'auto.components.status.bar.UpdateStatusSegment.9d13213a56',
-        'Orca v{{value0}} ready to install',
-        { value0: readyVersion }
+        '{{brand}} {{value0}} ready to install',
+        { brand: target.brand, value0: target.version }
       ),
       attention: false,
       count: 1

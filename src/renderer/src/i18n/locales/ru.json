@@ -4873,8 +4873,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Перезапустить для обновления",
-        "6714206e5a": "Adehone v{{value0}} загружена. Перезапустите приложение, когда будете готовы.",
-        "93794ea932": "Загружается Adehone v{{value0}}.",
+        "6714206e5a": "{{brand}} {{value0}} загружена. Перезапустите приложение, когда будете готовы.",
+        "93794ea932": "Загружается {{brand}} {{value0}}.",
         "8acbdd3961": "Свернуть в строку состояния",
         "17412483da": "Готово к установке",
         "47126bcf57": "Скачать вручную",
@@ -4884,7 +4884,7 @@
         "f58b5c57a6": "Новое:",
         "ec8fe71cfc": "Обновить",
         "44324ef542": "Описание выпуска",
-        "05ad78a6d1": "Adehone v{{value0}} готова.",
+        "05ad78a6d1": "{{brand}} {{value0}} готова.",
         "318d3b4bc7": "Скрыть обновление",
         "9abc59f814": "Доступно обновление",
         "aad383aecc": "Описание выпуска",
@@ -6376,9 +6376,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Обновление не удалось — нажмите для подробностей",
             "8533c12c3c": "Обновление не удалось",
-            "248ee5d8ef": "Загрузка Adehone v{{value0}}… {{value1}}%",
+            "248ee5d8ef": "Загрузка {{brand}} {{value0}}… {{value1}}%",
             "57a29c3b0e": "Обновление готово",
-            "9d13213a56": "Adehone v{{value0}} готова к установке"
+            "9d13213a56": "{{brand}} {{value0}} готова к установке"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Обновлено",
@@ -15006,8 +15006,8 @@
           "disconnecting": "Отключение…",
           "needsUpdate": "Нужно обновление",
           "unreachable": "Недоступен",
-          "version": "v{{version}}",
-          "updateAvailable": "Доступна v{{version}}",
+          "version": "{{version}}",
+          "updateAvailable": "Доступна {{version}}",
           "throughSsh": "Через {{host}} → порт {{port}}",
           "manualUpdate": "Обновите Adehone на сервере",
           "defaultChip": "По умолчанию",
@@ -15054,7 +15054,7 @@
           "setUpOnSshHost": "Настроить Adehone на SSH-сервере",
           "setUp": "Настроить",
           "overYourSsh": "Через ваше SSH-подключение",
-          "newerThanApp": "Новее этого приложения (v{{version}})",
+          "newerThanApp": "Новее этого приложения ({{version}})",
           "installViaSsh": "Установить через SSH"
         },
         "sshBulkRemove": {
@@ -26228,7 +26228,7 @@
       "searchDescription": "Включите поиск сессий для этого компьютера и сопряжённых серверов или очистите данные поиска.",
       "indexComputers": "Поиск внутри сессий",
       "computersConsent": "Каждый компьютер хранит собственный индекс для поиска по разговорам с агентами. Результаты поиска могут получать сопряжённые клиенты, прошедшие проверку подлинности.",
-      "serverVersion": "Adehone v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "rowSwitchLabel": "Поиск сессий на {{host}}",
       "serverOffline": "Не в сети",
       "serverTooOld": "Нужна более новая версия Adehone.",
@@ -27214,17 +27214,17 @@
       "macStagingTimeout": "macOS всё ещё подготавливает обновление. Если это продолжается, завершите работу Adehone и откройте приложение снова."
     },
     "automatic": {
-      "downloading": "Загрузка Adehone {{version}}…",
-      "installing": "Установка Adehone {{version}}…",
+      "downloading": "Загрузка {{brand}} {{version}}…",
+      "installing": "Установка {{brand}} {{version}}…",
       "restarting": "Adehone перезапустится автоматически."
     },
     "emergencyRequired": {
-      "title": "Требуется Adehone {{version}}",
-      "summary": "Требуется Adehone {{version}}. Перезапустите приложение для обновления."
+      "title": "Требуется {{brand}} {{version}}",
+      "summary": "Требуется {{brand}} {{version}}. Перезапустите приложение для обновления."
     },
     "teamRequired": {
-      "summary": "Ваша команда требует Adehone {{version}}. Перезапустите приложение для обновления.",
-      "title": "Ваша команда требует Adehone {{version}}",
+      "summary": "Ваша команда требует {{brand}} {{version}}. Перезапустите приложение для обновления.",
+      "title": "Ваша команда требует {{brand}} {{version}}",
       "restartNow": "Перезапустить сейчас",
       "countdown": "Adehone сохранит ваши сессии и перезапустится после обратного отсчёта. Активные агенты могут отложить перезапуск.",
       "waiting": "Adehone ждёт завершения работы активных агентов перед перезапуском.",
@@ -31745,7 +31745,7 @@
   },
   "macosUpdateRequirement": {
     "title": "Для обновлений Adehone теперь требуется macOS {{macos}}",
-    "description": "Для Adehone {{version}} требуется macOS {{macos}} или новее. Эта версия продолжит работать, но больше не будет получать обновления на этом Mac.",
+    "description": "Для {{brand}} {{version}} требуется macOS {{macos}} или новее. Эта версия продолжит работать, но больше не будет получать обновления на этом Mac.",
     "checking": "Проверка возможности обновления этого Mac…",
     "upgradeDescription": "Этот Mac можно обновить. Обновите macOS, чтобы получить последнюю версию Adehone.",
     "unsupportedDescription": "Apple не поддерживает macOS {{macos}} на этом Mac.",
@@ -31761,7 +31761,7 @@
     "updateAction": "Как обновить macOS",
     "discussionAction": "Присоединиться к обсуждению",
     "checkAction": "Проверить совместимость",
-    "settingsStatus": "Для Adehone {{version}} требуется macOS {{macos}} или новее. Это последняя версия для этого Mac."
+    "settingsStatus": "Для {{brand}} {{version}} требуется macOS {{macos}} или новее. Это последняя версия для этого Mac."
   },
   "gitGraph": {
     "copyHash": "Копировать хеш коммита",

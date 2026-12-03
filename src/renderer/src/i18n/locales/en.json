@@ -4917,8 +4917,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Restart to Update",
-        "6714206e5a": "Adehone v{{value0}} is downloaded. Restart when you're ready.",
-        "93794ea932": "Adehone v{{value0}} is downloading.",
+        "6714206e5a": "{{brand}} {{value0}} is downloaded. Restart when you're ready.",
+        "93794ea932": "{{brand}} {{value0}} is downloading.",
         "8acbdd3961": "Minimize to status bar",
         "17412483da": "Ready to Install",
         "47126bcf57": "Download Manually",
@@ -4928,7 +4928,7 @@
         "f58b5c57a6": "New:",
         "ec8fe71cfc": "Update",
         "44324ef542": "Release notes",
-        "05ad78a6d1": "Adehone v{{value0}} is ready.",
+        "05ad78a6d1": "{{brand}} {{value0}} is ready.",
         "318d3b4bc7": "Dismiss update",
         "9abc59f814": "Update Available",
         "aad383aecc": "Release notes",
@@ -6380,9 +6380,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "Update failed — click to see details",
             "8533c12c3c": "Update failed",
-            "248ee5d8ef": "Adehone v{{value0}} downloading… {{value1}}%",
+            "248ee5d8ef": "{{brand}} {{value0}} downloading… {{value1}}%",
             "57a29c3b0e": "Update ready",
-            "9d13213a56": "Adehone v{{value0}} ready to install"
+            "9d13213a56": "{{brand}} {{value0}} ready to install"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Updated",
@@ -14863,8 +14863,8 @@
           "disconnecting": "Disconnecting…",
           "needsUpdate": "Needs update",
           "unreachable": "Unreachable",
-          "version": "v{{version}}",
-          "updateAvailable": "v{{version}} available",
+          "version": "{{version}}",
+          "updateAvailable": "{{version}} available",
           "throughSsh": "Through {{host}} → port {{port}}",
           "manualUpdate": "Update Adehone on the server host",
           "defaultChip": "Default",
@@ -14904,7 +14904,7 @@
           "setUpOnSshHost": "Set up Adehone on an SSH host",
           "setUp": "Set up",
           "overYourSsh": "Over your SSH connection",
-          "newerThanApp": "Newer than this app (v{{version}})",
+          "newerThanApp": "Newer than this app ({{version}})",
           "installViaSsh": "Install via SSH",
           "manageShare": "Manage",
           "share": "Share",
@@ -25774,7 +25774,7 @@
       "searchDescription": "Turn on session search for this computer and paired servers, or clear search data.",
       "indexComputers": "Search inside sessions",
       "computersConsent": "Each computer keeps its own searchable index of agent conversations. Authenticated paired clients can receive search results.",
-      "serverVersion": "Adehone v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "rowSwitchLabel": "Search sessions on {{host}}",
       "serverOffline": "Offline",
       "serverTooOld": "Needs a newer version of Adehone.",
@@ -26732,17 +26732,17 @@
       "teamUpdatePolicy": "Your team manages Adehone updates."
     },
     "automatic": {
-      "downloading": "Downloading Adehone {{version}}…",
-      "installing": "Installing Adehone {{version}}…",
+      "downloading": "Downloading {{brand}} {{version}}…",
+      "installing": "Installing {{brand}} {{version}}…",
       "restarting": "Adehone will restart automatically."
     },
     "emergencyRequired": {
-      "title": "Adehone {{version}} is required",
-      "summary": "Adehone {{version}} is required. Restart to update."
+      "title": "{{brand}} {{version}} is required",
+      "summary": "{{brand}} {{version}} is required. Restart to update."
     },
     "teamRequired": {
-      "summary": "Your team requires Adehone {{version}}. Restart to update.",
-      "title": "Your team requires Adehone {{version}}",
+      "summary": "Your team requires {{brand}} {{version}}. Restart to update.",
+      "title": "Your team requires {{brand}} {{version}}",
       "restartNow": "Restart now",
       "countdown": "Adehone will save your sessions and restart after the countdown. Active agents may delay the restart.",
       "waiting": "Adehone is waiting for active agents before restarting.",
@@ -31981,7 +31981,7 @@
   },
   "macosUpdateRequirement": {
     "title": "Adehone updates now need macOS {{macos}}",
-    "description": "Adehone {{version}} requires macOS {{macos}} or later. This version keeps working, but it won’t get new updates on this Mac.",
+    "description": "{{brand}} {{version}} requires macOS {{macos}} or later. This version keeps working, but it won’t get new updates on this Mac.",
     "checking": "Checking whether this Mac can upgrade…",
     "upgradeDescription": "Your Mac can upgrade. Update macOS to get the latest Adehone.",
     "unsupportedDescription": "Apple doesn’t support macOS {{macos}} on this Mac.",
@@ -31997,7 +31997,7 @@
     "updateAction": "How to update macOS",
     "discussionAction": "Join the discussion",
     "checkAction": "Check compatibility",
-    "settingsStatus": "Adehone {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac."
+    "settingsStatus": "{{brand}} {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac."
   },
   "remoteHostBrowserControl": {
     "title": "{{host}} is controlling a browser tab",

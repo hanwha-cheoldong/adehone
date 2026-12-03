@@ -11,6 +11,10 @@ import {
 } from '@/app-shell/updates/update-check-click-options'
 import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-link-open'
 import { cn } from '@/lib/class-names'
+import {
+  formatTargetDisplayVersion,
+  splitAdehoneDisplayVersion
+} from '../../../../../shared/app-display-version'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
 import { formatUpdateDelayDate } from './update-delay-copy'
@@ -45,24 +49,26 @@ function lineCopy(line: UpdateStatusLine, t: Translate, intlLocale: string): Lin
       return { full: t('settings.about.status.checking', 'Checking…') }
     case 'up-to-date':
       return { full: t('settings.about.status.upToDate', 'Up to date') }
-    case 'held':
+    case 'held': {
+      const displayVersion = formatTargetDisplayVersion(line.version).fullLabel
       return {
         full: t('settings.about.status.heldUntil', '{{version}} on hold until {{date}}', {
-          version: line.version,
+          version: displayVersion,
           date: formatUpdateDelayDate(line.availableAt, intlLocale)
         }),
         // Short enough to sit beside Notes on the 256px card; the full status stays readable to
         // screen readers.
         narrow: t('settings.about.status.heldNarrow', '{{version}} held · {{date}}', {
-          version: line.version,
+          version: displayVersion,
           date: formatUpdateDelayDate(line.availableAt, intlLocale, true)
         })
       }
+    }
     case 'held-ready':
     case 'available':
       return {
         full: t('settings.about.status.available', '{{version}} available', {
-          version: line.version
+          version: formatTargetDisplayVersion(line.version).fullLabel
         })
       }
     case 'unsupported-system':
@@ -75,12 +81,14 @@ function lineCopy(line: UpdateStatusLine, t: Translate, intlLocale: string): Lin
       }
     case 'ready':
       return {
-        full: t('settings.about.status.ready', '{{version}} ready', { version: line.version })
+        full: t('settings.about.status.ready', '{{version}} ready', {
+          version: formatTargetDisplayVersion(line.version).fullLabel
+        })
       }
     case 'installing':
       return {
         full: t('settings.about.status.installing', 'Installing {{version}}…', {
-          version: line.version
+          version: formatTargetDisplayVersion(line.version).fullLabel
         })
       }
     case 'install-on-quit':
@@ -109,17 +117,6 @@ function releaseNotesUrl(status: UpdateStatus, version: string): string {
   return url ?? getReleaseNotesUrlForVersion(version)
 }
 
-/** Dev builds carry a long build suffix; the semver must stay whole, so only the suffix truncates. */
-function splitVersion(version: string | null): { semver: string; suffix: string } {
-  if (!version) {
-    return { semver: '…', suffix: '' }
-  }
-  const dash = version.indexOf('-')
-  return dash === -1
-    ? { semver: version, suffix: '' }
-    : { semver: version.slice(0, dash), suffix: version.slice(dash) }
-}
-
 export function UpdateStatusRow({
   model,
   status,
@@ -134,7 +131,7 @@ export function UpdateStatusRow({
   const copy = lineCopy(model.line, t, intlLocale)
   const details = detailsText(model, status, t)
   const showDetails = detailsOpen && details !== null
-  const version = splitVersion(appVersion)
+  const version = splitAdehoneDisplayVersion(appVersion)
   const hasAction =
     model.secondaryCheck || (model.action.kind !== 'none' && model.action.kind !== 'progress')
   // A Notes or Details link makes the status line too long beside the action on the 256px card,
@@ -152,16 +149,24 @@ export function UpdateStatusRow({
           className="col-start-1 row-start-1 row-end-3 size-7 rounded-md"
         />
         <div
-          title={version.suffix ? (appVersion ?? undefined) : undefined}
+          title={
+            version.suffix
+              ? t('settings.general.about.version', 'Adehone {{version}}', {
+                  version: version.full
+                })
+              : undefined
+          }
           className={cn(
             'col-start-2 row-start-1 flex min-w-0 text-sm font-medium',
             !hasAction && 'col-end-4'
           )}
         >
           <span className="shrink-0">
-            {t('settings.general.about.version', 'Orca {{version}}', { version: version.semver })}
+            {t('settings.general.about.version', 'Adehone {{version}}', { version: version.core })}
           </span>
-          {version.suffix ? <span className="min-w-0 truncate">{version.suffix}</span> : null}
+          {version.suffix ? (
+            <span className="min-w-0 truncate whitespace-pre">{version.suffix}</span>
+          ) : null}
         </div>
         <div
           className={cn(

@@ -237,11 +237,11 @@
         "c5b3e8a17d": "Sign in to Adehone"
       },
       "UpdateCard": {
-        "05ad78a6d1": "Adehone v{{value0}} is ready.",
+        "05ad78a6d1": "{{brand}} {{value0}} is ready.",
         "092f09fc14": "The installer's publisher doesn't match Adehone, so we stopped the update. Don't install this download; check official releases for a corrected version.",
-        "6714206e5a": "Adehone v{{value0}} is downloaded. Restart when you're ready.",
+        "6714206e5a": "{{brand}} {{value0}} is downloaded. Restart when you're ready.",
         "7f1a4c9e02": "Your system package manager installed Adehone, so update it from there — Adehone cannot install this release itself.",
-        "93794ea932": "Adehone v{{value0}} is downloading.",
+        "93794ea932": "{{brand}} {{value0}} is downloading.",
         "http1RetryAvailable": "Adehone can retry through HTTP/1.1 compatibility mode."
       },
       "WorktreeBaseFallbackDialog": {
@@ -2779,8 +2779,8 @@
             "staleCodexSessions_other": "{{count}} Codex sessions are still on the old account."
           },
           "UpdateStatusSegment": {
-            "248ee5d8ef": "Adehone v{{value0}} downloading… {{value1}}%",
-            "9d13213a56": "Adehone v{{value0}} ready to install"
+            "248ee5d8ef": "{{brand}} {{value0}} downloading… {{value1}}%",
+            "9d13213a56": "{{brand}} {{value0}} ready to install"
           },
           "WorkspaceSpaceManagerPanel": {
             "removedFromSpace_one": "{{count}} workspace removed from Space.",
@@ -6165,8 +6165,8 @@
     "signatureRequirement": "The build must have the same valid code signature as Adehone or installation will stop."
   },
   "macosUpdateRequirement": {
-    "description": "Adehone {{version}} requires macOS {{macos}} or later. This version keeps working, but it won’t get new updates on this Mac.",
-    "settingsStatus": "Adehone {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.",
+    "description": "{{brand}} {{version}} requires macOS {{macos}} or later. This version keeps working, but it won’t get new updates on this Mac.",
+    "settingsStatus": "{{brand}} {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.",
     "title": "Adehone updates now need macOS {{macos}}",
     "upgradeDescription": "Your Mac can upgrade. Update macOS to get the latest Adehone.",
     "whyIntro": "We updated parts of Adehone’s foundation, like Electron and the on-device speech engine, to bring:"
@@ -6432,7 +6432,7 @@
       "description": "Search everything your agents have said and done, on this computer and on any paired Adehone server.",
       "remoteServers": "Adehone remote servers",
       "serverTooOld": "Needs a newer version of Adehone.",
-      "serverVersion": "Adehone v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "webUnsupported": "Turn on session search from the Adehone desktop app on that computer."
     }
   },
@@ -7182,13 +7182,13 @@
   },
   "updates": {
     "automatic": {
-      "downloading": "Downloading Adehone {{version}}…",
-      "installing": "Installing Adehone {{version}}…",
+      "downloading": "Downloading {{brand}} {{version}}…",
+      "installing": "Installing {{brand}} {{version}}…",
       "restarting": "Adehone will restart automatically."
     },
     "emergencyRequired": {
-      "summary": "Adehone {{version}} is required. Restart to update.",
-      "title": "Adehone {{version}} is required"
+      "summary": "{{brand}} {{version}} is required. Restart to update.",
+      "title": "{{brand}} {{version}} is required"
     },
     "failure": {
       "automaticInstallCheckpointFailed": "Adehone could not save the current window before restarting. Try installing the update again.",
@@ -7248,8 +7248,8 @@
       "countdown": "Adehone will save your sessions and restart after the countdown. Active agents may delay the restart.",
       "deadline": "Restart by {{deadline}}. Adehone saves your sessions before restarting.",
       "retry": "Adehone will retry this update the next time it starts.",
-      "summary": "Your team requires Adehone {{version}}. Restart to update.",
-      "title": "Your team requires Adehone {{version}}",
+      "summary": "Your team requires {{brand}} {{version}}. Restart to update.",
+      "title": "Your team requires {{brand}} {{version}}",
       "waiting": "Adehone is waiting for active agents before restarting."
     }
   },
