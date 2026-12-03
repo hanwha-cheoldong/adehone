@@ -1,12 +1,12 @@
 import { readdirSync } from 'node:fs'
 import { win32 } from 'node:path'
 
-const UNINSTALLER_NAME = 'Uninstall Adehone.exe'
+const UNINSTALLER_NAME = 'Uninstall Synapse Lab.exe'
 const INSTALL_DIRECTORIES = new Set(['locales', 'resources'])
 // Exact names for Electron's non-binary top-level files: a broad .txt/.json/.html/.log match would
 // let user documents pass, and the next RMDir /r of InstallLocation would delete them.
 const INSTALL_FILES = new Set([
-  'adehone.exe',
+  'synapse lab.exe',
   UNINSTALLER_NAME.toLowerCase(),
   'icudtl.dat',
   'license.electron.txt',

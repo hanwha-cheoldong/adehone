@@ -1734,8 +1734,8 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Adehone.exe')) {
-            throw 'Adehone.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains 'Synapse Lab.exe')) {
+            throw 'Synapse Lab.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged; this is the file from issue #7785.'
@@ -1747,7 +1747,7 @@ jobs:
           Write-Host "Skipped $($skipped.Count) already-signed files:"
           $skipped | ForEach-Object { Write-Host "  $_" }
 
-          # Include MDE-flagged old-uninstaller.exe/Uninstall Adehone.exe in this approval without another wait.
+          # Include MDE-flagged old-uninstaller.exe/Uninstall Synapse Lab.exe in this approval without another wait.
           # Exclude it from win-unpacked’s copy-back list; the sign hook re-injects it during rebuild.
           $exportedUninstaller = Join-Path $env:RUNNER_TEMP 'uninstaller-signing\unsigned\orca-uninstaller.exe'
           if (-not (Test-Path -LiteralPath $exportedUninstaller)) {
@@ -1779,7 +1779,7 @@ jobs:
           path: |
             ${{ matrix.win_unpacked_dir }}/**
             dist/${{ matrix.win_update_manifest }}
-            ${{ inputs.allow_unsigned_windows == true && 'dist/adehone-windows-setup*.exe*' || '' }}
+            ${{ inputs.allow_unsigned_windows == true && 'dist/synapse-lab-windows-setup*.exe*' || '' }}
           include-hidden-files: true
           compression-level: 0
           if-no-files-found: error
@@ -1856,11 +1856,11 @@ jobs:
           fi
 
           required=(
-            adehone-windows-setup.exe
-            adehone-windows-setup.exe.blockmap
+            synapse-lab-windows-setup.exe
+            synapse-lab-windows-setup.exe.blockmap
             latest.yml
-            adehone-windows-setup-arm64.exe
-            adehone-windows-setup-arm64.exe.blockmap
+            synapse-lab-windows-setup-arm64.exe
+            synapse-lab-windows-setup-arm64.exe.blockmap
             latest-arm64.yml
           )
           release_assets="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$TAG\") | .assets[] | select(.size > 0 and (.state == null or .state == \"uploaded\")) | .name")"
@@ -1903,7 +1903,7 @@ jobs:
           TAG: ${{ needs.cut.outputs.tag }}
         run: |
           set -euo pipefail
-          gh release upload "$TAG" dist/adehone-windows-setup.exe dist/adehone-windows-setup.exe.blockmap dist/latest.yml dist/adehone-windows-setup-arm64.exe dist/adehone-windows-setup-arm64.exe.blockmap dist/latest-arm64.yml --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" dist/synapse-lab-windows-setup.exe dist/synapse-lab-windows-setup.exe.blockmap dist/latest.yml dist/synapse-lab-windows-setup-arm64.exe dist/synapse-lab-windows-setup-arm64.exe.blockmap dist/latest-arm64.yml --clobber --repo "$GITHUB_REPOSITORY"
           node config/scripts/release/publication/assert-github-release-is-draft.mjs "$TAG"
 
       - name: Restore release scripts and composite actions from the workflow ref
@@ -2012,7 +2012,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             throw "Combining unsigned inner binaries failed with exit code $LASTEXITCODE."
           }
-          foreach ($required in @('inner-signing-manifest.json', 'combined-inner-stage/x64/Adehone.exe', 'combined-inner-stage/arm64/Adehone.exe', 'combined-inner-stage/x64/uninstaller/orca-uninstaller.exe', 'combined-inner-stage/arm64/uninstaller/orca-uninstaller.exe')) {
+          foreach ($required in @('inner-signing-manifest.json', 'combined-inner-stage/x64/Synapse Lab.exe', 'combined-inner-stage/arm64/Synapse Lab.exe', 'combined-inner-stage/x64/uninstaller/orca-uninstaller.exe', 'combined-inner-stage/arm64/uninstaller/orca-uninstaller.exe')) {
             if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
               throw "Expected combined inner signing output missing: $required"
             }
@@ -2177,7 +2177,7 @@ jobs:
           $requireValid = $env:SIGNING_POLICY -ne 'test-signing'
           New-Item -ItemType Directory -Force -Path 'unsigned-installers' | Out-Null
 
-          foreach ($expected in @('dist/win-unpacked/Adehone.exe', 'dist/latest.yml', 'dist/win-arm64-unpacked/Adehone.exe', 'dist/latest-arm64.yml')) {
+          foreach ($expected in @('dist/win-unpacked/Synapse Lab.exe', 'dist/latest.yml', 'dist/win-arm64-unpacked/Synapse Lab.exe', 'dist/latest-arm64.yml')) {
             if (-not (Test-Path -LiteralPath $expected -PathType Leaf)) {
               throw "Expected downloaded Windows artifact file missing: $expected"
             }
@@ -2191,8 +2191,8 @@ jobs:
           New-Item -ItemType Directory -Force -Path $peCacheDir | Out-Null
 
           $targets = @(
-            @{ Arch = 'x64'; Unpacked = 'dist/win-unpacked'; Installer = 'adehone-windows-setup.exe'; Arm64Env = ''; BuilderArgs = @() },
-            @{ Arch = 'arm64'; Unpacked = 'dist/win-arm64-unpacked'; Installer = 'adehone-windows-setup-arm64.exe'; Arm64Env = '1'; BuilderArgs = @('--arm64') }
+            @{ Arch = 'x64'; Unpacked = 'dist/win-unpacked'; Installer = 'synapse-lab-windows-setup.exe'; Arm64Env = ''; BuilderArgs = @() },
+            @{ Arch = 'arm64'; Unpacked = 'dist/win-arm64-unpacked'; Installer = 'synapse-lab-windows-setup-arm64.exe'; Arm64Env = '1'; BuilderArgs = @('--arm64') }
           )
 
           foreach ($t in $targets) {
@@ -2314,11 +2314,11 @@ jobs:
             if (-not (Test-Path -LiteralPath $builtInstaller -PathType Leaf)) {
               throw "electron-builder --prepackaged did not produce $builtInstaller"
             }
-            # SignPath's github-actions-windows-installer config only signs files named adehone-windows-setup.exe.
+            # SignPath's github-actions-windows-installer config only signs files named synapse-lab-windows-setup.exe.
             # Stage each arch in its own directory under that name; Authenticode signs PE bytes, not the filename.
             $stageInstallerDir = "unsigned-installers/$arch"
             New-Item -ItemType Directory -Force -Path $stageInstallerDir | Out-Null
-            Copy-Item -LiteralPath $builtInstaller -Destination "$stageInstallerDir/adehone-windows-setup.exe" -Force
+            Copy-Item -LiteralPath $builtInstaller -Destination "$stageInstallerDir/synapse-lab-windows-setup.exe" -Force
           }
 
           node config/scripts/desktop-distribution/windows/windows-inner-signing-batch.mjs prune-cache inner-signing-manifest.json $peCacheDir
@@ -2334,7 +2334,7 @@ jobs:
           key: signpath-signed-pe-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       # SignPath's windows-inner-binaries-zip requires **/*.node (min-matches="1"), so installer-only zips
-      # cannot use it. Submit each arch's adehone-windows-setup.exe to github-actions-windows-installer in parallel
+      # cannot use it. Submit each arch's synapse-lab-windows-setup.exe to github-actions-windows-installer in parallel
       # with one combined Slack notification (3 total approvals).
       - name: Upload unsigned Windows x64 installer for SignPath
         if: steps.rerun-gate.outputs.run_signing == 'true' && steps.rebuild-nsis-signed.outcome == 'success'
@@ -2342,7 +2342,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: orca-windows-unsigned-${{ needs.cut.outputs.tag }}
-          path: unsigned-installers/x64/adehone-windows-setup.exe
+          path: unsigned-installers/x64/synapse-lab-windows-setup.exe
           compression-level: 0
           if-no-files-found: error
 
@@ -2352,7 +2352,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: orca-windows-unsigned-arm64-${{ needs.cut.outputs.tag }}
-          path: unsigned-installers/arm64/adehone-windows-setup.exe
+          path: unsigned-installers/arm64/synapse-lab-windows-setup.exe
           compression-level: 0
           if-no-files-found: error
 
@@ -2495,12 +2495,12 @@ jobs:
         shell: pwsh
         run: |
           $targets = @(
-            @{ Arch = 'x64'; Installer = 'adehone-windows-setup.exe'; Manifest = 'latest.yml' },
-            @{ Arch = 'arm64'; Installer = 'adehone-windows-setup-arm64.exe'; Manifest = 'latest-arm64.yml' }
+            @{ Arch = 'x64'; Installer = 'synapse-lab-windows-setup.exe'; Manifest = 'latest.yml' },
+            @{ Arch = 'arm64'; Installer = 'synapse-lab-windows-setup-arm64.exe'; Manifest = 'latest-arm64.yml' }
           )
 
           foreach ($t in $targets) {
-            $signedInstaller = Get-ChildItem -Path "signed-windows/$($t.Arch)" -Recurse -File -Filter 'adehone-windows-setup.exe' | Select-Object -First 1
+            $signedInstaller = Get-ChildItem -Path "signed-windows/$($t.Arch)" -Recurse -File -Filter 'synapse-lab-windows-setup.exe' | Select-Object -First 1
             if ($null -eq $signedInstaller) {
               throw "Signed Windows $($t.Arch) installer was not returned by SignPath."
             }
@@ -2566,8 +2566,8 @@ jobs:
           }
 
           $archTargets = @(
-            @{ Arch = 'x64'; Installer = 'adehone-windows-setup.exe' },
-            @{ Arch = 'arm64'; Installer = 'adehone-windows-setup-arm64.exe' }
+            @{ Arch = 'x64'; Installer = 'synapse-lab-windows-setup.exe' },
+            @{ Arch = 'arm64'; Installer = 'synapse-lab-windows-setup-arm64.exe' }
           )
 
           $anyPolicyFailure = $null
@@ -2599,7 +2599,7 @@ jobs:
 
             $root = Resolve-Path $extractDir
             $targets = @(Get-Content $listFile)
-            foreach ($requiredTarget in @('Adehone.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
+            foreach ($requiredTarget in @('Synapse Lab.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
               if ($targets -notcontains $requiredTarget) { $targets += $requiredTarget }
             }
 
@@ -2612,13 +2612,13 @@ jobs:
               $actual = (Get-FileHash -LiteralPath $signedUninstaller -Algorithm SHA256).Hash.ToLowerInvariant()
               $signature = Get-AuthenticodeSignature -FilePath $signedUninstaller
               $subject = if ($null -eq $signature.SignerCertificate) { '<none>' } else { $signature.SignerCertificate.Subject }
-              $line = "[{0}] {1,-14} {2}  <{3}>" -f $arch, $signature.Status, 'Uninstall Adehone.exe (embedded)', $subject
+              $line = "[{0}] {1,-14} {2}  <{3}>" -f $arch, $signature.Status, 'Uninstall Synapse Lab.exe (embedded)', $subject
               $report.Add($line)
               Write-Host $line
               if ($embedded -ne $actual) {
                 $failures.Add("[$arch] the rebuilt installer embedded different uninstaller bytes than the signed one ($embedded vs $actual)")
               } elseif ($signature.Status -ne 'Valid' -or $subject -notlike '*CN=SignPath Foundation*') {
-                $failures.Add("[$arch] not signed by SignPath Foundation: Uninstall Adehone.exe ($($signature.Status), $subject)")
+                $failures.Add("[$arch] not signed by SignPath Foundation: Uninstall Synapse Lab.exe ($($signature.Status), $subject)")
               }
             }
 
@@ -2723,7 +2723,7 @@ jobs:
           timeout_minutes: 10
           max_attempts: 3
           retry_wait_seconds: 30
-          command: gh release upload "${{ needs.cut.outputs.tag }}" "dist/adehone-windows-setup.exe" "dist/adehone-windows-setup.exe.blockmap" "dist/latest.yml" "dist/adehone-windows-setup-arm64.exe" "dist/adehone-windows-setup-arm64.exe.blockmap" "dist/latest-arm64.yml" --clobber --repo "${{ github.repository }}"
+          command: gh release upload "${{ needs.cut.outputs.tag }}" "dist/synapse-lab-windows-setup.exe" "dist/synapse-lab-windows-setup.exe.blockmap" "dist/latest.yml" "dist/synapse-lab-windows-setup-arm64.exe" "dist/synapse-lab-windows-setup-arm64.exe.blockmap" "dist/latest-arm64.yml" --clobber --repo "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

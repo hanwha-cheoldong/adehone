@@ -38,7 +38,7 @@ describe('app-icon-urls', () => {
 
   it('resolves isDev from window.api.app.getIdentity and platform from window.api.platform', async () => {
     const getIdentity = vi.fn().mockResolvedValue({
-      name: 'Adehone Dev',
+      name: 'Synapse Lab Dev',
       isDev: true,
       devLabel: 'dev',
       devBranch: null,

@@ -84,7 +84,7 @@ jobs:
         run: |
           set -euo pipefail
           assets="$(gh release view "$TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name')"
-          if grep -qx 'adehone-macos-x64.dmg' <<<"$assets"; then
+          if grep -qx 'synapse-lab-macos-x64.dmg' <<<"$assets"; then
             echo "present=true" >>"$GITHUB_OUTPUT"
           else
             echo "::notice::$TAG ships no Intel DMG (arm64 only); skipping the cask bump."
@@ -101,11 +101,11 @@ jobs:
           mkdir -p dmgs
           gh release download "$TAG" \
             --repo "${{ github.repository }}" \
-            --pattern 'adehone-macos-arm64.dmg' \
-            --pattern 'adehone-macos-x64.dmg' \
+            --pattern 'synapse-lab-macos-arm64.dmg' \
+            --pattern 'synapse-lab-macos-x64.dmg' \
             --dir dmgs
-          arm=$(sha256sum dmgs/adehone-macos-arm64.dmg | awk '{print $1}')
-          intel=$(sha256sum dmgs/adehone-macos-x64.dmg  | awk '{print $1}')
+          arm=$(sha256sum dmgs/synapse-lab-macos-arm64.dmg | awk '{print $1}')
+          intel=$(sha256sum dmgs/synapse-lab-macos-x64.dmg  | awk '{print $1}')
           echo "arm=$arm"     >>"$GITHUB_OUTPUT"
           echo "intel=$intel" >>"$GITHUB_OUTPUT"
 

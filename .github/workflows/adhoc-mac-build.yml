@@ -243,7 +243,7 @@ jobs:
 
           **Windows builds are unsigned.** They install and update normally once you
           are on one, but a signed Stable or RC build cannot install one through the
-          in-app updater — download \`adehone-windows-setup.exe\` below and run it once
+          in-app updater — download \`synapse-lab-windows-setup.exe\` below and run it once
           (SmartScreen will warn about an unknown publisher). Every later switch,
           including back to Stable, works in-app from there."
           echo "tag=$TAG" >>"$GITHUB_OUTPUT"
@@ -457,8 +457,8 @@ jobs:
         run: |
           set -euo pipefail
           app_dir="dist/mac-$MAC_ARCH"
-          codesign --verify --deep --strict "$app_dir/Adehone.app"
-          xcrun stapler validate "$app_dir/Adehone.app"
+          codesign --verify --deep --strict "$app_dir/Synapse Lab.app"
+          xcrun stapler validate "$app_dir/Synapse Lab.app"
 
       - name: Verify this architecture's updater files
         env:
