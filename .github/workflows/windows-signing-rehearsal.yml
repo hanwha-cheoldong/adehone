@@ -460,7 +460,7 @@ jobs:
               $installerProcess | Stop-Process -Force -ErrorAction SilentlyContinue
               $failures.Add('the silent install did not exit within 5 minutes; it is likely prompting')
             }
-            # Poll app shutdown: oneClick can launch Adehone after installer exit, leaving app/daemon handles in LOCALAPPDATA\Programs.
+            # Poll app shutdown: oneClick can launch Synapse Lab after installer exit, leaving app/daemon handles in LOCALAPPDATA\Programs.
             for ($attempt = 0; $attempt -lt 20; $attempt++) {
               $running = @(Get-Process -Name 'Synapse Lab' -ErrorAction SilentlyContinue)
               if ($running.Count -gt 0) {

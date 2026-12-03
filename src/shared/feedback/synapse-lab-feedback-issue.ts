@@ -1,9 +1,9 @@
 import { stripClientEnvironmentFooter } from './client-environment-info'
 
-export const ADEHONE_GITHUB_OWNER = 'hanwha-cheoldong'
-export const ADEHONE_GITHUB_REPO = 'adehone'
-export const ADEHONE_GITHUB_ISSUES_URL = `https://github.com/${ADEHONE_GITHUB_OWNER}/${ADEHONE_GITHUB_REPO}/issues/`
-export const ADEHONE_GITHUB_NEW_ISSUE_URL = `${ADEHONE_GITHUB_ISSUES_URL}new`
+export const SYNAPSE_LAB_GITHUB_OWNER = 'hanwha-cheoldong'
+export const SYNAPSE_LAB_GITHUB_REPO = 'adehone'
+export const SYNAPSE_LAB_GITHUB_ISSUES_URL = `https://github.com/${SYNAPSE_LAB_GITHUB_OWNER}/${SYNAPSE_LAB_GITHUB_REPO}/issues/`
+export const SYNAPSE_LAB_GITHUB_NEW_ISSUE_URL = `${SYNAPSE_LAB_GITHUB_ISSUES_URL}new`
 
 const MAX_FEEDBACK_ISSUE_TITLE_LENGTH = 80
 const MAX_GITHUB_NEW_ISSUE_URL_LENGTH = 7500
@@ -31,7 +31,7 @@ export function buildFeedbackIssueTitle(feedback: string): string {
 export function buildFeedbackNewIssueUrl(feedback: string): string {
   const title = buildFeedbackIssueTitle(feedback)
   const buildUrl = (body: string): string => {
-    const url = new URL(ADEHONE_GITHUB_NEW_ISSUE_URL)
+    const url = new URL(SYNAPSE_LAB_GITHUB_NEW_ISSUE_URL)
     url.searchParams.set('title', title)
     url.searchParams.set('body', body)
     return url.toString()

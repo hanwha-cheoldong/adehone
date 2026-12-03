@@ -1,6 +1,9 @@
-# Orca -> Adehone 리브랜딩 및 빌드/배포 가이드
+# Orca -> Adehone -> Synapse Lab 리브랜딩 및 빌드/배포 가이드
 
-본 문서는 Orca 프로젝트를 **Adehone**로 리브랜딩하고, 개발 실행 및 macOS 배포 패키지(.dmg/.app)를 빌드할 때 수정한 내역, 원격 최신 main 동기화 내역, 그리고 트러블슈팅 노하우를 정리한 가이드입니다.
+> [!NOTE]
+> 본 문서는 초기 `Orca -> Adehone` 리브랜딩(v1.x) 기록을 포함하며, 현재 제품 브랜드는 **Synapse Lab**(#158~#163)으로 전환되었습니다. 신규 CLI/설정 파일(`synapse-lab`, `synapse-lab.yaml`)은 하위 호환을 위해 `adehone`/`orca` 및 `adehone.yaml`/`orca.yaml`을 함께 지원합니다.
+
+본 문서는 Orca 프로젝트를 Adehone을 거쳐 **Synapse Lab**으로 리브랜딩하고, 개발 실행 및 macOS 배포 패키지(.dmg/.app)를 빌드할 때 수정한 내역, 원격 최신 main 동기화 내역, 그리고 트러블슈팅 노하우를 정리한 가이드입니다.
 
 ---
 

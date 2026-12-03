@@ -26,7 +26,7 @@ let olderReleasesCache: {
 // Atom includes stable and prerelease tags without channel filtering.
 const ENTRY_RE = /<entry>([\s\S]*?)<\/entry>/g
 const TAG_HREF_RE =
-  /href="https:\/\/github\.com\/hanwha-cheoldong\/adehone\/releases\/tag\/([^"]+)"/
+  /href="https:\/\/github\.com\/hanwha-cheoldong\/(?:adehone|synapse-lab)\/releases\/tag\/([^"]+)"/
 const ENTRY_UPDATED_RE = /<updated>([^<]+)<\/updated>/
 
 export function normalizeTagToVersion(tag: string): string {
