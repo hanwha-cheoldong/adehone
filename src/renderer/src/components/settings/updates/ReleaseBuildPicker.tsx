@@ -27,7 +27,8 @@ function formatBuildLabel(build: ReleaseBuild, intlLocale: string = getIntlLocal
   if (!stamp) {
     return build.version
   }
-  return `${build.version.split('-')[0]} · ${stamp.toLocaleString(intlLocale, {
+  const baseVersion = build.version.replace(/-(?:hourly|daily|adhoc)\..*$/, '')
+  return `${baseVersion} · ${stamp.toLocaleString(intlLocale, {
     month: 'short',
     day: 'numeric',
     hour: '2-digit',

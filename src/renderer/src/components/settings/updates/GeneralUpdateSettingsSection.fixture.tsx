@@ -90,6 +90,44 @@ export const channel = about(
 )
 export const channelNarrow = narrow(channel)
 
+export const channelPrefixedDaily = about(
+  { state: 'not-available' },
+  {
+    setup: () => {
+      stubApi('0.1.3-1.4.214-daily.202612031000')
+      Reflect.set(window.api.updater, 'listBuilds', async () => ({
+        ok: true,
+        channel: 'daily',
+        builds: [
+          {
+            tag: 'v0.1.3-1.4.214-daily.202612041000',
+            version: '0.1.3-1.4.214-daily.202612041000',
+            channel: 'daily',
+            name: null,
+            publishedAt: null,
+            releaseUrl: 'https://example.test/release/newer',
+            installerUrl: null
+          },
+          {
+            tag: 'v0.1.3-1.4.214-daily.202612031000',
+            version: '0.1.3-1.4.214-daily.202612031000',
+            channel: 'daily',
+            name: null,
+            publishedAt: null,
+            releaseUrl: 'https://example.test/release/current',
+            installerUrl: null
+          }
+        ]
+      }))
+    },
+    interact: async (frame) => {
+      await revealChannel(frame)
+      expand(frame, '채널')
+      await nextFrame()
+    }
+  }
+)
+
 export const servers = about(
   { state: 'not-available' },
   { interact: (frame) => expand(frame, 'Servers') }
