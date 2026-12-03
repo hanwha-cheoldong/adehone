@@ -29,7 +29,7 @@ env:
 jobs:
   # Why: the app and the orcad template it ships must come from one commit, so resolve develop once.
   resolve-develop:
-    if: github.repository == 'hanwha-cheoldong/adehone' || github.repository == 'hanwha-cheoldong/synapse-lab'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -89,7 +89,7 @@ jobs:
     needs:
       - resolve-develop
       - orcad-template
-    if: github.repository == 'hanwha-cheoldong/adehone' || github.repository == 'hanwha-cheoldong/synapse-lab'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab'
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.daily.outputs.version }}
@@ -304,7 +304,7 @@ jobs:
           cat >"$notes_file" <<EOF
           Automated daily macOS and Windows dev build from commit \`$short_sha\`.
 
-          Built from [\`hanwha-cheoldong/adehone@$short_sha\`](https://github.com/hanwha-cheoldong/adehone/commit/$SHA).
+          Built from [\`hanwha-cheoldong/synapse-lab@$short_sha\`](https://github.com/hanwha-cheoldong/synapse-lab/commit/$SHA).
 
           **Unvetted.** No tests ran. The macOS build is signed and notarized like a
           release, so it installs through Orca's in-app updater and opens from a manual

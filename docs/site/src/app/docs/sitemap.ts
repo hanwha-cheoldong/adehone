@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { source } from '@/lib/source'
 
-const siteUrl = 'https://orca.dev'
+const siteUrl = 'https://github.com/hanwha-cheoldong/synapse-lab'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return source.getPages().map((page) => ({

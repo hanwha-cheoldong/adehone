@@ -1,4 +1,4 @@
 provider: github
 owner: hanwha-cheoldong
-repo: adehone
+repo: synapse-lab
 updaterCacheDirName: synapse-lab-updater

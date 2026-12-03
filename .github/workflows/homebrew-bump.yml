@@ -185,7 +185,7 @@ jobs:
           # Backfills can race an existing branch; update its PR title when creation finds one.
           gh pr create \
             --title "$TITLE" \
-            --body "Automated bump of $CASK_PATH from hanwha-cheoldong/adehone release $TAG." \
+            --body "Automated bump of $CASK_PATH from hanwha-cheoldong/synapse-lab release $TAG." \
             --base main \
             --head "$branch" \
             || gh pr edit "$branch" --title "$TITLE"

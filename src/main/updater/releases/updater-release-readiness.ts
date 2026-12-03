@@ -4,7 +4,7 @@ import { WINDOWS_ARM64_UPDATE_CHANNEL } from '../../../shared/updater/release-ch
 import { readManifestDaemonProtocolVersion } from '../../../shared/updater/daemon-protocol-downgrade'
 import { isWindowsArm64 } from '../../windows-arm64'
 
-const RELEASES_DOWNLOAD_BASE = 'https://github.com/hanwha-cheoldong/adehone/releases/download'
+const RELEASES_DOWNLOAD_BASE = 'https://github.com/hanwha-cheoldong/synapse-lab/releases/download'
 export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {

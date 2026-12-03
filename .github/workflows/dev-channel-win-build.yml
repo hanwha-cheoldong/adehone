@@ -69,7 +69,7 @@ concurrency:
 
 jobs:
   build-win:
-    if: github.repository == 'hanwha-cheoldong/adehone' || github.repository == 'hanwha-cheoldong/synapse-lab'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab'
     # Use mac workflows’ same environment for cross-repo App secrets.
     environment: adhoc-mac-build
     runs-on: windows-2022
@@ -123,11 +123,11 @@ jobs:
           git init -q --bare --ref-format=reftable "$scratch"
           git -C "$scratch" fetch -q --filter=tree:0 "$REPO_URL" '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
           if ! git -C "$scratch" rev-parse --verify --quiet "$REQUESTED_SHA^{commit}" >/dev/null; then
-            echo "::error::Commit $REQUESTED_SHA is not in hanwha-cheoldong/adehone."
+            echo "::error::Commit $REQUESTED_SHA is not in hanwha-cheoldong/synapse-lab."
             exit 1
           fi
           if [[ -z "$(git -C "$scratch" for-each-ref --contains "$REQUESTED_SHA" refs/heads refs/tags | head -1)" ]]; then
-            echo "::error::Commit $REQUESTED_SHA is not reachable from any branch or tag of hanwha-cheoldong/adehone; refusing to build it."
+            echo "::error::Commit $REQUESTED_SHA is not reachable from any branch or tag of hanwha-cheoldong/synapse-lab; refusing to build it."
             exit 1
           fi
           echo "Vetted $CHANNEL $TAG at $REQUESTED_SHA"

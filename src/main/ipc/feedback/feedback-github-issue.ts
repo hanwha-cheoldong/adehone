@@ -80,7 +80,7 @@ function buildFeedbackIssueBody(
   return `${feedback}\n\n### Screenshots\n\n${screenshotsSection}`
 }
 
-/** Submit feedback directly as a GitHub issue on hanwha-cheoldong/adehone via authenticated gh CLI. */
+/** Submit feedback directly as a GitHub issue on hanwha-cheoldong/synapse-lab via authenticated gh CLI. */
 export async function submitFeedbackToGitHubIssue(
   args: FeedbackGitHubIssueSubmitArgs
 ): Promise<FeedbackGitHubIssueSubmitResult> {
