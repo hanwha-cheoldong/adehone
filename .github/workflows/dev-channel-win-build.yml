@@ -335,7 +335,7 @@ jobs:
           assets="$(gh release view "$TAG" --repo "hanwha-cheoldong/adehone-$CHANNEL" --json assets --jq '.assets[].name')"
           echo "Assets on $TAG:"
           echo "$assets"
-          for required in latest.yml adehone-windows-setup.exe; do
+          for required in latest.yml synapse-lab-windows-setup.exe; do
             if ! grep -qx "$required" <<<"$assets"; then
               echo "::error::$TAG is missing $required; Windows could not install this build."
               exit 1
@@ -361,7 +361,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for required in adehone-windows-setup.exe adehone-windows-setup.exe.blockmap latest.yml; do
+          for required in synapse-lab-windows-setup.exe synapse-lab-windows-setup.exe.blockmap latest.yml; do
             if [[ ! -s "dist/$required" ]]; then
               echo "::error::Missing or empty staged Windows artifact: $required"
               exit 1
@@ -385,8 +385,8 @@ jobs:
         with:
           name: dev-channel-windows-${{ inputs.tag }}
           path: |
-            dist/adehone-windows-setup.exe
-            dist/adehone-windows-setup.exe.blockmap
+            dist/synapse-lab-windows-setup.exe
+            dist/synapse-lab-windows-setup.exe.blockmap
             dist/latest.yml
           if-no-files-found: error
           retention-days: 3

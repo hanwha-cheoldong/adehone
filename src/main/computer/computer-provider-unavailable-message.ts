@@ -1,7 +1,7 @@
 export function computerProviderUnavailableMessage(platform: NodeJS.Platform): string {
   if (platform === 'darwin') {
     return [
-      'computer-use has no native provider for darwin because Adehone Computer Use.app was not found or this macOS version is unsupported.',
+      'computer-use has no native provider for darwin because Synapse Lab Computer Use.app was not found or this macOS version is unsupported.',
       'For local development, run pnpm build:computer-macos and restart Synapse Lab from this worktree.'
     ].join(' ')
   }

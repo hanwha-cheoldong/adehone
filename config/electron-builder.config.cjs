@@ -160,7 +160,7 @@ const devChannelRepo = isHourlyChannel
     : isAdhocChannel
       ? 'adehone-adhoc'
       : null
-const appId = 'com.hanwha.adehone'
+const appId = 'com.hanwha.synapselab'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -313,7 +313,7 @@ const ORCA_MAC_TEAM_ID = process.env.APPLE_TEAM_ID?.trim() || '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Adehone',
+  productName: 'Synapse Lab',
   protocols: [{ name: 'Orca', schemes: ['orca'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
@@ -722,7 +722,7 @@ module.exports = {
       // Strip unreachable foreign CPU slices from host-macOS fat binaries before signing.
       thinMacFatResourceBinaries(resourcesDir, macSliceArch(context.arch, 'macOS binary thinning'))
       await signMacComputerUseHelper(
-        join(resourcesDir, 'Adehone Computer Use.app'),
+        join(resourcesDir, 'Synapse Lab Computer Use.app'),
         context.packager
       )
       const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
@@ -788,7 +788,7 @@ module.exports = {
     }
   },
   win: {
-    executableName: 'Adehone',
+    executableName: 'Synapse Lab',
     // SignPath signs Windows installers after packaging, so set release publisherName explicitly.
     // Unsigned dev channels omit it or updater signature checks reject dev updates and return to stable.
     // Sign hook signs nothing: it relays transient NSIS uninstaller files to CI SignPath; unset relay env leaves local/dev builds inert.
@@ -891,8 +891,8 @@ module.exports = {
         to: 'agent-browser-darwin-${arch}'
       },
       {
-        from: 'native/computer-use-macos/.build/release/Adehone Computer Use.app',
-        to: 'Adehone Computer Use.app'
+        from: 'native/computer-use-macos/.build/release/Synapse Lab Computer Use.app',
+        to: 'Synapse Lab Computer Use.app'
       },
       {
         from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app',
@@ -939,7 +939,7 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'adehone-macos-${arch}.${ext}',
+    artifactName: 'synapse-lab-macos-${arch}.${ext}',
     // LZFSE (macOS 10.11+, app requires 13.4+) is smaller and faster to mount than UDZO.
     format: 'ULFO'
   },
@@ -947,7 +947,7 @@ module.exports = {
     // shared-mime-info already maps md/markdown: advertise handler only, leaving mimeapps.list defaults intact.
     // Omit mdx because Ubuntu 24.04 maps it to application/x-genesis-32x-rom; claiming it would need a glob override.
     mimeTypes: ['text/markdown', 'text/csv', 'text/tab-separated-values'],
-    executableName: 'adehone',
+    executableName: 'synapse-lab',
     // Use icns to generate hicolor sizes; some Linux docks ignore a lone 1024px PNG.
     icon: 'resources/build/icon.icns',
     desktop: {
@@ -992,11 +992,13 @@ module.exports = {
     category: 'Development;IDE'
   },
   appImage: {
-    artifactName: isLinuxArm64Release ? 'adehone-linux-arm64.${ext}' : 'adehone-linux.${ext}'
+    artifactName: isLinuxArm64Release
+      ? 'synapse-lab-linux-arm64.${ext}'
+      : 'synapse-lab-linux.${ext}'
   },
   deb: {
-    packageName: 'adehone',
-    artifactName: 'adehone_${version}_${arch}.${ext}',
+    packageName: 'synapse-lab',
+    artifactName: 'synapse-lab_${version}_${arch}.${ext}',
     // Headless Chromium still needs display service; orca serve starts packaged Xvfb when available (ensure-virtual-display.ts).
     depends: [
       ...debElectronRuntimeDependencies,
@@ -1015,8 +1017,8 @@ module.exports = {
     fpm: appImageNodeRuntimeFpmArgs
   },
   rpm: {
-    packageName: 'adehone',
-    artifactName: 'adehone-${version}.${arch}.${ext}',
+    packageName: 'synapse-lab',
+    artifactName: 'synapse-lab-${version}.${arch}.${ext}',
     // Why: see deb depends. RPM distros ship Xvfb as xorg-x11-server-Xvfb (there
     // is no `xvfb` package), so the name differs from the deb here.
     depends: [
@@ -1096,7 +1098,7 @@ function stripGroupWorldWritePermissions(rootDir) {
 async function signMacComputerUseHelper(helperAppPath, packager) {
   if (!existsSync(helperAppPath)) {
     if (isMacRelease) {
-      throw new Error(`Missing Adehone Computer Use helper app at ${helperAppPath}`)
+      throw new Error(`Missing Synapse Lab Computer Use helper app at ${helperAppPath}`)
     }
     return
   }
@@ -1110,7 +1112,7 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
     findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile) ??
     (isMacRelease ? null : '-')
   if (!identity) {
-    throw new Error('Missing signing identity for Adehone Computer Use helper app')
+    throw new Error('Missing signing identity for Synapse Lab Computer Use helper app')
   }
   // Why: TCC grants attach to this nested app's code identity. Sign it before
   // the outer Orca.app is sealed so production builds preserve that identity.

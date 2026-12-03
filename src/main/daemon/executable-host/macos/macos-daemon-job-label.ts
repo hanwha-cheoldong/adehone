@@ -8,5 +8,5 @@ export function macDaemonJobLabel(
   protocolVersion = PROTOCOL_VERSION
 ): string {
   const profileKey = createHash('sha256').update(resolve(userDataPath)).digest('hex').slice(0, 16)
-  return `com.hanwha.adehone.terminal.${profileKey}.v${protocolVersion}`
+  return `com.hanwha.synapselab.terminal.${profileKey}.v${protocolVersion}`
 }

@@ -110,7 +110,8 @@ function pathsOverlap(a, b) {
 /** A prior harness install directory carries both the app exe and its uninstaller. */
 function looksLikeHarnessInstall(dir) {
   return (
-    existsSync(path.join(dir, 'Adehone.exe')) && existsSync(path.join(dir, 'Uninstall Adehone.exe'))
+    existsSync(path.join(dir, 'Synapse Lab.exe')) &&
+    existsSync(path.join(dir, 'Uninstall Synapse Lab.exe'))
   )
 }
 
@@ -149,7 +150,7 @@ export function validateInstallDir(installDir) {
     if (entries.length > 0 && !looksLikeHarnessInstall(installDir)) {
       errors.push(
         `--install-dir "${installDir}" is a non-empty directory that does not look like a ` +
-          `prior harness install (no Adehone.exe + "Uninstall Adehone.exe"). Refusing to overwrite ` +
+          `prior harness install (no Synapse Lab.exe + "Uninstall Synapse Lab.exe"). Refusing to overwrite ` +
           `unrelated files. Point at an empty or non-existent directory.`
       )
     }
