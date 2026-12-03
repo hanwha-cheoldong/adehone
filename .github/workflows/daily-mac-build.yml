@@ -29,7 +29,7 @@ env:
 jobs:
   # Why: the app and the orcad template it ships must come from one commit, so resolve develop once.
   resolve-develop:
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/adehone' || github.repository == 'hanwha-cheoldong/synapse-lab'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -89,7 +89,7 @@ jobs:
     needs:
       - resolve-develop
       - orcad-template
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/adehone' || github.repository == 'hanwha-cheoldong/synapse-lab'
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.daily.outputs.version }}

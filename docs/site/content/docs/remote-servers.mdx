@@ -205,7 +205,7 @@ Each release also publishes the server alone for Linux x64 and arm64: orcad, the
 
 ```bash
 arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')
-base=https://github.com/stablyai/orca/releases/latest/download
+base=https://github.com/hanwha-cheoldong/adehone/releases/latest/download
 curl -fsSLO "$base/orca-server-linux-$arch.tar.gz" -O "$base/orca-server-sha256sums.txt"
 sha256sum --check --ignore-missing orca-server-sha256sums.txt
 sudo mkdir -p /opt/orca-server

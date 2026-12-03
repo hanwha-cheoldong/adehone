@@ -69,7 +69,7 @@ concurrency:
 
 jobs:
   build-win:
-    if: github.repository == 'hanwha-cheoldong/adehone'
+    if: github.repository == 'hanwha-cheoldong/adehone' || github.repository == 'hanwha-cheoldong/synapse-lab'
     # Use mac workflows’ same environment for cross-repo App secrets.
     environment: adhoc-mac-build
     runs-on: windows-2022

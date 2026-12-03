@@ -4,8 +4,8 @@ import type {
   FeedbackGitHubIssueSubmitResult
 } from '../../../shared/feedback/feedback-submit-contract'
 import {
-  ADEHONE_GITHUB_OWNER,
-  ADEHONE_GITHUB_REPO,
+  SYNAPSE_LAB_GITHUB_OWNER,
+  SYNAPSE_LAB_GITHUB_REPO,
   buildFeedbackIssueTitle
 } from '../../../shared/feedback/synapse-lab-feedback-issue'
 import { stripClientEnvironmentFooter } from '../../../shared/feedback/client-environment-info'
@@ -120,8 +120,8 @@ export async function submitFeedbackToGitHubIssue(
         bytes: Buffer.from(image.data.buffer, image.data.byteOffset, image.data.byteLength),
         resolve: async () => ({
           ownerRepo: {
-            owner: ADEHONE_GITHUB_OWNER,
-            repo: ADEHONE_GITHUB_REPO,
+            owner: SYNAPSE_LAB_GITHUB_OWNER,
+            repo: SYNAPSE_LAB_GITHUB_REPO,
             host: 'github.com'
           },
           ghOptions: {}
@@ -135,7 +135,7 @@ export async function submitFeedbackToGitHubIssue(
 
   const title = buildFeedbackIssueTitle(trimmedFeedback)
   const body = buildFeedbackIssueBody(trimmedFeedback, uploadedImages)
-  const issuesEndpoint = `repos/${ADEHONE_GITHUB_OWNER}/${ADEHONE_GITHUB_REPO}/issues`
+  const issuesEndpoint = `repos/${SYNAPSE_LAB_GITHUB_OWNER}/${SYNAPSE_LAB_GITHUB_REPO}/issues`
 
   await acquire()
   try {

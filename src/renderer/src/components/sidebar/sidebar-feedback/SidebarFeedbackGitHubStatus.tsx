@@ -5,8 +5,8 @@ import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type { GitHubViewer } from '../../../../../shared/github/pull-requests/pull-request-types'
 import {
-  ADEHONE_GITHUB_OWNER,
-  ADEHONE_GITHUB_REPO
+  SYNAPSE_LAB_GITHUB_OWNER,
+  SYNAPSE_LAB_GITHUB_REPO
 } from '../../../../../shared/feedback/synapse-lab-feedback-issue'
 
 const GH_CLI_INSTALL_URL = 'https://cli.github.com'
@@ -50,7 +50,7 @@ export function SidebarFeedbackGitHubStatus({
             {t(
               'auto.components.sidebar.SidebarFeedbackDialog.submitsToAdehoneRepo',
               'Creates an issue in {{repo}}',
-              { repo: `${ADEHONE_GITHUB_OWNER}/${ADEHONE_GITHUB_REPO}` }
+              { repo: `${SYNAPSE_LAB_GITHUB_OWNER}/${SYNAPSE_LAB_GITHUB_REPO}` }
             )}
           </span>
         </div>
