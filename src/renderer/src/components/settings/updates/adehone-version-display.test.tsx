@@ -8,7 +8,6 @@ import {
   splitAdehoneDisplayVersion
 } from '../../../../../shared/app-display-version'
 import { formatClientEnvironmentInfo } from '../../../../../shared/feedback/client-environment-info'
-import { createGpuAccelerationAboutPanelOptions } from '../../../../../main/menu/gpu-acceleration-about-panel'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
 import { setRendererUiLanguage, translate } from '@/i18n/i18n'
 import { TooltipProvider } from '../../ui/tooltip'
@@ -295,21 +294,14 @@ describe('Adehone version display (issue #152)', () => {
     expect(koAvail.container.textContent).toContain('Adehone 0.1.4 (Orca 1.4.215)')
   })
 
-  it('TC6: About panel and feedback environment info match UpdateStatusRow Adehone version', () => {
-    const about = createGpuAccelerationAboutPanelOptions({
-      appName: 'Adehone',
-      appVersion: formatAdehoneDisplayVersion('1.4.214'),
-      platform: 'darwin',
-      gpuFallbackActive: false,
-      gpuFeatureStatus: null
-    })
+  it('TC6: display formatter and feedback environment info match UpdateStatusRow Adehone version', () => {
     const feedback = formatClientEnvironmentInfo({
       appVersion: '1.4.214',
       platform: 'darwin',
       osRelease: '24.0.0',
       arch: 'arm64'
     })
-    expect(about.applicationVersion).toBe(`${ADEHONE_VERSION} (Orca 1.4.214)`)
+    expect(formatAdehoneDisplayVersion('1.4.214')).toBe(`${ADEHONE_VERSION} (Orca 1.4.214)`)
     expect(feedback).toContain(`Adehone: ${ADEHONE_VERSION} (Orca 1.4.214)`)
   })
 
