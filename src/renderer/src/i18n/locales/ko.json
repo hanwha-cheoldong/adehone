@@ -26834,18 +26834,18 @@
       "restarting": "Adehone가 자동으로 다시 시작됩니다."
     },
     "emergencyRequired": {
-      "title": "{{brand}} {{version}} is required",
-      "summary": "{{brand}} {{version}} is required. Restart to update."
+      "title": "{{brand}} {{version}}이(가) 필요합니다",
+      "summary": "{{brand}} {{version}}이(가) 필요합니다. 업데이트하려면 다시 시작하세요."
     },
     "teamRequired": {
-      "summary": "Your team requires {{brand}} {{version}}. Restart to update.",
-      "title": "Your team requires {{brand}} {{version}}",
+      "summary": "팀에서 {{brand}} {{version}}을(를) 필수로 요구합니다. 업데이트하려면 다시 시작하세요.",
+      "title": "팀에서 {{brand}} {{version}}을(를) 필수로 요구합니다",
       "restartNow": "지금 다시 시작",
       "countdown": "카운트다운 후 Adehone이 세션을 저장하고 다시 시작합니다. 활성 에이전트가 있으면 재시작이 지연될 수 있습니다.",
       "waiting": "Adehone이 다시 시작하기 전에 활성 에이전트를 기다리고 있습니다.",
-      "retry": "Adehone will retry this update the next time it starts.",
+      "retry": "Adehone가 다음에 시작할 때 이 업데이트를 다시 시도합니다.",
       "manual": "자동 설치에 실패했습니다. 이 업데이트를 직접 설치하세요.",
-      "deadline": "Restart by {{deadline}}. Adehone saves your sessions before restarting.",
+      "deadline": "{{deadline}}까지 다시 시작하세요. Adehone가 다시 시작하기 전에 세션을 저장합니다.",
       "download": "다운로드 페이지 열기"
     },
     "remoteUpdateBusy": "이 서버는 이미 업데이트 중입니다. 끝난 뒤 다시 확인하세요."
