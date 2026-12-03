@@ -6,26 +6,26 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   formatBumpMarker,
   isManualMajorOrMinorBump,
-  resolveNextAdehoneVersion,
+  resolveNextSynapseLabVersion,
   runPatchBump
-} from './adehone-patch-bump.mjs'
+} from './synapse-lab-patch-bump.mjs'
 
 const tempDirs = []
 
-function createTempGitRepo(initialVersion = '0.1.0') {
-  const dir = mkdtempSync(path.join(tmpdir(), 'adehone-patch-bump-'))
+function createTempGitRepo(initialVersion = '0.1.0', versionField = 'synapseLabVersion') {
+  const dir = mkdtempSync(path.join(tmpdir(), 'synapse-lab-patch-bump-'))
   tempDirs.push(dir)
 
   mkdirSync(path.join(dir, 'src/shared'), { recursive: true })
   const pkgContent = JSON.stringify(
-    { name: 'adehone', version: '1.4.214', adehoneVersion: initialVersion },
+    { name: 'adehone', version: '1.4.214', [versionField]: initialVersion },
     null,
     2
   )
   writeFileSync(path.join(dir, 'package.json'), `${pkgContent}\n`, 'utf8')
   writeFileSync(
     path.join(dir, 'src/shared/app-display-version.ts'),
-    `export const ADEHONE_VERSION = '${initialVersion}'\n`,
+    `export const SYNAPSE_LAB_VERSION = '${initialVersion}'\n`,
     'utf8'
   )
 
@@ -45,14 +45,14 @@ afterEach(() => {
   }
 })
 
-describe('adehone patch bump', () => {
+describe('synapse-lab patch bump', () => {
   it('increments patch version including multi-digit rollover', () => {
-    expect(resolveNextAdehoneVersion('0.1.0', '0.1.0')).toEqual({
+    expect(resolveNextSynapseLabVersion('0.1.0', '0.1.0')).toEqual({
       version: '0.1.1',
       bumped: true,
       reason: 'patch-bumped'
     })
-    expect(resolveNextAdehoneVersion('0.1.9', '0.1.9')).toEqual({
+    expect(resolveNextSynapseLabVersion('0.1.9', '0.1.9')).toEqual({
       version: '0.1.10',
       bumped: true,
       reason: 'patch-bumped'
@@ -64,12 +64,12 @@ describe('adehone patch bump', () => {
     expect(isManualMajorOrMinorBump('0.2.3', '1.0.0')).toBe(true)
     expect(isManualMajorOrMinorBump('0.1.5', '0.2.1')).toBe(false)
 
-    expect(resolveNextAdehoneVersion('0.2.0', '0.1.5')).toEqual({
+    expect(resolveNextSynapseLabVersion('0.2.0', '0.1.5')).toEqual({
       version: '0.2.0',
       bumped: false,
       reason: 'manual-major-minor-bump'
     })
-    expect(resolveNextAdehoneVersion('1.0.0', '0.2.3')).toEqual({
+    expect(resolveNextSynapseLabVersion('1.0.0', '0.2.3')).toEqual({
       version: '1.0.0',
       bumped: false,
       reason: 'manual-major-minor-bump'
@@ -89,13 +89,13 @@ describe('adehone patch bump', () => {
 
     const pkg = JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8'))
     const display = readFileSync(path.join(dir, 'src/shared/app-display-version.ts'), 'utf8')
-    expect(pkg.adehoneVersion).toBe('0.1.1')
-    expect(display).toContain("ADEHONE_VERSION = '0.1.1'")
+    expect(pkg.synapseLabVersion).toBe('0.1.1')
+    expect(display).toContain("SYNAPSE_LAB_VERSION = '0.1.1'")
 
     execFileSync('git', ['add', '.'], { cwd: dir })
     execFileSync(
       'git',
-      ['commit', '-m', `chore: bump adehoneVersion to 0.1.1 ${formatBumpMarker('129')}`],
+      ['commit', '-m', `chore: bump synapseLabVersion to 0.1.1 ${formatBumpMarker('129')}`],
       { cwd: dir }
     )
 
@@ -114,17 +114,17 @@ describe('adehone patch bump', () => {
     })
   })
 
-  it('uses explicit baseSha over mergeSha^1 for multi-commit rebase-and-merge PRs', () => {
-    const { dir, baseSha } = createTempGitRepo('0.1.5')
+  it('uses explicit baseSha over mergeSha^1 for multi-commit rebase-and-merge PRs (including legacy adehoneVersion base)', () => {
+    const { dir, baseSha } = createTempGitRepo('0.1.5', 'adehoneVersion')
 
     writeFileSync(
       path.join(dir, 'package.json'),
-      `${JSON.stringify({ name: 'adehone', version: '1.4.214', adehoneVersion: '0.2.0' }, null, 2)}\n`,
+      `${JSON.stringify({ name: 'adehone', version: '1.4.214', synapseLabVersion: '0.2.0' }, null, 2)}\n`,
       'utf8'
     )
     writeFileSync(
       path.join(dir, 'src/shared/app-display-version.ts'),
-      "export const ADEHONE_VERSION = '0.2.0'\n",
+      "export const SYNAPSE_LAB_VERSION = '0.2.0'\n",
       'utf8'
     )
     execFileSync('git', ['add', '.'], { cwd: dir })

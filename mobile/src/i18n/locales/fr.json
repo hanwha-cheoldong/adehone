@@ -1795,7 +1795,7 @@
       "newArchiveScriptLabel": "Nouveau script d'archivage",
       "runOnce": "Exécuter une fois",
       "alwaysTrust": "Toujours faire confiance",
-      "alwaysTrustScope": "« Toujours faire confiance » exécute sans demander les futures modifications de la configuration partagée (adehone.yaml ou orca.yaml) dans {{repoName}}.",
+      "alwaysTrustScope": "« Toujours faire confiance » exécute sans demander les futures modifications de la configuration partagée (synapse-lab.yaml, adehone.yaml ou orca.yaml) dans {{repoName}}.",
       "branchDiffersTitle": "La branche de cet espace de travail a des commandes de setup différentes",
       "branchDiffersDescription": "L'espace de travail a été créé, mais son setup n'a pas été exécuté : le fichier {{fileName}} de sa branche diffère de ce que vous avez approuvé. Ne l'exécutez dans cet espace de travail que si vous faites confiance à ce dépôt.",
       "branchSetupLabel": "Script de setup de la branche",

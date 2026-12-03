@@ -1741,7 +1741,7 @@
       "newArchiveScriptLabel": "新归档脚本",
       "runOnce": "运行一次",
       "alwaysTrust": "始终信任",
-      "alwaysTrustScope": "选择“始终信任”后，{{repoName}} 中共享配置（adehone.yaml 或 orca.yaml）的后续更改将直接运行，不再询问",
+      "alwaysTrustScope": "选择“始终信任”后，{{repoName}} 中共享配置（synapse-lab.yaml, adehone.yaml 或 orca.yaml）的后续更改将直接运行，不再询问",
       "branchDiffersTitle": "此工作区的分支包含不同的设置命令",
       "branchDiffersDescription": "工作区已创建，但设置脚本未运行：其分支中的 {{fileName}} 与你批准的内容不同。请仅在信任此仓库时在此工作区中运行",
       "branchSetupLabel": "分支的设置脚本",

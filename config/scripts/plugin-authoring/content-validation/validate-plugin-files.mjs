@@ -82,13 +82,21 @@ for (const target of targets) {
     failed = true
     continue
   }
-  const files = statSync(target).isDirectory()
-    ? ['orca-plugin.json', 'orca-catalog.json']
+  const manifestFile = statSync(target).isDirectory()
+    ? ['synapse-lab-plugin.json', 'orca-plugin.json']
         .map((name) => path.join(target, name))
-        .filter((file) => existsSync(file))
+        .find((file) => existsSync(file))
+    : undefined
+  const catalogFile = statSync(target).isDirectory()
+    ? path.join(target, 'orca-catalog.json')
+    : undefined
+  const files = statSync(target).isDirectory()
+    ? [manifestFile, catalogFile && existsSync(catalogFile) ? catalogFile : undefined].filter(
+        Boolean
+      )
     : [target]
   if (files.length === 0) {
-    console.error(`${target}: no orca-plugin.json or orca-catalog.json`)
+    console.error(`${target}: no synapse-lab-plugin.json, orca-plugin.json, or orca-catalog.json`)
     failed = true
   }
   let manifestOk = false
@@ -112,8 +120,11 @@ for (const target of targets) {
       return { bytes, sha256: createHash('sha256').update(bytes).digest('hex') }
     }
     const errors = validatePluginFile(path.basename(file), raw, readCatalogFile)
+    const isManifestFile =
+      path.basename(file) === 'synapse-lab-plugin.json' ||
+      path.basename(file) === 'orca-plugin.json'
     let hostCallWarnings = []
-    if (errors.length === 0 && path.basename(file) === 'orca-plugin.json') {
+    if (errors.length === 0 && isManifestFile) {
       const { manifest } = parsePluginManifest(raw)
       errors.push(...strictPluginArtifactErrors(manifest, readPluginText(root), englishLookup()))
       errors.push(...(await installContentErrors(root, manifest)))
@@ -124,7 +135,7 @@ for (const target of targets) {
     for (const error of errors) {
       console.error(`${file}: ${error}`)
     }
-    if (errors.length === 0 && path.basename(file) === 'orca-plugin.json') {
+    if (errors.length === 0 && isManifestFile) {
       const { manifest } = parsePluginManifest(raw)
       for (const warning of [
         ...pluginManifestWarnings(raw),
@@ -137,7 +148,7 @@ for (const target of targets) {
     failed ||= errors.length > 0
     if (errors.length === 0) {
       console.log(`${file}: ok`)
-      manifestOk ||= path.basename(file) === 'orca-plugin.json'
+      manifestOk ||= isManifestFile
     }
   }
   if (manifestOk && statSync(target).isDirectory()) {

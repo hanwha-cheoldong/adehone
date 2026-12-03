@@ -5,6 +5,7 @@
 import { realpath, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { Bot } from '../../shared/bot-types'
+import { resolveBotTemplateId } from '../../shared/bots/bot-templates'
 import { ELECTRON_DEV_SKILL_RENAMES } from '../../shared/bots/electron-dev-skill-renames'
 import { durableWriteTempPath, writeFileDurable } from '../filesystem/durable-file-write'
 import { renameFileWithWindowsRetryAsync } from '../../shared/file-write/windows-retry-file-operations'
@@ -39,7 +40,7 @@ import {
 
 export type { BotSkillRenameIssue }
 
-const TEMPLATE_ID = 'adehone-dev'
+const TEMPLATE_ID = 'synapse-lab-dev'
 
 /** The disk steps that can fail partway. */
 export type BotSkillRenameSteps = {
@@ -289,9 +290,11 @@ export async function renameBotTemplateSkills(
   ]
 }
 
-/** Every adehone-dev bot on this host, one at a time; one bot's failure never stops the others. */
+/** Every synapse-lab-dev (and legacy adehone-dev) bot on this host, one at a time; one bot's failure never stops the others. */
 export async function renameHostBotTemplateSkills(deps: BotSkillRenameDeps): Promise<void> {
-  for (const bot of deps.bots().filter((entry) => entry.templateId === TEMPLATE_ID)) {
+  for (const bot of deps
+    .bots()
+    .filter((entry) => resolveBotTemplateId(entry.templateId) === TEMPLATE_ID)) {
     let issues: readonly BotSkillRenameIssue[]
     try {
       issues = await renameBotTemplateSkills(deps, bot)

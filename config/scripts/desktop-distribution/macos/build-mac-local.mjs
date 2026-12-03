@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { readAdehoneVersion } from '../../release/versioning/dev-channel-base-version.mjs'
+import { readSynapseLabVersion } from '../../release/versioning/dev-channel-base-version.mjs'
 
 export function findLocalSigningIdentity() {
   if (process.env.CSC_NAME) {
@@ -54,13 +54,13 @@ export function createLocalBuildVersion(baseVersion, timestamp, commit, adehoneV
 
 export function getLocalBuildIdentity() {
   const packageJson = JSON.parse(readFileSync(resolve('package.json'), 'utf8'))
-  const adehoneVersion = readAdehoneVersion(packageJson)
+  const synapseLabVersion = readSynapseLabVersion(packageJson)
   const commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], {
     encoding: 'utf8'
   }).trim()
   return {
     commit,
-    version: createLocalBuildVersion(packageJson.version, Date.now(), commit, adehoneVersion)
+    version: createLocalBuildVersion(packageJson.version, Date.now(), commit, synapseLabVersion)
   }
 }
 

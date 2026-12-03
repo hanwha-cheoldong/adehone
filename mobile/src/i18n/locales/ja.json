@@ -1741,7 +1741,7 @@
       "newArchiveScriptLabel": "新規アーカイブスクリプト",
       "runOnce": "今回だけ実行",
       "alwaysTrust": "常に信頼",
-      "alwaysTrustScope": "「常に信頼」を選ぶと、今後 {{repoName}} の共有設定（adehone.yaml または orca.yaml）が変更されても確認なしで実行します。",
+      "alwaysTrustScope": "「常に信頼」を選ぶと、今後 {{repoName}} の共有設定（synapse-lab.yaml, adehone.yaml または orca.yaml）が変更されても確認なしで実行します。",
       "branchDiffersTitle": "このワークスペースのブランチには異なるセットアップコマンドがあります",
       "branchDiffersDescription": "ワークスペースは作成されましたが、セットアップは実行されませんでした。ブランチの {{fileName}} が承認した内容と異なります。このリポジトリを信頼できる場合にのみ、このワークスペースで実行してください。",
       "branchSetupLabel": "ブランチのセットアップスクリプト",

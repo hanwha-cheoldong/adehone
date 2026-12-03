@@ -1795,7 +1795,7 @@
       "newArchiveScriptLabel": "Nuevo script de archivado",
       "runOnce": "Ejecutar una vez",
       "alwaysTrust": "Confiar siempre",
-      "alwaysTrustScope": "Con «Confiar siempre», los futuros cambios de la configuración compartida (adehone.yaml u orca.yaml) en {{repoName}} se ejecutan sin preguntar.",
+      "alwaysTrustScope": "Con «Confiar siempre», los futuros cambios de la configuración compartida (synapse-lab.yaml, adehone.yaml u orca.yaml) en {{repoName}} se ejecutan sin preguntar.",
       "branchDiffersTitle": "La rama de este espacio de trabajo tiene otros comandos de configuración",
       "branchDiffersDescription": "El espacio de trabajo se creó, pero su configuración no se ejecutó: el {{fileName}} de su rama difiere del que aprobaste. Ejecútalo en este espacio de trabajo solo si confías en este repositorio.",
       "branchSetupLabel": "Script de configuración de la rama",

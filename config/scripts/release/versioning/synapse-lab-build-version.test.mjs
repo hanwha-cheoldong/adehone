@@ -8,19 +8,21 @@ import {
 } from './daily-build-version.mjs'
 import { createHourlyBuildVersion, formatHourlyReleaseName } from './hourly-build-version.mjs'
 import { createAdhocBuildVersion, formatAdhocReleaseName } from './adhoc-build-version.mjs'
-import { readAdehoneVersion, resolveDevChannelBaseVersion } from './dev-channel-base-version.mjs'
+import { readSynapseLabVersion, resolveDevChannelBaseVersion } from './dev-channel-base-version.mjs'
 import { DESKTOP_STABLE_TAG, DESKTOP_RC_TAG } from './release-tag-patterns.mjs'
 import { parseDesktopStableTag } from './latest-stable-release.mjs'
 import {
-  formatAdehoneDisplayVersion,
-  ADEHONE_VERSION
+  formatSynapseLabDisplayVersion,
+  SYNAPSE_LAB_VERSION
 } from '../../../../src/shared/app-display-version.ts'
 
-describe('adehone build version patterns', () => {
+describe('synapse-lab build version patterns', () => {
   const fixedDate = new Date(Date.UTC(2026, 10, 16, 5, 30)) // 2026-11-16 05:30 UTC
 
-  it('defaults adehoneVersion to 3-part semver 0.1.0', () => {
-    expect(readAdehoneVersion({})).toBe('0.1.0')
+  it('defaults synapseLabVersion to 3-part semver 0.1.0 and supports legacy adehoneVersion', () => {
+    expect(readSynapseLabVersion({})).toBe('0.1.0')
+    expect(readSynapseLabVersion({ synapseLabVersion: '0.2.0' })).toBe('0.2.0')
+    expect(readSynapseLabVersion({ adehoneVersion: '0.1.3' })).toBe('0.1.3')
   })
 
   it('formats daily build version with valid semver adehone version prefix', () => {
@@ -85,20 +87,20 @@ describe('adehone build version patterns', () => {
     })
   })
 
-  it('formats display version cleanly without redundant adehone prefix in orca portion', () => {
+  it('formats display version cleanly without redundant prefix in orca portion', () => {
     const packageJson = JSON.parse(
       readFileSync(new URL('../../../../package.json', import.meta.url), 'utf8')
     )
-    expect(ADEHONE_VERSION).toMatch(/^\d+\.\d+\.\d+$/)
-    expect(readAdehoneVersion(packageJson)).toBe(ADEHONE_VERSION)
-    expect(formatAdehoneDisplayVersion(`${ADEHONE_VERSION}-1.4.214-daily.202611160530`)).toBe(
-      `${ADEHONE_VERSION} (Orca 1.4.214-daily.202611160530)`
+    expect(SYNAPSE_LAB_VERSION).toMatch(/^\d+\.\d+\.\d+$/)
+    expect(readSynapseLabVersion(packageJson)).toBe(SYNAPSE_LAB_VERSION)
+    expect(
+      formatSynapseLabDisplayVersion(`${SYNAPSE_LAB_VERSION}-1.4.214-daily.202611160530`)
+    ).toBe(`${SYNAPSE_LAB_VERSION} (Orca 1.4.214-daily.202611160530)`)
+    expect(formatSynapseLabDisplayVersion('0.1-1.4.214-daily.202611160530')).toBe(
+      `${SYNAPSE_LAB_VERSION} (Orca 1.4.214-daily.202611160530)`
     )
-    expect(formatAdehoneDisplayVersion('0.1-1.4.214-daily.202611160530')).toBe(
-      `${ADEHONE_VERSION} (Orca 1.4.214-daily.202611160530)`
-    )
-    expect(formatAdehoneDisplayVersion('1.4.214')).toBe(`${ADEHONE_VERSION} (Orca 1.4.214)`)
-    expect(formatAdehoneDisplayVersion('0.1')).toBe(ADEHONE_VERSION)
-    expect(formatAdehoneDisplayVersion(ADEHONE_VERSION)).toBe(ADEHONE_VERSION)
+    expect(formatSynapseLabDisplayVersion('1.4.214')).toBe(`${SYNAPSE_LAB_VERSION} (Orca 1.4.214)`)
+    expect(formatSynapseLabDisplayVersion('0.1')).toBe(SYNAPSE_LAB_VERSION)
+    expect(formatSynapseLabDisplayVersion(SYNAPSE_LAB_VERSION)).toBe(SYNAPSE_LAB_VERSION)
   })
 })

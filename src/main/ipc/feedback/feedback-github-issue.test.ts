@@ -19,8 +19,8 @@ vi.mock('../../github/attachments/image-attachment-upload', () => ({
 }))
 
 import { submitFeedbackToGitHubIssue } from './feedback-github-issue'
-import { buildFeedbackNewIssueUrl } from '../../../shared/feedback/adehone-feedback-issue'
-import { ADEHONE_VERSION } from '../../../shared/app-display-version'
+import { buildFeedbackNewIssueUrl } from '../../../shared/feedback/synapse-lab-feedback-issue'
+import { SYNAPSE_LAB_VERSION } from '../../../shared/app-display-version'
 import {
   formatClientEnvironmentFooter,
   stripClientEnvironmentFooter
@@ -152,7 +152,7 @@ describe('Synapse Lab feedback URL and environment footer', () => {
       arch: 'arm64'
     })
     expect(footer).toBe(
-      `---\nSynapse Lab: ${ADEHONE_VERSION} (Orca 1.4.214)\nOS: darwin 24.0.0 (arm64)`
+      `---\nSynapse Lab: ${SYNAPSE_LAB_VERSION} (Orca 1.4.214)\nOS: darwin 24.0.0 (arm64)`
     )
     expect(stripClientEnvironmentFooter(`Hello\n\n${footer}`)).toBe('Hello\n\n')
     expect(stripClientEnvironmentFooter('Hello\n\n---\nOrca: 1.4.214\nOS: darwin (arm64)')).toBe(
@@ -165,7 +165,7 @@ describe('Synapse Lab feedback URL and environment footer', () => {
     )
     expect(parsed.searchParams.get('title')).toBe('[Feedback]: Hello world')
     expect(parsed.searchParams.get('body')).toContain(
-      `Synapse Lab: ${ADEHONE_VERSION} (Orca 1.4.214)`
+      `Synapse Lab: ${SYNAPSE_LAB_VERSION} (Orca 1.4.214)`
     )
   })
 })

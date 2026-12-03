@@ -1761,7 +1761,7 @@
       "newArchiveScriptLabel": "새 아카이브 스크립트",
       "runOnce": "한 번만 실행",
       "alwaysTrust": "항상 신뢰",
-      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 공유 설정(adehone.yaml 또는 orca.yaml)이 바뀌어도 묻지 않고 실행합니다.",
+      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 공유 설정(synapse-lab.yaml, adehone.yaml 또는 orca.yaml)이 바뀌어도 묻지 않고 실행합니다.",
       "branchDiffersTitle": "이 워크스페이스의 브랜치에 다른 설정 명령이 있습니다",
       "branchDiffersDescription": "워크스페이스는 만들어졌지만 설정이 실행되지 않았습니다. 브랜치의 {{fileName}}이 승인한 내용과 다릅니다. 이 저장소를 신뢰하는 경우에만 이 워크스페이스에서 실행하세요.",
       "branchSetupLabel": "브랜치의 설정 스크립트",
@@ -7413,7 +7413,7 @@
           }
         }
       },
-      "adehone-dev": {
+      "synapse-lab-dev": {
         "name": "일렉트론 개발",
         "line": "Electron 구조·보안 가이드로 Synapse Lab 기능과 버그 수정을 계획·구현·증명·리뷰합니다.",
         "firstChat": "Synapse Lab 워크스페이스를 지정하거나 작업 또는 제품 기획 일감을 전달하세요. 저장소의 규칙을 먼저 읽고, 코드를 고치기 전에 실현성 문제와 질문을 보고한 뒤 구현, 실행 증명, 검증, 리뷰를 진행합니다. 확인하지 않은 것은 미확인으로 보고합니다.",

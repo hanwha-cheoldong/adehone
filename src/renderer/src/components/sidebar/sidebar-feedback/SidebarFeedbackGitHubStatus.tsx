@@ -7,7 +7,7 @@ import type { GitHubViewer } from '../../../../../shared/github/pull-requests/pu
 import {
   ADEHONE_GITHUB_OWNER,
   ADEHONE_GITHUB_REPO
-} from '../../../../../shared/feedback/adehone-feedback-issue'
+} from '../../../../../shared/feedback/synapse-lab-feedback-issue'
 
 const GH_CLI_INSTALL_URL = 'https://cli.github.com'
 const GH_AUTH_LOGIN_DOCS_URL = 'https://cli.github.com/manual/gh_auth_login'

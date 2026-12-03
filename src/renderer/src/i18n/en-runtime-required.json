@@ -1978,7 +1978,7 @@
           "incompatible": "This plugin requires a different Synapse Lab version.",
           "installGitMoved": "The repository changed after Synapse Lab checked it. Try again.",
           "installLimit": "The plugin exceeds Synapse Lab's install size or file-count limits.",
-          "installReservedIdentity": "This plugin uses a name reserved for official Synapse Lab plugins, which install only from Synapse Lab’s catalog. For your own copy or fork, change \"id\" in adehone-plugin.json so it doesn’t start with \"adehone-\", and set \"publisher\" to your own name.",
+          "installReservedIdentity": "This plugin uses a name reserved for official Synapse Lab plugins, which install only from Synapse Lab’s catalog. For your own copy or fork, change \"id\" in synapse-lab-plugin.json (or orca-plugin.json) so it doesn’t start with \"synapse-lab-\" or \"orca-\", and set \"publisher\" to your own name.",
           "installedManifestUnloadable": "This version can't load in this Synapse Lab. Update or reinstall it."
         },
         "pluginInstallAction": {
@@ -4080,7 +4080,7 @@
       }
     },
     "templates": {
-      "adehone-dev": {
+      "synapse-lab-dev": {
         "does": "Plans and implements Electron process, IPC, security, and React UI work, fixes build errors, and reviews changes across desktop platforms, remote hosts, mobile impact, and folder workspaces.",
         "events": {
           "pr-verify": {

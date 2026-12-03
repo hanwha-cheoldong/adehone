@@ -1741,7 +1741,7 @@
       "newArchiveScriptLabel": "新的封存指令碼",
       "runOnce": "執行一次",
       "alwaysTrust": "一律信任",
-      "alwaysTrustScope": "選擇「一律信任」後，日後 {{repoName}} 中的共用設定（adehone.yaml 或 orca.yaml）變更都會直接執行，不再詢問。",
+      "alwaysTrustScope": "選擇「一律信任」後，日後 {{repoName}} 中的共用設定（synapse-lab.yaml, adehone.yaml 或 orca.yaml）變更都會直接執行，不再詢問。",
       "branchDiffersTitle": "此工作區分支的設定命令不同",
       "branchDiffersDescription": "工作區已建立，但設定未執行：其分支的 {{fileName}} 與你核准的內容不同。請僅在信任此存放庫時，在此工作區中執行。",
       "branchSetupLabel": "分支的設定指令碼",

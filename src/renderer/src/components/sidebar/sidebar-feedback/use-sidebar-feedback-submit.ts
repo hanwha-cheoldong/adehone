@@ -7,7 +7,7 @@ import type { FeedbackImageDraft } from '@/components/sidebar/sidebar-feedback/f
 import type { GitHubViewer } from '../../../../../shared/github/pull-requests/pull-request-types'
 import { stripClientEnvironmentFooter } from '../../../../../shared/feedback/client-environment-info'
 import { FEEDBACK_PAYLOAD_TOO_LARGE_STATUS } from '../../../../../shared/feedback/feedback-image-limits'
-import { buildFeedbackNewIssueUrl } from '../../../../../shared/feedback/adehone-feedback-issue'
+import { buildFeedbackNewIssueUrl } from '../../../../../shared/feedback/synapse-lab-feedback-issue'
 import type { FeedbackGhCliStatus } from './SidebarFeedbackGitHubStatus'
 
 function getSubmitIdentity(

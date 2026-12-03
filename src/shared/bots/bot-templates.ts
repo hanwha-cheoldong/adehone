@@ -15,6 +15,17 @@ import { BOT_TEMPLATES_SUPPORT } from './bot-template-catalog/support'
 /** Ids from before templates carried packages; an older host knows only these. */
 const LEGACY_BOT_TEMPLATE_IDS = ['support', 'release', 'followup', 'feedback', 'briefing'] as const
 
+const BOT_TEMPLATE_ID_ALIASES: Record<string, string> = {
+  'adehone-dev': 'synapse-lab-dev'
+}
+
+export function resolveBotTemplateId(id: string | undefined): string | undefined {
+  if (!id) {
+    return id
+  }
+  return BOT_TEMPLATE_ID_ALIASES[id] ?? id
+}
+
 export const BOT_TEMPLATE_CATEGORIES = [
   'coding',
   'releases',
@@ -146,7 +157,8 @@ export const BOT_TEMPLATES: readonly BotTemplate[] = [
 ]
 
 export function botTemplate(id: string | undefined): BotTemplate | null {
-  return BOT_TEMPLATES.find((entry) => entry.id === id) ?? null
+  const resolvedId = resolveBotTemplateId(id)
+  return BOT_TEMPLATES.find((entry) => entry.id === resolvedId) ?? null
 }
 
 export function isLegacyBotTemplateId(id: string): boolean {

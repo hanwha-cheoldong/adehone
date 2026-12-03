@@ -3,8 +3,11 @@ import { templatePackage } from './bot-template-create'
 import { proposalCreateParams, templateProposal } from '../../shared/bots/bot-proposal'
 import { botTemplate } from '../../shared/bots/bot-templates'
 
-describe('adehone-dev skills across app versions', () => {
-  const template = botTemplate('adehone-dev')!
+describe('synapse-lab-dev (and legacy adehone-dev) skills across app versions', () => {
+  const template = botTemplate('synapse-lab-dev')!
+  it('resolves legacy adehone-dev template alias to synapse-lab-dev', () => {
+    expect(botTemplate('adehone-dev')).toEqual(template)
+  })
   const installed = (skills: readonly string[]) =>
     templatePackage(template, skills)
       .files.map((file) => file.to)

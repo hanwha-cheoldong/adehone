@@ -1618,7 +1618,7 @@
       "newArchiveScriptLabel": "New archive script",
       "runOnce": "Run once",
       "alwaysTrust": "Always trust",
-      "alwaysTrustScope": "Always trust runs future shared config changes (adehone.yaml or orca.yaml) in {{repoName}} without asking.",
+      "alwaysTrustScope": "Always trust runs future shared config changes (synapse-lab.yaml, adehone.yaml, or orca.yaml) in {{repoName}} without asking.",
       "branchDiffersTitle": "This workspace's branch has different setup commands",
       "branchDiffersDescription": "The workspace was created, but its setup didn't run: its branch's {{fileName}} differs from what you approved. Run it in this workspace only if you trust this repository.",
       "branchSetupLabel": "Branch's setup script"
@@ -6520,7 +6520,7 @@
           }
         }
       },
-      "adehone-dev": {
+      "synapse-lab-dev": {
         "name": "Electron development",
         "line": "Plans, builds, proves, and reviews Synapse Lab features and fixes with Electron architecture and security guides.",
         "firstChat": "Point it at an Synapse Lab workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.",

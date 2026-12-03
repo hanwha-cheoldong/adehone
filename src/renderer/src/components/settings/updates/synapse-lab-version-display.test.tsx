@@ -2,10 +2,10 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  ADEHONE_VERSION,
-  formatAdehoneDisplayVersion,
+  SYNAPSE_LAB_VERSION,
+  formatSynapseLabDisplayVersion,
   formatTargetDisplayVersion,
-  splitAdehoneDisplayVersion
+  splitSynapseLabDisplayVersion
 } from '../../../../../shared/app-display-version'
 import { formatClientEnvironmentInfo } from '../../../../../shared/feedback/client-environment-info'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
@@ -63,22 +63,22 @@ describe('Synapse Lab version display (issue #152)', () => {
   it('TC1: running Orca-only version displays Synapse Lab <A> (Orca <O>) and never Synapse Lab <O>', () => {
     const { container } = renderUpdateRow('1.4.214')
     const text = container.textContent ?? ''
-    expect(text).toContain(`Synapse Lab ${ADEHONE_VERSION} (Orca 1.4.214)`)
+    expect(text).toContain(`Synapse Lab ${SYNAPSE_LAB_VERSION} (Orca 1.4.214)`)
     expect(text).not.toContain('Synapse Lab 1.4.214')
   })
 
   it('TC2: running prefixed dev build displays Synapse Lab <A> (Orca <O>-<suffix>) without duplicate prefix', () => {
-    const raw = `${ADEHONE_VERSION}-1.4.214-daily.202612030530`
+    const raw = `${SYNAPSE_LAB_VERSION}-1.4.214-daily.202612030530`
     const { container } = renderUpdateRow(raw)
     const text = container.textContent ?? ''
-    expect(text).toContain(`Synapse Lab ${ADEHONE_VERSION} (Orca 1.4.214-daily.202612030530)`)
-    expect(text).not.toContain(`${ADEHONE_VERSION}-${ADEHONE_VERSION}`)
+    expect(text).toContain(`Synapse Lab ${SYNAPSE_LAB_VERSION} (Orca 1.4.214-daily.202612030530)`)
+    expect(text).not.toContain(`${SYNAPSE_LAB_VERSION}-${SYNAPSE_LAB_VERSION}`)
     const versionBox = container.querySelector('[title]')
     expect(versionBox?.getAttribute('title')).toBe(
-      `Synapse Lab ${ADEHONE_VERSION} (Orca 1.4.214-daily.202612030530)`
+      `Synapse Lab ${SYNAPSE_LAB_VERSION} (Orca 1.4.214-daily.202612030530)`
     )
     expect(container.querySelector('.shrink-0')?.textContent).toContain(
-      `Synapse Lab ${ADEHONE_VERSION}`
+      `Synapse Lab ${SYNAPSE_LAB_VERSION}`
     )
   })
 
@@ -99,7 +99,7 @@ describe('Synapse Lab version display (issue #152)', () => {
       })
       const text = container.textContent ?? ''
       expect(text).toContain(`${expected} available`)
-      expect(text).not.toContain(`Synapse Lab ${ADEHONE_VERSION} (Orca ${target})`)
+      expect(text).not.toContain(`Synapse Lab ${SYNAPSE_LAB_VERSION} (Orca ${target})`)
     }
   })
 
@@ -112,7 +112,7 @@ describe('Synapse Lab version display (issue #152)', () => {
     const text = container.textContent ?? ''
     expect(text).toContain('Orca 1.4.215 available')
     expect(text).not.toContain('Synapse Lab 1.4.215')
-    expect(text).not.toContain(`Synapse Lab ${ADEHONE_VERSION} (Orca 1.4.215)`)
+    expect(text).not.toContain(`Synapse Lab ${SYNAPSE_LAB_VERSION} (Orca 1.4.215)`)
   })
 
   it('TC5: update cards, required restart, macOS dialog, status bar notice, and remote server copy follow rules in en and ko', async () => {
@@ -301,19 +301,19 @@ describe('Synapse Lab version display (issue #152)', () => {
       osRelease: '24.0.0',
       arch: 'arm64'
     })
-    expect(formatAdehoneDisplayVersion('1.4.214')).toBe(`${ADEHONE_VERSION} (Orca 1.4.214)`)
-    expect(feedback).toContain(`Synapse Lab: ${ADEHONE_VERSION} (Orca 1.4.214)`)
+    expect(formatSynapseLabDisplayVersion('1.4.214')).toBe(`${SYNAPSE_LAB_VERSION} (Orca 1.4.214)`)
+    expect(feedback).toContain(`Synapse Lab: ${SYNAPSE_LAB_VERSION} (Orca 1.4.214)`)
   })
 
   it('TC7: version-independent helpers work across patch and minor bumps without hardcoded version', () => {
-    expect(formatAdehoneDisplayVersion('1.4.214', '0.2.0')).toBe('0.2.0 (Orca 1.4.214)')
-    expect(formatAdehoneDisplayVersion('0.2.0-1.4.214-daily.202612030530', '0.2.0')).toBe(
+    expect(formatSynapseLabDisplayVersion('1.4.214', '0.2.0')).toBe('0.2.0 (Orca 1.4.214)')
+    expect(formatSynapseLabDisplayVersion('0.2.0-1.4.214-daily.202612030530', '0.2.0')).toBe(
       '0.2.0 (Orca 1.4.214-daily.202612030530)'
     )
-    expect(formatAdehoneDisplayVersion('0.1-1.4.214-daily.202611250000', '0.2.0')).toBe(
+    expect(formatSynapseLabDisplayVersion('0.1-1.4.214-daily.202611250000', '0.2.0')).toBe(
       '0.2.0 (Orca 1.4.214-daily.202611250000)'
     )
-    expect(splitAdehoneDisplayVersion('0.2.0-1.4.214-daily.202612030530', '0.2.0')).toEqual({
+    expect(splitSynapseLabDisplayVersion('0.2.0-1.4.214-daily.202612030530', '0.2.0')).toEqual({
       core: '0.2.0',
       suffix: ' (Orca 1.4.214-daily.202612030530)',
       full: '0.2.0 (Orca 1.4.214-daily.202612030530)'

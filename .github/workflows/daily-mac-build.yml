@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           deadline=$((SECONDS + 15 * 60))
-          workflows=("weekly-merge-to-develop.yml" "adehone-version-bump-on-merge.yml")
+          workflows=("weekly-merge-to-develop.yml" "synapse-lab-version-bump-on-merge.yml")
           while (( SECONDS < deadline )); do
             active=0
             for wf in "${workflows[@]}"; do

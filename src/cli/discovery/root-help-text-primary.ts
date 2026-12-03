@@ -1,7 +1,7 @@
 export const ROOT_HELP_TEXT_PRIMARY = [
-  'adehone',
+  'synapse-lab',
   '',
-  'Usage: adehone <command> [options]',
+  'Usage: synapse-lab <command> [options]',
   '',
   'Startup:',
   '  open                      Launch Orca and wait for the runtime to be reachable',
