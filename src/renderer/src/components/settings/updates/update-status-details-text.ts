@@ -1,6 +1,7 @@
 import type { Translate } from '@/i18n/use-translate'
 import { updaterMessageText } from '@/app-shell/updates/updater-message-copy'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
 import type { UpdateStatusRowModel } from './update-status-row-model'
 
@@ -45,23 +46,27 @@ export function detailsText(
       }
       return `${guidance.summary} ${guidance.explainer}`
     }
-    case 'unsupported-system':
-      return status.state === 'not-available' && status.unsupportedSystemUpdate
-        ? t(
-            'macosUpdateRequirement.settingsStatus',
-            'Orca {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
-            {
-              version: status.unsupportedSystemUpdate.version,
-              macos: status.unsupportedSystemUpdate.minimumMacosVersion
-            }
-          )
-        : null
+    case 'unsupported-system': {
+      if (status.state !== 'not-available' || !status.unsupportedSystemUpdate) {
+        return null
+      }
+      const target = formatTargetDisplayVersion(status.unsupportedSystemUpdate.version)
+      return t(
+        'macosUpdateRequirement.settingsStatus',
+        '{{brand}} {{version}} requires macOS {{macos}} or later. This is the latest version for this Mac.',
+        {
+          brand: target.brand,
+          version: target.version,
+          macos: status.unsupportedSystemUpdate.minimumMacosVersion
+        }
+      )
+    }
     case 'externally-managed':
       return status.state === 'available'
         ? t(
             'auto.components.settings.GeneralUpdateSettingsSection.externallyManagedVersionAvailable',
             'Version {{version}} is available. Update Orca through your system package manager — Orca cannot install this release itself.',
-            { version: status.version }
+            { version: formatTargetDisplayVersion(status.version).fullLabel }
           )
         : null
   }

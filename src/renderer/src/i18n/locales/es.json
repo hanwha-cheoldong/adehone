@@ -4026,8 +4026,8 @@
       },
       "UpdateCard": {
         "68b235d264": "Reiniciar para actualizar",
-        "6714206e5a": "Adehone v{{value0}} se descargó. Reinicia cuando estés listo.",
-        "93794ea932": "Adehone v{{value0}} se está descargando.",
+        "6714206e5a": "{{brand}} {{value0}} se descargó. Reinicia cuando estés listo.",
+        "93794ea932": "{{brand}} {{value0}} se está descargando.",
         "8acbdd3961": "Minimizar a la barra de estado",
         "17412483da": "Listo para instalar",
         "47126bcf57": "Descargar manualmente",
@@ -4037,7 +4037,7 @@
         "f58b5c57a6": "Nuevo:",
         "ec8fe71cfc": "Actualizar",
         "44324ef542": "Notas de la versión",
-        "05ad78a6d1": "Adehone v{{value0}} está lista.",
+        "05ad78a6d1": "{{brand}} {{value0}} está lista.",
         "318d3b4bc7": "Descartar actualización",
         "9abc59f814": "Actualización disponible",
         "aad383aecc": "Notas de la versión",
@@ -5508,9 +5508,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "La actualización falló — haz clic para ver detalles",
             "8533c12c3c": "La actualización falló",
-            "248ee5d8ef": "Adehone v{{value0}} descargando… {{value1}}%",
+            "248ee5d8ef": "{{brand}} {{value0}} descargando… {{value1}}%",
             "57a29c3b0e": "Actualización lista",
-            "9d13213a56": "Adehone v{{value0}} lista para instalar"
+            "9d13213a56": "{{brand}} {{value0}} lista para instalar"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "Actualizado",
@@ -14098,8 +14098,8 @@
           "disconnecting": "Desconectando…",
           "needsUpdate": "Necesita actualización",
           "unreachable": "Inaccesible",
-          "version": "v{{version}}",
-          "updateAvailable": "v{{version}} disponible",
+          "version": "{{version}}",
+          "updateAvailable": "{{version}} disponible",
           "throughSsh": "Mediante {{host}} → puerto {{port}}",
           "manualUpdate": "Actualiza Adehone en el host del servidor",
           "defaultChip": "Predeterminado",
@@ -14145,7 +14145,7 @@
           "setUpOnSshHost": "Configurar Adehone en un host SSH",
           "setUp": "Configurar",
           "overYourSsh": "Mediante tu conexión SSH",
-          "newerThanApp": "Más reciente que esta app (v{{version}})",
+          "newerThanApp": "Más reciente que esta app ({{version}})",
           "installViaSsh": "Instalar por SSH"
         },
         "networkAddress": {
@@ -25741,7 +25741,7 @@
       "searchDescription": "Activa la búsqueda de sesiones para esta computadora y los servidores emparejados, o borra los datos de búsqueda.",
       "indexComputers": "Buscar dentro de las sesiones",
       "computersConsent": "Cada equipo mantiene su propio índice de búsqueda de conversaciones de agentes. Los clientes emparejados autenticados pueden recibir resultados de búsqueda.",
-      "serverVersion": "Adehone v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "rowSwitchLabel": "Buscar sesiones en {{host}}",
       "serverOffline": "Sin conexión",
       "serverTooOld": "Requiere una versión más reciente de Adehone.",
@@ -26828,17 +26828,17 @@
       "macStagingTimeout": "macOS sigue preparando la actualización. Si el problema continúa, cierra Adehone y vuelve a abrirlo."
     },
     "automatic": {
-      "downloading": "Descargando Adehone {{version}}…",
-      "installing": "Instalando Adehone {{version}}…",
+      "downloading": "Descargando {{brand}} {{version}}…",
+      "installing": "Instalando {{brand}} {{version}}…",
       "restarting": "Adehone se reiniciará automáticamente."
     },
     "emergencyRequired": {
-      "title": "Se requiere Adehone {{version}}",
-      "summary": "Se requiere Adehone {{version}}. Reinicia para actualizar."
+      "title": "Se requiere {{brand}} {{version}}",
+      "summary": "Se requiere {{brand}} {{version}}. Reinicia para actualizar."
     },
     "teamRequired": {
-      "summary": "Tu equipo requiere Adehone {{version}}. Reinicia para actualizar.",
-      "title": "Tu equipo requiere Adehone {{version}}",
+      "summary": "Tu equipo requiere {{brand}} {{version}}. Reinicia para actualizar.",
+      "title": "Tu equipo requiere {{brand}} {{version}}",
       "restartNow": "Reiniciar ahora",
       "countdown": "Adehone guardará tus sesiones y se reiniciará al terminar la cuenta regresiva. Los agentes activos pueden retrasar el reinicio.",
       "waiting": "Adehone está esperando a los agentes activos antes de reiniciar.",
@@ -28340,7 +28340,7 @@
   },
   "macosUpdateRequirement": {
     "title": "Las actualizaciones de Adehone ahora requieren macOS {{macos}}",
-    "description": "Adehone {{version}} requiere macOS {{macos}} o posterior. Esta versión seguirá funcionando, pero no recibirá nuevas actualizaciones en este Mac.",
+    "description": "{{brand}} {{version}} requiere macOS {{macos}} o posterior. Esta versión seguirá funcionando, pero no recibirá nuevas actualizaciones en este Mac.",
     "checking": "Comprobando si este Mac puede actualizarse…",
     "upgradeDescription": "Este Mac puede actualizarse. Actualiza macOS para obtener la última versión de Adehone.",
     "unsupportedDescription": "Apple no admite macOS {{macos}} en este Mac.",
@@ -28356,7 +28356,7 @@
     "updateAction": "Cómo actualizar macOS",
     "discussionAction": "Participar en la conversación",
     "checkAction": "Comprobar compatibilidad",
-    "settingsStatus": "Adehone {{version}} requiere macOS {{macos}} o posterior. Esta es la última versión para este Mac."
+    "settingsStatus": "{{brand}} {{version}} requiere macOS {{macos}} o posterior. Esta es la última versión para este Mac."
   },
   "gitGraph": {
     "copyHash": "Copiar hash del commit",

@@ -6,6 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { cn } from '@/lib/class-names'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import type { RemoteServerUpdateEntry } from '../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import { getRemoteServerUpdatePhaseLabel } from '../runtime-environments/updates/RemoteServerUpdateStatus'
 import {
@@ -125,7 +126,7 @@ export function RemoteServerAboutRow({
     // What it still runs and why it failed, on one line; the full error is in the tooltip and the
     // Retry button's description.
     const failedLine = [
-      entry.currentVersion ? `v${entry.currentVersion}` : null,
+      entry.currentVersion ? formatTargetDisplayVersion(entry.currentVersion).fullLabel : null,
       help ?? t('settings.about.servers.failed', 'Failed')
     ]
       .filter(Boolean)

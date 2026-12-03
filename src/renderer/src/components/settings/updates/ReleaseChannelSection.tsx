@@ -12,6 +12,10 @@ import {
   getReleaseChannelLabel,
   updaterMessageText
 } from '@/app-shell/updates/updater-message-copy'
+import {
+  formatAdehoneDisplayVersion,
+  formatTargetDisplayVersion
+} from '../../../../../shared/app-display-version'
 import { errorMessage } from '../../../../../shared/errors/error-message'
 import type { UpdaterCodedMessage } from '../../../../../shared/updater/updater-failure-copy'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
@@ -168,8 +172,8 @@ export function ReleaseChannelSection(): React.JSX.Element {
       ? {
           message: t(
             'settings.about.channel.unknownVersion',
-            "Orca {{version}} isn't a release build, so its channel can't be changed here.",
-            { version: appVersion }
+            "Adehone {{version}} isn't a release build, so its channel can't be changed here.",
+            { version: formatAdehoneDisplayVersion(appVersion) }
           )
         }
       : null)
@@ -318,7 +322,10 @@ export function ReleaseChannelSection(): React.JSX.Element {
             {t(
               'auto.components.settings.ReleaseChannelSection.willSwitch',
               '{{value0}} → {{value1}}',
-              { value0: appVersion ?? '…', value1: selectedBuild.version }
+              {
+                value0: appVersion ? `Adehone ${formatAdehoneDisplayVersion(appVersion)}` : '…',
+                value1: formatTargetDisplayVersion(selectedBuild.version).fullLabel
+              }
             )}
             {' · '}
             {t(

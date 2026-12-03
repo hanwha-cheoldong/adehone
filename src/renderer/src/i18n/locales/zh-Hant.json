@@ -4675,8 +4675,8 @@
       },
       "UpdateCard": {
         "68b235d264": "重新啟動即可更新",
-        "6714206e5a": "Adehone v{{value0}} 已下載。準備好後請重新啟動。",
-        "93794ea932": "Adehone v{{value0}} 正在下載。",
+        "6714206e5a": "{{brand}} {{value0}} 已下載。準備好後請重新啟動。",
+        "93794ea932": "{{brand}} {{value0}} 正在下載。",
         "8acbdd3961": "最小化到狀態列",
         "17412483da": "準備安裝",
         "47126bcf57": "手動下載",
@@ -4686,7 +4686,7 @@
         "f58b5c57a6": "新的：",
         "ec8fe71cfc": "更新",
         "44324ef542": "發行說明",
-        "05ad78a6d1": "Adehone v{{value0}} 已準備就緒。",
+        "05ad78a6d1": "{{brand}} {{value0}} 已準備就緒。",
         "318d3b4bc7": "關閉更新",
         "9abc59f814": "可用更新",
         "aad383aecc": "發行說明",
@@ -6120,9 +6120,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "更新失敗——點選檢視詳情",
             "8533c12c3c": "更新失敗",
-            "248ee5d8ef": "Adehone v{{value0}} 正在下載… {{value1}}%",
+            "248ee5d8ef": "{{brand}} {{value0}} 正在下載… {{value1}}%",
             "57a29c3b0e": "更新準備就緒",
-            "9d13213a56": "Adehone v{{value0}} 已準備好安裝"
+            "9d13213a56": "{{brand}} {{value0}} 已準備好安裝"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "已更新",
@@ -14451,8 +14451,8 @@
           "disconnecting": "正在中斷連線…",
           "needsUpdate": "需要更新",
           "unreachable": "無法連線",
-          "version": "v{{version}}",
-          "updateAvailable": "可更新至 v{{version}}",
+          "version": "{{version}}",
+          "updateAvailable": "可更新至 {{version}}",
           "throughSsh": "透過 {{host}} → 連接埠 {{port}}",
           "manualUpdate": "更新伺服器主機上的 Adehone",
           "defaultChip": "預設",
@@ -14496,7 +14496,7 @@
           "setUpOnSshHost": "在 SSH 主機上設定 Adehone",
           "setUp": "設定",
           "overYourSsh": "透過 SSH 連線",
-          "newerThanApp": "比此應用程式（v{{version}}）新",
+          "newerThanApp": "比此應用程式（{{version}}）新",
           "installViaSsh": "透過 SSH 安裝"
         },
         "sshBulkRemove": {
@@ -25046,7 +25046,7 @@
       "searchDescription": "啟用此電腦與已配對伺服器的工作階段搜尋，或清除搜尋資料。",
       "indexComputers": "搜尋工作階段內容",
       "computersConsent": "每台電腦都會保存各自的代理程式對話搜尋索引。經過驗證的已配對用戶端可以接收搜尋結果。",
-      "serverVersion": "Adehone v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "rowSwitchLabel": "搜尋 {{host}} 上的工作階段",
       "serverOffline": "離線",
       "serverTooOld": "需要更新版的 Adehone。",
@@ -25979,17 +25979,17 @@
       "macStagingTimeout": "macOS 仍在準備更新。如果此狀態持續，請結束並重新開啟 Adehone。"
     },
     "automatic": {
-      "downloading": "正在下載 Adehone {{version}}…",
-      "installing": "正在安裝 Adehone {{version}}…",
+      "downloading": "正在下載 {{brand}} {{version}}…",
+      "installing": "正在安裝 {{brand}} {{version}}…",
       "restarting": "Adehone 將自動重新啟動。"
     },
     "emergencyRequired": {
-      "title": "必須更新至 Adehone {{version}}",
-      "summary": "必須更新至 Adehone {{version}}。請重新啟動以更新。"
+      "title": "必須更新至 {{brand}} {{version}}",
+      "summary": "必須更新至 {{brand}} {{version}}。請重新啟動以更新。"
     },
     "teamRequired": {
-      "summary": "你的團隊要求使用 Adehone {{version}}。請重新啟動以更新。",
-      "title": "你的團隊要求使用 Adehone {{version}}",
+      "summary": "你的團隊要求使用 {{brand}} {{version}}。請重新啟動以更新。",
+      "title": "你的團隊要求使用 {{brand}} {{version}}",
       "restartNow": "立即重新啟動",
       "countdown": "倒數結束後，Adehone 會儲存你的工作階段並重新啟動。執行中的代理程式可能會延後重新啟動。",
       "waiting": "Adehone 正在等待執行中的代理程式完成，之後才會重新啟動。",
@@ -30380,7 +30380,7 @@
   },
   "macosUpdateRequirement": {
     "title": "Adehone 更新現在需要 macOS {{macos}}",
-    "description": "Adehone {{version}} 需要 macOS {{macos}} 或以上版本。此版本仍可使用，但不會在此 Mac 上取得新更新。",
+    "description": "{{brand}} {{version}} 需要 macOS {{macos}} 或以上版本。此版本仍可使用，但不會在此 Mac 上取得新更新。",
     "checking": "正在檢查此 Mac 是否可以升級…",
     "upgradeDescription": "此 Mac 可以升級。請更新 macOS 以取得最新版 Adehone。",
     "unsupportedDescription": "Apple 不支援在此 Mac 上執行 macOS {{macos}}。",
@@ -30396,7 +30396,7 @@
     "updateAction": "如何更新 macOS",
     "discussionAction": "加入討論",
     "checkAction": "檢查相容性",
-    "settingsStatus": "Adehone {{version}} 需要 macOS {{macos}} 或以上版本。這是適用於此 Mac 的最新版本。"
+    "settingsStatus": "{{brand}} {{version}} 需要 macOS {{macos}} 或以上版本。這是適用於此 Mac 的最新版本。"
   },
   "gitGraph": {
     "copyHash": "複製提交雜湊",

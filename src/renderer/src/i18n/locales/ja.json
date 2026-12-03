@@ -3942,8 +3942,8 @@
       },
       "UpdateCard": {
         "68b235d264": "再起動してアップデートする",
-        "6714206e5a": "Adehone v{{value0}} がダウンロードされました。準備ができたら再起動してください。",
-        "93794ea932": "Adehone v{{value0}} をダウンロードしています。",
+        "6714206e5a": "{{brand}} {{value0}} がダウンロードされました。準備ができたら再起動してください。",
+        "93794ea932": "{{brand}} {{value0}} をダウンロードしています。",
         "8acbdd3961": "ステータスバーに最小化する",
         "17412483da": "インストール可能",
         "47126bcf57": "手動でダウンロードする",
@@ -3953,7 +3953,7 @@
         "f58b5c57a6": "新規：",
         "ec8fe71cfc": "更新",
         "44324ef542": "リリースノート",
-        "05ad78a6d1": "Adehone v{{value0}} の準備ができています。",
+        "05ad78a6d1": "{{brand}} {{value0}} の準備ができています。",
         "318d3b4bc7": "更新を閉じる",
         "9abc59f814": "利用可能なアップデート",
         "aad383aecc": "リリースノート",
@@ -5388,9 +5388,9 @@
           "UpdateStatusSegment": {
             "2201df6987": "更新に失敗しました — クリックして詳細を表示します",
             "8533c12c3c": "更新に失敗しました",
-            "248ee5d8ef": "Adehone v{{value0}} ダウンロード中… {{value1}}%",
+            "248ee5d8ef": "{{brand}} {{value0}} ダウンロード中… {{value1}}%",
             "57a29c3b0e": "アップデートの準備ができました",
-            "9d13213a56": "Adehone v{{value0}} をインストールする準備ができました"
+            "9d13213a56": "{{brand}} {{value0}} をインストールする準備ができました"
           },
           "WorkspaceSpaceCompactPanel": {
             "a471aa9c24": "更新済み",
@@ -13784,8 +13784,8 @@
           "disconnecting": "切断中…",
           "needsUpdate": "更新が必要",
           "unreachable": "到達できません",
-          "version": "v{{version}}",
-          "updateAvailable": "v{{version}} が利用可能",
+          "version": "{{version}}",
+          "updateAvailable": "{{version}} が利用可能",
           "throughSsh": "{{host}} 経由 → ポート {{port}}",
           "manualUpdate": "サーバーホストで Adehone を更新してください",
           "defaultChip": "既定",
@@ -13829,7 +13829,7 @@
           "setUpOnSshHost": "SSH ホストに Adehone をセットアップ",
           "setUp": "セットアップ",
           "overYourSsh": "あなたの SSH 接続経由",
-          "newerThanApp": "このアプリ（v{{version}}）よりもバージョンが上です",
+          "newerThanApp": "このアプリ（{{version}}）よりもバージョンが上です",
           "installViaSsh": "SSH経由でインストール"
         },
         "networkAddress": {
@@ -24967,7 +24967,7 @@
       "searchDescription": "このコンピュータとペアリングされたサーバーのセッション検索をオンにするか、検索データをクリアします。",
       "indexComputers": "セッション内を検索",
       "computersConsent": "各コンピュータは、Agent の会話を検索するための独自のインデックスを保持します。ペアリングされた認証済みクライアントは、検索結果を受け取ることができます。",
-      "serverVersion": "Adehone v{{version}}",
+      "serverVersion": "{{brand}} {{version}}",
       "rowSwitchLabel": "{{host}} のセッションを検索",
       "serverOffline": "オフライン",
       "serverTooOld": "Adehone の新規バージョンが必要です。",
@@ -26057,17 +26057,17 @@
       "macStagingTimeout": "macOS がアップデートを準備しています。この状態が続く場合は、Adehone を終了して開き直してください。"
     },
     "automatic": {
-      "downloading": "Adehone {{version}} をダウンロード中…",
-      "installing": "Adehone {{version}} をインストール中…",
+      "downloading": "{{brand}} {{version}} をダウンロード中…",
+      "installing": "{{brand}} {{version}} をインストール中…",
       "restarting": "Adehone は自動的に再起動します。"
     },
     "emergencyRequired": {
-      "title": "Adehone {{version}} が必要です",
-      "summary": "Adehone {{version}} が必要です。再起動してアップデートしてください。"
+      "title": "{{brand}} {{version}} が必要です",
+      "summary": "{{brand}} {{version}} が必要です。再起動してアップデートしてください。"
     },
     "teamRequired": {
-      "summary": "チームは Adehone {{version}} を必須としています。再起動してアップデートしてください。",
-      "title": "チームは Adehone {{version}} を必須としています",
+      "summary": "チームは {{brand}} {{version}} を必須としています。再起動してアップデートしてください。",
+      "title": "チームは {{brand}} {{version}} を必須としています",
       "restartNow": "今すぐ再起動",
       "countdown": "カウントダウン後、Adehone はセッションを保存して再起動します。実行中の Agent がある場合、再起動が遅れることがあります。",
       "waiting": "Adehone は実行中の Agent の完了を待ってから再起動します。",
@@ -27553,7 +27553,7 @@
   },
   "macosUpdateRequirement": {
     "title": "Adehone の更新には macOS {{macos}} が必要になりました",
-    "description": "Adehone {{version}} には macOS {{macos}} 以降が必要です。このバージョンは引き続き使えますが、この Mac では新しい更新を受け取れません。",
+    "description": "{{brand}} {{version}} には macOS {{macos}} 以降が必要です。このバージョンは引き続き使えますが、この Mac では新しい更新を受け取れません。",
     "checking": "この Mac をアップグレードできるか確認中…",
     "upgradeDescription": "この Mac はアップグレードできます。最新の Adehone を使うには macOS を更新してください。",
     "unsupportedDescription": "Apple はこの Mac で macOS {{macos}} をサポートしていません。",
@@ -27569,7 +27569,7 @@
     "updateAction": "macOS の更新方法",
     "discussionAction": "ディスカッションに参加",
     "checkAction": "互換性を確認",
-    "settingsStatus": "Adehone {{version}} には macOS {{macos}} 以降が必要です。この Mac ではこのバージョンが最新です。"
+    "settingsStatus": "{{brand}} {{version}} には macOS {{macos}} 以降が必要です。この Mac ではこのバージョンが最新です。"
   },
   "gitGraph": {
     "copyHash": "コミットハッシュをコピー",

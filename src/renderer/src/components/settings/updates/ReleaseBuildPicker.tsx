@@ -14,6 +14,7 @@ import { getIntlLocale } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { cn } from '@/lib/class-names'
+import { formatTargetDisplayVersion } from '../../../../../shared/app-display-version'
 import {
   parseDevBuildStamp,
   type ReleaseBuild
@@ -25,7 +26,7 @@ function formatBuildLabel(build: ReleaseBuild, intlLocale: string = getIntlLocal
   }
   const stamp = parseDevBuildStamp(build.version)
   if (!stamp) {
-    return build.version
+    return formatTargetDisplayVersion(build.version).fullLabel
   }
   return `${build.version.split('-')[0]} · ${stamp.toLocaleString(intlLocale, {
     month: 'short',

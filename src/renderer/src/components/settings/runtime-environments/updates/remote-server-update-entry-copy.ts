@@ -1,3 +1,4 @@
+import { formatTargetDisplayVersion } from '../../../../../../shared/app-display-version'
 import type { RemoteServerUpdateEntry } from '../../../../../../shared/remote-runtime/host-updates/remote-server-update-coordinator'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -8,10 +9,10 @@ export function getRemoteServerVersionDescription(
   t: Translate = translate
 ): string {
   if (entry.currentVersion && entry.targetVersion && entry.currentVersion !== entry.targetVersion) {
-    return `${entry.currentVersion} → ${entry.targetVersion}`
+    return `${formatTargetDisplayVersion(entry.currentVersion).fullLabel} → ${formatTargetDisplayVersion(entry.targetVersion).fullLabel}`
   }
   if (entry.currentVersion) {
-    return `v${entry.currentVersion}`
+    return formatTargetDisplayVersion(entry.currentVersion).fullLabel
   }
   return t(
     'auto.components.settings.RemoteServerUpdateDialog.versionUnavailable',
