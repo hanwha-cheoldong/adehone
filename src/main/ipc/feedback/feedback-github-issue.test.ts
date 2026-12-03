@@ -143,8 +143,8 @@ describe('submitFeedbackToGitHubIssue', () => {
   })
 })
 
-describe('Adehone feedback URL and environment footer', () => {
-  it('builds a hanwha-cheoldong/adehone new-issue URL and formats Adehone environment footer', () => {
+describe('Synapse Lab feedback URL and environment footer', () => {
+  it('builds a hanwha-cheoldong/adehone new-issue URL and formats Synapse Lab environment footer', () => {
     const footer = formatClientEnvironmentFooter({
       appVersion: '1.4.214',
       platform: 'darwin',
@@ -152,7 +152,7 @@ describe('Adehone feedback URL and environment footer', () => {
       arch: 'arm64'
     })
     expect(footer).toBe(
-      `---\nAdehone: ${ADEHONE_VERSION} (Orca 1.4.214)\nOS: darwin 24.0.0 (arm64)`
+      `---\nSynapse Lab: ${ADEHONE_VERSION} (Orca 1.4.214)\nOS: darwin 24.0.0 (arm64)`
     )
     expect(stripClientEnvironmentFooter(`Hello\n\n${footer}`)).toBe('Hello\n\n')
     expect(stripClientEnvironmentFooter('Hello\n\n---\nOrca: 1.4.214\nOS: darwin (arm64)')).toBe(
@@ -164,6 +164,8 @@ describe('Adehone feedback URL and environment footer', () => {
       'https://github.com/hanwha-cheoldong/adehone/issues/new'
     )
     expect(parsed.searchParams.get('title')).toBe('[Feedback]: Hello world')
-    expect(parsed.searchParams.get('body')).toContain(`Adehone: ${ADEHONE_VERSION} (Orca 1.4.214)`)
+    expect(parsed.searchParams.get('body')).toContain(
+      `Synapse Lab: ${ADEHONE_VERSION} (Orca 1.4.214)`
+    )
   })
 })

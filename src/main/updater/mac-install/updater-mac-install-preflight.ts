@@ -31,7 +31,7 @@ export abstract class UpdaterMacInstallPreflight extends UpdaterPackageRecovery 
         version: pendingVersion,
         retryAction: 'install',
         message:
-          'Could not check for other running Adehone instances. Adehone remains open. Try again. If the check keeps failing, close the other Adehone instances and background orca serve servers, then quit Adehone to let the update install on exit. Reopen Adehone afterwards.'
+          'Could not check for other running Synapse Lab instances. Synapse Lab remains open. Try again. If the check keeps failing, close the other Synapse Lab instances and background orca serve servers, then quit Synapse Lab to let the update install on exit. Reopen Synapse Lab afterwards.'
       })
       recordUpdaterLifecycle('macos_running_instances_check_failed')
       return false

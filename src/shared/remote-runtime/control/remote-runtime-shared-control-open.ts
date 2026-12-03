@@ -122,7 +122,7 @@ export function openSharedControlSocket(
       }
       callbacks.onSocketClosed(
         remoteRuntimeUnavailableError(
-          'Remote Adehone runtime stopped responding; resetting the control connection.'
+          'Remote Synapse Lab runtime stopped responding; resetting the control connection.'
         ),
         cause
       )

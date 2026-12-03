@@ -99,7 +99,7 @@ async function submitSidebarFeedback(params: SubmitFeedbackParams): Promise<void
       toast.info(
         translate(
           'auto.components.sidebar.SidebarFeedbackDialog.browserFallbackOpened',
-          'Opened the Adehone GitHub issue form in your browser.'
+          'Opened the Synapse Lab GitHub issue form in your browser.'
         )
       )
     }

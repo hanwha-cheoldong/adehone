@@ -44,7 +44,7 @@ async function getEnforceableExpectUrl(
   if (!status.result.capabilities?.includes(BROWSER_EXPECT_URL_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Adehone runtime cannot check --expect-url yet. Update Adehone on it or drop the flag.'
+      'This Synapse Lab runtime cannot check --expect-url yet. Update Synapse Lab on it or drop the flag.'
     )
   }
   return expectUrl

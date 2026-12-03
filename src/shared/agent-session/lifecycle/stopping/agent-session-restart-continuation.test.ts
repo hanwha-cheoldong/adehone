@@ -43,10 +43,10 @@ function rootUserItem(
 }
 
 describe('restart continuation branding and preview', () => {
-  it('uses Adehone instead of Orca across continuation prompts and notes', () => {
+  it('uses Synapse Lab instead of Orca across continuation prompts and notes', () => {
     for (const copy of RESTART_STRINGS) {
       expect(copy).not.toMatch(/\bOrca\b/)
-      expect(copy).toContain('Adehone')
+      expect(copy).toContain('Synapse Lab')
     }
   })
 

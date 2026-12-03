@@ -3,9 +3,9 @@ import { ADEHONE_VERSION, formatAdehoneDisplayVersion } from '../../shared/app-d
 import { createGpuAccelerationAboutPanelOptions } from './gpu-acceleration-about-panel'
 
 describe('createGpuAccelerationAboutPanelOptions', () => {
-  it('TC6: formats About panel applicationVersion with Adehone and Orca versions', () => {
+  it('TC6: formats About panel applicationVersion with Synapse Lab and Orca versions', () => {
     const options = createGpuAccelerationAboutPanelOptions({
-      appName: 'Adehone',
+      appName: 'Synapse Lab',
       appVersion: formatAdehoneDisplayVersion('1.4.214'),
       platform: 'darwin',
       gpuFallbackActive: false,

@@ -10,7 +10,7 @@ export type ParsedAdehonePrefixedVersion = {
 }
 
 export type TargetDisplayVersion = {
-  brand: 'Adehone' | 'Orca'
+  brand: 'Synapse Lab' | 'Orca'
   version: string
   fullLabel: string
 }
@@ -38,7 +38,7 @@ export function parseAdehonePrefixedVersion(
 }
 
 /**
- * Formats the user-facing running Adehone version alongside the underlying Orca version.
+ * Formats the user-facing running Synapse Lab version alongside the underlying Orca version.
  * Internal comparisons and updater/daemon protocols continue using raw `app.getVersion()`.
  */
 export function formatAdehoneDisplayVersion(
@@ -54,7 +54,7 @@ export function formatAdehoneDisplayVersion(
   return `${currentAdehoneVersion} (Orca ${underlying})`
 }
 
-/** Splits the running display version so narrow cards keep `Adehone <A>` whole (`shrink-0`) and truncate the `(Orca ...)` tail with a full `title`. */
+/** Splits the running display version so narrow cards keep `Synapse Lab <A>` whole (`shrink-0`) and truncate the `(Orca ...)` tail with a full `title`. */
 export function splitAdehoneDisplayVersion(
   rawVersion: string | null,
   currentAdehoneVersion: string = ADEHONE_VERSION
@@ -74,13 +74,13 @@ export function splitAdehoneDisplayVersion(
   }
 }
 
-/** Formats a non-running build (update target, remote server, picker entry) preserving its own Adehone prefix or labeling unprefixed builds as `Orca <version>`. */
+/** Formats a non-running build (update target, remote server, picker entry) preserving its own Synapse Lab prefix or labeling unprefixed builds as `Orca <version>`. */
 export function formatTargetDisplayVersion(rawVersion: string): TargetDisplayVersion {
   const trimmed = rawVersion.trim()
   const prefixed = parseAdehonePrefixedVersion(trimmed)
   if (prefixed) {
     const version = `${prefixed.adehoneVersion} (Orca ${prefixed.orcaVersion})`
-    return { brand: 'Adehone', version, fullLabel: `Adehone ${version}` }
+    return { brand: 'Synapse Lab', version, fullLabel: `Synapse Lab ${version}` }
   }
   return { brand: 'Orca', version: trimmed, fullLabel: `Orca ${trimmed}` }
 }

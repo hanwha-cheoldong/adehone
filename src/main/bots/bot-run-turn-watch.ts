@@ -143,7 +143,7 @@ export function watchBotTurnEnds(host: BotTurnHost): BotTurnWatch {
     unsubscribeCompletions()
   }
   const stopped = () =>
-    new Error('Adehone stopped watching this run before it reported completion.')
+    new Error('Synapse Lab stopped watching this run before it reported completion.')
   return {
     dispose,
     next: async (send) => {

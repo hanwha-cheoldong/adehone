@@ -82,7 +82,7 @@ export function assertCrossStoreLineageSupported(
 ): void {
   if (!supportsCrossStoreLineage(capabilities)) {
     throw new Error(
-      `Update Adehone on ${hostLabel} to nest workspaces under a parent on another machine. Nothing was changed.`
+      `Update Synapse Lab on ${hostLabel} to nest workspaces under a parent on another machine. Nothing was changed.`
     )
   }
 }
@@ -102,7 +102,7 @@ export function assertFolderParentSetSupported(
 ): void {
   if (!supportsFolderParent(capabilities)) {
     throw new Error(
-      `Update Adehone on ${hostLabel} to attach a worktree to a folder workspace. Nothing was changed.`
+      `Update Synapse Lab on ${hostLabel} to attach a worktree to a folder workspace. Nothing was changed.`
     )
   }
 }

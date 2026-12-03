@@ -156,7 +156,7 @@ const ANTIGRAVITY_AGY_LAUNCH_SPEC = {
     fullAccessAnswersRequests: true
   },
   instructions: deliverAntigravityInstructions,
-  // Adehone: every chat answers in Korean, as Claude and Codex chats do.
+  // Synapse Lab: every chat answers in Korean, as Claude and Codex chats do.
   resolveSessionMeta: async ({ initialized }) =>
     antigravityTakesSystemPrompt(initialized)
       ? { antigravity: { systemPrompt: { append: CHAT_REPLY_LANGUAGE_INSTRUCTION } } }

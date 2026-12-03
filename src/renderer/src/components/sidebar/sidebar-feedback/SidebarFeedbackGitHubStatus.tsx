@@ -83,7 +83,7 @@ export function SidebarFeedbackGitHubStatus({
         <p className="text-muted-foreground">
           {t(
             'auto.components.sidebar.SidebarFeedbackDialog.ghNotInstalledDescription',
-            'Install GitHub CLI and sign in to submit feedback with screenshots directly to Adehone. Without it, sending opens the GitHub issue form in your browser.'
+            'Install GitHub CLI and sign in to submit feedback with screenshots directly to Synapse Lab. Without it, sending opens the GitHub issue form in your browser.'
           )}
         </p>
         <div className="flex flex-wrap items-center gap-2">
@@ -122,7 +122,7 @@ export function SidebarFeedbackGitHubStatus({
         <p className="text-muted-foreground">
           {t(
             'auto.components.sidebar.SidebarFeedbackDialog.ghNotAuthenticatedDescription',
-            'Run this command in a terminal to submit directly from Adehone, or continue in your browser:'
+            'Run this command in a terminal to submit directly from Synapse Lab, or continue in your browser:'
           )}
         </p>
         <div className="flex items-center gap-2 rounded border border-border/70 bg-background px-2.5 py-1.5 font-mono text-xs text-foreground">

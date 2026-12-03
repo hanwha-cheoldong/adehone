@@ -181,7 +181,7 @@ export function NativeChatUserMessageRow({
           <span>
             {t(
               'components.native-chat.restartContinuation.autoSentBadge',
-              'Requested automatically by Adehone'
+              'Requested automatically by Synapse Lab'
             )}
           </span>
         </div>

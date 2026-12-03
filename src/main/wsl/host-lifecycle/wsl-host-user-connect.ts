@@ -91,7 +91,7 @@ async function stopServerForRestart(
   if (stop.keptForOtherDesktops?.length) {
     throw new Error(
       `Another Orca uses this server (${stop.keptForOtherDesktops.join(', ')}), so it kept ` +
-        'running. Close Adehone there, then restart it as a WSL host again.'
+        'running. Close Synapse Lab there, then restart it as a WSL host again.'
     )
   }
 }

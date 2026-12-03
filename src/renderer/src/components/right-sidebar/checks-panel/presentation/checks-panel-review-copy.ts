@@ -253,7 +253,7 @@ const SKIPPED_COPY: Partial<
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.skipped.not_git.body',
       fallback:
-        'Adehone could not treat this folder as a Git repository for {{reviewLabel}} status.'
+        'Synapse Lab could not treat this folder as a Git repository for {{reviewLabel}} status.'
     },
     recovery: []
   },
@@ -265,7 +265,7 @@ const SKIPPED_COPY: Partial<
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.skipped.host_off.body',
       fallback:
-        'Adehone refreshes {{reviewLabel}} status through this project’s WSL host, which is off. Reconnect it to refresh.'
+        'Synapse Lab refreshes {{reviewLabel}} status through this project’s WSL host, which is off. Reconnect it to refresh.'
     },
     recovery: []
   },

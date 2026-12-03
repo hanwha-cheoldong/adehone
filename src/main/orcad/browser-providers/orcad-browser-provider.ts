@@ -83,17 +83,17 @@ export function installedElectronCandidates(
   const joinPath = platform === 'win32' ? win32.join : posix.join
   if (platform === 'darwin') {
     return [
-      '/Applications/Adehone.app/Contents/MacOS/Adehone',
-      joinPath(homePath, 'Applications', 'Adehone.app', 'Contents', 'MacOS', 'Adehone')
+      '/Applications/Adehone.app/Contents/MacOS/Synapse Lab',
+      joinPath(homePath, 'Applications', 'Adehone.app', 'Contents', 'MacOS', 'Synapse Lab')
     ]
   }
   if (platform === 'win32') {
     return [
       ...(environment.LOCALAPPDATA
-        ? [joinPath(environment.LOCALAPPDATA, 'Programs', 'Adehone', 'Adehone.exe')]
+        ? [joinPath(environment.LOCALAPPDATA, 'Programs', 'Synapse Lab', 'Adehone.exe')]
         : []),
       ...(environment.ProgramFiles
-        ? [joinPath(environment.ProgramFiles, 'Adehone', 'Adehone.exe')]
+        ? [joinPath(environment.ProgramFiles, 'Synapse Lab', 'Adehone.exe')]
         : [])
     ]
   }
@@ -102,7 +102,7 @@ export function installedElectronCandidates(
     joinPath(homePath, '.local', 'bin', 'orca-ide'),
     '/usr/local/bin/orca-ide',
     '/usr/bin/orca-ide',
-    '/opt/Adehone/adehone',
+    '/opt/Synapse Lab/adehone',
     // Last: hosts where an installer copy already works keep it.
     ...(servedAppImage && posix.isAbsolute(servedAppImage) ? [servedAppImage] : [])
   ]

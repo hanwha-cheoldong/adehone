@@ -273,7 +273,7 @@ export class DroidHookService {
             if (attempt === 2) {
               return droidHookError(
                 hooksFile.path,
-                `${hooksFile.path} kept changing while Adehone updated it`
+                `${hooksFile.path} kept changing while Synapse Lab updated it`
               )
             }
             continue
@@ -292,7 +292,7 @@ export class DroidHookService {
             if (attempt === 2) {
               return droidHookError(
                 remoteSettingsPath,
-                `${remoteSettingsPath} kept changing while Adehone updated it`
+                `${remoteSettingsPath} kept changing while Synapse Lab updated it`
               )
             }
             continue

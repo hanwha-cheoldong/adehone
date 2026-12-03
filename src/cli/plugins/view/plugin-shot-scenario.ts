@@ -45,7 +45,7 @@ function requireLocal(ctx: HandlerContext): void {
   if (process.env.ORCA_CLI_CWD || ctx.client.isRemote) {
     throw refuse(
       'invalid_environment',
-      "shot --scenario runs the plugin's code on this machine and shows it in the Adehone on this machine, so it does not reach another host. Run it where Adehone and the plugin folder are, without --environment."
+      "shot --scenario runs the plugin's code on this machine and shows it in the Synapse Lab on this machine, so it does not reach another host. Run it where Synapse Lab and the plugin folder are, without --environment."
     )
   }
 }
@@ -110,7 +110,7 @@ async function resolveFolder(
   if (!enclosing || !manifest || folderKey(manifest) !== target) {
     throw refuse(
       'invalid_argument',
-      `Run this inside ${target}'s folder, or pass the folder; Adehone does not share where a development folder is.`,
+      `Run this inside ${target}'s folder, or pass the folder; Synapse Lab does not share where a development folder is.`,
       [`orca plugin shot <dir> --scenario <name>`]
     )
   }
@@ -208,7 +208,7 @@ export async function takePluginScenarioShot(
   if (reply.replay !== true) {
     throw refuse(
       'runtime_unsupported',
-      'This Adehone does not draw shot --scenario previews; update Adehone, then run it again.'
+      'This Synapse Lab does not draw shot --scenario previews; update Synapse Lab, then run it again.'
     )
   }
   const path =

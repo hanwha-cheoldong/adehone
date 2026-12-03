@@ -31,7 +31,7 @@ export function installOrcadUsageService(
   const start = (): Promise<ReturnType<typeof createUsageService>> => {
     if (abort.signal.aborted) {
       return Promise.reject(
-        new Error('Usage service is stopping. Try again after Adehone reconnects.')
+        new Error('Usage service is stopping. Try again after Synapse Lab reconnects.')
       )
     }
     if (service) {

@@ -87,7 +87,7 @@ export async function deriveCodexHookHashes(
   } catch (error) {
     if (isCodexAppServerUnsupportedError(error)) {
       return refused(
-        `${describeCodexVersion(codexVersion)} is too old for Adehone status; update Codex`
+        `${describeCodexVersion(codexVersion)} is too old for Synapse Lab status; update Codex`
       )
     }
     console.warn('[codex-hook-trust] could not derive Codex hook hashes:', error)

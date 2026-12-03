@@ -225,7 +225,7 @@ export async function catalogUpdateCandidate(
     if (settleDropped) {
       return {
         status: 'pinned',
-        reason: 'Its catalog was removed from this Adehone host, so it no longer updates.'
+        reason: 'Its catalog was removed from this Synapse Lab host, so it no longer updates.'
       }
     }
     throw installFailed(

@@ -115,7 +115,7 @@ function getComputerSidecar(): ComputerSidecarProcess {
 }
 
 export function computerSidecarMissingMessage(entryPath: string): string {
-  return `Computer use isn't available on this host: its Adehone install has no computer-use sidecar (${entryPath}). On an Adehone server installed before computer use shipped with it, update or reprovision the server.`
+  return `Computer use isn't available on this host: its Synapse Lab install has no computer-use sidecar (${entryPath}). On an Synapse Lab server installed before computer use shipped with it, update or reprovision the server.`
 }
 
 class ComputerSidecarProcess {

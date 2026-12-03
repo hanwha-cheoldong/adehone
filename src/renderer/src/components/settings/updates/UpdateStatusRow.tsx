@@ -151,7 +151,7 @@ export function UpdateStatusRow({
         <div
           title={
             version.suffix
-              ? t('settings.general.about.version', 'Adehone {{version}}', {
+              ? t('settings.general.about.version', 'Synapse Lab {{version}}', {
                   version: version.full
                 })
               : undefined
@@ -162,7 +162,9 @@ export function UpdateStatusRow({
           )}
         >
           <span className="shrink-0">
-            {t('settings.general.about.version', 'Adehone {{version}}', { version: version.core })}
+            {t('settings.general.about.version', 'Synapse Lab {{version}}', {
+              version: version.core
+            })}
           </span>
           {version.suffix ? (
             <span className="min-w-0 truncate whitespace-pre">{version.suffix}</span>

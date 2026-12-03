@@ -15,14 +15,14 @@ describe('release-channel version recognition', () => {
     expect(getVersionChannel('1.4.214-adhoc.20261203100005')).toBe('adhoc')
   })
 
-  it('classifies Adehone-prefixed hourly, daily, and adhoc versions regardless of Adehone patch/minor version', () => {
+  it('classifies Synapse Lab-prefixed hourly, daily, and adhoc versions regardless of Synapse Lab patch/minor version', () => {
     expect(getVersionChannel('0.1.3-1.4.214-hourly.202612031000')).toBe('hourly')
     expect(getVersionChannel('0.1.9-1.4.214-daily.202612031000')).toBe('daily')
     expect(getVersionChannel('0.2.5-1.4.214-adhoc.20261203100005')).toBe('adhoc')
     expect(getVersionChannel('v0.1.3-1.4.214-daily.202612031000')).toBe('daily')
   })
 
-  it('parses dev build timestamps for both unprefixed and Adehone-prefixed versions', () => {
+  it('parses dev build timestamps for both unprefixed and Synapse Lab-prefixed versions', () => {
     expect(parseDevBuildStamp('1.4.214-daily.202612031000')?.toISOString()).toBe(
       '2026-12-03T10:00:00.000Z'
     )
@@ -39,7 +39,7 @@ describe('release-channel version recognition', () => {
     expect(parseDevBuildStamp('garbage-1.4.214-daily.202612031000')).toBeNull()
   })
 
-  it('sorts Adehone-prefixed dev builds newest-first by dev build timestamp', () => {
+  it('sorts Synapse Lab-prefixed dev builds newest-first by dev build timestamp', () => {
     const builds: ReleaseBuild[] = [
       {
         tag: 'v0.1.9-1.4.215-daily.202612031000',
