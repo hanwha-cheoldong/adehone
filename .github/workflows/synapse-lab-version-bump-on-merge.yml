@@ -1,4 +1,4 @@
-name: Bump Adehone patch version on merge
+name: Bump Synapse Lab patch version on merge
 
 on:
   pull_request:
@@ -16,7 +16,7 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: adehone-version-bump-on-merge
+  group: synapse-lab-version-bump-on-merge
   cancel-in-progress: false
 
 jobs:
@@ -81,7 +81,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Bump adehoneVersion on develop
+      - name: Bump synapseLabVersion on develop
         id: bump
         shell: bash
         env:
@@ -94,7 +94,7 @@ jobs:
           if [[ -n "$BASE_SHA" ]]; then
             args+=(--base-sha "$BASE_SHA")
           fi
-          node config/scripts/release/versioning/adehone-patch-bump.mjs "${args[@]}"
+          node config/scripts/release/versioning/synapse-lab-patch-bump.mjs "${args[@]}"
 
       - name: Commit and push version bump to develop
         if: steps.bump.outputs.changed == 'true'
@@ -108,7 +108,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json src/shared/app-display-version.ts
-          git commit -m "chore: bump adehoneVersion to ${VERSION} [adehone-version-bump pr:#${PR_NUMBER}]"
+          git commit -m "chore: bump synapseLabVersion to ${VERSION} [synapse-lab-version-bump pr:#${PR_NUMBER}]"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
             push origin HEAD:develop
 

@@ -13,7 +13,7 @@ import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-lin
 import { cn } from '@/lib/class-names'
 import {
   formatTargetDisplayVersion,
-  splitAdehoneDisplayVersion
+  splitSynapseLabDisplayVersion
 } from '../../../../../shared/app-display-version'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
@@ -131,7 +131,7 @@ export function UpdateStatusRow({
   const copy = lineCopy(model.line, t, intlLocale)
   const details = detailsText(model, status, t)
   const showDetails = detailsOpen && details !== null
-  const version = splitAdehoneDisplayVersion(appVersion)
+  const version = splitSynapseLabDisplayVersion(appVersion)
   const hasAction =
     model.secondaryCheck || (model.action.kind !== 'none' && model.action.kind !== 'progress')
   // A Notes or Details link makes the status line too long beside the action on the 256px card,

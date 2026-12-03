@@ -7,7 +7,7 @@ import {
   ADEHONE_GITHUB_OWNER,
   ADEHONE_GITHUB_REPO,
   buildFeedbackIssueTitle
-} from '../../../shared/feedback/adehone-feedback-issue'
+} from '../../../shared/feedback/synapse-lab-feedback-issue'
 import { stripClientEnvironmentFooter } from '../../../shared/feedback/client-environment-info'
 import { ghExecFileAsync } from '../../git/command-runner/hosted-cli/gh-exec-file'
 import { isHostCommandMissing } from '../../git/command-runner/hosted-cli/github-cli-host-fallback'

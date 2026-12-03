@@ -54,6 +54,8 @@ export function readPublishedVersionsFromEnv(value = process.env.ORCA_PUBLISHED_
     .filter(Boolean)
 }
 
-export function readAdehoneVersion(packageJson) {
-  return packageJson?.adehoneVersion ?? '0.1.0'
+export function readSynapseLabVersion(packageJson) {
+  return packageJson?.synapseLabVersion ?? packageJson?.adehoneVersion ?? '0.1.0'
 }
+
+export const readAdehoneVersion = readSynapseLabVersion

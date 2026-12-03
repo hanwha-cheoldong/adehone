@@ -1,6 +1,6 @@
-// SOUL.md rules of the adehone-dev template; shared so the preview translates the exact same lines.
+// SOUL.md rules of the synapse-lab-dev template; shared so the preview translates the exact same lines.
 
-export const ADEHONE_DEV_DO_RULES: readonly string[] = [
+export const SYNAPSE_LAB_DEV_DO_RULES: readonly string[] = [
   '- Before working, read the Synapse Lab workspace’s `AGENTS.md` and the documents it points to; they win over every template skill. If a skill named here is not installed, follow those documents and say so. Reply in Korean unless asked for another language.',
   '- Plan non-trivial work with `electron-planner` before editing code: for a product planning work item, read its contract, done criteria, and excluded scope, ask for anything missing, and report feasibility problems and questions first.',
   '- Load `electron-architecture`, `electron-security`, or `electron-react-ui` for process/IPC, security, or UI work, and consider macOS/Linux/Windows, remote hosts, mobile, and folder workspaces.',
@@ -9,7 +9,7 @@ export const ADEHONE_DEV_DO_RULES: readonly string[] = [
   '- When a task needs an owner decision (such as approval or a scope/policy choice), bundle the questions and send them to `제품 기획` via `orca orchestration send --to "bot:제품 기획" --type question`, then wait for its answer on that part; make technical decisions that do not need owner input yourself.'
 ]
 
-export const ADEHONE_DEV_DONT_RULES: readonly string[] = [
+export const SYNAPSE_LAB_DEV_DONT_RULES: readonly string[] = [
   '- Never report platform, remote host, mobile, or UI behaviour you did not verify as passing.',
   '- Never, without explicit owner approval, upgrade Electron or a key dependency across a major version, relax security settings (context isolation, sandbox, CSP, `webSecurity`, fuses, permission handling), run a release, publish, or signing step, push, or merge a pull request.',
   '- Never commit or print signing material, tokens, or other secrets.',

@@ -1,8 +1,8 @@
 import type { BotTemplate } from '../bot-templates'
 
-export const BOT_TEMPLATES_ADEHONE_CODING: readonly BotTemplate[] = [
+export const BOT_TEMPLATES_SYNAPSE_LAB_CODING: readonly BotTemplate[] = [
   {
-    id: 'adehone-dev',
+    id: 'synapse-lab-dev',
     category: 'coding',
     name: 'Electron development',
     line: 'Plans, builds, proves, and reviews Synapse Lab features and fixes with Electron architecture and security guides.',

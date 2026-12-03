@@ -1745,7 +1745,7 @@
       "newArchiveScriptLabel": "Neues Archivierungsskript",
       "runOnce": "Einmal ausführen",
       "alwaysTrust": "Immer vertrauen",
-      "alwaysTrustScope": "Mit „Immer vertrauen“ werden künftige Änderungen an der gemeinsamen Konfiguration (adehone.yaml oder orca.yaml) in {{repoName}} ohne Nachfrage ausgeführt.",
+      "alwaysTrustScope": "Mit „Immer vertrauen“ werden künftige Änderungen an der gemeinsamen Konfiguration (synapse-lab.yaml, adehone.yaml oder orca.yaml) in {{repoName}} ohne Nachfrage ausgeführt.",
       "branchDiffersTitle": "Der Branch dieses Arbeitsbereichs hat andere Einrichtungsbefehle",
       "branchDiffersDescription": "Der Arbeitsbereich wurde erstellt, aber die Einrichtung wurde nicht ausgeführt: Die {{fileName}} seines Branches weicht von der genehmigten Fassung ab. Nur in diesem Arbeitsbereich ausführen, wenn das Repository vertrauenswürdig ist.",
       "branchSetupLabel": "Einrichtungsskript des Branches",

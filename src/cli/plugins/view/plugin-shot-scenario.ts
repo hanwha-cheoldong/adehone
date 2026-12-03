@@ -6,8 +6,10 @@ import { RuntimeClientError } from '../../runtime/connection/types'
 import type { PluginHostListEntry } from '../../../shared/plugins/plugin-list-entry'
 import { isQualifiedPluginKey } from '../../../shared/plugins/frames/plugin-tab-key'
 import {
+  PLUGIN_MANIFEST_FILENAMES,
   parsePluginManifest,
   qualifiedPluginKey,
+  selectPluginManifestFilename,
   type PluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
 import {
@@ -51,13 +53,16 @@ function requireLocal(ctx: HandlerContext): void {
 }
 
 async function readManifest(dir: string): Promise<PluginManifest> {
+  const manifestFileName =
+    selectPluginManifestFilename((fileName) => existsSync(join(dir, fileName))) ??
+    PLUGIN_MANIFEST_FILENAMES[0]
   let raw: unknown
   try {
-    raw = JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    raw = JSON.parse(await readFile(join(dir, manifestFileName), 'utf8'))
   } catch (error) {
     throw refuse(
       'invalid_argument',
-      `${dir} has no readable orca-plugin.json: ${error instanceof Error ? error.message : String(error)}`
+      `${dir} has no readable ${PLUGIN_MANIFEST_FILENAMES.join(' or ')}: ${error instanceof Error ? error.message : String(error)}`
     )
   }
   const parsed = parsePluginManifest(raw)

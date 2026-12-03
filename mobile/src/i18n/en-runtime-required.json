@@ -691,28 +691,6 @@
       }
     },
     "templates": {
-      "adehone-dev": {
-        "does": "Plans and implements Electron process, IPC, security, and React UI work, fixes build errors, and reviews changes across desktop platforms, remote hosts, mobile impact, and folder workspaces.",
-        "events": {
-          "pr-verify": {
-            "action": "Verify and review it",
-            "trigger": "When a pull request is opened or updated"
-          }
-        },
-        "example1": "Reported two feasibility questions on a work item before editing, then proved each done criterion with a hidden background run; Windows and SSH: unverified.",
-        "example2": "Flagged a new IPC handler with no sender check and a preload method that accepted any channel name.",
-        "firstChat": "Point it at an Synapse Lab workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.",
-        "line": "Plans, builds, proves, and reviews Synapse Lab features and fixes with Electron architecture and security guides.",
-        "name": "Electron development",
-        "reports": "Here, after verification and when its checks run",
-        "schedules": {
-          "daily-morning-check": {
-            "what": "Daily Synapse Lab typecheck healthcheck",
-            "when": "Weekdays at 9 AM"
-          }
-        },
-        "watches": "Synapse Lab workspaces, tasks, work items, and pull requests you hand it"
-      },
       "android-dev": {
         "does": "Plans and implements Clean Architecture, Compose, Coroutines/Flows, TDD tests, Gradle fixes, and hardened WebView/security code.",
         "events": {
@@ -1154,6 +1132,28 @@
           }
         },
         "watches": "Slack channels you pick"
+      },
+      "synapse-lab-dev": {
+        "does": "Plans and implements Electron process, IPC, security, and React UI work, fixes build errors, and reviews changes across desktop platforms, remote hosts, mobile impact, and folder workspaces.",
+        "events": {
+          "pr-verify": {
+            "action": "Verify and review it",
+            "trigger": "When a pull request is opened or updated"
+          }
+        },
+        "example1": "Reported two feasibility questions on a work item before editing, then proved each done criterion with a hidden background run; Windows and SSH: unverified.",
+        "example2": "Flagged a new IPC handler with no sender check and a preload method that accepted any channel name.",
+        "firstChat": "Point it at an Synapse Lab workspace or give it a task or a product planning work item. It reads the repository’s own rules first, reports feasibility problems and questions before editing, then builds, proves the change by running it, verifies, and reviews. Anything it did not check is reported as unverified.",
+        "line": "Plans, builds, proves, and reviews Synapse Lab features and fixes with Electron architecture and security guides.",
+        "name": "Electron development",
+        "reports": "Here, after verification and when its checks run",
+        "schedules": {
+          "daily-morning-check": {
+            "what": "Daily Synapse Lab typecheck healthcheck",
+            "when": "Weekdays at 9 AM"
+          }
+        },
+        "watches": "Synapse Lab workspaces, tasks, work items, and pull requests you hand it"
       },
       "unreviewed-work": {
         "does": "Lists workspaces whose agent finished with changes nobody reviewed or opened a pull request for.",

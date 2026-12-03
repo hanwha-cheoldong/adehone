@@ -134,7 +134,23 @@ describe('repo config file selection', () => {
   it.each<[string, Record<string, string>, string, string]>([
     ['only orca.yaml', { 'orca.yaml': config('orca') }, 'orca.yaml', 'orca'],
     ['only adehone.yaml', { 'adehone.yaml': config('ade') }, 'adehone.yaml', 'ade'],
-    ['both', { 'adehone.yaml': config('ade'), 'orca.yaml': config('orca') }, 'adehone.yaml', 'ade']
+    ['only synapse-lab.yaml', { 'synapse-lab.yaml': config('syn') }, 'synapse-lab.yaml', 'syn'],
+    [
+      'adehone.yaml and orca.yaml',
+      { 'adehone.yaml': config('ade'), 'orca.yaml': config('orca') },
+      'adehone.yaml',
+      'ade'
+    ],
+    [
+      'all three',
+      {
+        'synapse-lab.yaml': config('syn'),
+        'adehone.yaml': config('ade'),
+        'orca.yaml': config('orca')
+      },
+      'synapse-lab.yaml',
+      'syn'
+    ]
   ])('applies one whole file on every read path: %s', async (_name, files, fileName, label) => {
     const root = makeGitRepo(files)
     const paths = await everyPath(root)

@@ -18,7 +18,7 @@ import {
   hasAttachableFeedbackImage
 } from '@/components/sidebar/sidebar-feedback/feedback-image-attachments'
 import { stripClientEnvironmentFooter } from '../../../../../shared/feedback/client-environment-info'
-import { ADEHONE_GITHUB_ISSUES_URL } from '../../../../../shared/feedback/adehone-feedback-issue'
+import { ADEHONE_GITHUB_ISSUES_URL } from '../../../../../shared/feedback/synapse-lab-feedback-issue'
 import { SidebarFeedbackImageAttachments } from './SidebarFeedbackImageAttachments'
 import { SidebarFeedbackGitHubStatus } from './SidebarFeedbackGitHubStatus'
 import { useSidebarFeedbackEnvironmentPrefill } from './use-sidebar-feedback-environment-prefill'

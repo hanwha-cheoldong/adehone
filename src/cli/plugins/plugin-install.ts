@@ -11,7 +11,7 @@ import {
   type UpdateFailure
 } from './plugin-approval-rerun'
 import { isQualifiedPluginKey } from '../../shared/plugins/frames/plugin-tab-key'
-import { PLUGIN_MANIFEST_FILENAME } from '../../shared/plugins/manifest/plugin-manifest'
+import { selectPluginManifestFilename } from '../../shared/plugins/manifest/plugin-manifest'
 import { parsePluginGitInstallInput } from '../../shared/plugins/installation/plugin-git-install-input'
 import type { PluginHostListEntry } from '../../shared/plugins/plugin-list-entry'
 import {
@@ -82,7 +82,10 @@ export function classifyPluginInstallSource(ctx: HandlerContext, value: string):
   const ref = selectorFlag(ctx, 'ref')
   const catalog = selectorFlag(ctx, 'catalog')
   const localFolder =
-    !ctx.client.isRemote && existsSync(join(resolve(ctx.cwd, value), PLUGIN_MANIFEST_FILENAME))
+    !ctx.client.isRemote &&
+    selectPluginManifestFilename((fileName) =>
+      existsSync(join(resolve(ctx.cwd, value), fileName))
+    ) !== null
   if (looksLikePath(value) || localFolder) {
     const path = resolveHostPluginPath(ctx, value)
     if (ref || catalog) {

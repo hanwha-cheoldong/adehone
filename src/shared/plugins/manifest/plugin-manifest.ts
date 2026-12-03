@@ -252,7 +252,24 @@ export {
   pluginCommandIdSchema
 } from './plugin-manifest-fields'
 
+export const PREFERRED_PLUGIN_MANIFEST_FILENAME = 'synapse-lab-plugin.json'
 export const PLUGIN_MANIFEST_FILENAME = 'orca-plugin.json'
+export const PLUGIN_MANIFEST_FILENAMES = [
+  PREFERRED_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAME
+] as const
+
+export type PluginManifestFilename = (typeof PLUGIN_MANIFEST_FILENAMES)[number]
+
+export function isPluginManifestFilename(fileName: string): fileName is PluginManifestFilename {
+  return PLUGIN_MANIFEST_FILENAMES.some((candidate) => candidate === fileName)
+}
+
+export function selectPluginManifestFilename(
+  isPresent: (fileName: PluginManifestFilename) => boolean
+): PluginManifestFilename | null {
+  return PLUGIN_MANIFEST_FILENAMES.find(isPresent) ?? null
+}
 
 /** Canonical install identity: `<publisher>.<id>` (also the install dir name). The publisher
  *  must be the derived one, never the file's own. */

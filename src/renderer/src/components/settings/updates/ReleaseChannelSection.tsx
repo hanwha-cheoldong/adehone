@@ -13,7 +13,7 @@ import {
   updaterMessageText
 } from '@/app-shell/updates/updater-message-copy'
 import {
-  formatAdehoneDisplayVersion,
+  formatSynapseLabDisplayVersion,
   formatTargetDisplayVersion
 } from '../../../../../shared/app-display-version'
 import { errorMessage } from '../../../../../shared/errors/error-message'
@@ -173,7 +173,7 @@ export function ReleaseChannelSection(): React.JSX.Element {
           message: t(
             'settings.about.channel.unknownVersion',
             "Synapse Lab {{version}} isn't a release build, so its channel can't be changed here.",
-            { version: formatAdehoneDisplayVersion(appVersion) }
+            { version: formatSynapseLabDisplayVersion(appVersion) }
           )
         }
       : null)
@@ -323,7 +323,9 @@ export function ReleaseChannelSection(): React.JSX.Element {
               'auto.components.settings.ReleaseChannelSection.willSwitch',
               '{{value0}} → {{value1}}',
               {
-                value0: appVersion ? `Synapse Lab ${formatAdehoneDisplayVersion(appVersion)}` : '…',
+                value0: appVersion
+                  ? `Synapse Lab ${formatSynapseLabDisplayVersion(appVersion)}`
+                  : '…',
                 value1: formatTargetDisplayVersion(selectedBuild.version).fullLabel
               }
             )}

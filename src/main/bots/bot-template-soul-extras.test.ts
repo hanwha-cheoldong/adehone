@@ -7,7 +7,13 @@ import { localBotHomeFilesystem, writeBotHome } from './bot-home'
 import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 
-const DEV_TEMPLATE_IDS = ['adehone-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
+const DEV_TEMPLATE_IDS = [
+  'synapse-lab-dev',
+  'adehone-dev',
+  'android-dev',
+  'ios-dev',
+  'mobile-web-dev'
+] as const
 
 describe('bot template owner-question relay rules', () => {
   it.each(DEV_TEMPLATE_IDS)(
