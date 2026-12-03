@@ -9,7 +9,7 @@ export const BOT_TEMPLATE_METHODS = [
     params: null,
     handler: async () => ({
       ok: false as const,
-      error: 'Bot suggestions were removed. Update Adehone on this computer.'
+      error: 'Bot suggestions were removed. Update Synapse Lab on this computer.'
     })
   })
 ]

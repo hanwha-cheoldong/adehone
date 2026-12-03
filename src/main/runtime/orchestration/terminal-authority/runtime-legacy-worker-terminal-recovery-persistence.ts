@@ -155,7 +155,7 @@ export class RuntimeLegacyWorkerTerminalRecoveryPersistence {
                 gone: {
                   from: candidate.terminalHandle,
                   reason: 'lost',
-                  cause: 'its terminal was gone when Adehone restarted',
+                  cause: 'its terminal was gone when Synapse Lab restarted',
                   lastOutput
                 },
                 settle: () => settled

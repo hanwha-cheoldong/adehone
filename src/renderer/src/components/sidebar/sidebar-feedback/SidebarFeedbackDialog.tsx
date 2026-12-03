@@ -142,7 +142,7 @@ export function SidebarFeedbackDialog({
           <DialogDescription className="text-xs">
             {t(
               'auto.components.sidebar.SidebarFeedbackDialog.a828fa4aee',
-              "Share what's working, what's broken, or what Adehone should do next."
+              "Share what's working, what's broken, or what Synapse Lab should do next."
             )}
           </DialogDescription>
         </DialogHeader>

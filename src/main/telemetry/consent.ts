@@ -51,7 +51,10 @@ function resolveEnvOverride(): ConsentState | null {
   if (isEnvVarTruthy('DO_NOT_TRACK')) {
     return { effective: 'disabled', reason: 'do_not_track' }
   }
-  if (isEnvVarTruthy('ORCA_TELEMETRY_DISABLED')) {
+  if (
+    isEnvVarTruthy('SYNAPSE_LAB_TELEMETRY_DISABLED') ||
+    isEnvVarTruthy('ORCA_TELEMETRY_DISABLED')
+  ) {
     return { effective: 'disabled', reason: 'orca_disabled' }
   }
   // Any nonempty CI marker disables transmission, including non-boolean build IDs.

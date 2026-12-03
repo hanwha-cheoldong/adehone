@@ -48,9 +48,9 @@ export type RestartWorkerStopReportDeps = {
 }
 
 const CUT_BY: Record<StructuredAgentSessionRestartCut['cause'], string> = {
-  crash: 'Adehone crashed during its turn',
-  quit: 'Adehone quit during its turn',
-  update: 'Adehone restarted to update during its turn'
+  crash: 'Synapse Lab crashed during its turn',
+  quit: 'Synapse Lab quit during its turn',
+  update: 'Synapse Lab restarted to update during its turn'
 }
 
 export function openDispatchIds(db: OrchestrationDb): string[] {
@@ -149,7 +149,7 @@ export function reportDismissedCutWorkers(
       observeCutWorkerGone(deps, { kind: 'local', dispatch: worker.dispatch }, sessionId, cut, {
         from: worker.from,
         cause: cut.continuationUnconfirmed
-          ? `${CUT_BY[cut.cause]}; Adehone asked its agent to continue but never saw it start, and its restart offer was dismissed`
+          ? `${CUT_BY[cut.cause]}; Synapse Lab asked its agent to continue but never saw it start, and its restart offer was dismissed`
           : `${CUT_BY[cut.cause]}, and its restart offer was dismissed`,
         lastOutput: deps.lastOutput(sessionId)
       })

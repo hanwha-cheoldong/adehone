@@ -97,7 +97,7 @@ const DEFAULT_DEPENDENCIES: WslOrcadIncumbentDependencies = {
       distro: target.distro,
       remotePort,
       localPort: 0,
-      label: `Adehone server in WSL: ${target.label} (update check)`
+      label: `Synapse Lab server in WSL: ${target.label} (update check)`
     }),
   census: requestOrcadTerminalCensus
 }

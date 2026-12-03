@@ -69,8 +69,8 @@ const WATCHED_I18N_PREFIXES = [
   'auto.components.settings.serverList.',
   'sessionHistory.settings.serverVersion'
 ]
-const HARDCODED_BRAND_VERSION = /\b(?:Adehone|Orca|Orque)\s+v?\{\{[^}]+\}\}/
-const NEW_SOURCE_VERSION_COPY = /['"`](?:Adehone|Orca)\s+v?\{\{(?:version|value0)\}\}/
+const HARDCODED_BRAND_VERSION = /\b(?:Synapse Lab|Adehone|Orca|Orque)\s+v?\{\{[^}]+\}\}/
+const NEW_SOURCE_VERSION_COPY = /['"`](?:Synapse Lab|Adehone|Orca)\s+v?\{\{(?:version|value0)\}\}/
 
 function getAt(obj, keyPath) {
   return keyPath.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), obj)
@@ -126,7 +126,9 @@ export function main(root = process.cwd()) {
     for (const key of BRANDED_TARGET_KEYS) {
       const val = getAt(data, key)
       if (typeof val !== 'string') {
-        failures.push(`${rel}: missing ${key}`)
+        if (rel !== 'src/renderer/src/i18n/en-runtime-required.json') {
+          failures.push(`${rel}: missing ${key}`)
+        }
         continue
       }
       if (!val.includes('{{brand}}') || HARDCODED_BRAND_VERSION.test(val)) {

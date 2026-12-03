@@ -68,24 +68,24 @@ const GUIDANCE_BY_ERROR_CLASS: Readonly<
   permission_denied: {
     key: 'runtimeRpc.startupFailure.guidance.permissionDenied',
     fallback:
-      "Adehone couldn't write its runtime file. Check permissions on Adehone's data folder, then restart."
+      "Synapse Lab couldn't write its runtime file. Check permissions on Synapse Lab's data folder, then restart."
   },
   storage_unavailable: {
     key: 'runtimeRpc.startupFailure.guidance.storageUnavailable',
-    fallback: 'Your disk may be full or read-only. Free up space, then restart Adehone.'
+    fallback: 'Your disk may be full or read-only. Free up space, then restart Synapse Lab.'
   },
   invalid_path: {
     key: 'runtimeRpc.startupFailure.guidance.invalidPath',
     fallback:
-      "Adehone's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Adehone."
+      "Synapse Lab's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Synapse Lab."
   },
   address_in_use: {
     key: 'runtimeRpc.startupFailure.guidance.addressInUse',
-    fallback: 'Another process may be holding the port. Restart Adehone to try again.'
+    fallback: 'Another process may be holding the port. Restart Synapse Lab to try again.'
   },
   unknown: {
     key: 'runtimeRpc.startupFailure.guidance.unknown',
-    fallback: 'Restart Adehone to try again.'
+    fallback: 'Restart Synapse Lab to try again.'
   }
 }
 

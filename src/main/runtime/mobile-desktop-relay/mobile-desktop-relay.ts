@@ -272,7 +272,9 @@ export class MobileDesktopRelay {
     // One budget covers the whole open, so a phone's open still answers in time.
     const grants = await link.setup.within(this.grants.get(host, phone.deviceId))
     if (grants.kind === 'update-needed') {
-      throw unavailable('The server needs an Adehone update to open its workspaces from a phone.')
+      throw unavailable(
+        'The server needs an Synapse Lab update to open its workspaces from a phone.'
+      )
     }
     // Sync can outlive phone departure or server retirement; never open a stale link.
     if (!this.isCurrent(link)) {

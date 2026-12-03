@@ -172,7 +172,7 @@ export function ReleaseChannelSection(): React.JSX.Element {
       ? {
           message: t(
             'settings.about.channel.unknownVersion',
-            "Adehone {{version}} isn't a release build, so its channel can't be changed here.",
+            "Synapse Lab {{version}} isn't a release build, so its channel can't be changed here.",
             { version: formatAdehoneDisplayVersion(appVersion) }
           )
         }
@@ -323,7 +323,7 @@ export function ReleaseChannelSection(): React.JSX.Element {
               'auto.components.settings.ReleaseChannelSection.willSwitch',
               '{{value0}} → {{value1}}',
               {
-                value0: appVersion ? `Adehone ${formatAdehoneDisplayVersion(appVersion)}` : '…',
+                value0: appVersion ? `Synapse Lab ${formatAdehoneDisplayVersion(appVersion)}` : '…',
                 value1: formatTargetDisplayVersion(selectedBuild.version).fullLabel
               }
             )}

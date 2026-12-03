@@ -47,7 +47,7 @@ function wslHostNotWslLaunchedDeferral(fullVersion: string, reason: string): Wsl
 }
 
 const WSL_HOST_RELAUNCH_LOST_REASON =
-  'This host’s Adehone server was restarted as a WSL host, but it came back without the WSL host ' +
+  'This host’s Synapse Lab server was restarted as a WSL host, but it came back without the WSL host ' +
   'marker, likely because an SSH host started it again. Disconnect that SSH host, then restart it now.'
 
 export async function relaunchAsWslHost(args: {
@@ -115,7 +115,7 @@ export async function relaunchAsWslHost(args: {
     throw new Error(
       wake.outcome === 'recovery-refused'
         ? wake.reason
-        : `This host’s Adehone server stopped to restart as a WSL host but did not start again (${wake.outcome}); connect to start it.`
+        : `This host’s Synapse Lab server stopped to restart as a WSL host but did not start again (${wake.outcome}); connect to start it.`
     )
   }
   const { readiness, launch } = await args.reprobe()
@@ -136,7 +136,7 @@ function terminalsRunning(liveSessions: number | null): string {
       : `${liveSessions} terminal${liveSessions === 1 ? ' runs' : 's run'} on it`
   return (
     `This host’s Orca server was not started as a WSL host (an SSH host usually started it), and ${what}. ` +
-    'It restarts as a WSL host when Adehone next connects with no terminals running, or restart it now.'
+    'It restarts as a WSL host when Synapse Lab next connects with no terminals running, or restart it now.'
   )
 }
 
@@ -152,6 +152,6 @@ function chatsRunning(census: OrcadTerminalCensus): string | null {
       : `${chats} chat${chats === 1 ? ' runs' : 's run'} on it`
   return (
     `This host’s Orca server was not started as a WSL host (an SSH host usually started it), and ${what}. ` +
-    'It restarts as a WSL host when Adehone next connects with no terminals or chats running, or restart it now.'
+    'It restarts as a WSL host when Synapse Lab next connects with no terminals or chats running, or restart it now.'
   )
 }

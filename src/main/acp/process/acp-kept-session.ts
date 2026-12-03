@@ -144,7 +144,7 @@ export class AcpKeptSession {
     const id = this.kept.earlierPromptId
     if (id === null) {
       return Promise.reject(
-        new Error('The message did not reach the agent before Adehone restarted')
+        new Error('The message did not reach the agent before Synapse Lab restarted')
       )
     }
     const settle = settleAcpSessionCall('session/prompt', PromptResponseSchema, undefined)

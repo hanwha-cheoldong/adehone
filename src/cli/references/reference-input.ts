@@ -98,7 +98,7 @@ export async function assertReferenceWritesSupported(client: RuntimeClient): Pro
   if (!status.result.capabilities?.includes(WORKTREE_LINKED_ITEMS_DELTA_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Adehone host cannot merge reference changes safely. Update Adehone on the execution host.'
+      'This Synapse Lab host cannot merge reference changes safely. Update Synapse Lab on the execution host.'
     )
   }
 }

@@ -72,7 +72,7 @@ export class SharedControlReadinessTimer {
             onUnresponsive: (generation) =>
               args.retire(
                 remoteRuntimeUnavailableError(
-                  'Remote Adehone runtime stopped answering requests; resetting the control connection.'
+                  'Remote Synapse Lab runtime stopped answering requests; resetting the control connection.'
                 ),
                 generation,
                 'runtime_unresponsive'

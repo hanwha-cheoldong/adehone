@@ -209,7 +209,7 @@ export async function acquireAcpStructuredSession(input: {
       onFailed: (reason) =>
         input.forceClose(
           sessionId,
-          `Adehone stopped ${agentName} after its chat journal refused a write (${reason})`
+          `Synapse Lab stopped ${agentName} after its chat journal refused a write (${reason})`
         )
     })
     slot.lane = lane

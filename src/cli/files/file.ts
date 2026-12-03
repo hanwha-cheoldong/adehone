@@ -145,7 +145,11 @@ function requireOpened(result: RuntimeFileOpenResult, target: string): void {
     throw new RuntimeClientError(
       'file_not_opened',
       `Did not open ${target}: the Orca app declined this ${result.kind} file.`,
-      { nextSteps: ['Update the Adehone app, which opens every file type the File Explorer does.'] }
+      {
+        nextSteps: [
+          'Update the Synapse Lab app, which opens every file type the File Explorer does.'
+        ]
+      }
     )
   }
 }

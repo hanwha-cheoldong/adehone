@@ -89,7 +89,7 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   if (params.expectUrl !== undefined && !options.registry.newestAttachmentEnforcesExpectUrl()) {
     throw new BrowserError(
       BROWSER_EXPECT_URL_UNSUPPORTED_CODE,
-      'The Adehone desktop sharing its browser cannot check --expect-url. Update Adehone on that desktop or drop the flag.'
+      'The Synapse Lab desktop sharing its browser cannot check --expect-url. Update Synapse Lab on that desktop or drop the flag.'
     )
   }
   // Refused, not dropped: an older desktop would open the tab behind the visible one.
@@ -100,13 +100,13 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   ) {
     throw new BrowserError(
       DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
-      'The Adehone desktop sharing its browser is too old to bring a new tab to the front. Update Adehone on that desktop or drop --focus.'
+      'The Synapse Lab desktop sharing its browser is too old to bring a new tab to the front. Update Synapse Lab on that desktop or drop --focus.'
     )
   }
   if (!options.registry.newestAttachmentServes(forwardedMethod)) {
     throw new BrowserError(
       DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
-      `The Adehone desktop sharing its browser is too old to run ${method} for this host. Update Adehone on that desktop.`
+      `The Synapse Lab desktop sharing its browser is too old to run ${method} for this host. Update Synapse Lab on that desktop.`
     )
   }
   const result = await options.registry.forward(

@@ -47,7 +47,7 @@ export class BranchSwitchLandedWithWarningError extends Error {
 function filesLeftBehindMessage(branch: string, skippedPaths: readonly string[]): string {
   const files = skippedPaths.length === 1 ? '1 file' : `${skippedPaths.length} files`
   const pronoun = skippedPaths.length === 1 ? 'it' : 'them'
-  return `Switched to ${branch}, but ${files} kept the old branch's content because another program has ${pronoun} open (${skippedPaths[0]}). Close that program, then discard the changes Adehone shows for ${pronoun} to finish the switch.`
+  return `Switched to ${branch}, but ${files} kept the old branch's content because another program has ${pronoun} open (${skippedPaths[0]}). Close that program, then discard the changes Synapse Lab shows for ${pronoun} to finish the switch.`
 }
 
 /** Git's own progress lines on stderr; never the reason a switch reported an error. */

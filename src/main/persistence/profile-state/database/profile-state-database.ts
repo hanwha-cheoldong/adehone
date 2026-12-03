@@ -36,7 +36,7 @@ export function openWritableProfileStateDatabase(
     opened.db.close()
     throw new ProfileStateDatabaseOpenError(
       'newer-schema',
-      'This profile requires a newer version of Adehone'
+      'This profile requires a newer version of Synapse Lab'
     )
   }
   return opened

@@ -105,7 +105,7 @@ async function stopRetiringIdleDaemon(
         state: 'daemon-kept',
         version: active,
         reason:
-          'This host’s Adehone server restarted, but its terminal daemon kept running because a terminal ' +
+          'This host’s Synapse Lab server restarted, but its terminal daemon kept running because a terminal ' +
           'was open at the stop, so terminals may still lack local network access.'
       }
     case 'unsettled':

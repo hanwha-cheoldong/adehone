@@ -176,7 +176,7 @@ async function publisherOwnerWarning(pluginDir: string): Promise<string | undefi
       ? manifest.publisher
       : undefined
   return owner && typeof publisher === 'string' && owner !== publisher.toLowerCase()
-    ? `Adehone lists this plugin under the repository owner "${owner}", and older Adehone refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
+    ? `Synapse Lab lists this plugin under the repository owner "${owner}", and older Synapse Lab refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
     : undefined
 }
 

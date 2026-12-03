@@ -63,7 +63,7 @@ export async function createProfileStateStoreForStartup(
         options.onPersistenceFailure ??
         ((error) =>
           console.error(
-            '[persistence] Saving has stopped. Restart Adehone before continuing.',
+            '[persistence] Saving has stopped. Restart Synapse Lab before continuing.',
             error
           ))
     }

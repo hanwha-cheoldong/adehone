@@ -87,7 +87,7 @@ export async function executeBundledSkillsOnTarget(
     })
   }
   if (!(await supportsSelectedNames(target.environmentId, request.names))) {
-    throw new Error('Update Adehone on the server to install renamed Adehone skills.')
+    throw new Error('Update Synapse Lab on the server to install renamed Synapse Lab skills.')
   }
   return callRuntimeRpc<BundledSkillInstallResult>(
     { kind: 'environment', environmentId: target.environmentId },

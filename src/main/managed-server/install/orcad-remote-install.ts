@@ -201,7 +201,7 @@ export async function installOrcadBundle(
 export class OrcadInstallTakenOverError extends Error {
   constructor(cause: unknown) {
     super(
-      'Another Adehone window took over installing the Adehone server in this distro, so this window stopped its own install. Try connecting again.',
+      'Another Synapse Lab window took over installing the Synapse Lab server in this distro, so this window stopped its own install. Try connecting again.',
       { cause }
     )
     this.name = 'OrcadInstallTakenOverError'
@@ -212,7 +212,7 @@ export class OrcadInstallTakenOverError extends Error {
 export class OrcadInstallHolderLostError extends Error {
   constructor(cause: unknown) {
     super(
-      'Adehone lost track of its own install in this distro, so it stopped. Try connecting again.',
+      'Synapse Lab lost track of its own install in this distro, so it stopped. Try connecting again.',
       { cause }
     )
     this.name = 'OrcadInstallHolderLostError'

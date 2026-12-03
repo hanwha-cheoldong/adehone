@@ -216,7 +216,7 @@ export class ElectronServeBrowserProcess {
     ) {
       throw new BrowserError(
         BROWSER_EXPECT_URL_UNSUPPORTED_CODE,
-        'The installed Adehone app that runs this server’s browser cannot check --expect-url. Update it or drop the flag.'
+        'The installed Synapse Lab app that runs this server’s browser cannot check --expect-url. Update it or drop the flag.'
       )
     }
     const worktreeId =

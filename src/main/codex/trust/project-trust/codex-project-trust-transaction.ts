@@ -75,7 +75,7 @@ function publishEdit(
     }
     current = replan()
   }
-  throw new Error(`${configPath} kept changing while Adehone updated its project trust`)
+  throw new Error(`${configPath} kept changing while Synapse Lab updated its project trust`)
 }
 
 /** The records the ledger added, or null when it could not be published. */

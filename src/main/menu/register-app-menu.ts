@@ -112,12 +112,12 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
   }
 
   const featureTourItem: Electron.MenuItemConstructorOptions = {
-    label: translateMain('menu.exploreOrca', 'Explore Adehone'),
+    label: translateMain('menu.exploreOrca', 'Explore Synapse Lab'),
     click: (_menuItem, window) => onOpenFeatureTour(window)
   }
 
   const setupGuideItem: Electron.MenuItemConstructorOptions = {
-    label: translateMain('menu.gettingStarted', 'Getting Started with Adehone'),
+    label: translateMain('menu.gettingStarted', 'Getting Started with Synapse Lab'),
     click: (_menuItem, window) => onOpenSetupGuide(window)
   }
 
@@ -126,7 +126,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
     click: (_menuItem, window) => onOpenCrashReport(window)
   }
 
-  const appMenuTitle = options.appMenuLabel ?? app.name ?? 'Adehone'
+  const appMenuTitle = options.appMenuLabel ?? app.name ?? 'Synapse Lab'
   const macAppMenu: Electron.MenuItemConstructorOptions = {
     label: appMenuTitle,
     submenu: [
@@ -228,7 +228,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         click: () => onToggleAppearance('showAutomationsButton')
       },
       {
-        label: translateMain('menu.showMobileButton', 'Show Adehone Mobile Button'),
+        label: translateMain('menu.showMobileButton', 'Show Synapse Lab Mobile Button'),
         type: 'checkbox',
         checked: appearance.showMobileButton,
         click: () => onToggleAppearance('showMobileButton')
@@ -289,7 +289,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         ? []
         : ([
             { type: 'separator' },
-            labeledAppMenuRole('about', 'menu.about', 'About Adehone'),
+            labeledAppMenuRole('about', 'menu.about', 'About Synapse Lab'),
             checkForUpdatesItem
           ] satisfies Electron.MenuItemConstructorOptions[]))
     ]

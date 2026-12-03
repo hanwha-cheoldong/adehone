@@ -200,7 +200,7 @@ export function createRuntimeAutomationService(input: {
               }
               return {
                 status: 'dispatch_failed',
-                error: `${agent} could not confirm this run after Adehone restarted. Open its workspace before running again.`
+                error: `${agent} could not confirm this run after Synapse Lab restarted. Open its workspace before running again.`
               }
             }
             const target =

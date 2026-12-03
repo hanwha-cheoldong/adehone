@@ -1,8 +1,8 @@
 import type { BotController } from './bot-controller'
 
 const LEGACY_ADEHONE_DEV_BOT_NAMES = new Map([
-  ['Adehone development', 'Electron development'],
-  ['Adehone 개발', '일렉트론 개발']
+  ['Synapse Lab development', 'Electron development'],
+  ['Synapse Lab 개발', '일렉트론 개발']
 ])
 
 /** Renames the built-in development bot once without touching user-renamed bots. */

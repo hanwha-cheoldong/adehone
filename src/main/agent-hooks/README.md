@@ -95,7 +95,7 @@ When an agent ships OSC 7501 support, or changes what it reports:
 The hook server runs plugins' `agent.tool.before` and `.after` on each tool event it receives, after
 it records status (`tool-events/agent-tool-plugin-hooks.ts`). Only Claude Code's POSIX script waits for the
 answer: it sends `X-Orca-Hook-Decision: claude-pre-tool-use-v1` on PreToolUse, waits at most 8 s
-(Adehone answers within 6 s), and prints Adehone's `hookSpecificOutput` (a `deny`, or `updatedInput`
+(Synapse Lab answers within 6 s), and prints Synapse Lab's `hookSpecificOutput` (a `deny`, or `updatedInput`
 without an approval) or `{}`. A timeout, an error or Orca being down prints `{}`, so the call
 proceeds as if Orca were not there. Every other script discards the reply, so for those agents
 `agent.tool.before` only observes.
