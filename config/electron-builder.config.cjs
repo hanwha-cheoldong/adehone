@@ -1044,7 +1044,7 @@ module.exports = {
   publish: {
     provider: 'github',
     owner: 'hanwha-cheoldong',
-    repo: devChannelRepo ?? 'adehone',
+    repo: devChannelRepo ?? 'synapse-lab',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()

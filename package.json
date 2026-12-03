@@ -2,7 +2,7 @@
   "name": "synapse-lab",
   "version": "1.4.214",
   "description": "Next-gen IDE for parallel agentic development",
-  "homepage": "https://github.com/hanwha-cheoldong/adehone",
+  "homepage": "https://github.com/hanwha-cheoldong/synapse-lab",
   "author": "hanwha",
   "bin": {
     "adehone": "./out/cli/index.js",

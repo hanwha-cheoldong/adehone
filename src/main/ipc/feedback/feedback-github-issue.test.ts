@@ -36,14 +36,14 @@ describe('submitFeedbackToGitHubIssue', () => {
     })
   })
 
-  it('creates an issue in hanwha-cheoldong/adehone with uploaded screenshots', async () => {
+  it('creates an issue in hanwha-cheoldong/synapse-lab with uploaded screenshots', async () => {
     uploadGitHubImageMock.mockResolvedValue({
       url: 'https://github.com/user-attachments/assets/abc-123'
     })
     ghExecFileAsyncMock.mockResolvedValue({
       stdout: JSON.stringify({
         number: 42,
-        html_url: 'https://github.com/hanwha-cheoldong/adehone/issues/42'
+        html_url: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/42'
       }),
       stderr: ''
     })
@@ -56,7 +56,7 @@ describe('submitFeedbackToGitHubIssue', () => {
     expect(result).toEqual({
       ok: true,
       issueNumber: 42,
-      issueUrl: 'https://github.com/hanwha-cheoldong/adehone/issues/42',
+      issueUrl: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/42',
       imagesUploaded: 1,
       imagesFailedCount: 0
     })
@@ -66,7 +66,7 @@ describe('submitFeedbackToGitHubIssue', () => {
       'api',
       '-X',
       'POST',
-      'repos/hanwha-cheoldong/adehone/issues',
+      'repos/hanwha-cheoldong/synapse-lab/issues',
       '--input',
       '-'
     ])
@@ -89,7 +89,7 @@ describe('submitFeedbackToGitHubIssue', () => {
     ghExecFileAsyncMock.mockResolvedValue({
       stdout: JSON.stringify({
         number: 43,
-        html_url: 'https://github.com/hanwha-cheoldong/adehone/issues/43'
+        html_url: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/43'
       }),
       stderr: ''
     })
@@ -102,7 +102,7 @@ describe('submitFeedbackToGitHubIssue', () => {
     expect(result).toEqual({
       ok: true,
       issueNumber: 43,
-      issueUrl: 'https://github.com/hanwha-cheoldong/adehone/issues/43',
+      issueUrl: 'https://github.com/hanwha-cheoldong/synapse-lab/issues/43',
       imagesUploaded: 0,
       imagesFailedCount: 1
     })
@@ -144,7 +144,7 @@ describe('submitFeedbackToGitHubIssue', () => {
 })
 
 describe('Synapse Lab feedback URL and environment footer', () => {
-  it('builds a hanwha-cheoldong/adehone new-issue URL and formats Synapse Lab environment footer', () => {
+  it('builds a hanwha-cheoldong/synapse-lab new-issue URL and formats Synapse Lab environment footer', () => {
     const footer = formatClientEnvironmentFooter({
       appVersion: '1.4.214',
       platform: 'darwin',
@@ -161,7 +161,7 @@ describe('Synapse Lab feedback URL and environment footer', () => {
 
     const parsed = new URL(buildFeedbackNewIssueUrl(`Hello world\n\n${footer}`))
     expect(`${parsed.origin}${parsed.pathname}`).toBe(
-      'https://github.com/hanwha-cheoldong/adehone/issues/new'
+      'https://github.com/hanwha-cheoldong/synapse-lab/issues/new'
     )
     expect(parsed.searchParams.get('title')).toBe('[Feedback]: Hello world')
     expect(parsed.searchParams.get('body')).toContain(

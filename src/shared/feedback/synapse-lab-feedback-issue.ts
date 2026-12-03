@@ -1,7 +1,7 @@
 import { stripClientEnvironmentFooter } from './client-environment-info'
 
 export const SYNAPSE_LAB_GITHUB_OWNER = 'hanwha-cheoldong'
-export const SYNAPSE_LAB_GITHUB_REPO = 'adehone'
+export const SYNAPSE_LAB_GITHUB_REPO = 'synapse-lab'
 export const SYNAPSE_LAB_GITHUB_ISSUES_URL = `https://github.com/${SYNAPSE_LAB_GITHUB_OWNER}/${SYNAPSE_LAB_GITHUB_REPO}/issues/`
 export const SYNAPSE_LAB_GITHUB_NEW_ISSUE_URL = `${SYNAPSE_LAB_GITHUB_ISSUES_URL}new`
 

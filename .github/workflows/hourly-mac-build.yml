@@ -3,7 +3,7 @@ name: Hourly macOS Dev Build
 # Publish signed/notarized main builds to adehone-hourly; notarization preserves TCC grants across updates. PR/release gates own validation. Separate repo avoids hourly tags crowding stable/RC Atom entries. Provision shared HOURLY_RELEASE_APP_ID/private key with setup-hourly-release-token.sh and App write access there. Refresh one-hour token after read-only build; a retry may still outlive it, leaving only an invisible draft whose build number remains reserved until manifests validate.
 
 on:
-  # Cron schedule disabled: only the daily dev-build channel is active for hanwha-cheoldong/adehone.
+  # Cron schedule disabled: only the daily dev-build channel is active for hanwha-cheoldong/synapse-lab.
   # - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
@@ -28,7 +28,7 @@ env:
 jobs:
   # Avoid occupying the limited Mac pool when main has not moved.
   preflight:
-    if: false # disabled: only the daily dev-build channel is active for hanwha-cheoldong/adehone
+    if: false # disabled: only the daily dev-build channel is active for hanwha-cheoldong/synapse-lab
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -313,7 +313,7 @@ jobs:
             --draft \
             --notes "Automated hourly macOS and Windows dev build from commit \`$short_sha\`.
 
-          Built from [\`hanwha-cheoldong/adehone@$short_sha\`](https://github.com/hanwha-cheoldong/adehone/commit/$SHA).
+          Built from [\`hanwha-cheoldong/synapse-lab@$short_sha\`](https://github.com/hanwha-cheoldong/synapse-lab/commit/$SHA).
 
           **Unvetted.** No tests ran. The macOS build is signed and notarized like a
           release, so it installs through Orca's in-app updater and opens from a manual

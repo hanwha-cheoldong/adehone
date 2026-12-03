@@ -22,7 +22,7 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 export const HOURLY_RELEASE_REPO = 'hanwha-cheoldong/adehone-hourly'
 export const DAILY_RELEASE_REPO = 'hanwha-cheoldong/adehone-daily'
 export const ADHOC_RELEASE_REPO = 'hanwha-cheoldong/adehone-adhoc'
-export const MAIN_RELEASE_REPO = 'hanwha-cheoldong/adehone'
+export const MAIN_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab'
 export const MAIN_RELEASE_FEED_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases/latest/download`
 
 /** The dev channels, each published to its own repo rather than the main one. */
