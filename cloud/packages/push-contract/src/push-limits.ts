@@ -22,7 +22,7 @@ export const PUSH_LIMITS = {
 } as const
 
 export const PUSH_DEFAULTS = {
-  apnsTopic: 'com.hanwha.adehone.mobile',
+  apnsTopic: 'com.hanwha.synapselab.mobile',
   androidChannelId: 'synapse-lab-desktop'
 } as const
 

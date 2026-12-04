@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Orca",
+    "name": "Synapse Lab",
     "slug": "orca-mobile",
     "version": "0.0.73",
     "orientation": "default",
@@ -32,14 +32,14 @@
     "ios": {
       "deploymentTarget": "16.4",
       "supportsTablet": true,
-      "bundleIdentifier": "com.hanwha.adehone.mobile",
+      "bundleIdentifier": "com.hanwha.synapselab.mobile",
       "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "NSLocalNetworkUsageDescription": "Orca connects to the desktop app on your LAN.",
-        "NSMicrophoneUsageDescription": "Allow Orca to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
-        "NSPhotoLibraryUsageDescription": "Allow Orca to attach photos from your library to a terminal session on your paired desktop.",
-        "NSPhotoLibraryAddUsageDescription": "Allow Orca to save images from your sessions to Photos.",
+        "NSLocalNetworkUsageDescription": "Synapse Lab connects to the desktop app on your LAN.",
+        "NSMicrophoneUsageDescription": "Allow Synapse Lab to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
+        "NSPhotoLibraryUsageDescription": "Allow Synapse Lab to attach photos from your library to a terminal session on your paired desktop.",
+        "NSPhotoLibraryAddUsageDescription": "Allow Synapse Lab to save images from your sessions to Photos.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
@@ -90,7 +90,7 @@
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
       ],
-      "package": "com.hanwha.adehone.mobile",
+      "package": "com.hanwha.synapselab.mobile",
       "versionCode": 37,
       "googleServicesFile": "./google-services.json"
     },
@@ -131,15 +131,15 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow Orca to use the camera for QR code scanning.",
-          "microphonePermission": "Allow Orca to use your microphone for voice dictation sent to your paired desktop for transcription.",
+          "cameraPermission": "Allow Synapse Lab to use the camera for QR code scanning.",
+          "microphonePermission": "Allow Synapse Lab to use your microphone for voice dictation sent to your paired desktop for transcription.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Orca to attach photos from your library to a terminal session on your paired desktop."
+          "photosPermission": "Allow Synapse Lab to attach photos from your library to a terminal session on your paired desktop."
         }
       ],
       [
