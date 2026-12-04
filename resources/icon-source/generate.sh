@@ -159,12 +159,12 @@ rsvg-convert -w 1024 -h 1024 "$LIGHT_WIN_SVG" -o "$APP_ICONS_DIR/orca-watercolor
 cwebp -quiet -q 92 -resize 256 256 "$APP_ICONS_DIR/orca-watercolor-mac.png" -o "$PREVIEW_DIR/orca-watercolor-preview.webp"
 echo "  -> light preset PNGs & preview WebP"
 
-# 5. macOS Menu Bar Tray Template (Candidate B: right-shifted so DEV stamp never overlaps)
+# 5. macOS Menu Bar Tray Template (centered 22x14pt / 44x28px @2x)
 TRAY_SVG="$TMP_DIR/tray.svg"
 cat > "$TRAY_SVG" << 'EOF'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 28" width="44" height="28">
-  <circle cx="27" cy="14" r="4.8" fill="#000000" />
-  <circle cx="39" cy="14" r="4.8" fill="#000000" />
+  <circle cx="16" cy="14" r="4.8" fill="#000000" />
+  <circle cx="28" cy="14" r="4.8" fill="#000000" />
 </svg>
 EOF
 rsvg-convert -w 22 -h 14 "$TRAY_SVG" -o "$TRAY_DIR/orca-menu-barTemplate.png"
