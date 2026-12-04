@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  getReleaseNotesUrlForVersion,
   getVersionChannel,
   parseDevBuildStamp,
   sortReleaseBuildsNewestFirst,
@@ -64,5 +65,11 @@ describe('release-channel version recognition', () => {
       '0.1.3-1.4.214-daily.202612041000',
       '0.1.9-1.4.215-daily.202612031000'
     ])
+  })
+
+  it('points daily release notes URLs at hanwha-cheoldong/synapse-lab-daily', () => {
+    expect(getReleaseNotesUrlForVersion('0.1.9-1.4.214-daily.202612031000')).toBe(
+      'https://github.com/hanwha-cheoldong/synapse-lab-daily/releases/tag/v0.1.9-1.4.214-daily.202612031000'
+    )
   })
 })

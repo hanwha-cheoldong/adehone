@@ -97,12 +97,14 @@ jobs:
           set -euo pipefail
           # workflow_call inputs are free text; validate the channel set here.
           case "$CHANNEL" in
-            hourly|daily|adhoc) ;;
+            daily) repo_name="synapse-lab-daily" ;;
+            hourly|adhoc) repo_name="adehone-$CHANNEL" ;;
             *)
               echo "::error::Unknown dev channel '$CHANNEL'; expected hourly, daily, or adhoc."
               exit 1
               ;;
           esac
+          echo "repo_name=$repo_name" >>"$GITHUB_OUTPUT"
           if [[ ! "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
             echo "::error::ref must be a full 40-character commit SHA, got '$REQUESTED_SHA'. The dispatching workflow passes the commit it resolved."
             exit 1
@@ -291,7 +293,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-${{ inputs.channel }}
+          repositories: ${{ steps.vetted.outputs.repo_name }}
 
       # Require existing release: publish:always would recreate a discarded mac draft as an untitled Windows-only release.
       - name: Confirm the target release still exists
@@ -299,10 +301,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
         run: |
           set -euo pipefail
-          if ! gh release view "$TAG" --repo "hanwha-cheoldong/adehone-$CHANNEL" --json tagName >/dev/null 2>&1; then
-            echo "::error::Release $TAG no longer exists in hanwha-cheoldong/adehone-$CHANNEL; the mac leg most likely failed and discarded it. Not creating a Windows-only release."
+          if ! gh release view "$TAG" --repo "$DEV_REPO" --json tagName >/dev/null 2>&1; then
+            echo "::error::Release $TAG no longer exists in $DEV_REPO; the mac leg most likely failed and discarded it. Not creating a Windows-only release."
             exit 1
           fi
 
@@ -330,9 +333,10 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
+          DEV_REPO: hanwha-cheoldong/${{ steps.vetted.outputs.repo_name }}
         run: |
           set -euo pipefail
-          assets="$(gh release view "$TAG" --repo "hanwha-cheoldong/adehone-$CHANNEL" --json assets --jq '.assets[].name')"
+          assets="$(gh release view "$TAG" --repo "$DEV_REPO" --json assets --jq '.assets[].name')"
           echo "Assets on $TAG:"
           echo "$assets"
           for required in latest.yml synapse-lab-windows-setup.exe; do

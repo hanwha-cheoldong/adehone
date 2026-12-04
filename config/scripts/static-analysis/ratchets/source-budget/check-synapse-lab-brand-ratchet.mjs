@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url'
 
 const RETIRED_BRAND_RE = /\bAdehone\b/
 const RETIRED_MAIN_REPO_SLUG_RE = /hanwha-cheoldong\/adehone(?![-\w])/
+const RETIRED_DAILY_REPO_RE = /\badehone-daily\b/
 const RETIRED_PUSH_ORIGIN_RE = /\bpush\.adehone\.dev\b/
 
 function collectStringValues(node, keyPath = '', out = []) {
@@ -107,8 +108,15 @@ export function main(root = process.cwd()) {
       'config/electron-builder.config.cjs: expected fallback publish repo "synapse-lab"'
     )
   }
-  if (RETIRED_BRAND_RE.test(builderConfig)) {
-    failures.push('config/electron-builder.config.cjs: still references retired brand "Adehone"')
+  if (!/isDailyChannel\s*\?\s*'synapse-lab-daily'/.test(builderConfig)) {
+    failures.push(
+      'config/electron-builder.config.cjs: expected daily dev-channel repo "synapse-lab-daily"'
+    )
+  }
+  if (RETIRED_BRAND_RE.test(builderConfig) || RETIRED_DAILY_REPO_RE.test(builderConfig)) {
+    failures.push(
+      'config/electron-builder.config.cjs: still references retired brand or daily repo'
+    )
   }
 
   const devAppUpdate = readFileSync(path.join(root, 'config/dev-app-update.yml'), 'utf8')
@@ -125,6 +133,28 @@ export function main(root = process.cwd()) {
   ) {
     failures.push(
       'src/shared/updater/release-channel.ts: expected MAIN_RELEASE_REPO "hanwha-cheoldong/synapse-lab"'
+    )
+  }
+  if (
+    !/export const DAILY_RELEASE_REPO\s*=\s*'hanwha-cheoldong\/synapse-lab-daily'/.test(
+      releaseChannel
+    )
+  ) {
+    failures.push(
+      'src/shared/updater/release-channel.ts: expected DAILY_RELEASE_REPO "hanwha-cheoldong/synapse-lab-daily"'
+    )
+  }
+
+  const verifyDevChannel = readFileSync(
+    path.join(
+      root,
+      'config/scripts/desktop-distribution/channel-policy/verify-dev-channel-packaging.mjs'
+    ),
+    'utf8'
+  )
+  if (!/daily:\s*'synapse-lab-daily'/.test(verifyDevChannel)) {
+    failures.push(
+      'config/scripts/desktop-distribution/channel-policy/verify-dev-channel-packaging.mjs: expected daily repo "synapse-lab-daily"'
     )
   }
 
@@ -163,6 +193,9 @@ export function main(root = process.cwd()) {
     const content = readFileSync(absPath, 'utf8')
     if (RETIRED_MAIN_REPO_SLUG_RE.test(content)) {
       failures.push(`${rel}: still references retired main repo slug "hanwha-cheoldong/adehone"`)
+    }
+    if (RETIRED_DAILY_REPO_RE.test(content)) {
+      failures.push(`${rel}: still references retired daily repo "adehone-daily"`)
     }
   }
 
