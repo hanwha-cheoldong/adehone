@@ -18,7 +18,7 @@ function createTempGitRepo(initialVersion = '0.1.0', versionField = 'synapseLabV
 
   mkdirSync(path.join(dir, 'src/shared'), { recursive: true })
   const pkgContent = JSON.stringify(
-    { name: 'adehone', version: '1.4.214', [versionField]: initialVersion },
+    { name: 'synapse-lab', version: '1.4.214', [versionField]: initialVersion },
     null,
     2
   )
@@ -114,12 +114,12 @@ describe('synapse-lab patch bump', () => {
     })
   })
 
-  it('uses explicit baseSha over mergeSha^1 for multi-commit rebase-and-merge PRs (including legacy adehoneVersion base)', () => {
-    const { dir, baseSha } = createTempGitRepo('0.1.5', 'adehoneVersion')
+  it('uses explicit baseSha over mergeSha^1 for multi-commit rebase-and-merge PRs', () => {
+    const { dir, baseSha } = createTempGitRepo('0.1.5', 'synapseLabVersion')
 
     writeFileSync(
       path.join(dir, 'package.json'),
-      `${JSON.stringify({ name: 'adehone', version: '1.4.214', synapseLabVersion: '0.2.0' }, null, 2)}\n`,
+      `${JSON.stringify({ name: 'synapse-lab', version: '1.4.214', synapseLabVersion: '0.2.0' }, null, 2)}\n`,
       'utf8'
     )
     writeFileSync(

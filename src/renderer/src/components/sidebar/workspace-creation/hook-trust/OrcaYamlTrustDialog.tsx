@@ -148,7 +148,7 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
               i18n={i18n}
               defaults={t(
                 'worktree.setupTrust.alwaysTrustScope',
-                'Always trust runs future shared config changes (<code>adehone.yaml</code> or <code>orca.yaml</code>) in <repo/> without asking.'
+                'Always trust runs future shared config changes (<code>synapse-lab.yaml</code> or <code>orca.yaml</code>) in <repo/> without asking.'
               )}
               components={{ code: <code />, repo: <>{repoName}</> }}
             />

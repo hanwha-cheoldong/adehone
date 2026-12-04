@@ -154,11 +154,11 @@ const devChannelBuildVersion = isHourlyChannel
       : undefined
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc/daily from hourly subscribers too.
 const devChannelRepo = isHourlyChannel
-  ? 'adehone-hourly'
+  ? 'synapse-lab-hourly'
   : isDailyChannel
     ? 'synapse-lab-daily'
     : isAdhocChannel
-      ? 'adehone-adhoc'
+      ? 'synapse-lab-adhoc'
       : null
 const appId = 'com.hanwha.synapselab'
 const featureWallResources = {

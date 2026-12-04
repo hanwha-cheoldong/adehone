@@ -4,7 +4,6 @@
 import type { Bot } from '../../shared/bot-types'
 import { BOT_OWN_SKILLS_FOLDER } from '../../shared/bots/bot-package'
 import { botTemplate, type BotTemplate } from '../../shared/bots/bot-templates'
-import { currentTemplateSkillName } from '../../shared/bots/electron-dev-skill-renames'
 import type { BotCreateParams } from '../../shared/rpc-contract/bots-params'
 import type { BotController, BotOrigin } from './bot-controller'
 import {
@@ -63,7 +62,7 @@ export function templatePackage(
   template: BotTemplate,
   keptSkills: readonly string[]
 ): BotPackageApply {
-  const kept = new Set(keptSkills.map(currentTemplateSkillName))
+  const kept = new Set(keptSkills)
   const extraFiles = TEMPLATE_EXTRA_FILES[template.id] ?? []
   return {
     files: [

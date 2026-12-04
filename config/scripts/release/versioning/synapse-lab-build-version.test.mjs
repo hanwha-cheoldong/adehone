@@ -19,13 +19,12 @@ import {
 describe('synapse-lab build version patterns', () => {
   const fixedDate = new Date(Date.UTC(2026, 10, 16, 5, 30)) // 2026-11-16 05:30 UTC
 
-  it('defaults synapseLabVersion to 3-part semver 0.1.0 and supports legacy adehoneVersion', () => {
+  it('defaults synapseLabVersion to 3-part semver 0.1.0', () => {
     expect(readSynapseLabVersion({})).toBe('0.1.0')
     expect(readSynapseLabVersion({ synapseLabVersion: '0.2.0' })).toBe('0.2.0')
-    expect(readSynapseLabVersion({ adehoneVersion: '0.1.3' })).toBe('0.1.3')
   })
 
-  it('formats daily build version with valid semver adehone version prefix', () => {
+  it('formats daily build version with valid semver synapse-lab version prefix', () => {
     const version = createDailyBuildVersion('1.4.214', fixedDate, '0.1.0')
     expect(version).toBe('0.1.0-1.4.214-daily.202611160530')
     expect(semver.parse(version)).not.toBeNull()
@@ -44,7 +43,7 @@ describe('synapse-lab build version patterns', () => {
     ).toBe(6)
   })
 
-  it('formats hourly build version with valid semver adehone version prefix', () => {
+  it('formats hourly build version with valid semver synapse-lab version prefix', () => {
     const version = createHourlyBuildVersion('1.4.214', fixedDate, '0.1.0')
     expect(version).toBe('0.1.0-1.4.214-hourly.202611160530')
     expect(semver.parse(version)).not.toBeNull()
@@ -52,7 +51,7 @@ describe('synapse-lab build version patterns', () => {
     expect(releaseName).toBe('0.1.0-1.4.214 • 01 • Nov 15, 9:30PM • 51d3496')
   })
 
-  it('formats adhoc build version with valid semver adehone version prefix', () => {
+  it('formats adhoc build version with valid semver synapse-lab version prefix', () => {
     const version = createAdhocBuildVersion('1.4.214', fixedDate, '0.1.0')
     expect(version).toBe('0.1.0-1.4.214-adhoc.20261116053000')
     expect(semver.parse(version)).not.toBeNull()
@@ -69,18 +68,18 @@ describe('synapse-lab build version patterns', () => {
     expect(resolveDevChannelBaseVersion('1.4.214', published)).toBe('1.4.214')
   })
 
-  it('validates desktop stable and RC tag patterns with adehone prefix', () => {
+  it('validates desktop stable and RC tag patterns with synapse-lab prefix', () => {
     expect(DESKTOP_STABLE_TAG.test('v0.1.0-1.4.214')).toBe(true)
     expect(DESKTOP_STABLE_TAG.test('v1.4.214')).toBe(true)
     expect(DESKTOP_RC_TAG.test('v0.1.0-1.4.214-rc.1')).toBe(true)
     expect(DESKTOP_RC_TAG.test('v1.4.214-rc.1')).toBe(true)
   })
 
-  it('parses desktop stable tag with adehone prefix', () => {
+  it('parses desktop stable tag with synapse-lab prefix', () => {
     const parsed = parseDesktopStableTag('v0.1.0-1.4.214')
     expect(parsed).toEqual({
       tag: 'v0.1.0-1.4.214',
-      adehonePrefix: '0.1.0',
+      synapseLabPrefix: '0.1.0',
       major: 1,
       minor: 4,
       patch: 214

@@ -11,7 +11,6 @@ import {
   runtimeBotRunsNotLaunched
 } from '../bots/bot-run-results'
 import { runtimeBotWaits } from '../bots/bot-waits'
-import { renameRuntimeBotTemplateSkills } from '../bots/bot-skill-rename-runtime'
 import { runtimeChatHost } from '../external-conversations/external-conversation-chat'
 
 /** The scheduler's bot side: runs that open in a bot's chat, and the alert when one cannot. */
@@ -93,8 +92,4 @@ export function bindBotAutomations(
     service.runInAutomationLane(automationId, operation)
   bindLookAroundToAutomations(service, runtime)
   bindGoogleTriggersToAutomations(service, store, runtime)
-  // Both hosts, desktop and server, pass here at start with their bots and automations loaded.
-  runtime.botSkillRename = renameRuntimeBotTemplateSkills(runtime).catch((error: unknown) => {
-    console.warn('[bots] skill names could not be moved', error)
-  })
 }

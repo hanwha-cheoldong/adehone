@@ -1750,7 +1750,7 @@
       "newArchiveScriptLabel": "Yeni arşivleme betiği",
       "runOnce": "Bir kez çalıştır",
       "alwaysTrust": "Her zaman güven",
-      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki paylaşılan yapılandırmada (synapse-lab.yaml, adehone.yaml veya orca.yaml) ileride yapılacak değişiklikleri sormadan çalıştırır.",
+      "alwaysTrustScope": "Her zaman güven seçeneği, {{repoName}} içindeki paylaşılan yapılandırmada (synapse-lab.yaml veya orca.yaml) ileride yapılacak değişiklikleri sormadan çalıştırır.",
       "branchDiffersTitle": "Bu çalışma alanının branch'inde farklı kurulum komutları var",
       "branchDiffersDescription": "Çalışma alanı oluşturuldu ancak branch'teki {{fileName}} dosyası onayladığınız dosyadan farklı olduğu için kurulum çalışmadı. Bu çalışma alanında yalnızca bu repository'ye güveniyorsanız çalıştırın.",
       "branchSetupLabel": "Branch'in kurulum betiği"

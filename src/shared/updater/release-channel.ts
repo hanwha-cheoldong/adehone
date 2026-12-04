@@ -19,9 +19,9 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 }
 
 /** Keep dev tags out of the 10-entry main releases feed, where hourlies would evict stable/RC updates. */
-export const HOURLY_RELEASE_REPO = 'hanwha-cheoldong/adehone-hourly'
+export const HOURLY_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab-hourly'
 export const DAILY_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab-daily'
-export const ADHOC_RELEASE_REPO = 'hanwha-cheoldong/adehone-adhoc'
+export const ADHOC_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab-adhoc'
 export const MAIN_RELEASE_REPO = 'hanwha-cheoldong/synapse-lab'
 export const MAIN_RELEASE_FEED_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases/latest/download`
 
@@ -73,6 +73,10 @@ export function isChannelSupportedOnPlatform(
 ): boolean {
   if (!hasDedicatedReleaseRepo(channel)) {
     return true
+  }
+  // Only the daily dedicated repo is currently provisioned; hourly/adhoc repos do not exist yet.
+  if (channel === 'hourly' || channel === 'adhoc') {
+    return false
   }
   // Dev workflows build Windows x64 only.
   if (isWindowsArm64Build(platform, arch)) {

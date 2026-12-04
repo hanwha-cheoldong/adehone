@@ -69,7 +69,7 @@ concurrency:
 
 jobs:
   build-win:
-    if: github.repository == 'hanwha-cheoldong/synapse-lab'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab' && inputs.channel == 'daily'
     # Use mac workflows’ same environment for cross-repo App secrets.
     environment: adhoc-mac-build
     runs-on: windows-2022
@@ -98,7 +98,7 @@ jobs:
           # workflow_call inputs are free text; validate the channel set here.
           case "$CHANNEL" in
             daily) repo_name="synapse-lab-daily" ;;
-            hourly|adhoc) repo_name="adehone-$CHANNEL" ;;
+            hourly|adhoc) repo_name="synapse-lab-$CHANNEL" ;;
             *)
               echo "::error::Unknown dev channel '$CHANNEL'; expected hourly, daily, or adhoc."
               exit 1

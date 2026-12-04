@@ -30,7 +30,7 @@ export function buildEnvironmentSetupAgentPrompt(args: {
     'Use the orca-per-workspace-env skill to make this repo run in a per-workspace environment. If the skill is not installed, load it with `orca skills get orca-per-workspace-env`.',
     '',
     'Goal: write or repair `environmentRecipes` and `scripts.setup` in the repo config file, plus any scripts they call.',
-    '- Edit synapse-lab.yaml if it exists, otherwise adehone.yaml or orca.yaml. Create synapse-lab.yaml only when none exists: beside adehone.yaml or orca.yaml it hides everything in them.',
+    '- Edit synapse-lab.yaml if it exists, otherwise orca.yaml. Create synapse-lab.yaml only when neither exists: beside orca.yaml it hides everything in it.',
     `- Run ${recipeDoctor} and fix every failing check.`,
     '- Inside the environment, run `orca vm env doctor --run-setup --json` and fix what fails: missing CLIs, agent sign-in, Git access, the setup script, disk space.',
     '- Re-run both doctors after each fix until no check fails, and resolve or explain every warning.',

@@ -174,12 +174,12 @@ export function main(root = process.cwd()) {
 
   if (failures.length > 0) {
     console.error(
-      `Adehone version display ratchet failed:\n${failures.map((f) => `  - ${f}`).join('\n')}`
+      `Synapse Lab version display ratchet failed:\n${failures.map((f) => `  - ${f}`).join('\n')}`
     )
     return 1
   }
   console.log(
-    `Adehone version display ratchet passed (${i18nFiles.length} i18n files, ${REGISTERED_VERSION_DISPLAY_FILES.length} display sites).`
+    `Synapse Lab version display ratchet passed (${i18nFiles.length} i18n files, ${REGISTERED_VERSION_DISPLAY_FILES.length} display sites).`
   )
   return 0
 }

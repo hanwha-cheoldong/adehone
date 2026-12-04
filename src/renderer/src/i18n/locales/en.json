@@ -2033,7 +2033,7 @@
       "title": "Project Settings > {{name}}",
       "example": "Example: create a worktree in each repo (this machine only)",
       "useExample": "Use this example",
-      "description": "Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.",
+      "description": "Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `synapse-lab.yaml` scripts are shared with your team. Without `synapse-lab.yaml`, `orca.yaml` is used.",
       "invalidSetup": "The file is present, but Synapse Lab could not find a valid setup script.",
       "supportedKeys": "Define only the supported keys: `scripts` and `setup`.",
       "supportedArchiveKeys": "Define only the supported keys: `scripts`, `setup`, and `archive`.",
@@ -2469,9 +2469,9 @@
       }
     },
     "repoConfigFile": {
-      "searchKeyword": "adehone.yaml",
-      "fallback": "If there is no adehone.yaml, orca.yaml is used.",
-      "noFallback": "orca.yaml is not used while adehone.yaml exists."
+      "searchKeyword": "synapse-lab.yaml",
+      "fallback": "If there is no synapse-lab.yaml, orca.yaml is used.",
+      "noFallback": "orca.yaml is not used while synapse-lab.yaml exists."
     }
   },
   "menu": {
@@ -7977,7 +7977,7 @@
           "fdbc6cb064": "Detected setup script",
           "822ff300ad": "Dismiss",
           "5bfd5c8779": "Dismiss setup scripts",
-          "ignoresSharedSetup": "This repo ignores shared setup scripts from <yaml>adehone.yaml</yaml> or <yaml>orca.yaml</yaml>. Add a local command, or change the source in Settings.",
+          "ignoresSharedSetup": "This repo ignores shared setup scripts from <yaml>synapse-lab.yaml</yaml> or <yaml>orca.yaml</yaml>. Add a local command, or change the source in Settings.",
           "reviewSetupScript": "Review setup script",
           "foundSetupScriptIn": "Found a setup script in <file>{{source}}</file>.",
           "7275f674cc": "Detected setup",
@@ -8017,7 +8017,7 @@
           "imagesRejected": "Feedback sent. Your screenshots were too large to upload and were not included.",
           "imagesNotIncluded": "Feedback sent. Your screenshots could not be uploaded and were not included.",
           "openInGitHub": "Open in GitHub",
-          "submitsToAdehoneRepo": "Creates an issue in {{repo}}",
+          "submitsToSynapseLabRepo": "Creates an issue in {{repo}}",
           "ghNotInstalledTitle": "GitHub CLI (gh) is not installed",
           "ghNotInstalledDescription": "Install GitHub CLI and sign in to submit feedback with screenshots directly to Synapse Lab. Without it, sending opens the GitHub issue form in your browser.",
           "installGhCli": "Install GitHub CLI",
@@ -10409,7 +10409,7 @@
           "39da2ae12f": "orca.yaml",
           "bbbd6e0bc4": "Command source & {{fileName}}",
           "c9bc1bfd8f": "Advanced",
-          "610d90fdbd": "Command source and adehone.yaml details.",
+          "610d90fdbd": "Command source and synapse-lab.yaml details.",
           "4084720f47": "Complete {{artifact_url}}",
           "2cc27dc12b": "Optional per-user override for the linked-issue command.",
           "b91a0f297d": "Local and shared scripts that run before a worktree is archived.",
@@ -10417,7 +10417,7 @@
           "793dcee97d": "When to run",
           "63e1783173": "Choose the default behavior when a setup script is available.",
           "30d555acd2": "Local and shared scripts that run after a new worktree is created.",
-          "8567127a40": "Scripts that run when worktrees are created or archived. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.",
+          "8567127a40": "Scripts that run when worktrees are created or archived. Local scripts are stored on this machine; `synapse-lab.yaml` scripts are shared with your team. Without `synapse-lab.yaml`, `orca.yaml` is used.",
           "5d940bde5c": "Add local script",
           "8c2893fae0": "Runs as a single shell script. Saved on this machine.",
           "40a446ae16": "- just for you, on this machine",
@@ -10461,7 +10461,7 @@
           "4611b78617": "command source",
           "c5a55a2d2e": "advanced",
           "0ce113fd7b": "Local scripts are saved, but Script Source is set to shared config only.",
-          "7f78e5eea6": "Local scripts are saved. Synapse Lab is still checking adehone.yaml and orca.yaml before it can recommend which script source to use.",
+          "7f78e5eea6": "Local scripts are saved. Synapse Lab is still checking synapse-lab.yaml and orca.yaml before it can recommend which script source to use.",
           "2b6356e744": "Saved",
           "81057d5f71": "Saving...",
           "da37d6f10e": "Copy",
@@ -12649,7 +12649,7 @@
             "ec70364df2": "workflow",
             "66b584bd6c": "issue command",
             "2011a6a4f2": "github issue command",
-            "d42d1e49c0": "File-based linked-issue command configured via adehone.yaml and optional local override.",
+            "d42d1e49c0": "File-based linked-issue command configured via synapse-lab.yaml and optional local override.",
             "c5e8bdbcbb": "skip by default",
             "a69c5cbe90": "run by default",
             "80c490b012": "ask",
@@ -12662,7 +12662,7 @@
             "0432d2fb7c": "local",
             "ed269fad69": "command source",
             "19f58d6d89": "advanced",
-            "d141897c90": "Command source and adehone.yaml details.",
+            "d141897c90": "Command source and synapse-lab.yaml details.",
             "cc11699c3d": "Advanced",
             "bf460fded8": "yaml",
             "9cad92fe77": "orca.yaml hooks",
@@ -13619,13 +13619,13 @@
           "copy": "Copy",
           "copied": "Copied",
           "recipes": "Recipes",
-          "recipesHelp": "Recipes from adehone.yaml (or orca.yaml when there is no adehone.yaml) and enabled plugins show up here, ready to launch a workspace on.",
+          "recipesHelp": "Recipes from synapse-lab.yaml (or orca.yaml when there is no synapse-lab.yaml) and enabled plugins show up here, ready to launch a workspace on.",
           "checking": "Checking recipes...",
           "none": "No recipes found yet.",
           "cloudVmSkillTitle": "Cloud VM setup skill",
           "cloudVmRefresh": "Refresh Cloud VM recipes",
           "setUpWithAgent": "Set up with agent",
-          "setUpWithAgentHint": "Starts your default agent in {{repo}}. It edits the repo's adehone.yaml (or its existing orca.yaml), runs the doctors until they pass, and opens a PR.",
+          "setUpWithAgentHint": "Starts your default agent in {{repo}}. It edits the repo's synapse-lab.yaml (or its existing orca.yaml), runs the doctors until they pass, and opens a PR.",
           "setUpWithAgentNoRepo": "Add a project first."
         },
         "ephemeralVmsExperimentalSetting": {
@@ -24341,7 +24341,7 @@
       "RepositoryHooksSection": {
         "folderRunPolicyDescription": "Default behavior when a new workspace is created.",
         "folderTitle": "Workspace hooks",
-        "folderDescription": "Scripts that run in this folder when a workspace is created or removed. Every workspace shares the folder. Local scripts are stored on this machine; `adehone.yaml` scripts are shared with your team. Without `adehone.yaml`, `orca.yaml` is used.",
+        "folderDescription": "Scripts that run in this folder when a workspace is created or removed. Every workspace shares the folder. Local scripts are stored on this machine; `synapse-lab.yaml` scripts are shared with your team. Without `synapse-lab.yaml`, `orca.yaml` is used.",
         "folderSetupDescription": "Local and shared scripts that run after a new workspace is created.",
         "folderArchiveDescription": "Local and shared scripts that run before a workspace is removed.",
         "folderSetupFieldDescription": "Runs after a new workspace is created; create child worktrees, install deps, copy env files.",
@@ -26346,7 +26346,7 @@
       "branchSetupScript": "Branch's setup script",
       "runOnce": "Run once",
       "alwaysTrust": "Always trust",
-      "alwaysTrustScope": "Always trust runs future shared config changes (<code>adehone.yaml</code> or <code>orca.yaml</code>) in <repo/> without asking."
+      "alwaysTrustScope": "Always trust runs future shared config changes (<code>synapse-lab.yaml</code> or <code>orca.yaml</code>) in <repo/> without asking."
     },
     "nestedRemoval": {
       "refreshFailed": "Could not refresh the workspace list",
@@ -28260,7 +28260,7 @@
       "suspendExitedWithoutCode": "Suspend exited with code unknown.",
       "resumeExited": "Resume exited with code {{exitCode}}.",
       "resumeExitedWithoutCode": "Resume exited with code unknown.",
-      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Synapse Lab stopped it. Check the recipe output, or raise timeoutSeconds in adehone.yaml (orca.yaml if there is no adehone.yaml) if it needs longer.",
+      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Synapse Lab stopped it. Check the recipe output, or raise timeoutSeconds in synapse-lab.yaml (orca.yaml if there is no synapse-lab.yaml) if it needs longer.",
       "provisionInterrupted": "Synapse Lab stopped while this VM was being created. Destroy it to release any provider resources."
     }
   },

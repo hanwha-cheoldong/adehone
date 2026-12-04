@@ -48,7 +48,7 @@ export function SidebarFeedbackGitHubStatus({
           </span>
           <span>
             {t(
-              'auto.components.sidebar.SidebarFeedbackDialog.submitsToAdehoneRepo',
+              'auto.components.sidebar.SidebarFeedbackDialog.submitsToSynapseLabRepo',
               'Creates an issue in {{repo}}',
               { repo: `${SYNAPSE_LAB_GITHUB_OWNER}/${SYNAPSE_LAB_GITHUB_REPO}` }
             )}

@@ -5,8 +5,7 @@ import { pathToFileURL } from 'node:url'
 
 const SEMVER_TRIPLE = /^(\d+)\.(\d+)\.(\d+)$/
 const SYNAPSE_LAB_VERSION_LINE = /^(export const SYNAPSE_LAB_VERSION = ')([^']+)(')$/m
-const PACKAGE_SYNAPSE_LAB_VERSION_LINE =
-  /^(\s*"(?:synapseLabVersion|adehoneVersion)":\s*")([^"]+)(".*)$/m
+const PACKAGE_SYNAPSE_LAB_VERSION_LINE = /^(\s*"synapseLabVersion":\s*")([^"]+)(".*)$/m
 
 export function parseSynapseLabVersion(value) {
   const match = SEMVER_TRIPLE.exec(String(value ?? '').trim())
@@ -109,7 +108,7 @@ export function hasBumpMarkerInHistory(repoRoot, prNumber, mergeSha = '') {
   if (!prNumber) {
     return false
   }
-  const markers = [formatBumpMarker(prNumber), `[adehone-version-bump pr:#${prNumber}]`]
+  const markers = [formatBumpMarker(prNumber)]
   const hasRange = typeof mergeSha === 'string' && mergeSha.length > 0
   return markers.some((marker) => {
     const args = hasRange
@@ -131,7 +130,7 @@ export function runPatchBump({
   dryRun = false
 } = {}) {
   const pkgJson = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
-  const currentVersion = pkgJson.synapseLabVersion ?? pkgJson.adehoneVersion
+  const currentVersion = pkgJson.synapseLabVersion
   parseSynapseLabVersion(currentVersion)
 
   if (prNumber && hasBumpMarkerInHistory(repoRoot, prNumber, mergeSha)) {
@@ -154,7 +153,7 @@ export function runPatchBump({
   let baseVersion = null
   if (effectiveBaseRef) {
     const basePkg = JSON.parse(readGitFile(repoRoot, effectiveBaseRef, 'package.json'))
-    baseVersion = basePkg.synapseLabVersion ?? basePkg.adehoneVersion ?? null
+    baseVersion = basePkg.synapseLabVersion ?? null
   }
 
   const resolved = resolveNextSynapseLabVersion(currentVersion, baseVersion)

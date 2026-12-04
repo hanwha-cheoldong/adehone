@@ -137,7 +137,7 @@ jobs:
         shell: bash
         run: |
           {
-            echo "### Adehone version sync"
+            echo "### Synapse Lab version sync"
             echo ""
             echo "- **PR**: #${{ steps.pr.outputs.number }}"
             echo "- **Result**: \`${{ steps.bump.outputs.reason }}\` (\`${{ steps.bump.outputs.previous_version }}\` -> \`${{ steps.bump.outputs.version }}\`)"

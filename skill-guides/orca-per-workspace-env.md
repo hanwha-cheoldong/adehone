@@ -4,7 +4,7 @@ description: >-
   Set up, review, debug, or validate an Orca per-workspace environment recipe: the
   on-demand, disposable runtime (cloud sandbox, VM, SSH host, or local container)
   Orca creates fresh for each workspace. Use to stand up a new recipe end to end,
-  fix an `environmentRecipes` entry in `adehone.yaml`, scaffold provider lifecycle
+  fix an `environmentRecipes` entry in `synapse-lab.yaml`, scaffold provider lifecycle
   scripts, or resolve an `orca vm recipe doctor` failure. Use `orca-cli` for
   ordinary worktree and workspace creation with no recipe involved.
 ---
@@ -17,9 +17,9 @@ the remote machine's own binary.
 
 ## Which config file
 
-`adehone.yaml` is the repo config file. When it is missing, `orca.yaml` is read instead; the two are
-never merged, and a broken or empty `adehone.yaml` does not fall back. Edit the one that exists
-(`adehone.yaml` first). Create `adehone.yaml` only when neither exists: a new one beside `orca.yaml`
+`synapse-lab.yaml` is the repo config file. When it is missing, `orca.yaml` is read instead; the two are
+never merged, and a broken or empty `synapse-lab.yaml` does not fall back. Edit the one that exists
+(`synapse-lab.yaml` first). Create `synapse-lab.yaml` only when neither exists: a new one beside `orca.yaml`
 hides everything in `orca.yaml`. Never rename an existing file unasked. Below, "the config file"
 means the file selected this way.
 

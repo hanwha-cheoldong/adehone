@@ -49,7 +49,8 @@ describe('submitFeedbackToGitHubIssue', () => {
     })
 
     const result = await submitFeedbackToGitHubIssue({
-      feedback: 'Button is misaligned\nMore details\n\n---\nAdehone: 1.4.214\nOS: darwin (arm64)',
+      feedback:
+        'Button is misaligned\nMore details\n\n---\nSynapse Lab: 1.4.214\nOS: darwin (arm64)',
       images: [{ contentType: 'image/png', data: new Uint8Array([1, 2, 3]) }]
     })
 

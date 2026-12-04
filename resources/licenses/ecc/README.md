@@ -23,9 +23,9 @@ In the built-in `ios-dev` bot template, the skills are Orca's own text except fo
 | `xcode-build-resolver`, `ios-verification-loop` | `agents/swift-build-resolver.md` |
 | `swift-tdd-testing` | `rules/swift/testing.md` |
 
-## Adehone skills
+## Synapse Lab skills
 
-In the built-in `adehone-dev` bot template, the skills are Orca's own text except for passages like these.
+In the built-in `synapse-lab-dev` bot template, the skills are Orca's own text except for passages like these.
 ECC's test-first and coverage-target rules are not included.
 
 | Orca skill | ECC source |

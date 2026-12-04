@@ -7,13 +7,7 @@ import { localBotHomeFilesystem, writeBotHome } from './bot-home'
 import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 
-const DEV_TEMPLATE_IDS = [
-  'synapse-lab-dev',
-  'adehone-dev',
-  'android-dev',
-  'ios-dev',
-  'mobile-web-dev'
-] as const
+const DEV_TEMPLATE_IDS = ['synapse-lab-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
 
 describe('bot template owner-question relay rules', () => {
   it.each(DEV_TEMPLATE_IDS)(
@@ -86,7 +80,7 @@ describe('bot template owner-question relay rules', () => {
         localBotHomeFilesystem,
         devDir,
         makeBot('dev-1', 'Dev Bot'),
-        templateProposalSoul('Dev Bot', { purpose: 'Dev purpose' }, 'adehone-dev')
+        templateProposalSoul('Dev Bot', { purpose: 'Dev purpose' }, 'synapse-lab-dev')
       )
       const devSoul = await readFile(join(devDir, 'SOUL.md'), 'utf8')
       expect(devSoul).toContain('orca orchestration send --to "bot:제품 기획" --type question')

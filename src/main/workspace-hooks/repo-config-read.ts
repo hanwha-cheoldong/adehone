@@ -42,7 +42,7 @@ export async function readWorkspaceRepoConfig(
 }
 
 /**
- * Why: a broken adehone.yaml hides a working orca.yaml, so whoever skipped it has to say why
+ * Why: a broken synapse-lab.yaml hides a working orca.yaml, so whoever skipped it has to say why
  * nothing ran. An unusable orca.yaml stays as quiet as before.
  */
 export function unusableRepoConfigMessage(

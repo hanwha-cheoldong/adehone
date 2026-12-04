@@ -1800,7 +1800,7 @@
       "newArchiveScriptLabel": "Novo script de arquivamento",
       "runOnce": "Executar uma vez",
       "alwaysTrust": "Sempre confiar",
-      "alwaysTrustScope": "Sempre confiar executa sem perguntar as próximas alterações da configuração compartilhada (synapse-lab.yaml, adehone.yaml ou orca.yaml) em {{repoName}}.",
+      "alwaysTrustScope": "Sempre confiar executa sem perguntar as próximas alterações da configuração compartilhada (synapse-lab.yaml ou orca.yaml) em {{repoName}}.",
       "branchDiffersTitle": "A branch deste espaço de trabalho tem comandos de configuração diferentes",
       "branchDiffersDescription": "O espaço de trabalho foi criado, mas a configuração não foi executada: o {{fileName}} da branch é diferente do que você aprovou. Execute-a neste espaço de trabalho apenas se você confiar neste repositório.",
       "branchSetupLabel": "Script de configuração da branch"

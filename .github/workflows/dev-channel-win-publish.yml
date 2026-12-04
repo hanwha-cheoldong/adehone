@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   publish-win:
-    if: github.repository == 'hanwha-cheoldong/synapse-lab'
+    if: github.repository == 'hanwha-cheoldong/synapse-lab' && inputs.channel == 'daily'
     environment: adhoc-mac-build
     runs-on: ubuntu-latest
     timeout-minutes: 165
@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
           case "$CHANNEL" in
             daily) repo_name="synapse-lab-daily" ;;
-            hourly|adhoc) repo_name="adehone-$CHANNEL" ;;
+            hourly|adhoc) repo_name="synapse-lab-$CHANNEL" ;;
             *) echo "::error::Unknown dev channel '$CHANNEL'."; exit 1 ;;
           esac
           echo "repo_name=$repo_name" >>"$GITHUB_OUTPUT"
