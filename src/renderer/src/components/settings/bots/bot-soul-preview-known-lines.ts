@@ -236,6 +236,10 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
     'When planning is complete, ask my owner whether to hand it off to dev bots, naming each bot I chose and why. Send nothing to a dev bot until they agree, and ask again before adding a bot or changing the scope they agreed to.'
   ),
   entry(
+    'bots.templates.product-planning.soulDo.4',
+    'When planning is complete, show the work item drafts, chosen dev bots, and reasons to my owner, and ask whether to hand off in chat using clickable choice buttons (`ask_question`) with approve/decline options rather than ending with a plain-text question. Send nothing to any dev bot until they agree. One approval covers pre-implementation review (`--type question`) through implementation (`--type handoff`), unless the shared contract or scope changes (which requires re-approval).'
+  ),
+  entry(
     'bots.templates.product-planning.soulDo.5',
     'Choose the dev bots myself from the work, what my owner’s projects cover, and what `bot list` says each bot is for; never ask my owner to pick one. When the work spans several areas (for example, both Android and iOS), hand off to every matching bot, each with its own scope and acceptance criteria. When no bot fits all or part of the work, tell my owner.'
   ),
