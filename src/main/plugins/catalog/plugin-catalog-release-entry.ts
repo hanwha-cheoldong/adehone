@@ -12,7 +12,7 @@ import {
 import { catalogImagesFromManifest } from '../../../shared/plugins/images/plugin-manifest-catalog-images'
 import { isPluginRepositoryPath } from '../../../shared/plugins/installation/plugin-path-safety'
 import {
-  PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
   parsePluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
 import { validatePluginInstallTree } from '../artifacts/plugin-artifact-validation'
@@ -106,7 +106,7 @@ async function committedReleaseEntry(
     } catch (error) {
       const detail = withoutTree(error instanceof Error ? error.message : String(error))
       return {
-        note: `no catalog release entry: HEAD has no valid ${PLUGIN_MANIFEST_FILENAME} (${detail})`
+        note: `no catalog release entry: HEAD has no valid ${PLUGIN_MANIFEST_FILENAMES.join(' or ')} (${detail})`
       }
     }
     const parsed = parsePluginManifest(rawManifest)
@@ -168,7 +168,7 @@ async function committedReleaseEntry(
 async function publisherOwnerWarning(pluginDir: string): Promise<string | undefined> {
   const remote = await gitText(pluginDir, ['remote', 'get-url', 'origin']).catch(() => '')
   const owner = parseGitRepositoryIdentity(remote)?.owner?.toLowerCase()
-  const manifest: unknown = await readFile(join(pluginDir, PLUGIN_MANIFEST_FILENAME), 'utf8')
+  const manifest: unknown = await readPluginManifestText(pluginDir)
     .then((text) => JSON.parse(text))
     .catch(() => null)
   const publisher =
@@ -176,7 +176,7 @@ async function publisherOwnerWarning(pluginDir: string): Promise<string | undefi
       ? manifest.publisher
       : undefined
   return owner && typeof publisher === 'string' && owner !== publisher.toLowerCase()
-    ? `Adehone lists this plugin under the repository owner "${owner}", and older Adehone refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
+    ? `Synapse Lab lists this plugin under the repository owner "${owner}", and older Synapse Lab refuses it because publisher is "${publisher}"; remove publisher or set it to "${owner}"`
     : undefined
 }
 

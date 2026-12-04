@@ -47,7 +47,7 @@ export const ORCHESTRATION_WORKER_LAUNCH_HANDLER: Record<string, CommandHandler>
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'The connected Adehone runtime does not support worker model or effort overrides. Update or restart Adehone and try again.'
+          'The connected Synapse Lab runtime does not support worker model or effort overrides. Update or restart Synapse Lab and try again.'
         )
       }
     }

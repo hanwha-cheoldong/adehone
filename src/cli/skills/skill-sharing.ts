@@ -131,7 +131,7 @@ async function callShare(
     if (error instanceof RuntimeRpcFailureError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'update_required',
-        'The connected Adehone runtime does not support agent skill sharing yet. Update Adehone on that machine and try again.'
+        'The connected Synapse Lab runtime does not support agent skill sharing yet. Update Synapse Lab on that machine and try again.'
       )
     }
     throw error

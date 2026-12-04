@@ -293,7 +293,7 @@ export async function subscribeRemoteRuntimeTransport<TResult>(
         fail(
           new RemoteRuntimeClientError(
             'remote_runtime_unavailable',
-            'Remote Adehone runtime stopped responding; the stream connection was reset.'
+            'Remote Synapse Lab runtime stopped responding; the stream connection was reset.'
           )
         )
         try {

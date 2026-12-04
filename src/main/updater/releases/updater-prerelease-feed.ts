@@ -13,7 +13,7 @@ import {
 import { listMainRepoReleaseBuildsUntil } from './updater-release-builds'
 import type { ReleaseBuild } from '../../../shared/updater/release-channel'
 
-const ATOM_FEED_URL = 'https://github.com/hanwha-cheoldong/adehone/releases.atom'
+const ATOM_FEED_URL = 'https://github.com/hanwha-cheoldong/synapse-lab/releases.atom'
 const MAX_MANIFEST_PROBE_CANDIDATES = 6
 // Releases past the feed don't change and newer ones come from Atom, so a list that settled the delay stays accurate.
 const OLDER_RELEASES_TTL_MS = 6 * 60 * 60 * 1000
@@ -26,7 +26,7 @@ let olderReleasesCache: {
 // Atom includes stable and prerelease tags without channel filtering.
 const ENTRY_RE = /<entry>([\s\S]*?)<\/entry>/g
 const TAG_HREF_RE =
-  /href="https:\/\/github\.com\/hanwha-cheoldong\/adehone\/releases\/tag\/([^"]+)"/
+  /href="https:\/\/github\.com\/hanwha-cheoldong\/synapse-lab\/releases\/tag\/([^"]+)"/
 const ENTRY_UPDATED_RE = /<updated>([^<]+)<\/updated>/
 
 export function normalizeTagToVersion(tag: string): string {

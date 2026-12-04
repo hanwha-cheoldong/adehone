@@ -22,8 +22,8 @@ export const PUSH_LIMITS = {
 } as const
 
 export const PUSH_DEFAULTS = {
-  apnsTopic: 'com.hanwha.adehone.mobile',
-  androidChannelId: 'adehone-desktop'
+  apnsTopic: 'com.hanwha.synapselab.mobile',
+  androidChannelId: 'synapse-lab-desktop'
 } as const
 
 export const PUSH_HOST_FINGERPRINT_LENGTH = 16

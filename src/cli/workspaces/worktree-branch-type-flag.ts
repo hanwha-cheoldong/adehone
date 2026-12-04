@@ -39,7 +39,7 @@ export async function assertBranchTypeSupported(client: RuntimeClient): Promise<
   if (!status.result.capabilities?.includes(WORKTREE_CREATE_BRANCH_TYPE_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Adehone host cannot apply --type. Update Adehone on the execution host, or omit --type.'
+      'This Synapse Lab host cannot apply --type. Update Synapse Lab on the execution host, or omit --type.'
     )
   }
 }

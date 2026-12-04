@@ -42,7 +42,7 @@ export async function callOpenAiKeyMethod(
     if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Adehone server cannot store a voice dictation key yet. Update Adehone on the server and try again.'
+        'This Synapse Lab server cannot store a voice dictation key yet. Update Synapse Lab on the server and try again.'
       )
     }
     throw error

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
-import classicIconUrl from '../../../../../../resources/icon.png?url'
-import classicDevMacIconUrl from '../../../../../../resources/icon-dev-mac.png?url'
-import watercolorIconUrl from '../../../assets/app-icons/orca-watercolor-preview.webp?url'
-import blueIconUrl from '../../../assets/app-icons/orca-blue-preview.webp?url'
+import darkIconUrl from '../../../../../../resources/icon.png?url'
+import darkDevMacIconUrl from '../../../../../../resources/icon-dev-mac.png?url'
+import lightIconUrl from '../../../assets/app-icons/orca-watercolor-preview.webp?url'
 import {
   CUSTOM_APP_ICON_ID,
   DEFAULT_APP_ICON_ID,
@@ -61,9 +60,8 @@ export function getBuiltInAppIconUrls(
   const isDev = options.isDev ?? getDefaultIsDev()
   const isMac = options.isMac ?? isMacPlatform()
   return {
-    classic: isDev && isMac ? classicDevMacIconUrl : classicIconUrl,
-    watercolor: watercolorIconUrl,
-    blue: blueIconUrl
+    dark: isDev && isMac ? darkDevMacIconUrl : darkIconUrl,
+    light: lightIconUrl
   }
 }
 

@@ -48,7 +48,7 @@ export function applyAntigravityChatAuthConfig(
   }
   if (!store.updateSettingsAndFlush || !store.updateSettings) {
     throw new Error(
-      'Antigravity account settings cannot be saved on this host. Update Adehone and try again.'
+      'Antigravity account settings cannot be saved on this host. Update Synapse Lab and try again.'
     )
   }
   const flush = store.updateSettingsAndFlush.bind(store)

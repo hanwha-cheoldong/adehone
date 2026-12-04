@@ -111,18 +111,18 @@ function stoppedHeadline(view: ResumeToastView, t: Translate, machineName?: stri
   return view.interruptedByUpdate
     ? t(
         'auto.components.NativeChatResumeToast.stoppedUpdate',
-        '{{count}} agents stopped when Adehone updated.',
+        '{{count}} agents stopped when Synapse Lab updated.',
         {
           count: counts.total,
-          defaultValue_one: '{{count}} agent stopped when Adehone updated.'
+          defaultValue_one: '{{count}} agent stopped when Synapse Lab updated.'
         }
       )
     : t(
         'auto.components.NativeChatResumeToast.stoppedRestart',
-        '{{count}} agents stopped when Adehone closed.',
+        '{{count}} agents stopped when Synapse Lab closed.',
         {
           count: counts.total,
-          defaultValue_one: '{{count}} agent stopped when Adehone closed.'
+          defaultValue_one: '{{count}} agent stopped when Synapse Lab closed.'
         }
       )
 }

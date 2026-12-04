@@ -4965,7 +4965,7 @@
     "ko": "저장소 명령"
   },
   "auto.components.settings.repository.search.d42d1e49c0": {
-    "ko": "adehone.yaml과 선택적인 로컬 재정의로 설정하는 파일 기반의 연결된 이슈 명령입니다."
+    "ko": "synapse-lab.yaml과 선택적인 로컬 재정의로 설정하는 파일 기반의 연결된 이슈 명령입니다."
   },
   "auto.components.settings.repository.search.cdfe398068": {
     "ko": "설정 스크립트 실행 시기"

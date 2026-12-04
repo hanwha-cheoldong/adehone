@@ -32,16 +32,20 @@ export type { HookDecision, TestWorker, WorkerModule } from './testing-worker'
 export type { TestPanel, PanelIssue, PersistedState } from './testing-panel'
 export type { TestElement, TestQuery, TreeSnapshot } from './testing-tree'
 
-/** The nearest orca-plugin.json, from the working directory up; null when there is none. */
+import { PLUGIN_MANIFEST_FILENAMES } from '../../manifest/plugin-manifest'
+/** The nearest plugin manifest, from the working directory up; null when there is none. */
 function nearestManifest(): Record<string, unknown> | null {
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
-    try {
-      const manifest: unknown = JSON.parse(readFileSync(join(dir, 'orca-plugin.json'), 'utf8'))
-      return isRecord(manifest) ? manifest : null
-    } catch {
-      if (dirname(dir) === dir) {
-        return null
+    for (const fileName of PLUGIN_MANIFEST_FILENAMES) {
+      try {
+        const manifest: unknown = JSON.parse(readFileSync(join(dir, fileName), 'utf8'))
+        return isRecord(manifest) ? manifest : null
+      } catch {
+        // try next candidate
       }
+    }
+    if (dirname(dir) === dir) {
+      return null
     }
   }
 }

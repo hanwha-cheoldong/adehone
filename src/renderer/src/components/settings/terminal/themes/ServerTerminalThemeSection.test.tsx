@@ -200,7 +200,7 @@ describe('TerminalAppearanceSection remote host scoping', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText('Update Adehone on Docker Server to change this setting there.')
+        screen.getByText('Update Synapse Lab on Docker Server to change this setting there.')
       ).toBeTruthy()
     })
     const picker = screen.getByRole('combobox', { name: 'Dark theme' })

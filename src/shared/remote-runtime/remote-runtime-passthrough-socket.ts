@@ -79,7 +79,7 @@ export function openRemoteRuntimePassthroughSocket(
         end(
           new RemoteRuntimeClientError(
             'remote_runtime_unavailable',
-            'Remote Adehone runtime stopped responding; the connection was reset.'
+            'Remote Synapse Lab runtime stopped responding; the connection was reset.'
           )
         ),
       options

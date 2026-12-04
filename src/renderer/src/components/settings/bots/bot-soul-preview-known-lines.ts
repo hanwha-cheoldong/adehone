@@ -1,7 +1,7 @@
 // Known template/proposal SOUL.md lines mapped to i18n keys for the read-only preview.
 import {
-  ADEHONE_DEV_DO_RULES,
-  ADEHONE_DEV_DONT_RULES
+  SYNAPSE_LAB_DEV_DO_RULES,
+  SYNAPSE_LAB_DEV_DONT_RULES
 } from '../../../../../shared/bots/electron-dev-soul-rules'
 
 const entry = (key: string, text: string): [string, { key: string; fallback: string }] => [
@@ -17,8 +17,8 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
     'bots.soul.readOnlyStart',
     'Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.'
   ),
-  ...ruleEntries('bots.templates.adehone-dev.soulDo', ADEHONE_DEV_DO_RULES),
-  ...ruleEntries('bots.templates.adehone-dev.soulDont', ADEHONE_DEV_DONT_RULES),
+  ...ruleEntries('bots.templates.synapse-lab-dev.soulDo', SYNAPSE_LAB_DEV_DO_RULES),
+  ...ruleEntries('bots.templates.synapse-lab-dev.soulDont', SYNAPSE_LAB_DEV_DONT_RULES),
   entry(
     'bots.templates.android-dev.soulDo.0',
     'Plan every non-trivial feature or refactor with `android-planner` (Requirements -> Search-First & Architecture Review -> Phased Steps -> Testing Strategy & Risks) before editing code.'
@@ -234,6 +234,10 @@ export const KNOWN_LINES: ReadonlyMap<string, { key: string; fallback: string }>
   entry(
     'bots.templates.product-planning.soulDo.4',
     'When planning is complete, ask my owner whether to hand it off to dev bots, naming each bot I chose and why. Send nothing to a dev bot until they agree, and ask again before adding a bot or changing the scope they agreed to.'
+  ),
+  entry(
+    'bots.templates.product-planning.soulDo.4',
+    'When planning is complete, show the work item drafts, chosen dev bots, and reasons to my owner, and ask whether to hand off in chat using clickable choice buttons (`ask_question`) with approve/decline options rather than ending with a plain-text question. Send nothing to any dev bot until they agree. One approval covers pre-implementation review (`--type question`) through implementation (`--type handoff`), unless the shared contract or scope changes (which requires re-approval).'
   ),
   entry(
     'bots.templates.product-planning.soulDo.5',

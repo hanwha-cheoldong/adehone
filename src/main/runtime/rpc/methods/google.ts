@@ -38,7 +38,7 @@ import {
 } from '../../../../shared/google/google-bot-accounts'
 import { tellBotCardAnswer } from './bots-offer-answer'
 
-const GOOGLE_UNAVAILABLE = 'Google is not available on this computer. Update Adehone on it.'
+const GOOGLE_UNAVAILABLE = 'Google is not available on this computer. Update Synapse Lab on it.'
 
 async function google(): Promise<GoogleConnect> {
   const installed = await resolveGoogleConnect()

@@ -23,7 +23,7 @@ import {
   withPluginPublisher
 } from '../../../shared/plugins/installation/plugin-publisher-derivation'
 import {
-  PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
   parsePluginManifest,
   qualifiedPluginKey,
   type PluginManifest
@@ -75,11 +75,13 @@ function resolveTargetFile(target: string): string {
   if (!statSync(target).isDirectory()) {
     return target
   }
-  const found = [PLUGIN_MANIFEST_FILENAME, PLUGIN_CATALOG_FILENAME]
+  const found = [...PLUGIN_MANIFEST_FILENAMES, PLUGIN_CATALOG_FILENAME]
     .map((name) => join(target, name))
     .find((file) => existsSync(file))
   if (!found) {
-    throw new Error(`${target} has no ${PLUGIN_MANIFEST_FILENAME} or ${PLUGIN_CATALOG_FILENAME}`)
+    throw new Error(
+      `${target} has no ${PLUGIN_MANIFEST_FILENAMES.join(' or ')} or ${PLUGIN_CATALOG_FILENAME}`
+    )
   }
   return found
 }

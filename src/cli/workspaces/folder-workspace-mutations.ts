@@ -57,7 +57,7 @@ async function assertUniqueIdMutationSupported(client: RuntimeClient): Promise<R
   ) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Adehone cannot change folder workspaces from the CLI safely. Update Adehone on the computer that owns the folder workspace. Nothing was changed.'
+      'This Synapse Lab cannot change folder workspaces from the CLI safely. Update Synapse Lab on the computer that owns the folder workspace. Nothing was changed.'
     )
   }
   return status.result
@@ -173,7 +173,7 @@ async function removeFolderWorkspace(
     if (!status.capabilities?.includes(PROJECT_GROUP_FOLDER_ARCHIVE_RUNTIME_CAPABILITY)) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'Update Adehone on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
+        'Update Synapse Lab on the computer that owns this folder workspace to run its Archive script. Nothing was changed.'
       )
     }
   }
@@ -207,6 +207,6 @@ async function removeFolderWorkspace(
 export function refuseFolderWorkspaceActivation(folderId: string): never {
   throw new RuntimeClientError(
     'invalid_argument',
-    `Activating a folder workspace from the CLI is not supported yet. Open it from the Adehone sidebar, or inspect it with orca worktree show --worktree ${folderWorkspaceKey(folderId)} --json.`
+    `Activating a folder workspace from the CLI is not supported yet. Open it from the Synapse Lab sidebar, or inspect it with orca worktree show --worktree ${folderWorkspaceKey(folderId)} --json.`
   )
 }

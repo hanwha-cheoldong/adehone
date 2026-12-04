@@ -91,7 +91,7 @@ export class RemoteRuntimeSubscriptionOutbound {
     this.options.fail(
       new RemoteRuntimeClientError(
         'remote_runtime_unavailable',
-        'Remote Adehone runtime outbound memory admission failed; reconnecting.'
+        'Remote Synapse Lab runtime outbound memory admission failed; reconnecting.'
       )
     )
     return false
@@ -127,7 +127,7 @@ export class RemoteRuntimeSubscriptionOutbound {
           this.options.fail(
             new RemoteRuntimeClientError(
               'remote_runtime_unavailable',
-              'Remote Adehone runtime send buffer overflow; reconnecting.'
+              'Remote Synapse Lab runtime send buffer overflow; reconnecting.'
             )
           ),
         ...this.options.binaryQueue,

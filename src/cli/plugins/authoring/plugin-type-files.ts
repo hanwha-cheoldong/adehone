@@ -2,7 +2,10 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { isPluginSourceModulePath } from '../../../shared/plugins/frames/plugin-frame-source-modules'
-import { parsePluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
+import {
+  parsePluginManifest,
+  selectPluginManifestFilename
+} from '../../../shared/plugins/manifest/plugin-manifest'
 
 /** Plugin-relative folder `orca plugin types` owns; dev hashing and loading skip it. */
 export const PLUGIN_TYPES_DIR = '.orca/types'
@@ -101,7 +104,12 @@ export async function pluginFolderWantsTypes(pluginDir: string): Promise<boolean
   if (tsconfig.includes(PLUGIN_TYPES_DIR)) {
     return true
   }
-  const raw = await readFile(join(pluginDir, 'orca-plugin.json'), 'utf8').catch(() => null)
+  const manifestFileName = selectPluginManifestFilename((fileName) =>
+    existsSync(join(pluginDir, fileName))
+  )
+  const raw = manifestFileName
+    ? await readFile(join(pluginDir, manifestFileName), 'utf8').catch(() => null)
+    : null
   let parsed: unknown = null
   try {
     parsed = raw === null ? null : JSON.parse(raw)

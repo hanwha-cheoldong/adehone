@@ -42,13 +42,13 @@ export function getOrcaCloudAuthConfig(
   const cleanEndpointUrl = (value: string | undefined): string | null =>
     cleanUrl(value, allowLoopbackHttp)
   const configuredApiBaseUrl = env.ORCA_CLOUD_API_URL?.trim()
-  // Disabled by default until a self-hosted Adehone server is configured via env.
+  // Disabled by default until a self-hosted Synapse Lab server is configured via env.
   const apiBaseUrl = configuredApiBaseUrl ? cleanEndpointUrl(configuredApiBaseUrl) : null
   const clientId = env.ORCA_CLOUD_CLIENT_ID?.trim()
   if (!apiBaseUrl || !clientId) {
     return {
       configured: false,
-      setupMessage: 'Adehone Cloud sign-in is not configured for this build.'
+      setupMessage: 'Synapse Lab Cloud sign-in is not configured for this build.'
     }
   }
 

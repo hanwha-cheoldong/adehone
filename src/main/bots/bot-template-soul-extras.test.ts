@@ -7,7 +7,7 @@ import { localBotHomeFilesystem, writeBotHome } from './bot-home'
 import { templateProposalSoul } from './bot-template-soul-extras'
 import { SKILL as WORK_BREAKDOWN_SKILL } from './bot-template-skills/work-breakdown'
 
-const DEV_TEMPLATE_IDS = ['adehone-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
+const DEV_TEMPLATE_IDS = ['synapse-lab-dev', 'android-dev', 'ios-dev', 'mobile-web-dev'] as const
 
 describe('bot template owner-question relay rules', () => {
   it.each(DEV_TEMPLATE_IDS)(
@@ -29,6 +29,19 @@ describe('bot template owner-question relay rules', () => {
     expect(soul).toContain('Needs you')
     expect(soul).toContain('without altering or adding to it')
     expect(soul).toContain('Never invent an owner decision on my own')
+  })
+
+  it('product-planning SOUL includes ask_question choice buttons for handoff approval while keeping existing guards', () => {
+    const soul = templateProposalSoul('제품 기획', { purpose: 'Test purpose' }, 'product-planning')
+    expect(soul).toBeDefined()
+    expect(soul).toContain('ask_question')
+    expect(soul).toContain('clickable choice buttons')
+    expect(soul).toContain('approve/decline options')
+    expect(soul).toContain('chosen dev bots, and reasons')
+    expect(soul).toContain('Send nothing to any dev bot until they agree')
+    expect(soul).toContain(
+      'One approval covers pre-implementation review (`--type question`) through implementation (`--type handoff`)'
+    )
   })
 
   it('work-breakdown skill documents the owner-decision question relay rule', () => {
@@ -67,7 +80,7 @@ describe('bot template owner-question relay rules', () => {
         localBotHomeFilesystem,
         devDir,
         makeBot('dev-1', 'Dev Bot'),
-        templateProposalSoul('Dev Bot', { purpose: 'Dev purpose' }, 'adehone-dev')
+        templateProposalSoul('Dev Bot', { purpose: 'Dev purpose' }, 'synapse-lab-dev')
       )
       const devSoul = await readFile(join(devDir, 'SOUL.md'), 'utf8')
       expect(devSoul).toContain('orca orchestration send --to "bot:제품 기획" --type question')
@@ -83,6 +96,7 @@ describe('bot template owner-question relay rules', () => {
       const ppSoul = await readFile(join(ppDir, 'SOUL.md'), 'utf8')
       expect(ppSoul).toContain('소유자 확인 중')
       expect(ppSoul).toContain('orca orchestration reply --id <msg>')
+      expect(ppSoul).toContain('ask_question')
     } finally {
       await rm(root, { recursive: true, force: true })
     }

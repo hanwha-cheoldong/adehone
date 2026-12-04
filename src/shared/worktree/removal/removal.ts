@@ -18,7 +18,7 @@ export function differentCheckoutAtPathError(worktreePath: string): Error {
 
 export function unconfirmedCheckoutAtPathError(worktreePath: string): Error {
   return new CheckoutIdentityRefusal(
-    `Adehone cannot confirm the checkout at ${worktreePath}, so it left the folder in place. Inspect the folder before removing it.`
+    `Synapse Lab cannot confirm the checkout at ${worktreePath}, so it left the folder in place. Inspect the folder before removing it.`
   )
 }
 
@@ -48,7 +48,7 @@ export const WORKTREE_TEARDOWN_TIMEOUT_PREFIX = 'Timed out waiting for physical 
 
 // Removing a folder workspace purges its session, the only copy of its unsaved editor text.
 export const UNSAVED_DRAFTS_REMOVAL_REFUSAL =
-  'Unsaved editor changes. Save or close them in Adehone, then delete again.'
+  'Unsaved editor changes. Save or close them in Synapse Lab, then delete again.'
 
 // Running agent sessions also block removal; classify this prefix to expose the force waiver (#11960).
 export const RUNNING_AGENT_SESSION_REMOVAL_PREFIX =

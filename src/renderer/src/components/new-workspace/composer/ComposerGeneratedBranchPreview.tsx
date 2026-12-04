@@ -61,7 +61,7 @@ export function ComposerTypedBranchNameError({
   )
 }
 
-/** The type picker and the expected name of a branch Adehone generates on the workspace host. */
+/** The type picker and the expected name of a branch Synapse Lab generates on the workspace host. */
 export function ComposerGeneratedBranchPreview({
   repoId,
   executionHostId,

@@ -3,7 +3,7 @@ import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-
 import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 
 const SKILL_UPDATE_NOTE =
-  'A copy that matches an older Adehone release and has only SKILL.md can update in place. ' +
+  'A copy that matches an older Synapse Lab release and has only SKILL.md can update in place. ' +
   'A copy with extra files or other differences may be skipped.'
 const SKILL_REPLACE_NOTE =
   'Use --force to replace skipped copies where possible. ' +
@@ -83,7 +83,7 @@ export const SKILL_COMMAND_SPECS: CommandSpec[] = [
     notes: [
       'Reads the bundled skill registry locally without contacting the Orca runtime, ' +
         'and needs no network, Node, Git or npx.',
-      'Writes the copy this Adehone build ships into the shared .agents/skills folder and ' +
+      'Writes the copy this Synapse Lab build ships into the shared .agents/skills folder and ' +
         'links it into each detected agent\u2019s skills folder, the same way the app\u2019s ' +
         'Update skills does.',
       SKILL_UPDATE_NOTE,
@@ -106,7 +106,7 @@ export const SKILL_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['skills', 'update'],
-    summary: 'Update Adehone skills to the version this Adehone build ships',
+    summary: 'Update Synapse Lab skills to the version this Synapse Lab build ships',
     usage:
       'orca skills update [--skill <name>]... [--all] [--agent <name>[,<name>]] ' +
       '[--local] [--force] [--dry-run] [--json]',

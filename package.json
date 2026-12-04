@@ -1,14 +1,14 @@
 {
-  "name": "adehone",
+  "name": "synapse-lab",
   "version": "1.4.214",
   "description": "Next-gen IDE for parallel agentic development",
-  "homepage": "https://github.com/hanwha-cheoldong/adehone",
+  "homepage": "https://github.com/hanwha-cheoldong/synapse-lab",
   "author": "hanwha",
   "bin": {
-    "adehone": "./out/cli/index.js",
-    "adehone-dev": "./config/scripts/development/launch/orca-dev.mjs",
     "orca": "./out/cli/index.js",
-    "orca-dev": "./config/scripts/development/launch/orca-dev.mjs"
+    "orca-dev": "./config/scripts/development/launch/orca-dev.mjs",
+    "synapse-lab": "./out/cli/index.js",
+    "synapse-lab-dev": "./config/scripts/development/launch/orca-dev.mjs"
   },
   "main": "./out/main/index.js",
   "scripts": {
@@ -164,7 +164,7 @@
     "audit:translate-helpers": "node config/scripts/localization/reactive-translate/report-translate-helpers.mjs",
     "build:cli": "pnpm run build:packages && node config/scripts/cli-build/build-cli.mjs && pnpm run prepare:cli-output",
     "prepare:cli-output": "node config/scripts/cli-build/verify-cli-bin.mjs --fix-executable --fix-package-json && node config/scripts/development/setup/install-dev-cli.mjs",
-    "test:linux-cli-contract": "node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/adehone-linux.AppImage",
+    "test:linux-cli-contract": "node config/scripts/runtime-verification/desktop-transport/run-linux-cli-launch-contract-docker.mjs --appimage dist/synapse-lab-linux.AppImage",
     "test:repro:skills-cli-runtime": "pnpm run build:cli && pnpm run build:electron-vite && pnpm run verify:built-skills-cli",
     "build:electron-vite": "pnpm run build:packages && node config/scripts/desktop-build/execution/run-electron-vite-build.mjs",
     "build:electron-vite:parallel": "pnpm run build:packages && node config/scripts/development/launch/run-electron-vite-targets-in-parallel.mjs",
@@ -433,8 +433,7 @@
     "node": "24"
   },
   "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
-  "adehoneVersion": "0.1.3",
-  "productName": "Adehone",
+  "productName": "Synapse Lab",
   "reactDoctor": {
     "ignore": {
       "overrides": [
@@ -480,5 +479,6 @@
       "react-doctor/no-initialize-state": "off",
       "react-doctor/no-unstable-nested-components": "off"
     }
-  }
+  },
+  "synapseLabVersion": "0.1.3"
 }

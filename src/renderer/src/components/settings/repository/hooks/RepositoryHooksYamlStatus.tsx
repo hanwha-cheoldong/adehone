@@ -186,7 +186,7 @@ function YamlScriptsDisclosure({
               )}{' '}
               {t(
                 'settings.repoConfigFile.fallback',
-                'If there is no adehone.yaml, orca.yaml is used.'
+                'If there is no synapse-lab.yaml, orca.yaml is used.'
               )}
             </p>
           )}
@@ -256,7 +256,7 @@ export function RepositoryHooksYamlStatus({
           <p className="text-xs text-muted-foreground">
             {t(
               'settings.repoConfigFile.noFallback',
-              'orca.yaml is not used while adehone.yaml exists.'
+              'orca.yaml is not used while synapse-lab.yaml exists.'
             )}
           </p>
         ) : null}

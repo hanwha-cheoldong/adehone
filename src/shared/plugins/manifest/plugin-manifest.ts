@@ -71,7 +71,7 @@ const authorDoc = pluginFieldDoc('Who maintains the plugin.', V1)
 const enginesFields = {
   orca: orcaEngineRangeSchema.meta(
     pluginFieldDoc(
-      `Oldest Adehone release this plugin runs on, as \`>=x.y.z\`. Raise it to the newest "Since" of any field you use; a format 2 manifest needs at least \`>=${NEXT}\`, because older Adehone cannot read format 2.`,
+      `Oldest Synapse Lab release this plugin runs on, as \`>=x.y.z\`. Raise it to the newest "Since" of any field you use; a format 2 manifest needs at least \`>=${NEXT}\`, because older Synapse Lab cannot read format 2.`,
       V1,
       [`>=${NEXT}`]
     )
@@ -181,7 +181,7 @@ export const pluginManifestV2Object = z
     publisher: pluginIdSchema.optional().meta({
       deprecated: true,
       ...pluginFieldDoc(
-        `Deprecated: leave it out. Adehone derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (\`acme\` for \`github.com/acme/gleam-syntax\`), and \`local\` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs \`engines.orca\` of at least \`>=${PLUGIN_DERIVED_PUBLISHER_SINCE}\`, because older Adehone requires it; if you keep it for older Adehone, it must equal the repository owner. Reserved owners (\`stablyai\`, \`official\`, \`anthropic\`, \`openai\`, \`github\` and any starting \`orca\`) and ids starting \`orca-\` install only from Adehone's official catalog.`,
+        `Deprecated: leave it out. Synapse Lab derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (\`acme\` for \`github.com/acme/gleam-syntax\`), and \`local\` for a folder. A value here is ignored for catalog and Git installs. Leaving it out needs \`engines.orca\` of at least \`>=${PLUGIN_DERIVED_PUBLISHER_SINCE}\`, because older Synapse Lab requires it; if you keep it for older Synapse Lab, it must equal the repository owner. Reserved owners (\`stablyai\`, \`official\`, \`anthropic\`, \`openai\`, \`github\` and any starting \`orca\`) and ids starting \`orca-\` install only from Synapse Lab's official catalog.`,
         V1,
         ['acme']
       )
@@ -252,7 +252,24 @@ export {
   pluginCommandIdSchema
 } from './plugin-manifest-fields'
 
+export const PREFERRED_PLUGIN_MANIFEST_FILENAME = 'synapse-lab-plugin.json'
 export const PLUGIN_MANIFEST_FILENAME = 'orca-plugin.json'
+export const PLUGIN_MANIFEST_FILENAMES = [
+  PREFERRED_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAME
+] as const
+
+export type PluginManifestFilename = (typeof PLUGIN_MANIFEST_FILENAMES)[number]
+
+export function isPluginManifestFilename(fileName: string): fileName is PluginManifestFilename {
+  return PLUGIN_MANIFEST_FILENAMES.some((candidate) => candidate === fileName)
+}
+
+export function selectPluginManifestFilename(
+  isPresent: (fileName: PluginManifestFilename) => boolean
+): PluginManifestFilename | null {
+  return PLUGIN_MANIFEST_FILENAMES.find(isPresent) ?? null
+}
 
 /** Canonical install identity: `<publisher>.<id>` (also the install dir name). The publisher
  *  must be the derived one, never the file's own. */

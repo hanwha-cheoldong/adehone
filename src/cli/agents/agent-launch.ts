@@ -40,7 +40,7 @@ export const AGENT_LAUNCH_HANDLERS: Record<string, CommandHandler> = {
       }
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Adehone host cannot start agents from the CLI. Update Adehone on the execution host.'
+        'This Synapse Lab host cannot start agents from the CLI. Update Synapse Lab on the execution host.'
       )
     }
     const result = await callAgentLaunch(

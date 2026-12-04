@@ -126,8 +126,8 @@ export const REPO_HANDLERS: Record<string, CommandHandler> = {
       throw new RuntimeClientError(
         'incompatible_runtime',
         visibility === undefined
-          ? 'This Adehone host does not support per-repo browser profiles. Update Adehone on that host.'
-          : 'This Adehone host does not support per-repo browser profiles, so only the worktree visibility was saved. Update Adehone on that host.'
+          ? 'This Synapse Lab host does not support per-repo browser profiles. Update Synapse Lab on that host.'
+          : 'This Synapse Lab host does not support per-repo browser profiles, so only the worktree visibility was saved. Update Synapse Lab on that host.'
       )
     }
     printResult(result, json, formatRepoShow)

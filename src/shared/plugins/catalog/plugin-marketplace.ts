@@ -21,6 +21,7 @@ export const PLUGIN_MARKETPLACE_CATEGORY_LIMIT = 16
 
 export const OFFICIAL_PLUGIN_PUBLISHER = 'stablyai'
 export const OFFICIAL_PLUGIN_ID_PREFIX = 'orca-'
+export const OFFICIAL_PLUGIN_ID_PREFIXES = ['synapse-lab-', OFFICIAL_PLUGIN_ID_PREFIX] as const
 export const OFFICIAL_MARKETPLACE_OWNER = 'stablyai'
 export const OFFICIAL_MARKETPLACE_REPOSITORY = 'orca-plugins'
 
@@ -244,12 +245,15 @@ export function splitQualifiedPluginKey(pluginKey: string): {
   }
 }
 
+export function isReservedPluginId(id: string): boolean {
+  return OFFICIAL_PLUGIN_ID_PREFIXES.some((prefix) => id.startsWith(prefix))
+}
+
 export function isReservedPluginIdentity(pluginKey: string): boolean {
   const identity = splitQualifiedPluginKey(pluginKey)
   return (
     identity !== null &&
-    (isReservedPluginPublisher(identity.publisher) ||
-      identity.id.startsWith(OFFICIAL_PLUGIN_ID_PREFIX))
+    (isReservedPluginPublisher(identity.publisher) || isReservedPluginId(identity.id))
   )
 }
 

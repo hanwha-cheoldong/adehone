@@ -4,13 +4,13 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const SEMVER_TRIPLE = /^(\d+)\.(\d+)\.(\d+)$/
-const ADEHONE_VERSION_LINE = /^(export const ADEHONE_VERSION = ')([^']+)(')$/m
-const PACKAGE_ADEHONE_VERSION_LINE = /^(\s*"adehoneVersion":\s*")([^"]+)(".*)$/m
+const SYNAPSE_LAB_VERSION_LINE = /^(export const SYNAPSE_LAB_VERSION = ')([^']+)(')$/m
+const PACKAGE_SYNAPSE_LAB_VERSION_LINE = /^(\s*"synapseLabVersion":\s*")([^"]+)(".*)$/m
 
-export function parseAdehoneVersion(value) {
+export function parseSynapseLabVersion(value) {
   const match = SEMVER_TRIPLE.exec(String(value ?? '').trim())
   if (!match) {
-    throw new Error(`Invalid Adehone version (expected major.minor.patch): ${value}`)
+    throw new Error(`Invalid Synapse Lab version (expected major.minor.patch): ${value}`)
   }
   return {
     major: Number(match[1]),
@@ -19,7 +19,7 @@ export function parseAdehoneVersion(value) {
   }
 }
 
-export function formatAdehoneVersion(parts) {
+export function formatSynapseLabVersion(parts) {
   return `${parts.major}.${parts.minor}.${parts.patch}`
 }
 
@@ -27,8 +27,8 @@ export function isManualMajorOrMinorBump(baseVersion, currentVersion) {
   if (!baseVersion) {
     return false
   }
-  const base = parseAdehoneVersion(baseVersion)
-  const current = parseAdehoneVersion(currentVersion)
+  const base = parseSynapseLabVersion(baseVersion)
+  const current = parseSynapseLabVersion(currentVersion)
   if (current.major > base.major) {
     return current.minor === 0 && current.patch === 0
   }
@@ -38,17 +38,17 @@ export function isManualMajorOrMinorBump(baseVersion, currentVersion) {
   return false
 }
 
-export function resolveNextAdehoneVersion(currentVersion, baseVersion = null) {
-  const current = parseAdehoneVersion(currentVersion)
+export function resolveNextSynapseLabVersion(currentVersion, baseVersion = null) {
+  const current = parseSynapseLabVersion(currentVersion)
   if (isManualMajorOrMinorBump(baseVersion, currentVersion)) {
     return {
-      version: formatAdehoneVersion(current),
+      version: formatSynapseLabVersion(current),
       bumped: false,
       reason: 'manual-major-minor-bump'
     }
   }
   return {
-    version: formatAdehoneVersion({
+    version: formatSynapseLabVersion({
       major: current.major,
       minor: current.minor,
       patch: current.patch + 1
@@ -59,26 +59,28 @@ export function resolveNextAdehoneVersion(currentVersion, baseVersion = null) {
 }
 
 export function formatBumpMarker(prNumber) {
-  return `[adehone-version-bump pr:#${prNumber}]`
+  return `[synapse-lab-version-bump pr:#${prNumber}]`
 }
 
-export function syncAdehoneVersionFiles(repoRoot, nextVersion, { dryRun = false } = {}) {
-  parseAdehoneVersion(nextVersion)
+export function syncSynapseLabVersionFiles(repoRoot, nextVersion, { dryRun = false } = {}) {
+  parseSynapseLabVersion(nextVersion)
   const pkgPath = path.join(repoRoot, 'package.json')
   const displayPath = path.join(repoRoot, 'src/shared/app-display-version.ts')
 
   const pkgContent = readFileSync(pkgPath, 'utf8')
   const displayContent = readFileSync(displayPath, 'utf8')
 
-  if (!PACKAGE_ADEHONE_VERSION_LINE.test(pkgContent)) {
-    throw new Error('Could not find adehoneVersion field in package.json')
+  if (!PACKAGE_SYNAPSE_LAB_VERSION_LINE.test(pkgContent)) {
+    throw new Error('Could not find synapseLabVersion field in package.json')
   }
-  if (!ADEHONE_VERSION_LINE.test(displayContent)) {
-    throw new Error('Could not find ADEHONE_VERSION constant in src/shared/app-display-version.ts')
+  if (!SYNAPSE_LAB_VERSION_LINE.test(displayContent)) {
+    throw new Error(
+      'Could not find SYNAPSE_LAB_VERSION constant in src/shared/app-display-version.ts'
+    )
   }
 
-  const nextPkg = pkgContent.replace(PACKAGE_ADEHONE_VERSION_LINE, `$1${nextVersion}$3`)
-  const nextDisplay = displayContent.replace(ADEHONE_VERSION_LINE, `$1${nextVersion}$3`)
+  const nextPkg = pkgContent.replace(PACKAGE_SYNAPSE_LAB_VERSION_LINE, `$1${nextVersion}$3`)
+  const nextDisplay = displayContent.replace(SYNAPSE_LAB_VERSION_LINE, `$1${nextVersion}$3`)
 
   const pkgChanged = nextPkg !== pkgContent
   const displayChanged = nextDisplay !== displayContent
@@ -106,16 +108,18 @@ export function hasBumpMarkerInHistory(repoRoot, prNumber, mergeSha = '') {
   if (!prNumber) {
     return false
   }
-  const marker = formatBumpMarker(prNumber)
+  const markers = [formatBumpMarker(prNumber)]
   const hasRange = typeof mergeSha === 'string' && mergeSha.length > 0
-  const args = hasRange
-    ? ['log', `${mergeSha}..HEAD`, '--fixed-strings', `--grep=${marker}`, '--format=%H']
-    : ['log', '-n', '50', '--fixed-strings', `--grep=${marker}`, '--format=%H']
-  const output = execFileSync('git', args, {
-    cwd: repoRoot,
-    encoding: 'utf8'
-  }).trim()
-  return output.length > 0
+  return markers.some((marker) => {
+    const args = hasRange
+      ? ['log', `${mergeSha}..HEAD`, '--fixed-strings', `--grep=${marker}`, '--format=%H']
+      : ['log', '-n', '50', '--fixed-strings', `--grep=${marker}`, '--format=%H']
+    const output = execFileSync('git', args, {
+      cwd: repoRoot,
+      encoding: 'utf8'
+    }).trim()
+    return output.length > 0
+  })
 }
 
 export function runPatchBump({
@@ -126,11 +130,11 @@ export function runPatchBump({
   dryRun = false
 } = {}) {
   const pkgJson = JSON.parse(readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
-  const currentVersion = pkgJson.adehoneVersion
-  parseAdehoneVersion(currentVersion)
+  const currentVersion = pkgJson.synapseLabVersion
+  parseSynapseLabVersion(currentVersion)
 
   if (prNumber && hasBumpMarkerInHistory(repoRoot, prNumber, mergeSha)) {
-    const synced = syncAdehoneVersionFiles(repoRoot, currentVersion, { dryRun })
+    const synced = syncSynapseLabVersionFiles(repoRoot, currentVersion, { dryRun })
     return {
       version: currentVersion,
       previousVersion: currentVersion,
@@ -149,11 +153,11 @@ export function runPatchBump({
   let baseVersion = null
   if (effectiveBaseRef) {
     const basePkg = JSON.parse(readGitFile(repoRoot, effectiveBaseRef, 'package.json'))
-    baseVersion = basePkg.adehoneVersion ?? null
+    baseVersion = basePkg.synapseLabVersion ?? null
   }
 
-  const resolved = resolveNextAdehoneVersion(currentVersion, baseVersion)
-  const synced = syncAdehoneVersionFiles(repoRoot, resolved.version, { dryRun })
+  const resolved = resolveNextSynapseLabVersion(currentVersion, baseVersion)
+  const synced = syncSynapseLabVersionFiles(repoRoot, resolved.version, { dryRun })
 
   return {
     version: resolved.version,

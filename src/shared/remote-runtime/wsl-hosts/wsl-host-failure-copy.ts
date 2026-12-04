@@ -19,11 +19,11 @@ export type WslHostAddRefusalCode = keyof typeof WSL_HOST_ADD_REFUSAL_COPY
 
 export const WSL_HOST_STATUS_DETAIL_COPY = {
   runningListUnavailable: 'Windows didn’t report whether the distro is running.',
-  guestUnanswered: 'The distro is running but didn’t answer Adehone’s check.',
-  orcadUnanswered: 'Adehone’s server in the distro didn’t answer.',
+  guestUnanswered: 'The distro is running but didn’t answer Synapse Lab’s check.',
+  orcadUnanswered: 'Synapse Lab’s server in the distro didn’t answer.',
   restartGaveUp: {
-    one: 'Could not restart the Adehone server in {{distro}} after {{count}} attempt',
-    other: 'Could not restart the Adehone server in {{distro}} after {{count}} attempts'
+    one: 'Could not restart the Synapse Lab server in {{distro}} after {{count}} attempt',
+    other: 'Could not restart the Synapse Lab server in {{distro}} after {{count}} attempts'
   },
   serviceUnconfirmed: 'The WSL service did not confirm whether the distro runs.',
   peerCheckFailed:
@@ -43,7 +43,7 @@ export const WSL_HOST_STATUS_DETAIL_COPY = {
       'Waiting for another Orca install in this distro to finish. If it doesn’t, Orca stops waiting in about {{count}} minutes.'
   },
   installLockWaitHolderGone:
-    'The other Adehone install in this distro stopped. Adehone takes over in a few seconds.'
+    'The other Synapse Lab install in this distro stopped. Synapse Lab takes over in a few seconds.'
 } as const
 
 export type WslHostStatusDetailCode = keyof typeof WSL_HOST_STATUS_DETAIL_COPY

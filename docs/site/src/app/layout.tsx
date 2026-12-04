@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider/next'
 import './globals.css'
 
-const siteUrl = 'https://orca.dev'
+const siteUrl = 'https://github.com/hanwha-cheoldong/synapse-lab'
 
 export const metadata: Metadata = {
   title: 'Orca Docs',

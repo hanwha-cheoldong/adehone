@@ -21,7 +21,7 @@ function assertHostSupportsSignIn(
   return assertHostCapability(
     ctx,
     capability,
-    'The running Adehone on this host is too old to sign in from the terminal. Update Adehone on this host and try again.'
+    'The running Synapse Lab on this host is too old to sign in from the terminal. Update Synapse Lab on this host and try again.'
   )
 }
 

@@ -154,13 +154,13 @@ export async function actAsBot(
   if (!features.has('actions' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_actions',
-      "Orca Cloud doesn't take connector actions yet. Update Adehone and try again later."
+      "Orca Cloud doesn't take connector actions yet. Update Synapse Lab and try again later."
     )
   }
   if (verb === 'places' && !features.has('places' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_places',
-      "Orca Cloud can't list the bot's workspaces yet. Update Adehone, and find Slack channels with `orca slack find <name|link>`."
+      "Orca Cloud can't list the bot's workspaces yet. Update Synapse Lab, and find Slack channels with `orca slack find <name|link>`."
     )
   }
   // A titled post is an issue; a canvas or a list is titled too, and needs only Slack's verbs.
@@ -217,7 +217,7 @@ export async function actAsBot(
   ) {
     throw new ConnectorActError(
       'cloud_lacks_direct_files',
-      "Orca Cloud can't take files from this version of Adehone yet; nothing was sent. Try again after Orca Cloud updates."
+      "Orca Cloud can't take files from this version of Synapse Lab yet; nothing was sent. Try again after Orca Cloud updates."
     )
   }
   const signal = context.signal ?? new AbortController().signal

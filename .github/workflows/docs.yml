@@ -75,7 +75,7 @@ jobs:
   release_gate:
     name: Authorize release
     if: >-
-      github.repository == 'hanwha-cheoldong/adehone' &&
+      (github.repository == 'hanwha-cheoldong/synapse-lab') &&
       (github.event_name == 'release' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 5

@@ -238,7 +238,7 @@ async function assertAccountImportSupported(
   if (!status.result.capabilities?.includes(capability)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'The running Adehone runtime is too old to add accounts from the CLI. Update or restart Adehone and try again.'
+      'The running Synapse Lab runtime is too old to add accounts from the CLI. Update or restart Synapse Lab and try again.'
     )
   }
 }

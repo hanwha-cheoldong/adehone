@@ -16,13 +16,13 @@ export async function fetchLatestStableReleaseTag(
 ): Promise<LatestStableReleaseTagResult> {
   try {
     // Resolve only the release-page redirect; installer redirects continue on to signed storage URLs.
-    const latestUrl = 'https://github.com/hanwha-cheoldong/adehone/releases/latest'
+    const latestUrl = 'https://github.com/hanwha-cheoldong/synapse-lab/releases/latest'
     const response = await requestReleaseHead(latestUrl)
     if (!response?.redirectUrl || response.statusCode < 300 || response.statusCode >= 400) {
       return { tag: null }
     }
     const target = new URL(response.redirectUrl, latestUrl)
-    const match = target.pathname.match(/^\/hanwha-cheoldong\/adehone\/releases\/tag\/([^/]+)$/)
+    const match = target.pathname.match(/^\/hanwha-cheoldong\/synapse-lab\/releases\/tag\/([^/]+)$/)
     if (target.origin !== 'https://github.com' || !match) {
       return { tag: null }
     }

@@ -108,7 +108,7 @@ export class BackendPortRpc {
 
   call(method: string, params?: unknown, signal?: AbortSignal): Promise<unknown> {
     if (this.closed) {
-      return Promise.reject(new Error('Adehone disconnected. Try again after it reconnects.'))
+      return Promise.reject(new Error('Synapse Lab disconnected. Try again after it reconnects.'))
     }
     if (signal?.aborted) {
       return Promise.reject(cancelled())
@@ -174,7 +174,7 @@ export class BackendPortRpc {
     this.port.close()
     for (const call of this.pending.values()) {
       call.release?.()
-      call.reject(new Error('Adehone disconnected. Try again after it reconnects.'))
+      call.reject(new Error('Synapse Lab disconnected. Try again after it reconnects.'))
     }
     this.pending.clear()
     this.pendingBudget.clear()

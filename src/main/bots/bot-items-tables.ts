@@ -33,7 +33,7 @@ export class BotItemsTables {
     if (this.readOnly) {
       throw new BotItemError(
         'items_read_only',
-        'Items were updated by a newer Adehone; update Adehone to change them.'
+        'Items were updated by a newer Synapse Lab; update Synapse Lab to change them.'
       )
     }
     this.db.exec('BEGIN IMMEDIATE')

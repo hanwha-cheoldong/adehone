@@ -77,7 +77,7 @@ export const terminalCloseHandler: CommandHandler = async ({ flags, client, cwd,
       if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'This Adehone host does not support closing every terminal in a workspace yet. Update Adehone on the host and try again.'
+          'This Synapse Lab host does not support closing every terminal in a workspace yet. Update Synapse Lab on the host and try again.'
         )
       }
       throw error

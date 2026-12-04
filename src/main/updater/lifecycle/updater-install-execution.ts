@@ -145,7 +145,7 @@ export abstract class UpdaterInstallExecution extends UpdaterMacInstallPreflight
             }
           )
           this.sendErrorStatus(
-            'Could not prepare the supervised server restart. Adehone remains running.',
+            'Could not prepare the supervised server restart. Synapse Lab remains running.',
             true
           )
           this.resetQuitForUpdateState()
@@ -189,7 +189,7 @@ export abstract class UpdaterInstallExecution extends UpdaterMacInstallPreflight
             this.sendInstallFailureStatus({
               state: 'error',
               message:
-                'macOS has not finished preparing the update. Adehone keeps serving and installs it once ready; restart the Adehone service if it never does.',
+                'macOS has not finished preparing the update. Synapse Lab keeps serving and installs it once ready; restart the Synapse Lab service if it never does.',
               ...(pendingVersion ? { version: pendingVersion } : {}),
               retryable: false
             })
@@ -246,7 +246,7 @@ export abstract class UpdaterInstallExecution extends UpdaterMacInstallPreflight
         // A synchronous throw carries the same installer text the 'error' event would have.
         message: quitAndInstallNativeInvokedBeforeReset
           ? this.withInstallFailureCause(this.getPreCommitInstallFailureMessage(), error)
-          : 'Could not restart to install the update. Quit and reopen Adehone, then try again.'
+          : 'Could not restart to install the update. Quit and reopen Synapse Lab, then try again.'
       })
     }
   }

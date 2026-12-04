@@ -8,12 +8,12 @@ export function resolveMacOSComputerUseAppPath(): string | null {
     return override
   }
 
-  const packaged = [join(process.resourcesPath ?? '', 'Adehone Computer Use.app')]
+  const packaged = [join(process.resourcesPath ?? '', 'Synapse Lab Computer Use.app')]
   const dev = [
-    join(process.cwd(), 'native/computer-use-macos/.build/release/Adehone Computer Use.app'),
+    join(process.cwd(), 'native/computer-use-macos/.build/release/Synapse Lab Computer Use.app'),
     resolve(
       resolveMainBundleDir(__dirname),
-      '../../native/computer-use-macos/.build/release/Adehone Computer Use.app'
+      '../../native/computer-use-macos/.build/release/Synapse Lab Computer Use.app'
     )
   ]
   const candidates = process.resourcesPath ? [...packaged, ...dev] : dev

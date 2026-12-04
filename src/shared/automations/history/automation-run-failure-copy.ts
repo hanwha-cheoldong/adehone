@@ -20,7 +20,7 @@ export const AUTOMATION_RUN_FAILURE_COPY = {
     'This automation was saved before Orca tracked which host it runs on, and its project is on more than one host. Open the automation and pick the host it should run on.',
   targetUnavailable: 'Automation run target is no longer available.',
   remoteSchedulingUnavailable:
-    'Remote-server automation scheduling is not available from this Adehone client yet. Run this automation on the remote server or update Adehone when durable remote scheduling is available.',
+    'Remote-server automation scheduling is not available from this Synapse Lab client yet. Run this automation on the remote server or update Synapse Lab when durable remote scheduling is available.',
   projectSetupMissing: 'Project is not set up on the selected automation host anymore.',
   projectSetupNotReady: 'Project setup on the selected automation host is {{setupState}}.',
   targetSetupMismatch: 'Automation run target no longer matches the selected project host setup.',
@@ -34,7 +34,7 @@ export const AUTOMATION_RUN_FAILURE_COPY = {
   agentNeverStarted: 'Automation agent never started after the prompt was submitted.',
   agentNoCompletion: 'Automation agent did not report completion.',
   agentInterrupted: 'The agent was interrupted before it finished this run.',
-  watchTimedOut: 'Adehone stopped watching this run after 6h without a completion signal.',
+  watchTimedOut: 'Synapse Lab stopped watching this run after 6h without a completion signal.',
   runCancelled: 'Cancelled before Orca saw it finish.',
   wslDistroStopped:
     'The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.',

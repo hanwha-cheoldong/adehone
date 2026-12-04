@@ -36,8 +36,8 @@ export function formatRemoteRuntimeCloseMessage(code: number, reason: Buffer): s
     suffixParts.push(reasonText)
   }
   return suffixParts.length > 0
-    ? `Remote Adehone runtime closed the connection (${suffixParts.join(': ')}).`
-    : 'Remote Adehone runtime closed the connection.'
+    ? `Remote Synapse Lab runtime closed the connection (${suffixParts.join(': ')}).`
+    : 'Remote Synapse Lab runtime closed the connection.'
 }
 
 export function ignoreSettledRemoteRuntimeSocketError(): void {}

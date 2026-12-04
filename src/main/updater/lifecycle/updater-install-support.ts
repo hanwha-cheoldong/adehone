@@ -140,7 +140,7 @@ export abstract class UpdaterInstallSupport extends UpdaterCheckState {
       )
     }
     this.sendErrorStatus(
-      'This orca serve process was not started by an update-capable supervisor. Keep it running and update Adehone through its service manager.',
+      'This orca serve process was not started by an update-capable supervisor. Keep it running and update Synapse Lab through its service manager.',
       true
     )
     return true
@@ -238,8 +238,8 @@ export abstract class UpdaterInstallSupport extends UpdaterCheckState {
   /** macOS quitting re-stages a Squirrel-rejected update; elsewhere restart is not known to help. */
   protected getPreCommitInstallFailureMessage(): string {
     return process.platform === 'darwin'
-      ? 'Could not restart to install the update. Quit and reopen Adehone, then try again.'
-      : 'Could not start the update installer. Adehone remains open.'
+      ? 'Could not restart to install the update. Quit and reopen Synapse Lab, then try again.'
+      : 'Could not start the update installer. Synapse Lab remains open.'
   }
 
   /** Force repeated failures through the preload abort relay or identical retries leave the renderer stuck at its restart checkpoint. */

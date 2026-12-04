@@ -271,7 +271,7 @@ export class DesktopBrowserBridgeRegistry {
         pending.reject(
           new BrowserError(
             DESKTOP_BROWSER_BRIDGE_UNAVAILABLE_CODE,
-            'The Adehone desktop stopped sharing its browser before it answered.'
+            'The Synapse Lab desktop stopped sharing its browser before it answered.'
           )
         )
       }

@@ -13,21 +13,21 @@ import type {
 function getEnvVars(t: Translate = translate): { name: string; description: string }[] {
   return [
     {
-      name: '$ORCA_ROOT_PATH',
+      name: '$SYNAPSE_LAB_ROOT_PATH',
       description: t(
         'auto.components.settings.RepositoryHooksSection.30952c4aa4',
         'Path to the main repo checkout. Useful for copying shared files, like .env, into a worktree.'
       )
     },
     {
-      name: '$ORCA_WORKTREE_PATH',
+      name: '$SYNAPSE_LAB_WORKTREE_PATH',
       description: t(
         'auto.components.settings.RepositoryHooksSection.54c73d88d0',
         'Path to the worktree being created. Setup commands run from this directory.'
       )
     },
     {
-      name: '$ORCA_WORKSPACE_NAME',
+      name: '$SYNAPSE_LAB_WORKSPACE_NAME',
       description: t(
         'auto.components.settings.RepositoryHooksSection.0fa21e19ec',
         'Name of the workspace, usually based on the branch name.'
@@ -233,7 +233,7 @@ export function LocalCommandSourceNotice({
             {notice.kind === 'checking'
               ? t(
                   'auto.components.settings.RepositoryHooksSection.7f78e5eea6',
-                  'Local scripts are saved. Orca is still checking adehone.yaml and orca.yaml before it can recommend which script source to use.'
+                  'Local scripts are saved. Orca is still checking synapse-lab.yaml and orca.yaml before it can recommend which script source to use.'
                 )
               : t(
                   'auto.components.settings.RepositoryHooksSection.0ce113fd7b',

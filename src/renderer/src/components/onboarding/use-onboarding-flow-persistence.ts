@@ -45,7 +45,7 @@ function notifyOnboardingCompleted(): void {
       closeButton: false,
       description: translate(
         'components.onboarding.completionNotice.body',
-        'Onboarding is complete. Enjoy using Adehone!'
+        'Onboarding is complete. Enjoy using Synapse Lab!'
       ),
       classNames: { actionButton: '!ml-auto' },
       action: {

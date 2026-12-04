@@ -144,8 +144,8 @@ export function settleRestartCutStart(
       worker,
       (handle, type) => runtime.notifyMessageArrived(handle, type),
       chatBeforeBrief
-        ? "Adehone restarted after attaching the worker's chat and before sending this task's brief."
-        : 'Adehone restarted before this worker had a terminal or chat, so its agent never started.'
+        ? "Synapse Lab restarted after attaching the worker's chat and before sending this task's brief."
+        : 'Synapse Lab restarted before this worker had a terminal or chat, so its agent never started.'
     )
   }
   if (!worker || !isWorkerAwaitingAgent(worker) || worker.runtime_epoch === runtimeId) {
@@ -155,8 +155,8 @@ export function settleRestartCutStart(
     dispatchId,
     'agent_readiness',
     worker.setup_state === 'running'
-      ? 'Adehone restarted while its Setup was still running, so it never sent its brief.'
-      : 'Adehone restarted while it waited for its agent, so it never typed its brief.'
+      ? 'Synapse Lab restarted while its Setup was still running, so it never sent its brief.'
+      : 'Synapse Lab restarted while it waited for its agent, so it never typed its brief.'
   )
   closeCutStructuredWorkerSession(worker, runtime)
   reportNeverReadyWorkerStart(db, failed, undefined, (handle, type) =>

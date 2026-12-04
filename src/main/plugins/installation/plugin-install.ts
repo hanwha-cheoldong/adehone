@@ -1,9 +1,7 @@
 import { mkdtemp, rm } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
-  PLUGIN_MANIFEST_FILENAME,
   isQualifiedPluginKey,
   type PluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
@@ -34,13 +32,12 @@ import {
   isSameGitRepository,
   splitQualifiedPluginKey
 } from '../../../shared/plugins/catalog/plugin-marketplace'
-import { readPluginManifestText } from '../artifacts/plugin-manifest-file'
+import { declaredPublisher, missingPluginManifestMessage } from '../artifacts/plugin-manifest-file'
+export { declaredPublisher }
 import { pluginCatalogTakeoverError, type RegisteredCatalogs } from './plugin-catalog-install-guard'
 
 export type { PluginInstallResult } from './plugin-install-staging'
-
 export { removeInstalledPlugin, retireBundledPlugin } from './plugin-removal'
-
 export {
   PLUGIN_LOCKFILE_MAX_BYTES,
   pluginLockfilePath,
@@ -56,8 +53,9 @@ export async function installPluginFromLocalPath(input: {
   blockedPluginReason?: (pluginKey: string) => string | null
 }): Promise<PluginInstallResult> {
   return serializePluginMutation(input.pluginsDir, async () => {
-    if (!existsSync(join(input.sourcePath, PLUGIN_MANIFEST_FILENAME))) {
-      return { ok: false, error: `no ${PLUGIN_MANIFEST_FILENAME} found in ${input.sourcePath}` }
+    const missingError = await missingPluginManifestMessage(input.sourcePath)
+    if (missingError) {
+      return { ok: false, error: missingError }
     }
     const reinstall = await installedPublisherFor(
       input.pluginsDir,
@@ -310,16 +308,4 @@ export async function installedPublisherFor(
   const entries = Object.values((await readPluginLockfile(pluginsDir)).plugins)
   const entry = entries.find((candidate) => sameSource(candidate.source))
   return entry ? (splitQualifiedPluginKey(entry.pluginKey)?.publisher ?? null) : null
-}
-
-export async function declaredPublisher(rootDir: string): Promise<string | undefined> {
-  try {
-    const raw: unknown = JSON.parse(await readPluginManifestText(rootDir))
-    const publisher =
-      typeof raw === 'object' && raw !== null && 'publisher' in raw ? raw.publisher : undefined
-    return typeof publisher === 'string' ? publisher : undefined
-  } catch {
-    // Why undefined: staging reports the unreadable manifest with its real error.
-    return undefined
-  }
 }

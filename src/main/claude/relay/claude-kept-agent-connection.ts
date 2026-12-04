@@ -63,7 +63,7 @@ export function noteKeptClaudeAgentReplaced(session: {
     {
       kind: 'status',
       tone: 'neutral',
-      text: 'Adehone restarted this chat\u2019s agent to send your message.'
+      text: 'Synapse Lab restarted this chat\u2019s agent to send your message.'
     },
     { turnScope: { kind: 'thread' } }
   )

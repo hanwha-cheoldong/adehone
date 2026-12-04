@@ -159,7 +159,7 @@ function skippedNote(skipped: unknown): string {
     questions.length === 1
       ? `this question is closed unanswered: ${named}. If it still matters`
       : `these questions are closed unanswered: ${named}. If one still matters`
-  return `\n  [Adehone: they skipped the rest of that set, so ${closed}, ask it again in a new set.]`
+  return `\n  [Synapse Lab: they skipped the rest of that set, so ${closed}, ask it again in a new set.]`
 }
 
 const quoted = (text: string): string => text.replaceAll('"', '\\"')

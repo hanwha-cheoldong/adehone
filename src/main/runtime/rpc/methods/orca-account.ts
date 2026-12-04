@@ -17,7 +17,9 @@ let subscriptionSeq = 0
 async function server(): Promise<OrcaServerSignIn> {
   const installed = await resolveOrcaServerSignIn()
   if (!installed) {
-    throw new Error('Signing in to Adehone is not available on this host. Update Adehone on it.')
+    throw new Error(
+      'Signing in to Synapse Lab is not available on this host. Update Synapse Lab on it.'
+    )
   }
   return installed
 }

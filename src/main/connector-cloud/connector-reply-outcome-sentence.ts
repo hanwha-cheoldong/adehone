@@ -23,7 +23,7 @@ export function outcomeSentence(
     case 'withdrawn':
       return `Stopped on ${hostName}.`
     case 'cleared':
-      return 'The chat was cleared in Adehone before this was answered. Ask again.'
+      return 'The chat was cleared in Synapse Lab before this was answered. Ask again.'
     case 'not_found':
       return `Orca on ${hostName} no longer has this request. Ask again.`
     case 'unattributed':

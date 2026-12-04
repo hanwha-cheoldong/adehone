@@ -128,7 +128,7 @@ export async function installCodexHooksRemote(
           break
         }
         if (attempt === 2) {
-          throw new Error(`${remoteTomlPath} kept changing while Adehone updated it`)
+          throw new Error(`${remoteTomlPath} kept changing while Synapse Lab updated it`)
         }
       }
     } catch (error) {

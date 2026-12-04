@@ -107,12 +107,12 @@ export function getCleanupRequest(
 export function formatSharedControlCloseMessage(code: number, reason: Buffer): string {
   const reasonText = reason.toString().trim()
   if (code !== 1005 && code !== 1006 && reasonText) {
-    return `Remote Adehone runtime closed the connection (${code}: ${reasonText}).`
+    return `Remote Synapse Lab runtime closed the connection (${code}: ${reasonText}).`
   }
   if (code !== 1005 && code !== 1006) {
-    return `Remote Adehone runtime closed the connection (${code}).`
+    return `Remote Synapse Lab runtime closed the connection (${code}).`
   }
-  return 'Remote Adehone runtime closed the connection.'
+  return 'Remote Synapse Lab runtime closed the connection.'
 }
 
 export function sendSharedControlEncrypted(args: {
