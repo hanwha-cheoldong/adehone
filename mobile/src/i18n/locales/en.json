@@ -6039,6 +6039,7 @@
       "search": "Search templates",
       "noMatch": "No templates match “{{query}}”",
       "category": {
+        "synapse-lab": "Synapse Lab",
         "coding": "Coding",
         "releases": "Releases & CI",
         "support": "Support & triage",
