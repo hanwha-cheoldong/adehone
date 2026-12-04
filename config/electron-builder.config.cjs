@@ -156,7 +156,7 @@ const devChannelBuildVersion = isHourlyChannel
 const devChannelRepo = isHourlyChannel
   ? 'adehone-hourly'
   : isDailyChannel
-    ? 'adehone-daily'
+    ? 'synapse-lab-daily'
     : isAdhocChannel
       ? 'adehone-adhoc'
       : null

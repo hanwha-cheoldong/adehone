@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url'
 
 const CHANNEL_REPOS = {
   hourly: 'adehone-hourly',
-  daily: 'adehone-daily',
+  daily: 'synapse-lab-daily',
   adhoc: 'adehone-adhoc'
 }
 
