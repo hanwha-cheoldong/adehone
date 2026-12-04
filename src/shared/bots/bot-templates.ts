@@ -11,6 +11,7 @@ import { BOT_TEMPLATES_OPS, BOT_TEMPLATES_PERSONAL } from './bot-template-catalo
 import { BOT_TEMPLATES_PLANNING } from './bot-template-catalog/planning'
 import { BOT_TEMPLATES_RELEASES } from './bot-template-catalog/releases'
 import { BOT_TEMPLATES_SUPPORT } from './bot-template-catalog/support'
+import { BOT_TEMPLATES_SYNAPSE_LAB } from './bot-template-catalog/synapse-lab'
 
 /** Ids from before templates carried packages; an older host knows only these. */
 const LEGACY_BOT_TEMPLATE_IDS = ['support', 'release', 'followup', 'feedback', 'briefing'] as const
@@ -27,6 +28,7 @@ export function resolveBotTemplateId(id: string | undefined): string | undefined
 }
 
 export const BOT_TEMPLATE_CATEGORIES = [
+  'synapse-lab',
   'coding',
   'releases',
   'support',
@@ -148,6 +150,7 @@ export const BOT_CONNECTOR_NAMES: Record<BotPackageConnector, string> = {
 }
 
 export const BOT_TEMPLATES: readonly BotTemplate[] = [
+  ...BOT_TEMPLATES_SYNAPSE_LAB,
   ...BOT_TEMPLATES_CODING,
   ...BOT_TEMPLATES_RELEASES,
   ...BOT_TEMPLATES_SUPPORT,

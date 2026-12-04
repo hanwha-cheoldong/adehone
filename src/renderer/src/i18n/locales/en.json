@@ -30061,6 +30061,7 @@
       "filterCategory": "Filter by category",
       "allCategories": "All",
       "category": {
+        "synapse-lab": "Synapse Lab",
         "coding": "Coding",
         "releases": "Releases & CI",
         "support": "Support & triage",

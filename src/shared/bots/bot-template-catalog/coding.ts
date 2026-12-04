@@ -1,10 +1,6 @@
 import type { BotTemplate } from '../bot-templates'
-import { BOT_TEMPLATES_SYNAPSE_LAB_CODING } from './electron-coding'
-import { BOT_TEMPLATES_MOBILE_CODING } from './mobile-coding'
 
 export const BOT_TEMPLATES_CODING: readonly BotTemplate[] = [
-  ...BOT_TEMPLATES_MOBILE_CODING,
-  ...BOT_TEMPLATES_SYNAPSE_LAB_CODING,
   {
     id: 'pr-review',
     category: 'coding',

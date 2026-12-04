@@ -28913,6 +28913,7 @@
       "filterCategory": "카테고리로 필터링",
       "allCategories": "모두",
       "category": {
+        "synapse-lab": "Synapse Lab",
         "coding": "코딩",
         "releases": "릴리스 및 CI",
         "support": "지원 및 분류",
