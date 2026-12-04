@@ -7,14 +7,14 @@ Put `synapse-lab.yaml` and `.worktreeinclude` at the repository root. `synapse-l
 
 ## File name
 
-Synapse Lab reads `synapse-lab.yaml` first, then falls back to `adehone.yaml`, and **if neither exists, it reads `orca.yaml`**, so existing repositories keep working unchanged. Everything below applies to whichever file is selected.
+Synapse Lab reads `synapse-lab.yaml` first, and **if it does not exist, it reads `orca.yaml`**, so existing repositories keep working unchanged. Everything below applies to whichever file is selected.
 
-- The files are never merged. When multiple exist, only the highest-precedence file (`synapse-lab.yaml` > `adehone.yaml` > `orca.yaml`) is read.
-- A `synapse-lab.yaml` (or `adehone.yaml`) that is empty, invalid, unreadable, or a broken symbolic link does **not** fall back to `orca.yaml`. No shared command runs until it is fixed, and Synapse Lab names the file.
+- The files are never merged. When both exist, only the highest-precedence file (`synapse-lab.yaml` > `orca.yaml`) is read.
+- A `synapse-lab.yaml` that is empty, invalid, unreadable, or a broken symbolic link does **not** fall back to `orca.yaml`. No shared command runs until it is fixed, and Synapse Lab names the file.
 - The choice is made separately for each place read (primary checkout, new worktree, or the Git ref a worktree is created from), so different branches can select different files.
-- Synapse Lab never renames or converts an existing `adehone.yaml` or `orca.yaml`. Adding `synapse-lab.yaml` beside it hides the lower-precedence files.
+- Synapse Lab never renames or converts an existing `orca.yaml`. Adding `synapse-lab.yaml` beside it hides `orca.yaml`.
 - Command approval follows the commands, not the file name. The same commands need no new approval after switching files. In a repository you already **always trust**, commands in `synapse-lab.yaml` run without asking again, so review that file before you update or pull it.
-- Hosts and CLIs on an earlier version read only `adehone.yaml` or `orca.yaml`.
+- Hosts and CLIs on an earlier version read only `orca.yaml`.
 
 This reference covers **local Git worktrees**. [Folder workspaces](/docs/model/worktrees#multi-repo-project-groups--folder-workspaces) do not create a Git checkout or run these copy/share steps. For other execution targets, see [Ways to run Orca](/docs/ways-to-run).
 

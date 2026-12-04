@@ -1,6 +1,6 @@
 name: Homebrew Cask Bump
 
-# Update desktop stable/RC casks in hanwha-cheoldong/homebrew-adehone with release DMG hashes through release-cut workflow_call or manual backfill. Avoid release.published because mobile/non-desktop releases lack those DMGs and must never rewrite casks.
+# Update desktop stable/RC casks in hanwha-cheoldong/homebrew-synapse-lab with release DMG hashes through release-cut workflow_call or manual backfill. Avoid release.published because mobile/non-desktop releases lack those DMGs and must never rewrite casks.
 
 on:
   workflow_call:
@@ -19,11 +19,8 @@ on:
 jobs:
   bump-cask:
     runs-on: ubuntu-latest
-    # Why: only desktop tags have the macOS DMGs this workflow downloads.
-    # A mobile tag such as `mobile-v0.0.1` must never rewrite either cask.
-    if: >
-      inputs.tag != '' &&
-      startsWith(inputs.tag, 'v')
+    # Disabled while hanwha-cheoldong/homebrew-synapse-lab is not created yet.
+    if: false
     permissions:
       contents: read
     steps:
@@ -148,7 +145,7 @@ jobs:
         if: steps.intel.outputs.present == 'true'
         uses: actions/checkout@v6
         with:
-          repository: hanwha-cheoldong/homebrew-adehone
+          repository: hanwha-cheoldong/homebrew-synapse-lab
           path: tap
           token: ${{ steps.app-token.outputs.token }}
 

@@ -76,7 +76,7 @@ export function OrcaHookTrustDrawer({
             <Text style={styles.trustScope}>
               {t(
                 'components.setupHookTrustDrawer.alwaysTrustScope',
-                'Always trust runs future shared config changes (synapse-lab.yaml, adehone.yaml, or orca.yaml) in {{repoName}} without asking.',
+                'Always trust runs future shared config changes (synapse-lab.yaml or orca.yaml) in {{repoName}} without asking.',
                 { repoName: prompt.repoName }
               )}
             </Text>

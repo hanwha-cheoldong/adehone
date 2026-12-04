@@ -1,6 +1,6 @@
 name: Adhoc macOS + Windows Dev Build
 
-# Build trusted repo refs on demand: signed/notarized macOS and unsigned Windows, with qualified orcad slots; PR/release pipelines own other gates. Publish to adehone-adhoc so branch experiments cannot enter main’s hourly channel or crowd stable/RC release feeds. Dispatch main’s workflow with -f ref=my-branch to avoid stale YAML. Writes use the hourly GitHub App installed on adehone-adhoc (setup-hourly-release-token.sh); GITHUB_TOKEN cannot publish cross-repo. Ref vetting rejects PR refs and unreachable SHAs before source runs beside signing secrets.
+# Build trusted repo refs on demand: signed/notarized macOS and unsigned Windows, with qualified orcad slots; PR/release pipelines own other gates. Publish to synapse-lab-adhoc so branch experiments cannot enter main’s hourly channel or crowd stable/RC release feeds. Dispatch main’s workflow with -f ref=my-branch to avoid stale YAML. Writes use the hourly GitHub App installed on synapse-lab-adhoc (setup-hourly-release-token.sh); GITHUB_TOKEN cannot publish cross-repo. Ref vetting rejects PR refs and unreachable SHAs before source runs beside signing secrets.
 
 on:
   workflow_dispatch:
@@ -27,7 +27,7 @@ concurrency:
 
 env:
   ORCA_BACKGROUND_LAUNCH: '1'
-  ADHOC_REPO: hanwha-cheoldong/adehone-adhoc
+  ADHOC_REPO: hanwha-cheoldong/synapse-lab-adhoc
   # Retain by month rather than count so bursts cannot evict recent experiments or sparse periods keep them forever.
   ADHOC_RETAIN_DAYS: 30
 
@@ -210,7 +210,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-adhoc
+          repositories: synapse-lab-adhoc
 
       - name: Create adhoc release
         id: release
@@ -298,7 +298,7 @@ jobs:
           ref: ${{ steps.vetted.outputs.sha }}
           # Version helpers only read HEAD; published versions come from the release API.
           fetch-depth: 1
-          # Read this repo without persisted checkout credentials; all writes use an env-passed App token for adehone-adhoc (zizmor: artipacked).
+          # Read this repo without persisted checkout credentials; all writes use an env-passed App token for synapse-lab-adhoc (zizmor: artipacked).
           persist-credentials: false
 
       - name: Setup pnpm
@@ -477,7 +477,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-adhoc
+          repositories: synapse-lab-adhoc
 
       - name: Upload verified architecture assets to the draft
         shell: bash
@@ -522,7 +522,7 @@ jobs:
           app-id: ${{ secrets.HOURLY_RELEASE_APP_ID }}
           private-key: ${{ secrets.HOURLY_RELEASE_APP_PRIVATE_KEY }}
           owner: hanwha-cheoldong
-          repositories: adehone-adhoc
+          repositories: synapse-lab-adhoc
 
       - name: Require the architecture job
         env:

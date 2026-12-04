@@ -15,15 +15,8 @@ import { BOT_TEMPLATES_SUPPORT } from './bot-template-catalog/support'
 /** Ids from before templates carried packages; an older host knows only these. */
 const LEGACY_BOT_TEMPLATE_IDS = ['support', 'release', 'followup', 'feedback', 'briefing'] as const
 
-const BOT_TEMPLATE_ID_ALIASES: Record<string, string> = {
-  'adehone-dev': 'synapse-lab-dev'
-}
-
 export function resolveBotTemplateId(id: string | undefined): string | undefined {
-  if (!id) {
-    return id
-  }
-  return BOT_TEMPLATE_ID_ALIASES[id] ?? id
+  return id
 }
 
 export const BOT_TEMPLATE_CATEGORIES = [

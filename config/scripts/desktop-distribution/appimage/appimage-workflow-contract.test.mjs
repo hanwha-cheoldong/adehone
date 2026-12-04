@@ -12,7 +12,7 @@ describe('Linux AppImage workflow rebranding contract', () => {
     for (const file of workflowFiles) {
       const content = readFileSync(resolve(WORKFLOWS_DIR, file), 'utf8')
       expect(content, `${file} must use synapse-lab-linux AppImage paths`).not.toMatch(
-        /(?:orca|adehone)-linux(?:-arm64)?\.AppImage/
+        /orca-linux(?:-arm64)?\.AppImage/
       )
     }
   })

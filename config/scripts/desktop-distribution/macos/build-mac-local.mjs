@@ -35,7 +35,7 @@ export function findLocalSigningIdentity() {
   return null
 }
 
-export function createLocalBuildVersion(baseVersion, timestamp, commit, adehoneVersion) {
+export function createLocalBuildVersion(baseVersion, timestamp, commit, synapseLabVersion) {
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(baseVersion)) {
     throw new Error(`Package version is not valid semver: ${baseVersion}`)
   }
@@ -48,7 +48,7 @@ export function createLocalBuildVersion(baseVersion, timestamp, commit, adehoneV
   }
   const suffix = `local.${timestamp}.${sanitizedCommit}`
   const built = baseVersion.includes('-') ? `${baseVersion}.${suffix}` : `${baseVersion}-${suffix}`
-  const prefix = adehoneVersion ? `${adehoneVersion}-` : ''
+  const prefix = synapseLabVersion ? `${synapseLabVersion}-` : ''
   return `${prefix}${built}`
 }
 

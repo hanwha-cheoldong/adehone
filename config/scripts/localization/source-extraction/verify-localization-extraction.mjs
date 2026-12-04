@@ -74,10 +74,6 @@ function normalizeBranding(value) {
     .replaceAll('SYNAPSE LAB', 'ORCA')
     .replaceAll('Synapse Lab', 'Orca')
     .replaceAll('synapse lab', 'orca')
-    .replaceAll('HADEHONE', 'ORCA')
-    .replaceAll('ADEHONE', 'ORCA')
-    .replaceAll('Adehone', 'Orca')
-    .replaceAll('adehone', 'orca')
 }
 
 export function compareExtraction(extractedCatalog, englishCatalog) {

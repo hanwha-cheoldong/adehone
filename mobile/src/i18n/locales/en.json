@@ -1618,7 +1618,7 @@
       "newArchiveScriptLabel": "New archive script",
       "runOnce": "Run once",
       "alwaysTrust": "Always trust",
-      "alwaysTrustScope": "Always trust runs future shared config changes (synapse-lab.yaml, adehone.yaml, or orca.yaml) in {{repoName}} without asking.",
+      "alwaysTrustScope": "Always trust runs future shared config changes (synapse-lab.yaml or orca.yaml) in {{repoName}} without asking.",
       "branchDiffersTitle": "This workspace's branch has different setup commands",
       "branchDiffersDescription": "The workspace was created, but its setup didn't run: its branch's {{fileName}} differs from what you approved. Run it in this workspace only if you trust this repository.",
       "branchSetupLabel": "Branch's setup script"

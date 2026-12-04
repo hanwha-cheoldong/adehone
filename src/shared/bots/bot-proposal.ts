@@ -16,7 +16,6 @@ import {
   botTemplate,
   isLegacyBotTemplateId
 } from './bot-templates'
-import { skillNamesForAnyHost } from './electron-dev-skill-renames'
 import { HANDED_WORKSPACES_MAX, HandedWorkspaceSchema } from './bot-made-for-workspaces'
 
 const line = (max: number) => z.string().trim().min(1).max(max)
@@ -137,7 +136,7 @@ export function proposalCreateParams(
       ? {
           fromTemplate: {
             id: template.id,
-            skills: skillNamesForAnyHost(target.skills ?? template.skills)
+            skills: [...(target.skills ?? template.skills)]
           }
         }
       : {}),

@@ -1761,7 +1761,7 @@
       "newArchiveScriptLabel": "새 아카이브 스크립트",
       "runOnce": "한 번만 실행",
       "alwaysTrust": "항상 신뢰",
-      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 공유 설정(synapse-lab.yaml, adehone.yaml 또는 orca.yaml)이 바뀌어도 묻지 않고 실행합니다.",
+      "alwaysTrustScope": "항상 신뢰를 선택하면 앞으로 {{repoName}}의 공유 설정(synapse-lab.yaml 또는 orca.yaml)이 바뀌어도 묻지 않고 실행합니다.",
       "branchDiffersTitle": "이 워크스페이스의 브랜치에 다른 설정 명령이 있습니다",
       "branchDiffersDescription": "워크스페이스는 만들어졌지만 설정이 실행되지 않았습니다. 브랜치의 {{fileName}}이 승인한 내용과 다릅니다. 이 저장소를 신뢰하는 경우에만 이 워크스페이스에서 실행하세요.",
       "branchSetupLabel": "브랜치의 설정 스크립트",
